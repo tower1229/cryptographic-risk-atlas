@@ -49,6 +49,32 @@ The `policy` view returns institutional wording and its supporting facts. The `f
 
 For example, `lookup --view risk --use digital-signature --property signature-authenticity RS256 iana.jose.alg` returns a conditional short RSA branch with `when.observed_modulus_length < 2048 bits`. Add `--modulus 1024` to match that branch. Use `--modulus 2048` to exclude it and see the separate quantum branch with its threat premise. Query `ML-KEM --param parameter_set=ML-KEM-999` to inspect the applicable FIPS 203 domain.
 
+### ML-DSA-44 signature pilot inputs
+
+These observations apply to ML-DSA-44 for `digital-signature / signature-unforgeability` under `An adversary with quantum computing capabilities.` Collect them for the same signing key and the operation being assessed. Omit any observation whose value is unknown. The pilot uses the following local inputs in `observations.when`.
+
+| Input | Type and evidence |
+| --- | --- |
+| `signature_interface` | String enum. `pure-direct` means the original message enters the standard pure interface. `prehash` means use of the standard HashML-DSA interface. `application-prehashed` means the application computes a digest before passing it to the pure interface. Establish the route from the actual call chain and the origin of the input. An algorithm name, pure API symbol or signature length alone leaves the route unresolved. Both digest routes exclude this trial's assessment, categories and verdict. |
+| `keygen_rbg_approved_and_compliant` | JSON boolean. Use `true` when the RBG used to generate this key is approved and the applicable generation requirements other than the separately tested strength are supported, including fresh seed generation. Use `false` when approval or compliance is established to have failed. Evidence can include the module and applicable approval, deployed configuration, and generation records or attestation linking the key to the RBG and its fresh-seed process. Strength, a signing-time random value and advertised device capability each leave this premise unresolved. |
+| `rbg_strength` | Existing strength parameter, supplied here as an exact verified security strength `{ "eq": 192, "unit": "bits" }` for the actual key-generation RBG. Use its verified security strength under the configuration and mode used to generate the key. The seed length, the parameter set's classical strength and the reported category measure other things. The minimum is 128 bits and the recommended boundary is 192 bits. |
+
+With all inputs established, strength below 128 bits excludes the current branch. From 128 inclusive to 192 exclusive, the category 1 fact applies. At 192 bits and above, the category 2 fact applies. Both in-scope intervals give the existing `quantum-safe` decision under `M-QS-001`. Inspect `decisions[].applicability`, the associated `basis` and `citations`, and the category fact's `scope` or `definitions[].applicability`. A numeric `criterion_checks[].result` describes a comparison and may appear with unresolved scope. Missing decisive observations leave `conditional` and appear in `applicability_details.requirements` when other inputs have not already ruled out the branch. Explicit contrary observations appear through `excluded_decisions` and its scope.
+
+Consumers should check exact scalar types, enum spelling, a finite positive strength in `bits` with exactly `eq` and `unit`, and the provenance of each observation before querying. The CLI validates generic `--param` syntax and parses JSON scalars and exact quantities. It does not enforce this entity's enum, boolean type, units or provenance as a separate validation layer. On this branch, an unknown interface string, a quoted `"true"` string or an exact quantity in a different unit can parse successfully and exclude the verdict. A JSON object missing `eq` or `unit` fails CLI input validation. Use exit status for CLI errors and applicability for validly parsed queries.
+
+Run from the repository root against the locally reviewed data. The examples use PowerShell and constructed inputs.
+
+```powershell
+$scopeArgs = @('--view', 'risk', '--use', 'digital-signature', '--property', 'signature-unforgeability', '--threat', 'An adversary with quantum computing capabilities.')
+$strengthArgs = @('--param', 'rbg_strength={"eq":192,"unit":"bits"}')
+node scripts/lookup.mjs @scopeArgs @strengthArgs --param signature_interface=pure-direct --param keygen_rbg_approved_and_compliant=true ML-DSA-44
+node scripts/lookup.mjs @scopeArgs @strengthArgs --param signature_interface=pure-direct --param keygen_rbg_approved_and_compliant=false ML-DSA-44
+node scripts/lookup.mjs @scopeArgs @strengthArgs ML-DSA-44
+```
+
+These return a matched category 2 scope with the matched verdict, an excluded verdict, and a conditional verdict requesting both local keys, respectively. The old `--condition` sentences plus strength used to match the verdict. Under T3c they leave both new keys unresolved, even when replayed verbatim. Supply structured values only after checking the underlying evidence. Old sentences cannot override an explicit contradiction. [Trial receipt](reviews/T3c.zh-CN.md)
+
 ## Release comparison
 
 Enumerate the union of entities, evidence, facts, criteria, numeric criterion checks, direct decisions, reviewed paths, projections and per-fact parameters in the two exports. Compare effective scope, status, criterion, supporting facts, source provenance and reason. For a pure strict-cutoff change, compare the fact's supported interval with the half-open change band in both directions. Review the union of old and new applicability for other edits. Confirm a published decision and applicable paths for each newly settled fact. Individual review of the old comparison leaves this new coverage requirement in force.

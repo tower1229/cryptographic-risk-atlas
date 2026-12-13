@@ -13,11 +13,13 @@ import variantFamilies from '../tests/query-contract/phase1/variants.json' with 
 import { scenarios } from '../tests/query-contract/phase1/scenarios.mjs';
 import { candidateCatalog, candidateScenarios } from '../tests/query-contract/phase1/t3a-expectations.mjs';
 import { t3bScenarios } from '../tests/query-contract/phase1/t3b-expectations.mjs';
+import { t3cScenarios } from '../tests/query-contract/phase1/t3c-expectations.mjs';
 
 const expectations = {
   t1: {},
   t3a: { cyclonedx: candidateCatalog, scenarios: candidateScenarios },
   t3b: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios } },
+  t3c: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios } },
 };
 
 const dataBaseline = {
@@ -256,7 +258,7 @@ function checkScenarios(maps, query, examples, compare, candidate) {
 }
 
 export function checkPhase1(snapshot, { catalogFamilies = catalog.families, expect = 't1' } = {}) {
-  if (!Object.hasOwn(expectations, expect)) throw new Error('expect must be t1, t3a or t3b');
+  if (!Object.hasOwn(expectations, expect)) throw new Error(`expect must be one of ${Object.keys(expectations).join(', ')}`);
   assertPublicSnapshot(snapshot);
   const maps = indexes(snapshot);
   const differences = [];

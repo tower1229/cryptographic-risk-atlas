@@ -449,6 +449,43 @@
     "ml-dsa-44-qs": {
       "targets": [
         "ml-dsa-44-qs"
+      ],
+      "qualitative": {
+        "ml-dsa-44-qs": {
+          "before": {
+            "conditions": [
+              "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+              "The original message is signed directly using the standard's pure signature interface."
+            ]
+          },
+          "after": { "conditions": [] },
+          "disposition": "scope-change",
+          "reason": "T3c requires independent structured observations of the signature input path and the approved, compliant key-generation RBG. Old prose alone cannot establish either observation."
+        }
+      },
+      "withdrawals": [
+        {
+          "scope": {
+            "entity": "ml-dsa-44",
+            "use": "digital-signature",
+            "property": "signature-unforgeability",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": { "rbg_strength": { "ge": 128, "unit": "bits" } },
+            "conditions": [
+              "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+              "The original message is signed directly using the standard's pure signature interface."
+            ],
+            "except": [
+              {
+                "when": {
+                  "signature_interface": "pure-direct",
+                  "keygen_rbg_approved_and_compliant": true
+                }
+              }
+            ]
+          },
+          "reason": "Withdraw the legacy affirmative range outside the supported structured intersection. Missing observations leave the new case conditional and contradictory observations exclude it."
+        }
       ]
     },
     "ml-dsa-65-qs": {

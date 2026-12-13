@@ -161,6 +161,7 @@ export const scenarios = [
   }),
   scenario('COND-02', mldsa, { ...mldsaObservation, conditions: mldsaPremises }, 'ml-dsa-44', 'matched', {
     controlled: true, decisions: [mldsaBranch('matched')],
+    requirements: { 'ml-dsa-44-qs': null },
   }),
   scenario('COND-03', mldsa, { ...mldsaObservation, when: { rbg_strength: bits(127) } }, 'ml-dsa-44', 'excluded', {
     excluded: ['ml-dsa-44-qs'],

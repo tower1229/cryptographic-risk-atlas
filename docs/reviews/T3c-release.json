@@ -1,0 +1,508 @@
+{
+  "from": {
+    "methodology_revision": "0.3.0",
+    "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+    "data_revision": "sha256:6ebece1ab33432366eb43b2793c38ee4a19c541b8720bac9215dc98bceb985ee"
+  },
+  "to": {
+    "methodology_revision": "0.3.0",
+    "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+    "data_revision": "sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f"
+  },
+  "bytes": {
+    "from": 1818310,
+    "to": 1818037
+  },
+  "sha256": {
+    "from": "f93038bc6864f7680b1d8ba5549bb96f6b860a414b3cef92e1141108d5f1f6c1",
+    "to": "03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f"
+  },
+  "inventory": {
+    "entities": {
+      "before": 216,
+      "after": 216,
+      "union": 216,
+      "unchanged": 215
+    },
+    "evidence": {
+      "before": 350,
+      "after": 350,
+      "union": 350,
+      "unchanged": 350
+    },
+    "facts": {
+      "before": 838,
+      "after": 838,
+      "union": 838,
+      "unchanged": 835
+    },
+    "criteria": {
+      "before": 6,
+      "after": 6,
+      "union": 6,
+      "unchanged": 6
+    },
+    "criterion_checks": {
+      "before": 144,
+      "after": 144,
+      "union": 144,
+      "unchanged": 142
+    },
+    "decisions": {
+      "before": 236,
+      "after": 236,
+      "union": 236,
+      "unchanged": 235
+    },
+    "bindings": {
+      "before": 83,
+      "after": 83,
+      "union": 83,
+      "unchanged": 83
+    },
+    "projections": {
+      "before": 41,
+      "after": 41,
+      "union": 41,
+      "unchanged": 41
+    },
+    "parameters": {
+      "before": 199,
+      "after": 199,
+      "union": 199,
+      "unchanged": 199
+    }
+  },
+  "changes": [
+    {
+      "kind": "entities",
+      "id": "ml-dsa-44",
+      "fields": [
+        "notes",
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "Two category notes explain the FIPS minimum and recommendation in their respective structured ranges."
+    },
+    {
+      "kind": "facts",
+      "id": "ml-dsa-44-assessment",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Keep the IR 8547 assessment inside the pure-direct route with approved and compliant key-generation randomness and the FIPS 204 minimum."
+    },
+    {
+      "kind": "facts",
+      "id": "ml-dsa-44-category-1",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Keep the category value and its existing bit interval under the independently evidenced interface and key-generation premises."
+    },
+    {
+      "kind": "facts",
+      "id": "ml-dsa-44-category-2",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Keep the category value and its existing bit interval under the independently evidenced interface and key-generation premises."
+    },
+    {
+      "kind": "criterion_checks",
+      "id": "M-QV-002/ml-dsa-44-category-1",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Carry the revised category fact scope into the unchanged numeric comparison."
+    },
+    {
+      "kind": "criterion_checks",
+      "id": "M-QV-002/ml-dsa-44-category-2",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Carry the revised category fact scope into the unchanged numeric comparison."
+    },
+    {
+      "kind": "decisions",
+      "id": "ml-dsa-44-qs",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Preserve the M-QS-001 status, basis and supported intersection. Require structured observations for affirmative coverage."
+    }
+  ],
+  "criterion_review": [
+    {
+      "criterion": "M-QS-001",
+      "fact": "ml-dsa-44-assessment",
+      "from": "individual",
+      "to": "individual",
+      "selected": true,
+      "individual": true,
+      "old_applicability": {
+        "entity": "ml-dsa-44",
+        "use": "digital-signature",
+        "property": "signature-unforgeability",
+        "threat": "An adversary with quantum computing capabilities.",
+        "when": {
+          "rbg_strength": {
+            "ge": 128,
+            "unit": "bits"
+          }
+        },
+        "conditions": [
+          "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+          "The original message is signed directly using the standard's pure signature interface."
+        ]
+      },
+      "new_applicability": {
+        "entity": "ml-dsa-44",
+        "use": "digital-signature",
+        "property": "signature-unforgeability",
+        "threat": "An adversary with quantum computing capabilities.",
+        "when": {
+          "signature_interface": "pure-direct",
+          "keygen_rbg_approved_and_compliant": true,
+          "rbg_strength": {
+            "ge": 128,
+            "unit": "bits"
+          }
+        }
+      },
+      "paths": [],
+      "disposition": "individual-review",
+      "reason": "Manual review of FIPS 204 §§3.6.1, 4 and 5 and IR 8547 Table 3 supports the original verdict in both compliant pure-direct intervals. Independent sign-off is pending."
+    },
+    {
+      "criterion": "M-QV-002",
+      "fact": "ml-dsa-44-category-1",
+      "from": "excluded",
+      "to": "excluded",
+      "selected": true,
+      "individual": false,
+      "old_applicability": {
+        "entity": "ml-dsa-44",
+        "use": "digital-signature",
+        "property": "signature-unforgeability",
+        "threat": "An adversary with quantum computing capabilities.",
+        "when": {
+          "rbg_strength": {
+            "ge": 128,
+            "lt": 192,
+            "unit": "bits"
+          }
+        },
+        "conditions": [
+          "Key generation uses an approved RBG with security strength of at least 128 and below 192 bits.",
+          "The original message is signed directly using the standard's pure signature interface."
+        ]
+      },
+      "new_applicability": {
+        "entity": "ml-dsa-44",
+        "use": "digital-signature",
+        "property": "signature-unforgeability",
+        "threat": "An adversary with quantum computing capabilities.",
+        "when": {
+          "signature_interface": "pure-direct",
+          "keygen_rbg_approved_and_compliant": true,
+          "rbg_strength": {
+            "ge": 128,
+            "lt": 192,
+            "unit": "bits"
+          }
+        }
+      },
+      "paths": [],
+      "disposition": "retained",
+      "reason": "The reported category stays above the threshold for M-QV-002. A numeric exclusion supplies no affirmative verdict."
+    },
+    {
+      "criterion": "M-QV-002",
+      "fact": "ml-dsa-44-category-2",
+      "from": "excluded",
+      "to": "excluded",
+      "selected": true,
+      "individual": false,
+      "old_applicability": {
+        "entity": "ml-dsa-44",
+        "use": "digital-signature",
+        "property": "signature-unforgeability",
+        "threat": "An adversary with quantum computing capabilities.",
+        "when": {
+          "rbg_strength": {
+            "ge": 192,
+            "unit": "bits"
+          }
+        },
+        "conditions": [
+          "Key generation uses an approved RBG with at least 192 bits of security strength (the standard's recommendation).",
+          "The original message is signed directly using the standard's pure signature interface."
+        ]
+      },
+      "new_applicability": {
+        "entity": "ml-dsa-44",
+        "use": "digital-signature",
+        "property": "signature-unforgeability",
+        "threat": "An adversary with quantum computing capabilities.",
+        "when": {
+          "signature_interface": "pure-direct",
+          "keygen_rbg_approved_and_compliant": true,
+          "rbg_strength": {
+            "ge": 192,
+            "unit": "bits"
+          }
+        }
+      },
+      "paths": [],
+      "disposition": "retained",
+      "reason": "The reported category stays above the threshold for M-QV-002. A numeric exclusion supplies no affirmative verdict."
+    }
+  ],
+  "partitionCounts": {
+    "decisions": 236,
+    "projections": 41
+  },
+  "affectedOldRanges": {
+    "id": "ml-dsa-44-qs",
+    "parts": [
+      {
+        "action": "replaced",
+        "replacement": "ml-dsa-44-qs",
+        "scope": {
+          "entity": "ml-dsa-44",
+          "use": "digital-signature",
+          "property": "signature-unforgeability",
+          "threat": "An adversary with quantum computing capabilities.",
+          "when": {
+            "rbg_strength": {
+              "ge": 128,
+              "unit": "bits"
+            },
+            "signature_interface": "pure-direct",
+            "keygen_rbg_approved_and_compliant": true
+          },
+          "conditions": [
+            "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+            "The original message is signed directly using the standard's pure signature interface."
+          ]
+        },
+        "reason": "Both the historic prose and structured observations hold. The same status, criterion and basis apply."
+      },
+      {
+        "action": "withdrawn",
+        "scope": {
+          "entity": "ml-dsa-44",
+          "use": "digital-signature",
+          "property": "signature-unforgeability",
+          "threat": "An adversary with quantum computing capabilities.",
+          "conditions": [
+            "The original message is signed directly using the standard's pure signature interface.",
+            "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength."
+          ],
+          "when": {
+            "rbg_strength": {
+              "ge": 128,
+              "unit": "bits"
+            }
+          },
+          "except": [
+            {
+              "use": "digital-signature",
+              "property": "signature-unforgeability",
+              "threat": "An adversary with quantum computing capabilities.",
+              "when": {
+                "rbg_strength": {
+                  "ge": 128,
+                  "unit": "bits"
+                },
+                "signature_interface": "pure-direct",
+                "keygen_rbg_approved_and_compliant": true
+              },
+              "conditions": [
+                "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                "The original message is signed directly using the standard's pure signature interface."
+              ]
+            }
+          ]
+        },
+        "reason": "Withdraw the old affirmative range outside the intersection. Old-only inputs cannot establish the structured premises."
+      }
+    ]
+  },
+  "newlyMatched": {
+    "scope": {
+      "entity": "ml-dsa-44",
+      "use": "digital-signature",
+      "property": "signature-unforgeability",
+      "threat": "An adversary with quantum computing capabilities.",
+      "when": {
+        "signature_interface": "pure-direct",
+        "keygen_rbg_approved_and_compliant": true,
+        "rbg_strength": {
+          "ge": 128,
+          "unit": "bits"
+        }
+      },
+      "except": [
+        {
+          "conditions": [
+            "The original message is signed directly using the standard's pure signature interface.",
+            "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength."
+          ]
+        }
+      ]
+    },
+    "reason": "The structured inputs independently establish the required path, key-generation provenance and strength without replaying prose."
+  },
+  "witnesses": [
+    {
+      "sample": "oldOnly",
+      "input": {
+        "value": "ML-DSA-44",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-unforgeability",
+          "threat": "An adversary with quantum computing capabilities.",
+          "when": {
+            "rbg_strength": {
+              "eq": 192,
+              "unit": "bits"
+            }
+          },
+          "conditions": [
+            "The original message is signed directly using the standard's pure signature interface.",
+            "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength."
+          ]
+        }
+      },
+      "coverage": [
+        "matched",
+        "conditional"
+      ]
+    },
+    {
+      "sample": "contraryWithOldProse",
+      "input": {
+        "value": "ML-DSA-44",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-unforgeability",
+          "threat": "An adversary with quantum computing capabilities.",
+          "when": {
+            "rbg_strength": {
+              "eq": 192,
+              "unit": "bits"
+            },
+            "signature_interface": "pure-direct",
+            "keygen_rbg_approved_and_compliant": false
+          },
+          "conditions": [
+            "The original message is signed directly using the standard's pure signature interface.",
+            "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength."
+          ]
+        }
+      },
+      "coverage": [
+        "matched",
+        "excluded"
+      ]
+    },
+    {
+      "sample": "intersection",
+      "input": {
+        "value": "ML-DSA-44",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-unforgeability",
+          "threat": "An adversary with quantum computing capabilities.",
+          "when": {
+            "rbg_strength": {
+              "eq": 192,
+              "unit": "bits"
+            },
+            "signature_interface": "pure-direct",
+            "keygen_rbg_approved_and_compliant": true
+          },
+          "conditions": [
+            "The original message is signed directly using the standard's pure signature interface.",
+            "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength."
+          ]
+        }
+      },
+      "coverage": [
+        "matched",
+        "matched"
+      ]
+    },
+    {
+      "sample": "newlyMatched",
+      "input": {
+        "value": "ML-DSA-44",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-unforgeability",
+          "threat": "An adversary with quantum computing capabilities.",
+          "when": {
+            "rbg_strength": {
+              "eq": 192,
+              "unit": "bits"
+            },
+            "signature_interface": "pure-direct",
+            "keygen_rbg_approved_and_compliant": true
+          }
+        }
+      },
+      "coverage": [
+        "conditional",
+        "matched"
+      ]
+    }
+  ],
+  "evidence_usage": {
+    "fips204-signature-parameter-sets": {
+      "counts": {
+        "facts": 20,
+        "decisions": 3,
+        "projections": 0
+      },
+      "affectedFacts": [
+        "ml-dsa-44-assessment",
+        "ml-dsa-44-category-2",
+        "ml-dsa-44-category-1"
+      ],
+      "affectedDecisions": [
+        "ml-dsa-44-qs"
+      ],
+      "affectedProjections": []
+    },
+    "nist-ir8547-pq-signatures-table3": {
+      "counts": {
+        "facts": 46,
+        "decisions": 15,
+        "projections": 0
+      },
+      "affectedFacts": [
+        "ml-dsa-44-assessment",
+        "ml-dsa-44-category-2",
+        "ml-dsa-44-category-1"
+      ],
+      "affectedDecisions": [
+        "ml-dsa-44-qs"
+      ],
+      "affectedProjections": []
+    }
+  }
+}

@@ -26,17 +26,15 @@ facts:
         eq: 2420
         unit: bytes
   - id: ml-dsa-44-assessment
-    scope:
+    scope: &assessment_scope
       entity: ml-dsa-44
       use: digital-signature
       property: signature-unforgeability
       threat: An adversary with quantum computing capabilities.
-      conditions:
-        - The original message is signed directly using the standard's pure signature interface.
-        - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of
-          security strength.
       when:
-        rbg_strength: &a1
+        signature_interface: pure-direct
+        keygen_rbg_approved_and_compliant: true
+        rbg_strength:
           ge: 128
           unit: bits
     statement: NIST IR 8547 includes ML-DSA-44 among the post-quantum signature parameter sets. Its assessment of
@@ -62,16 +60,14 @@ facts:
         ge: 128
         unit: bits
   - id: ml-dsa-44-category-2
-    scope:
+    scope: &category_2_scope
       entity: ml-dsa-44
       use: digital-signature
       property: signature-unforgeability
       threat: An adversary with quantum computing capabilities.
-      conditions:
-        - The original message is signed directly using the standard's pure signature interface.
-        - Key generation uses an approved RBG with at least 192 bits of security strength (the standard's
-          recommendation).
       when:
+        signature_interface: pure-direct
+        keygen_rbg_approved_and_compliant: true
         rbg_strength:
           ge: 192
           unit: bits
@@ -84,15 +80,14 @@ facts:
         eq: 2
         unit: category
   - id: ml-dsa-44-category-1
-    scope:
+    scope: &category_1_scope
       entity: ml-dsa-44
       use: digital-signature
       property: signature-unforgeability
       threat: An adversary with quantum computing capabilities.
-      conditions:
-        - The original message is signed directly using the standard's pure signature interface.
-        - Key generation uses an approved RBG with security strength of at least 128 and below 192 bits.
       when:
+        signature_interface: pure-direct
+        keygen_rbg_approved_and_compliant: true
         rbg_strength:
           ge: 128
           lt: 192
@@ -151,17 +146,7 @@ facts:
         unit: bytes
 decisions:
   - id: ml-dsa-44-qs
-    scope:
-      entity: ml-dsa-44
-      use: digital-signature
-      property: signature-unforgeability
-      threat: An adversary with quantum computing capabilities.
-      conditions:
-        - The original message is signed directly using the standard's pure signature interface.
-        - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of
-          security strength.
-      when:
-        rbg_strength: *a1
+    scope: *assessment_scope
     status: quantum-safe
     criteria:
       - M-QS-001
@@ -178,18 +163,13 @@ notes:
       collision and second-preimage strength meet the requirements for the parameter set.
     facts:
       - ml-dsa-44-prehash
-  - scope:
-      entity: ml-dsa-44
-      property: signature-unforgeability
-    statement: The original message is signed directly using the standard's pure signature interface. Key
-      generation uses an approved RBG with at least 192 bits of security strength (the standard's
-      recommendation).
+  - scope: *category_2_scope
+    statement: FIPS 204 §3.6.1 recommends at least 192 bits of security strength for the approved RBG that
+      generates a fresh seed for the signing key.
     facts:
       - ml-dsa-44-category-2
-  - scope:
-      entity: ml-dsa-44
-      property: signature-unforgeability
-    statement: The original message is signed directly using the standard's pure signature interface. Key
-      generation uses an approved RBG with security strength of at least 128 and below 192 bits.
+  - scope: *category_1_scope
+    statement: FIPS 204 §3.6.1 requires at least 128 bits for that key-generation RBG. IR 8547 Table 3 footnote 2
+      records the category reduction below the 192-bit recommendation.
     facts:
       - ml-dsa-44-category-1

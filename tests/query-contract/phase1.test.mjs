@@ -9,6 +9,7 @@ import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { rebuildT1, serializeSnapshot } from '../../docs/reviews/T3a-baseline.mjs';
 import { rebuildT3a } from '../../docs/reviews/T3b-baseline.mjs';
+import { rebuildT3b } from '../../docs/reviews/T3c-baseline.mjs';
 import catalog from './phase1/cyclonedx.json' with { type: 'json' };
 import { scenarios } from './phase1/scenarios.mjs';
 
@@ -17,6 +18,7 @@ const bytes = execFileSync(process.execPath, ['scripts/export-public.mjs'], { ma
 const candidate = JSON.parse(bytes);
 const baseline = rebuildT1();
 const t3a = rebuildT3a();
+const t3b = rebuildT3b();
 
 function alteredSnapshot(mutate, base = baseline) {
   const documents = publicAuthorRecords(structuredClone(base));
@@ -36,24 +38,27 @@ function detects(report, set, id, field) {
   return difference;
 }
 
-test('Phase 1 replays T1 and T3a and checks T3b from both source and a public file', (t) => {
+test('Phase 1 replays T1, T3a and T3b and checks T3c from both source and a public file', (t) => {
   const directory = mkdtempSync(join(tmpdir(), 'pqc-phase1-'));
   const path = join(directory, 'public.json');
   const historical = join(directory, 't1.json');
-  const previous = join(directory, 't3a.json');
+  const t3aPath = join(directory, 't3a.json');
+  const t3bPath = join(directory, 't3b.json');
   writeFileSync(path, bytes);
   writeFileSync(historical, serializeSnapshot(baseline));
-  writeFileSync(previous, serializeSnapshot(t3a));
+  writeFileSync(t3aPath, serializeSnapshot(t3a));
+  writeFileSync(t3bPath, serializeSnapshot(t3b));
   t.after(() => {
     unlinkSync(path);
     unlinkSync(historical);
-    unlinkSync(previous);
+    unlinkSync(t3aPath);
+    unlinkSync(t3bPath);
     rmdirSync(directory);
   });
 
   const run = (...args) => spawnSync(process.execPath, ['scripts/check-phase1.mjs', ...args], { maxBuffer });
-  const fromSource = run('--expect', 't3b');
-  const fromFile = run('--expect', 't3b', '--snapshot', path);
+  const fromSource = run('--expect', 't3c');
+  const fromFile = run('--expect', 't3c', '--snapshot', path);
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
   assert.equal(fromFile.status, 0, fromFile.stdout.toString());
   assert.deepEqual(fromFile.stdout, fromSource.stdout);
@@ -64,11 +69,14 @@ test('Phase 1 replays T1 and T3a and checks T3b from both source and a public fi
   const frozen = JSON.parse(old.stdout);
   assert.deepEqual(frozen.differences, []);
   assert.ok(frozen.scenarios.gaps.some(({ id, controlled }) => id === 'DSA-10' && controlled));
-  const previousRun = run('--expect', 't3a', '--snapshot', previous);
+  const previousRun = run('--expect', 't3a', '--snapshot', t3aPath);
   assert.equal(previousRun.status, 0, previousRun.stdout.toString());
   const previousReport = JSON.parse(previousRun.stdout);
   assert.deepEqual(previousReport.differences, []);
   assert.deepEqual(previousReport.scenarios.gaps, frozen.scenarios.gaps.filter(({ id }) => !id.startsWith('DSA-')));
+  const t3bRun = run('--expect', 't3b', '--snapshot', t3bPath);
+  assert.equal(t3bRun.status, 0, t3bRun.stdout.toString());
+  assert.deepEqual(JSON.parse(t3bRun.stdout).differences, []);
   assert.deepEqual(report.scenarios.gaps.map(({ id }) => id), ['PQC-02', 'COND-04']);
   assert.deepEqual(report.cyclonedx.counts, frozen.cyclonedx.counts);
   assert.deepEqual(report.rawDifferences, checkPhase1(candidate).differences);
@@ -76,12 +84,19 @@ test('Phase 1 replays T1 and T3a and checks T3b from both source and a public fi
     ({ set, id, field, expected: before, actual: after })), report.rawDifferences);
   assert.equal(run('--snapshot', path).status, 1);
   assert.equal(run('--expect', 't3a', '--snapshot', historical).status, 1);
-  assert.equal(run('--expect', 't3b', '--snapshot', previous).status, 1);
-  const wrongExpect = run('--expect', 't3a', '--snapshot', path);
+  assert.equal(run('--expect', 't3b', '--snapshot', t3aPath).status, 1);
+  const wrongExpect = run('--expect', 't3a', '--snapshot', t3bPath);
   assert.equal(wrongExpect.status, 1);
   const changes = JSON.parse(wrongExpect.stdout).differences;
   assert.deepEqual(changes.map(({ id, field }) => [id, field]),
     ['MAC-01', 'MAC-03'].flatMap((id) => ['coverage', 'decisions', 'requirements'].map((field) => [id, field])));
+  for (const [expect, snapshot] of [['t3b', path], ['t3c', t3bPath]]) {
+    const wrong = run('--expect', expect, '--snapshot', snapshot);
+    assert.equal(wrong.status, 1);
+    assert.deepEqual(JSON.parse(wrong.stdout).differences.map(({ id, field }) => [id, field]), [
+      ['COND-01', 'requirements'], ['COND-02', 'coverage'], ['COND-02', 'decisions'], ['COND-02', 'requirements'],
+    ]);
+  }
 
   writeFileSync(path, '{"schema_version":"0.6.0","release":{}}');
   const corrupt = run('--snapshot', path);
@@ -153,7 +168,7 @@ test('T3b candidate expectations reject restoring the old MAC explanation as an 
     const authentication = records.get('hmac-md5').decisions
       .find(({ scope }) => scope.property === 'message-authentication');
     authentication.scope.conditions = premise;
-  }, candidate);
+  }, t3b);
   const report = checkPhase1(reverted, { expect: 't3b' });
   const coverage = detects(report, 'scenarios', 'MAC-01', 'coverage');
   assert.deepEqual(coverage.expected, ['matched']);
