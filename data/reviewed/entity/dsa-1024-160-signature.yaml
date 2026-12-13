@@ -5,7 +5,7 @@ name: DSA (L=1024, N=160) digital signatures
 kind: configuration
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T05:13:33Z
+  reviewed_at: 2026-12-13T05:13:15Z
   imported_from: c16ee07
 specification_status: deprecated
 identifiers: []
@@ -15,8 +15,13 @@ facts:
       entity: dsa-1024-160-signature
       use: digital-signature
       property: signature-authenticity
-      conditions:
-        - Applies to DSA digital signatures with L = 1024 bits and N = 160 bits.
+      when: &exact-pair
+        L:
+          eq: 1024
+          unit: bits
+        N:
+          eq: 160
+          unit: bits
     statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates a maximum classical security strength of <=
       80 bits for FFC (DSA, DH, MQV) with L = 1024 bits and N = 160 bits (defined in FIPS 186-4 §4.2).
     evidence:
@@ -90,15 +95,7 @@ decisions:
       entity: dsa-1024-160-signature
       use: digital-signature
       property: signature-authenticity
-      when:
-        L:
-          eq: 1024
-          unit: bits
-        N:
-          eq: 160
-          unit: bits
-      conditions:
-        - Applies to DSA digital signatures with L = 1024 bits and N = 160 bits.
+      when: *exact-pair
     status: weak
     criteria:
       - R16-A

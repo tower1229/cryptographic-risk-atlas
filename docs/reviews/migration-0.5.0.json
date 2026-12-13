@@ -20,19 +20,89 @@
     "dsa-1024-160-r16-a": {
       "targets": [
         "dsa-1024-160-r16-a"
-      ]
+      ],
+      "qualitative": {
+        "dsa-1024-160-r16-a": {
+          "before": {
+            "conditions": ["Applies to DSA digital signatures with L = 1024 bits and N = 160 bits."]
+          },
+          "after": { "conditions": [] },
+          "disposition": "equivalent",
+          "reason": "The old sentence repeats the same use and exact 1024/160 pair already present in both scopes. The published observation no longer needs to repeat the sentence."
+        }
+      }
     },
     "dsa-fips186-2-r16-a": {
       "targets": [
         "dsa-fips186-2-r16-a"
+      ],
+      "reason": "T3a retains the legacy judgment on the nine FIPS 186-2 §4 pairs. The original continuous remainder is withdrawn and the numeric strength claim is corrected to strictly below 112 bits.",
+      "qualitative": {
+        "dsa-fips186-2-r16-a": {
+          "before": {
+            "conditions": ["FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."]
+          },
+          "after": { "conditions": [] },
+          "disposition": "scope-change",
+          "reason": "The former sentence describes a continuous range. FIPS 186-2 §4 supplies nine discrete values of L, each with N=160."
+        }
+      },
+      "withdrawals": [
+        {
+          "scope": {
+            "entity": "dsa-fips186-2-signature",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "when": { "L": { "ge": 512, "le": 1024, "unit": "bits" }, "N": { "eq": 160, "unit": "bits" } },
+            "conditions": ["FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."],
+            "except": [{ "when": { "L": { "in": [512, 576, 640, 704, 768, 832, 896, 960, 1024], "unit": "bits" } } }]
+          },
+          "reason": "FIPS 186-2 §4 excludes intermediate nonmultiples of 64."
+        }
       ]
     },
     "dsa-short-sig-r16-a": {
       "targets": [
-        "dsa-short-sig-r16-a-modulus",
-        "dsa-short-sig-r16-a-subgroup"
+        "dsa-short-sig-r16-a-modulus"
       ],
-      "reason": "The two numeric short-parameter alternatives are disjoint. FFC retains the separately sourced legacy FA branch."
+      "reason": "T3a keeps the nine documented historical pairs in the former modulus case. The remainder of the modulus case and the entire nonoverlapping subgroup case are withdrawn.",
+      "qualitative": {
+        "dsa-short-sig-r16-a-modulus": {
+          "before": {
+            "conditions": ["Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."]
+          },
+          "after": { "conditions": [] },
+          "disposition": "scope-change",
+          "reason": "The two-variable nine-pair scope replaces the broader legacy disjunction. Complete observed inputs suffice inside the reviewed scope."
+        }
+      },
+      "withdrawals": [
+        {
+          "scope": {
+            "entity": "dsa-signature-fips186",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "when": { "L": { "lt": 2048, "unit": "bits" } },
+            "conditions": ["Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."],
+            "except": [{ "when": {
+              "L": { "in": [512, 576, 640, 704, 768, 832, 896, 960, 1024], "unit": "bits" },
+              "N": { "eq": 160, "unit": "bits" }
+            } }]
+          },
+          "reason": "Only the FIPS 186-2 §4 pairs have a reviewed short-parameter strength bound here."
+        },
+        {
+          "scope": {
+            "entity": "dsa-signature-fips186",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "when": { "N": { "lt": 224, "unit": "bits" } },
+            "conditions": ["Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."],
+            "except": [{ "when": { "L": { "lt": 2048, "unit": "bits" } } }]
+          },
+          "reason": "None of the documented short pairs lie in the old subgroup branch after excluding L<2048."
+        }
+      ]
     },
     "ecc-dh-mqv-qv": {
       "targets": [
@@ -904,7 +974,65 @@
       }
     }
   },
+  "predicate_corrections": {
+    "dsa-short-l-below-2048": {
+      "retained": {
+        "id": "dsa-short-sig-range-strength",
+        "scope": {
+          "entity": "dsa-signature-fips186",
+          "when": { "L": { "in": [512, 576, 640, 704, 768, 832, 896, 960, 1024], "unit": "bits" }, "N": { "eq": 160, "unit": "bits" } }
+        }
+      },
+      "withdrawn": {
+        "entity": "dsa-signature-fips186",
+        "when": { "L": { "lt": 2048, "unit": "bits" } },
+        "except": [{ "when": { "L": { "in": [512, 576, 640, 704, 768, 832, 896, 960, 1024], "unit": "bits" }, "N": { "eq": 160, "unit": "bits" } } }]
+      },
+      "reason": "FIPS 186-2 §4 supplies a strictly narrower domain than the legacy modulus predicate."
+    },
+    "dsa-short-n-below-224": {
+      "retained": {
+        "id": "dsa-short-sig-range-strength",
+        "scope": {
+          "entity": "dsa-signature-fips186",
+          "when": { "L": { "in": [512, 576, 640, 704, 768, 832, 896, 960, 1024], "unit": "bits" }, "N": { "eq": 160, "unit": "bits" } }
+        }
+      },
+      "withdrawn": {
+        "entity": "dsa-signature-fips186",
+        "when": { "N": { "lt": 224, "unit": "bits" } },
+        "except": [{ "when": { "L": { "in": [512, 576, 640, 704, 768, 832, 896, 960, 1024], "unit": "bits" }, "N": { "eq": 160, "unit": "bits" } } }]
+      },
+      "reason": "N=160 is consumed together with the reviewed L domain. The old N<224 predicate itself overlaps the modulus predicate and is audited separately from the disjoint old subgroup decision."
+    }
+  },
   "fact_wording": {
+    "dsa-fips186-2-parameters": {
+      "statement": "FIPS 186-2 §4 specifies L as the bit length of prime modulus p, from 512 through 1024 in multiples of 64, and requires the prime divisor q to have bit length N = 160. Change Notice 1 later recommends L = 1024.",
+      "reason": "Cite the parameter definition and subsequent guidance separately.",
+      "removed_sources": {
+        "rfc4253-ssh-pubkey-and-kex": "The protocol reference supports the SSH format and binding. The original FIPS text defines p and q.",
+        "nist-sp800-131ar2-table2-digital-signatures": "Table 2 supports the strength and transition policy. It does not establish the discrete parameter definition."
+      }
+    },
+    "dsa-fips186-2-classical-strength": {
+      "statement": "SP 800-131A Rev. 2 §3 Table 2 places the historical DSA parameter pairs specified in FIPS 186-2 §4 below 112 bits of classical security strength. The table and accompanying text treat signature generation and verification of existing signatures separately.",
+      "reason": "Use the strict bound supported across the nine historical pairs.",
+      "removed_sources": {
+        "nist-sp800-57pt1r5-table2-asymmetric-strengths": "The 80-bit upper bound belongs to the exact 1024/160 configuration and remains in dsa-1024-160-classical-strength."
+      }
+    },
+    "dsa-short-sig-range-strength": {
+      "statement": "SP 800-131A Rev. 2 §3 Table 2 places the historical DSA parameter pairs specified in FIPS 186-2 §4 below 112 bits of classical security strength.",
+      "reason": "Limit the bound to documented historical pairs and retain estimates for other supported configurations on their own facts.",
+      "removed_sources": {
+        "nist-sp800-57pt1r5-table2-asymmetric-strengths": "The exact 1024/160 and 2048/224 estimates remain on their separate configuration facts."
+      }
+    },
+    "ssh-dss-binding": {
+      "statement": "RFC 4253 §6.6 defines the ssh-dss public key format as raw DSS keys (p, q, g, y) with signing and verification per FIPS 186-2 using SHA-1 and 160-bit encodings of signature integers r and s. The 160-bit length N refers to q as specified in FIPS 186-2 §4.",
+      "reason": "Preserve the format and distinguish signature component encoding from the bit length of the subgroup order."
+    },
     "tdea-3des-3tdea-strength-112": {
       "statement": "NIST SP 800-57 Part 1 Rev. 5 (§5.6.1.1, Table 2) lists three-key TDEA (3TDEA) as providing an estimated maximum classical security strength of 112 bits. The single-DES and two-key TDEA ratings apply to different constructions. SP 800-67 Rev. 2 defines the TDEA construction, its key bundle and 64-bit block size.",
       "reason": "Source audit: distinguish the cited publications’ respective scope and findings."
@@ -1091,8 +1219,8 @@
     "ssh-dss": [
       {
         "before": "The linked target dsa-fips186-2-signature carries the R16-A weak assessment for the FIPS 186-2 DSA parameter domain (512 <= L <= 1024, N = 160); SHA-1 signature-hash collision weakness is tracked separately on sha1-signature-hash.",
-        "after": "The linked target dsa-fips186-2-signature records the strength and current decisions for the FIPS 186-2 DSA parameter domain (512 <= L <= 1024, N = 160); SHA-1 signature-hash collision weakness is tracked separately on sha1-signature-hash.",
-        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+        "after": "The 1024/160 limit applies to this project's risk projection. The IANA registration and RFC 4253 wire format have their own scope. SHA-1 signature-hash collision weakness is tracked separately on sha1-signature-hash.",
+        "reason": "Record the narrower T3a projection scope. Preserve protocol format, registration and independent SHA-1 analysis."
       }
     ],
     "ssh-kex-group14-sha1-method": [

@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: fips186-2-change-notice-1-modulus
+publisher: National Institute of Standards and Technology
+title: Digital Signature Standard (DSS), Change Notice 1
+url: https://csrc.nist.gov/files/pubs/fips/186-2/upd1/final/docs/fips186-2-change1.pdf#page=74
+document_id: FIPS 186-2 Change Notice 1
+document_version: October 5, 2001
+locator: The Size of the Prime Modulus (p. 71).
+source_published_at: '2001-10-05'
+accessed_at: 2026-12-13T05:13:15Z
+reviewed_at: 2026-12-13T05:13:15Z
+review_status: reviewed
+specification_status: withdrawn
+license_note: Project-authored locator to an archived U.S. government standard.

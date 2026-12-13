@@ -5,7 +5,7 @@ name: ssh-dss
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T05:13:33Z
+  reviewed_at: 2026-12-13T05:13:15Z
   imported_from: c16ee07
 specification_status: deprecated
 identifiers:
@@ -31,9 +31,11 @@ facts:
         - ssh-host-key-signature
         - digital-signature
     statement: RFC 4253 §6.6 defines the ssh-dss public key format as raw DSS keys (p, q, g, y) with signing and
-      verification per FIPS 186-2 using SHA-1 and 160-bit signature integers r and s.
+      verification per FIPS 186-2 using SHA-1 and 160-bit encodings of signature integers r and s.
+      The 160-bit length N refers to q as specified in FIPS 186-2 §4.
     evidence:
       - rfc4253-ssh-pubkey-and-kex
+      - fips186-2-historical-dsa-parameters
     values:
       N:
         eq: 160
@@ -44,8 +46,19 @@ facts:
       entity: ssh-dss
       use: digital-signature
       property: signature-authenticity
+      when:
+        L:
+          eq: 1024
+          unit: bits
+        N:
+          eq: 160
+          unit: bits
+    statement: This project's risk binding covers the observed 1024/160 pair. RFC 4253 §6.6 references
+      FIPS 186-2 for DSS and RFC 8332 §1 describes ssh-dss with 1024-bit DSA and SHA-1. Obtain L and N
+      independently from p and q in the key.
     evidence:
       - rfc4253-ssh-pubkey-and-kex
+      - rfc8332-ssh-dss-context
     relation:
       kind: binding
       target: dsa-fips186-2-signature
@@ -55,9 +68,9 @@ decisions: []
 notes:
   - scope:
       entity: ssh-dss
-    statement: The linked target dsa-fips186-2-signature records the strength and current decisions for the FIPS
-      186-2 DSA parameter domain (512 <= L <= 1024, N = 160); SHA-1 signature-hash collision weakness is
-      tracked separately on sha1-signature-hash.
+    statement: The 1024/160 limit applies to this project's risk projection. The IANA registration and
+      RFC 4253 wire format have their own scope. SHA-1 signature-hash collision weakness is tracked
+      separately on sha1-signature-hash.
 institutional_stances:
   - institution: IANA Secure Shell (SSH) Protocol Parameters - Public Key Algorithm Names
     scope:

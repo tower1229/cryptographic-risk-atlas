@@ -130,6 +130,25 @@ function reconcileBranch(id, claim, row, oldScope, candidates, errors) {
     ...(review.length && { qualitative_review: review }) };
 }
 
+function reconcilePredicate(ruleId, original, relevant, correction) {
+  const scopes = relevant.filter((row) => row.scope.when).map((row) => ({
+    id: row.id, scope: { entity: original.entity, when: row.scope.when, ...(row.scope.except && { except: row.scope.except }) },
+  }));
+  if (!correction) {
+    required(scopes.some(({ scope }) => covers(original, { entity: scope.entity, when: scope.when })),
+      `missing typed predicate from ${ruleId}`);
+    return { old: ruleId, scope: original, current: relevant.map((row) => row.id) };
+  }
+  const { retained, withdrawn, reason } = correction;
+  required(reason?.trim() && retained?.id && retained.scope && withdrawn &&
+    scopes.some(({ id, scope }) => id === retained.id && same(scope, retained.scope)) &&
+    overlaps(retained.scope, retained.scope) && overlaps(withdrawn, withdrawn) &&
+    covers(original, retained.scope) && covers(original, withdrawn) &&
+    !overlaps(retained.scope, withdrawn) && coveredBy([retained.scope, withdrawn], original) &&
+    !scopes.some(({ scope }) => overlaps(scope, withdrawn)), `invalid predicate partition for ${ruleId}`);
+  return { old: ruleId, scope: original, current: relevant.map((row) => row.id), retained, withdrawn, reason };
+}
+
 export function auditMigration(snapshot, legacy = legacyRecords(), ledger = migration) {
   assertPublicSnapshot(snapshot);
   const maps = indexes(snapshot);
@@ -183,9 +202,7 @@ export function auditMigration(snapshot, legacy = legacyRecords(), ledger = migr
         ...cases.filter((decision) => decision.scope.entity === entity.id &&
           (sourceIds.has(decision.id) || decision.basis.some((id) => sourceIds.has(id)))),
       ];
-      required(relevant.some((row) => row.scope.when && covers(original, { entity: entity.id, when: row.scope.when })),
-        `missing typed predicate from ${rule.rule_id}`);
-      predicates.push({ old: rule.rule_id, scope: original, current: relevant.map((r) => r.id) });
+      predicates.push(reconcilePredicate(rule.rule_id, original, relevant, ledger.predicate_corrections?.[rule.rule_id]));
     }
     for (const previousStance of previous.institutional_stances ?? []) {
       const current = entity.institutional_stances.find((item) => item.institution === previousStance.institution &&
@@ -216,16 +233,22 @@ export function auditMigration(snapshot, legacy = legacyRecords(), ledger = migr
       const id = claim.claim_id;
       if (claim.basis === 'source_statement') {
         const row = maps.facts.get(id);
+        const correction = ledger.fact_wording?.[id];
         required(row, `missing old source fact ${id}`);
         required(row.statement === claim.statement || row.statement === ledger.fact_wording?.[id]?.statement || ['rsa-2048-sig-classical-strength', 'rsa-2048-sig-crqc',
           'rsa-short-sig-range-strength'].includes(id), `unreviewed source wording change at ${id}`);
         const movedSources = claim.evidence_ids.filter((source) => !row.evidence.includes(source));
         const otherOwners = movedSources.flatMap((source) => [...maps.facts.values()]
           .filter((fact) => ['rsa-2048-fips-approval', 'rsa-2048-config-binding'].includes(fact.id) && fact.evidence.includes(source)).map((fact) => fact.id));
-        required(!movedSources.length || (id === 'rsa-2048-sig-classical-strength' && otherOwners.length), `lost source from ${id}`);
+        const removed = correction?.removed_sources;
+        const reviewedRemoval = removed && same(movedSources.toSorted(), Object.keys(removed).sort()) &&
+          Object.values(removed).every((reason) => reason.trim()) && row.statement === correction.statement;
+        required((!removed && !movedSources.length) || reviewedRemoval ||
+          (id === 'rsa-2048-sig-classical-strength' && otherOwners.length), `lost or unreviewed source from ${id}`);
         oldFacts.push({ old: id, current: row.id, owner: row.scope.entity, previous_scope: claim.scope,
           current_scope: row.scope, statement_retained: row.statement === claim.statement,
-          ...(ledger.fact_wording?.[id] && { wording_review: { before: claim.statement, ...ledger.fact_wording[id] } }),
+          ...(correction && { wording_review: { before: claim.statement, ...correction } }),
+          ...(reviewedRemoval && { previous_sources: claim.evidence_ids }),
           sources: [...row.evidence], ...(otherOwners.length && { separated_source_facts: otherOwners }) });
         continue;
       }
@@ -248,6 +271,8 @@ export function auditMigration(snapshot, legacy = legacyRecords(), ledger = migr
     }
   }
   required(oldDecisions.length === Object.keys(ledger.decisions).length, 'stale old judgment dispositions');
+  required(Object.keys(ledger.predicate_corrections ?? {}).every((id) =>
+    predicates.some((row) => row.old === id)), 'stale legacy predicate disposition');
   return { baseline: ledger.baseline, release: snapshot.release, entities, evidence: legacy.evidence.length, facts: oldFacts,
     decisions: oldDecisions, relationships: links, parameters, predicates, stances, assumptions, limitations, errors };
 }

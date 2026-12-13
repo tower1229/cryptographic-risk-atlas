@@ -5,7 +5,7 @@ name: DSA (FIPS 186 scope)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T05:13:33Z
+  reviewed_at: 2026-12-13T05:13:15Z
   imported_from: c16ee07
 specification_status: deprecated
 identifiers: []
@@ -15,20 +15,18 @@ facts:
       entity: dsa-signature-fips186
       use: digital-signature
       property: signature-authenticity
-      conditions:
-        - Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not
-          infer strength for arbitrary 2048-bit groups without knowing N.
-      when:
+      when: &historical-pair
         L:
-          lt: 2048
+          in: [512, 576, 640, 704, 768, 832, 896, 960, 1024]
           unit: bits
-    statement: NIST SP 800-131A Rev. 2 §3 Table 2 (p. 9) classifies DSA domain parameters with (512 <= L < 2048)
-      or (160 <= N < 224) (and smaller lengths) as < 112 bits of classical security strength, while (2048,
-      224), (2048, 256), and (3072, 256) provide >= 112 bits; SP 800-57 Part 1 Rev. 5 Table 2 lists (1024,
-      160) at <= 80 bits and (2048, 224) at 112 bits.
+        N:
+          eq: 160
+          unit: bits
+    statement: SP 800-131A Rev. 2 §3 Table 2 places the historical DSA parameter pairs specified in
+      FIPS 186-2 §4 below 112 bits of classical security strength.
     evidence:
       - nist-sp800-131ar2-table2-digital-signatures
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - fips186-2-historical-dsa-parameters
     values:
       classical_strength:
         lt: 112
@@ -41,27 +39,9 @@ facts:
       use: historical-signature-verification
       stage: processing-protected-information
       conditions:
-        - "Necessary parameter condition only: both L and N must be observed and form a historically FIPS
-          186-approved < 112-bit pair (L in {512, 576, 640, 704, 768, 832, 896, 960, 1024} and N = 160);
-          partial parameters or non-standard pairs such as (1024, 159) or (511, 160) are not authorized."
         - "Additional policy prerequisite: applies only to verifying signatures generated prior to the
           applicable FIPS 186-5 / SP 800-131A cutoff while the (L, N) pair was approved."
-      when:
-        N:
-          eq: 160
-          unit: bits
-        L:
-          in:
-            - 512
-            - 576
-            - 640
-            - 704
-            - 768
-            - 832
-            - 896
-            - 960
-            - 1024
-          unit: bits
+      when: *historical-pair
     statement: NIST SP 800-131A Rev. 2 §3 Table 2 and accompanying text (p. 10) restrict historical DSA signature
       verification Legacy use to previously FIPS 186-approved (L, N) pairs (FIPS 186-2 L in {512, 576, 640,
       704, 768, 832, 896, 960, 1024} with N = 160; FIPS 186-3/186-4 (1024, 160)) and note unacceptable risks
@@ -144,36 +124,6 @@ facts:
     evidence:
       - nist-sp800-131ar2-table2-digital-signatures
     valuation: source-estimate
-  - id: dsa-short-sig-range-strength-subgroup
-    scope:
-      entity: dsa-signature-fips186
-      use: digital-signature
-      property: signature-authenticity
-      conditions:
-        - Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not
-          infer strength for arbitrary 2048-bit groups without knowing N.
-      when:
-        N:
-          lt: 224
-          unit: bits
-      except:
-        - when:
-            L:
-              lt: 2048
-              unit: bits
-    statement: NIST SP 800-131A Rev. 2 §3 Table 2 (p. 9) classifies DSA domain parameters with (512 <= L < 2048)
-      or (160 <= N < 224) (and smaller lengths) as < 112 bits of classical security strength, while (2048,
-      224), (2048, 256), and (3072, 256) provide >= 112 bits; SP 800-57 Part 1 Rev. 5 Table 2 lists (1024,
-      160) at <= 80 bits and (2048, 224) at 112 bits.
-    evidence:
-      - nist-sp800-131ar2-table2-digital-signatures
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
-    values:
-      classical_strength:
-        lt: 112
-        unit: bits
-    kind: strength
-    valuation: source-estimate
   - id: dsa-2048-256-discrete-log
     scope:
       entity: dsa-signature-fips186
@@ -255,18 +205,11 @@ decisions:
     scope:
       from: dsa-short-sig-range-strength
     status: weak
-    criteria: &a1
+    criteria:
       - R16-A
     reason: >-
-      SP 800-131A Rev. 2 Table 2 supplies the bound for the short-modulus branch (L < 2048).
-      {{comparison}}
-  - id: dsa-short-sig-r16-a-subgroup
-    scope:
-      from: dsa-short-sig-range-strength-subgroup
-    status: weak
-    criteria: *a1
-    reason: >-
-      SP 800-131A Rev. 2 Table 2 supplies the bound for the short-subgroup branch (N < 224).
+      FIPS 186-2 §4 establishes the nine historical pairs. SP 800-131A Rev. 2 §3 Table 2 supplies
+      their bound.
       {{comparison}}
 notes:
   - scope:
@@ -281,9 +224,8 @@ notes:
   - scope:
       entity: dsa-signature-fips186
       property: signature-authenticity
-    statement: Applies to DSA when observed domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224
-      bits; does not apply when (L, N) is (2048, 224), (2048, 256), or (3072, 256), or when either L or N is
-      unknown.
+    statement: The short-parameter assessment covers the nine historical FIPS 186-2 pairs. The (2048, 224),
+      (2048, 256), and (3072, 256) configurations have separate supporting evidence.
     facts:
       - dsa-short-sig-range-strength
   - scope:
@@ -327,10 +269,8 @@ institutional_stances:
       entity: dsa-signature-fips186
       use: historical-signature-verification
       stage: processing-protected-information
+      when: *historical-pair
       conditions:
-        - "Necessary parameter condition only: both L and N must be observed and form a historically FIPS
-          186-approved < 112-bit pair (L in {512, 576, 640, 704, 768, 832, 896, 960, 1024} and N = 160);
-          partial parameters or non-standard pairs such as (1024, 159) or (511, 160) are not authorized."
         - "Additional policy prerequisite: applies only to verifying signatures generated prior to the
           applicable FIPS 186-5 §4 / SP 800-131A Rev. 2 §3 cutoff while the (L, N) pair was approved."
     original_status: Legacy use

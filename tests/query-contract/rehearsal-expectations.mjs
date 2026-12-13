@@ -21,7 +21,7 @@ const alreadyWeak = [
   'a5-1-gsm-session-key-decision', 'cast5-short-key-decision', 'pbes1-cipher-key-bound-decision', 'rsaes-oaep-rsa1024-decision',
   'sha-1-collision-resistance-decision', 'ssh-rsa-signature-collision-weak',
   'des-single-r16-a', 'dsa-1024-160-r16-a', 'dsa-fips186-2-r16-a', 'dsa-short-sig-r16-a-modulus',
-  'dsa-short-sig-r16-a-subgroup', 'ecdh-p192-r16-a', 'ecdsa-p192-r16-a', 'ffc-dh-1024-160-r16-a',
+  'ecdh-p192-r16-a', 'ecdsa-p192-r16-a', 'ffc-dh-1024-160-r16-a',
   'ffc-dh-modp-1024-r16-a', 'ffc-dh-short-r16-a-legacy-fa', 'ffc-dh-short-r16-a-modulus', 'ffc-dh-short-r16-a-subgroup',
   'md5-signature-r16-a', 'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
   'rc2-short-effective-key-decision', 'rc2-short-input-key-decision', 'md4-unrestricted-preimage-decision',

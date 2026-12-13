@@ -8,6 +8,7 @@ import { after, test } from 'node:test';
 import { assembleDataset, buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { casesFor, lookup } from '../../scripts/lookup.mjs';
+import { rebuildT1 } from '../../docs/reviews/T3a-baseline.mjs';
 
 const full = buildDataset();
 const built = publicDataset(full);
@@ -374,10 +375,12 @@ test('A6 zero-decisions expose definitions while reviewed to-confirm retains the
 });
 
 test('A7 except retains its direction and branch, with no missing predicates on excluded cases', () => {
+  // Frozen pre-T3a corpus isolates the withdrawn branch while preserving its original queries.
+  const historical = rebuildT1();
   const id = 'dsa-short-sig-r16-a-subgroup';
   const dsa = 'dsa-signature-fips186';
-  const { conditions } = byId(snapshot.decisions, id).scope;
-  const assess = (when) => first(query(dsa, undefined, { ...signature, conditions, when }));
+  const { conditions } = byId(historical.decisions, id).scope;
+  const assess = (when) => first(lookup(historical, dsa, undefined, 'risk', { ...signature, conditions, when }));
   const incomplete = byId(assess({ N: bits(160) }).decisions, id);
   assert.equal(incomplete.applicability, 'conditional');
   assert.deepEqual(incomplete.applicability_details.except, [{

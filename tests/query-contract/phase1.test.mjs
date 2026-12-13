@@ -7,20 +7,22 @@ import { test } from 'node:test';
 import { checkPhase1 } from '../../scripts/check-phase1.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
+import { rebuildT1, serializeSnapshot } from '../../docs/reviews/T3a-baseline.mjs';
 import catalog from './phase1/cyclonedx.json' with { type: 'json' };
 
 const maxBuffer = 8 * 1024 * 1024;
 const bytes = execFileSync(process.execPath, ['scripts/export-public.mjs'], { maxBuffer });
-const baseline = JSON.parse(bytes);
+const candidate = JSON.parse(bytes);
+const baseline = rebuildT1();
 
-function alteredSnapshot(mutate) {
-  const documents = publicAuthorRecords(structuredClone(baseline));
+function alteredSnapshot(mutate, base = baseline) {
+  const documents = publicAuthorRecords(structuredClone(base));
   mutate(new Map(documents.map(({ record }) => [record.id, record])), documents);
   const snapshot = publicDataset(assembleDataset(documents, {
-    criteria: baseline.criteria, methodologyRevision: baseline.release.methodology_revision,
+    criteria: base.criteria, methodologyRevision: base.release.methodology_revision,
   }));
   assertPublicSnapshot(snapshot);
-  assert.notEqual(snapshot.release.data_revision, baseline.release.data_revision);
+  assert.notEqual(snapshot.release.data_revision, base.release.data_revision);
   return snapshot;
 }
 
@@ -31,25 +33,38 @@ function detects(report, set, id, field) {
   return difference;
 }
 
-test('Phase 1 replays the same report from source and an exported public file, and fails a corrupt file', (t) => {
+test('Phase 1 replays T1 and explicitly checks T3a from both source and a public file, and fails a corrupt file', (t) => {
   const directory = mkdtempSync(join(tmpdir(), 'pqc-phase1-'));
   const path = join(directory, 'public.json');
+  const historical = join(directory, 't1.json');
   writeFileSync(path, bytes);
+  writeFileSync(historical, serializeSnapshot(baseline));
   t.after(() => {
     unlinkSync(path);
+    unlinkSync(historical);
     rmdirSync(directory);
   });
 
   const run = (...args) => spawnSync(process.execPath, ['scripts/check-phase1.mjs', ...args], { maxBuffer });
-  const fromSource = run();
-  const fromFile = run('--snapshot', path);
+  const fromSource = run('--expect', 't3a');
+  const fromFile = run('--expect', 't3a', '--snapshot', path);
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
   assert.equal(fromFile.status, 0, fromFile.stdout.toString());
   assert.deepEqual(fromFile.stdout, fromSource.stdout);
   const report = JSON.parse(fromFile.stdout);
   assert.deepEqual(report.differences, []);
-  assert.ok(report.scenarios.gaps.some(({ id, controlled }) => id === 'DSA-10' && controlled));
-  assert.ok(report.scenarios.gaps.some(({ id }) => id === 'COND-04'));
+  const old = run('--snapshot', historical);
+  assert.equal(old.status, 0, old.stdout.toString());
+  const frozen = JSON.parse(old.stdout);
+  assert.deepEqual(frozen.differences, []);
+  assert.ok(frozen.scenarios.gaps.some(({ id, controlled }) => id === 'DSA-10' && controlled));
+  assert.deepEqual(report.scenarios.gaps, frozen.scenarios.gaps.filter(({ id }) => !id.startsWith('DSA-')));
+  assert.deepEqual(report.cyclonedx.counts, frozen.cyclonedx.counts);
+  assert.deepEqual(report.rawDifferences, checkPhase1(candidate).differences);
+  assert.deepEqual(report.approvedChanges.map(({ set, id, field, before, after }) =>
+    ({ set, id, field, expected: before, actual: after })), report.rawDifferences);
+  assert.equal(run('--snapshot', path).status, 1);
+  assert.equal(run('--expect', 't3a', '--snapshot', historical).status, 1);
 
   writeFileSync(path, '{"schema_version":"0.6.0","release":{}}');
   const corrupt = run('--snapshot', path);
@@ -102,4 +117,15 @@ test('Phase 1 detects catalog omission even when a duplicate keeps the denominat
   detects(report, 'cyclonedx', 'manifest', 'number.duplicates');
   detects(report, 'cyclonedx', 'manifest', 'name.duplicates');
   detects(report, 'cyclonedx', 'manifest', 'orderedNames.sha256');
+});
+
+test('T3a candidate expectations reject restoring the old exact-configuration premise', () => {
+  const reverted = alteredSnapshot((records) => {
+    const configuration = records.get('dsa-1024-160-signature');
+    configuration.decisions[0].scope.conditions = ['Applies to DSA digital signatures with L = 1024 bits and N = 160 bits.'];
+  }, candidate);
+  const report = checkPhase1(reverted, { expect: 't3a' });
+  const difference = detects(report, 'scenarios', 'DSA-01', 'coverage');
+  assert.deepEqual(difference.expected, ['matched']);
+  assert.deepEqual(difference.actual, ['conditional']);
 });

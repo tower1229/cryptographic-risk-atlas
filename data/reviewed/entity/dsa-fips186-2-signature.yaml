@@ -1,11 +1,11 @@
 schema_version: 0.5.0
 record_type: entity
 id: dsa-fips186-2-signature
-name: DSA (FIPS 186-2 scope, 512 <= L <= 1024, N = 160)
+name: DSA (FIPS 186-2 historical parameter domain)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T05:13:33Z
+  reviewed_at: 2026-12-13T05:13:15Z
   imported_from: c16ee07
 specification_status: withdrawn
 identifiers: []
@@ -14,14 +14,19 @@ facts:
     scope:
       entity: dsa-fips186-2-signature
       use: digital-signature
-      conditions:
-        - "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
-    statement: RFC 4253 §6.6 binds ssh-dss signing and verification to FIPS 186-2 DSS with 160-bit signature
-      integers r and s (N = 160 bits); NIST SP 800-131A Rev. 2 §3 Table 2 footnote 32 and p. 10 confirm FIPS
-      186-2 DSA used L from 512 to 1024 bits and N = 160 bits.
+      when: &historical-pair
+        L:
+          in: [512, 576, 640, 704, 768, 832, 896, 960, 1024]
+          unit: bits
+        N:
+          eq: 160
+          unit: bits
+    statement: FIPS 186-2 §4 specifies L as the bit length of prime modulus p, from 512 through 1024 in
+      multiples of 64, and requires the prime divisor q to have bit length N = 160. Change Notice 1
+      later recommends L = 1024.
     evidence:
-      - rfc4253-ssh-pubkey-and-kex
-      - nist-sp800-131ar2-table2-digital-signatures
+      - fips186-2-historical-dsa-parameters
+      - fips186-2-change-notice-1-modulus
     values:
       N:
         eq: 160
@@ -31,25 +36,16 @@ facts:
       entity: dsa-fips186-2-signature
       use: digital-signature
       property: signature-authenticity
-      when:
-        N: &a2
-          eq: 160
-          unit: bits
-        L: &a1
-          ge: 512
-          le: 1024
-          unit: bits
-      conditions:
-        - "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
-    statement: NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns FFC (L = 1024, N = 160) an estimated maximum classical
-      security strength of <= 80 bits, and SP 800-131A Rev. 2 §3 Table 2 classifies all DSA parameters with
-      512 <= L < 2048 or 160 <= N < 224 as < 112 bits of security strength.
+      when: *historical-pair
+    statement: SP 800-131A Rev. 2 §3 Table 2 places the historical DSA parameter pairs specified in FIPS 186-2
+      §4 below 112 bits of classical security strength. The table and accompanying text treat signature
+      generation and verification of existing signatures separately.
     evidence:
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - fips186-2-historical-dsa-parameters
       - nist-sp800-131ar2-table2-digital-signatures
     values:
       classical_strength:
-        le: 80
+        lt: 112
         unit: bits
     kind: strength
     valuation: source-estimate
@@ -59,11 +55,7 @@ decisions:
       entity: dsa-fips186-2-signature
       use: digital-signature
       property: signature-authenticity
-      when:
-        L: *a1
-        N: *a2
-      conditions:
-        - "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
+      when: *historical-pair
     status: weak
     criteria:
       - R16-A
@@ -71,17 +63,19 @@ decisions:
       - dsa-fips186-2-parameters
       - dsa-fips186-2-classical-strength
     reason: >-
-      The FIPS 186-2 domain ends at L = 1024 and N = 160, so the upper bound comes from the
-      corresponding SP 800-57 table row and is consistent with the range in SP 800-131A Rev. 2.
+      FIPS 186-2 §4 establishes the historical pairs. SP 800-131A Rev. 2 §3 Table 2 supplies
+      the strength bound for those pairs.
       {{comparison}}
 notes:
   - scope:
       entity: dsa-fips186-2-signature
       property: signature-authenticity
-    statement: Applies to FIPS 186-2 DSA (512 <= L <= 1024 in multiples of 64, N = 160), including SSH ssh-dss
-      signatures per RFC 4253 §6.6.
+    statement: Measure L and N from the decoded positive integers p and q. Bit lengths establish the
+      scope of this assessment. Domain-parameter validity and historical policy approval require separate
+      evidence. The ssh-dss binding publishes its own narrower scope.
     facts:
       - dsa-fips186-2-parameters
       - dsa-fips186-2-classical-strength
 synonyms:
   - FIPS 186-2 DSA
+  - DSA (FIPS 186-2 scope, 512 <= L <= 1024, N = 160)

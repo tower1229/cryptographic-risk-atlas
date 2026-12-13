@@ -86,7 +86,7 @@ test('weak fixed case has one status while quantum source evidence remains query
 test('legacy DSA bounds and historical policy predicates retain distinct scopes', () => {
   const record = byId(release.entities, 'dsa-signature-fips186');
   const short = release.decisions.filter((d) => d.id.startsWith('dsa-short-sig-r16-a'));
-  assert.equal(short.length, 2);
+  assert.deepEqual(short.map(({ id }) => id), ['dsa-short-sig-r16-a-modulus']);
   const historic = record.facts.find((fact) => fact.id === 'dsa-short-sig-verify-legacy-range');
   assert.deepEqual(historic.scope.when.L, { in: [512, 576, 640, 704, 768, 832, 896, 960, 1024], unit: 'bits' });
   assert.equal(historic.scope.use, 'historical-signature-verification');
