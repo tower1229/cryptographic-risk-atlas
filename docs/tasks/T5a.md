@@ -38,7 +38,8 @@ $ErrorActionPreference = 'Stop'
 $kit = 'dist/t5a-intake'
 if (Test-Path -LiteralPath $kit) { throw 'Existing trial directory' }
 New-Item -ItemType Directory -Path $kit | Out-Null
-$files = git ls-files -- examples/public-reader docs/DATA_CONTRACT.md docs/SCHEMA_0.5.0_REVISION.md docs/SCHEMA_0.6.0_REVISION.md METHODOLOGY.md methodology/criteria.json schemas
+$files = git ls-tree -r --name-only 6feaabbee22d95972a08edf0df42dbf30843aafa294f60b9975a36a902c2b0f4 -- examples/public-reader docs/DATA_CONTRACT.md docs/SCHEMA_0.5.0_REVISION.md docs/SCHEMA_0.6.0_REVISION.md METHODOLOGY.md methodology/criteria.json schemas
+if ($files.Count -ne 15) { throw 'Unexpected trial file list' }
 foreach ($file in $files) {
   New-Item -ItemType Directory -Force -Path (Split-Path "$kit/$file" -Parent) | Out-Null
   Copy-Item -LiteralPath $file -Destination "$kit/$file"

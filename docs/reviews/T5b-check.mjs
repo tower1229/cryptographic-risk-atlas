@@ -209,6 +209,15 @@ const scenarioRows = scenarios.map(({ id, input, baseline, target }) => {
     remainingGap: phase.scenarios.gaps.some((row) => row.id === id) };
 });
 
+// Classify premise replays first, even when the replay includes a threat.
+const scenarioGroups = { I: [], S: [], R: [] };
+for (const { id, controlled, explicitThreat, input } of scenarioRows) {
+  assert.equal(controlled, Boolean(input.observations.conditions?.length), id);
+  scenarioGroups[controlled ? 'R' : explicitThreat ? 'S' : 'I'].push(id);
+}
+assert.deepEqual(scenarioGroups.S, ['RSA-04', 'RSA-06', 'COND-01', 'COND-03']);
+assert.deepEqual(Object.values(scenarioGroups).map((ids) => ids.length), [22, 4, 15]);
+
 const cliDifferences = ['PQC-02', 'COND-04'].map((id) => {
   const { value, namespace, view, observations } = scenarios.find((row) => row.id === id).input;
   const args = ['scripts/lookup.mjs', '--snapshot', snapshotFile, '--view', view];
@@ -239,5 +248,5 @@ assert.equal(t4ComparisonRows, 77);
 
 process.stdout.write(JSON.stringify({
   release: phase.version, phaseReportSha256: sha256(sourceReport), catalog, identity, variants,
-  evidence, numericScreen, scenarioRows, cliDifferences, t4ComparisonRows,
+  evidence, numericScreen, scenarioRows, scenarioGroups, cliDifferences, t4ComparisonRows,
 }, null, 2) + '\n');
