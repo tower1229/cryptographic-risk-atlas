@@ -2,7 +2,7 @@
 
 Source-backed data on cryptographic risks for scanners and researchers. Each published decision identifies an applicable case, one final status, the project reason and the supporting passages. Schema 0.6.0 uses Methodology 0.3.0 and adds evidence-backed parameter domains and query applicability details.
 
-The [Phase 1 plan (中文)](docs/PHASE_1.zh-CN.md) sets out the proposed data package, acceptance cases, work sequence and open release decisions.
+The [Phase 1 internal candidate (中文)](docs/tasks/T6.md) passed technical acceptance. Its build commit, checksums and known limits are recorded there. [Licensing](LICENSE_POLICY.md) and public release remain pending. See the [Phase 1 plan (中文)](docs/PHASE_1.zh-CN.md) for the acceptance criteria and scope.
 
 ## Query and export
 
