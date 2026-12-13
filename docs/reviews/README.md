@@ -47,6 +47,14 @@ For the next data change:
 
 Repository review establishes who approved the data and reason text. The automated check reconciles exact bytes, version headers, change coverage, criterion items and old scope partitions. Changes to the approval ledger and verifier are themselves subject to repository review. CLI or documentation changes that produce identical export bytes use the existing approval.
 
+## Quantitative criterion consistency
+
+Run `npm run --silent diagnose:criteria > criteria-report.json` on the current source or add `-- --snapshot public.json` for a specific validated public export. Standard output contains the JSON report and standard error gives the summary. A diagnostic finding is a review item and leaves the check's exit status at zero. Invalid input exits nonzero.
+
+The report screens quantitative `R16-A` against both quantum statuses and `M-QV-002` against `quantum-safe`. Direct and projected case counts are separate. For a `conflict`, open the listed fact and source passage, check the bound and unit against the rule, and compare the reported overlap with the actual use, property, threat and conditions. For a projection, also follow the originating decision and reusable path. Resolve the evidence and scope in repository review before proposing any judgment change.
+
+`review-needed` identifies a threshold hit from another fact or with extra qualitative premises. `information-insufficient` covers incomplete scope coverage or bounds that cannot settle the test, including unit mismatches and ranges that cross the cutoff. `no-overlapping-bound` and per-fact `unrelated-scope` show where the comparison lacks a shared scope. This screen omits qualitative rule comparisons, logical inference across different prose conditions, and facts from unrelated components or intermediate path owners. [Methodology and precedence](../../METHODOLOGY.md#3-final-statuses) · [T2 numeric counterexample](T2.zh-CN.md#方法学一致性)
+
 ## Four independent acceptance findings
 
 The P1 regression tests read a fresh official snapshot from disk and compile changes to full source records through the same publisher. Run them independently with `node --test tests/query-contract/p1.test.mjs`. The local acceptance directory also contains the pre-fix observations in `p1/before.json` and the actual 112-bit and 128-bit queries in `p1/query-proof.json`.
