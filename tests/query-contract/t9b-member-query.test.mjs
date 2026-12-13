@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { buildDataset } from '../../scripts/export-data.mjs';
-import { publicDataset } from '../../scripts/export-public.mjs';
+import { assertPublicSnapshot, publicDataset } from '../../scripts/export-public.mjs';
 import { lookup } from '../../scripts/lookup.mjs';
 import { scenarios } from './phase1/scenarios.mjs';
+import { cases } from './phase1/t4-cases.mjs';
+import { compareReader } from './phase1/reader-comparison.mjs';
+import frozenComparison from './phase1/reader-comparison.json' with { type: 'json' };
 import families from './phase1/variants.json' with { type: 'json' };
 
 const snapshot = publicDataset(buildDataset());
@@ -122,17 +126,12 @@ test('selection requires an applicable closed domain, one direction and path, an
   }), 'identity');
 });
 
-test('the current 77-row T4 replay changes only the specified reference outcomes', (t) => {
-  const tmp = mkdtempSync(join(tmpdir(), 'pqc-t9b-t4-'));
-  t.after(() => rmSync(tmp, { recursive: true }));
-  const path = join(tmp, 'public.json');
-  writeFileSync(path, JSON.stringify(snapshot, null, 2) + '\n');
-  const cli = spawnSync(process.execPath, ['docs/reviews/T4-compare.mjs', path], { encoding: 'utf8' });
-  assert.equal(cli.status, 0, cli.stderr);
-  const parse = (report) => report.trimEnd().split(/\r?\n/).filter((line) => line.startsWith('| `'))
-    .map((line) => line.split(' | ').map((cell) => cell.replace(/^\| `|`$| \|$/g, '')));
-  const historic = parse(readFileSync('docs/reviews/T4-comparison.zh-CN.md', 'utf8'));
-  const current = parse(cli.stdout);
+test('the 77 frozen reader scenarios preserve manual and independent outcomes with exactly 27 reference changes', () => {
+  const inputSha256 = createHash('sha256').update(JSON.stringify(cases.map(({ id, input }) => [id, input]))).digest('hex');
+  assert.equal(inputSha256, frozenComparison.inputSha256);
+  assertPublicSnapshot(snapshot);
+  const historic = frozenComparison.rows;
+  const current = compareReader(snapshot);
   assert.equal(historic.length, 77);
   assert.equal(current.length, historic.length);
   assert.deepEqual(current.map((row) => row.slice(0, 3)), historic.map((row) => row.slice(0, 3)));
@@ -146,6 +145,7 @@ test('the current 77-row T4 replay changes only the specified reference outcomes
     ...families.flatMap(({ variants }) => variants.map(([, id]) =>
       ['VAR-' + id + '/family', id + ' · conditional · [quantum-safe]'])),
   ];
+  assert.equal(changed.length, 27);
   assert.deepEqual(current.flatMap(([id, , , result], index) => result === historic[index][3] ? [] : [[id, result]]), changed);
 });
 
