@@ -47,6 +47,8 @@ The `risk` and `full` views return the following fields for each entity.
 
 The `policy` view returns institutional wording and its supporting facts. The `full` view includes policy and risk data plus operational assumptions. The `risk` and `full` views render the same decision reason and summary. Criterion check explanations use the snapshot's predicate, supporting bound and comparison result.
 
+For ML-KEM members, a supplied `k` must be an exact positive safe integer in `count`. The check uses the member's applicable FIPS 203 Table 2 fact from the queried release. It gives the observation, expected value, unit, member, fact and evidence IDs. A `consistent` result covers this one comparison. A `conflict`, `invalid` input, or `unverified` specification (missing or non-unique applicable basis) preserves identity and returns `invalid-parameter` with no decision branches. Omit an unmeasured `k`. It remains unverified by the caller and is optional for applicability. The independent reader uses `conflict` as its overall status for a conflict and `invalid-input` for malformed observations. Its comparison for an omitted `k` is `unmeasured`.
+
 For example, `lookup --view risk --use digital-signature --property signature-authenticity RS256 iana.jose.alg` returns a conditional short RSA branch with `when.observed_modulus_length < 2048 bits`. Add `--modulus 1024` to match that branch. Use `--modulus 2048` to exclude it and see the separate quantum branch with its threat premise. Query `ML-KEM --param parameter_set=ML-KEM-999` to inspect the applicable FIPS 203 domain.
 
 ### ML-DSA-44 signature pilot inputs

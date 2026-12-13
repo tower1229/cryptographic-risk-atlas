@@ -161,10 +161,46 @@ function parameterChecks(entity, maps, observations, inferred) {
       }
     }
   }
+  if (!checks.some(preventsDecision)) checks.push(...fixedSpecificationChecks(entity, maps, observations));
   return checks;
 }
 
-const preventsDecision = (check) => check.result === 'invalid' || check.result === 'conflict';
+function fixedSpecificationChecks(entity, { entities, evidence }, observations) {
+  const parameter = 'k';
+  if (!Object.hasOwn(observations.when ?? {}, parameter)) return [];
+  // FIPS 203 Table 2 defines k for each member. The legacy public facts
+  // have no fixed-specification tag, so limit this check to that table.
+  const isParameterTable = (id) => {
+    const source = evidence.get(id);
+    return source?.document_id === 'FIPS 203' && /\bTable 2\b/.test(source.locator) && Boolean(source.url);
+  };
+  const fromTable = (fact) => fact.evidence?.some(isParameterTable);
+  const fromFamily = entity.facts.some(({ relation }) => relation?.kind === 'specialization' &&
+    entities.get(relation.target)?.facts.some((fact) =>
+      fact.parameter_domain?.parameter === 'parameter_set' && fromTable(fact)));
+  const candidates = entity.facts.filter((fact) => !fact.relation &&
+    (fact.kind === 'definition' || fact.kind === undefined) && Object.hasOwn(fact.values ?? {}, parameter) && fromTable(fact));
+  if (!fromFamily && !candidates.length) return [];
+
+  const value = observations.when[parameter];
+  const unit = 'count';
+  const exact = (quantity) => quantity && typeof quantity === 'object' &&
+    Object.keys(quantity).length === 2 && Object.hasOwn(quantity, 'eq') && Object.hasOwn(quantity, 'unit') &&
+    quantity.unit === unit && Number.isSafeInteger(quantity.eq) && quantity.eq > 0;
+  const base = { entity: entity.id, parameter, value, unit };
+  const applicable = candidates.filter((fact) => fact.scope.entity === entity.id &&
+    scopeMatch(fact.scope, { ...observations, entity: entity.id,
+      when: { ...observations.when, [parameter]: fact.values[parameter] } }) === 'matched');
+  const [fact] = applicable;
+  if (applicable.length !== 1 || !exact(fact.values[parameter])) {
+    return [{ ...base, result: 'unverified', facts: applicable.map(({ id }) => id) }];
+  }
+  const expected = fact.values[parameter];
+  return [{ ...base, fact: fact.id, evidence: fact.evidence.filter(isParameterTable), expected,
+    applicability: 'matched', result: !exact(value) ? 'invalid' : value.eq === expected.eq ? 'consistent' : 'conflict' }];
+}
+
+const preventsDecision = (check) => ['invalid', 'conflict', 'unverified'].includes(check.result);
 
 export function lookup(release, value, namespace, view = 'full', observations = {}) {
   if (!views.includes(view)) throw new Error('view must be full, risk, or policy');
@@ -190,7 +226,8 @@ export function lookup(release, value, namespace, view = 'full', observations = 
     if (view !== 'policy') {
       result.parameter_checks = candidates.length === 1 && identification !== 'restricted' ?
         parameterChecks(entity, maps, observed, inferred) : [];
-      result.parameter_checks.forEach((check) => select([check.fact, ...(check.specialization ? [check.specialization] : [])]));
+      result.parameter_checks.forEach(({ fact, specialization, facts: candidates = [] }) =>
+        select([fact, specialization, ...candidates].filter(Boolean)));
       const invalid = result.parameter_checks.some(preventsDecision);
       const unresolved = identification === 'ambiguous' || via === 'parameter-domain';
       const rows = invalid || unresolved ? [] : evaluateCases(release, id, observed);

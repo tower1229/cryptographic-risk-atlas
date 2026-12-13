@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -38,8 +38,15 @@ function detects(report, set, id, field) {
   return difference;
 }
 
-test('Phase 1 replays T1, T3a and T3b and checks T3c from both source and a public file', (t) => {
-  const directory = mkdtempSync(join(tmpdir(), 'pqc-phase1-'));
+test('Phase 1 replays T1, T3a, T3b and T3c using the historical query engine', (t) => {
+  mkdirSync('dist', { recursive: true });
+  const directory = mkdtempSync('dist/pqc-phase1-history-');
+  t.after(() => rmSync(directory, { recursive: true }));
+  const commit = '4e44598fc5e8e2484a2879bae02a969ba8f531128b91143d49a44c7b59211653';
+  const archive = join(directory, 'query.tar');
+  execFileSync('git', ['archive', '--format=tar', '--output=' + archive, commit,
+    'data', 'methodology', 'schemas', 'scripts', 'tests/query-contract/phase1']);
+  execFileSync('tar', ['-xf', archive, '-C', directory]);
   const path = join(directory, 'public.json');
   const historical = join(directory, 't1.json');
   const t3aPath = join(directory, 't3a.json');
@@ -48,15 +55,7 @@ test('Phase 1 replays T1, T3a and T3b and checks T3c from both source and a publ
   writeFileSync(historical, serializeSnapshot(baseline));
   writeFileSync(t3aPath, serializeSnapshot(t3a));
   writeFileSync(t3bPath, serializeSnapshot(t3b));
-  t.after(() => {
-    unlinkSync(path);
-    unlinkSync(historical);
-    unlinkSync(t3aPath);
-    unlinkSync(t3bPath);
-    rmdirSync(directory);
-  });
-
-  const run = (...args) => spawnSync(process.execPath, ['scripts/check-phase1.mjs', ...args], { maxBuffer });
+  const run = (...args) => spawnSync(process.execPath, [join(directory, 'scripts/check-phase1.mjs'), ...args], { maxBuffer });
   const fromSource = run('--expect', 't3c');
   const fromFile = run('--expect', 't3c', '--snapshot', path);
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
@@ -79,7 +78,9 @@ test('Phase 1 replays T1, T3a and T3b and checks T3c from both source and a publ
   assert.deepEqual(JSON.parse(t3bRun.stdout).differences, []);
   assert.deepEqual(report.scenarios.gaps.map(({ id }) => id), ['PQC-02', 'COND-04']);
   assert.deepEqual(report.cyclonedx.counts, frozen.cyclonedx.counts);
-  assert.deepEqual(report.rawDifferences, checkPhase1(candidate).differences);
+  const withoutOverlay = run('--expect', 't1', '--snapshot', path);
+  assert.equal(withoutOverlay.status, 1);
+  assert.deepEqual(report.rawDifferences, JSON.parse(withoutOverlay.stdout).differences);
   assert.deepEqual(report.approvedChanges.map(({ set, id, field, before, after }) =>
     ({ set, id, field, expected: before, actual: after })), report.rawDifferences);
   assert.equal(run('--snapshot', path).status, 1);
@@ -103,6 +104,25 @@ test('Phase 1 replays T1, T3a and T3b and checks T3c from both source and a publ
   assert.equal(corrupt.status, 1);
   assert.equal(JSON.parse(corrupt.stdout).baselineMatches, false);
   assert.match(JSON.parse(corrupt.stdout).error, /public release header|Invalid/);
+});
+
+test('Phase 1 checks current query behavior from both source and a public file', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'pqc-phase1-current-'));
+  t.after(() => rmSync(directory, { recursive: true }));
+  const path = join(directory, 'public.json');
+  writeFileSync(path, bytes);
+  const run = (...args) => spawnSync(process.execPath, ['scripts/check-phase1.mjs', ...args], { maxBuffer });
+  const fromSource = run('--expect', 't9');
+  const fromFile = run('--expect', 't9', '--snapshot', path);
+  assert.equal(fromSource.status, 0, fromSource.stdout.toString());
+  assert.equal(fromFile.status, 0, fromFile.stdout.toString());
+  assert.deepEqual(fromFile.stdout, fromSource.stdout);
+  const report = JSON.parse(fromFile.stdout);
+  assert.deepEqual(report.differences, []);
+  assert.deepEqual(report.scenarios.gaps.map(({ id }) => id), ['PQC-02']);
+  assert.deepEqual(report.rawDifferences, checkPhase1(candidate).differences);
+  assert.deepEqual(report.approvedChanges.map(({ set, id, field, before, after }) =>
+    ({ set, id, field, expected: before, actual: after })), report.rawDifferences);
 });
 
 test('Phase 1 rejects changing the Ed25519 candidate set with the same ambiguity and candidate count', () => {

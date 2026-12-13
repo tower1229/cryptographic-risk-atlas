@@ -14,12 +14,14 @@ import { scenarios } from '../tests/query-contract/phase1/scenarios.mjs';
 import { candidateCatalog, candidateScenarios } from '../tests/query-contract/phase1/t3a-expectations.mjs';
 import { t3bScenarios } from '../tests/query-contract/phase1/t3b-expectations.mjs';
 import { t3cScenarios } from '../tests/query-contract/phase1/t3c-expectations.mjs';
+import { t9Scenarios } from '../tests/query-contract/phase1/t9-expectations.mjs';
 
 const expectations = {
   t1: {},
   t3a: { cyclonedx: candidateCatalog, scenarios: candidateScenarios },
   t3b: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios } },
   t3c: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios } },
+  t9: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios, ...t9Scenarios } },
 };
 
 const dataBaseline = {
@@ -297,7 +299,7 @@ export function checkPhase1(snapshot, { catalogFamilies = catalog.families, expe
 }
 
 function run() {
-  const { values: { snapshot, expect } } = parseArgs({ options: {
+  const { values: { snapshot, expect = 't9' } } = parseArgs({ options: {
     snapshot: { type: 'string' }, expect: { type: 'string' },
   } });
   const input = snapshot === undefined ? publicDataset(buildDataset()) : JSON.parse(readFileSync(snapshot, 'utf8'));
