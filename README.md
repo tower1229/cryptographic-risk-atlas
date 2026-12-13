@@ -1,6 +1,6 @@
 # PQC Risk DB
 
-PQC Risk DB is a machine-readable database of human-reviewed classical and quantum risk assessments. Scanner developers and researchers can look up a cryptographic algorithm or protocol identifier, check which assessments apply to the observed use and parameters, and trace each result to its evidence.
+PQC Risk DB is a machine-readable database of classical and quantum risks in cryptography. Scanner developers and researchers can look up an algorithm or protocol identifier, check which assessments apply to the observed use and parameters, and trace each result to its evidence.
 
 [Browse entities](data/reviewed/entity/) · [Browse evidence](data/reviewed/evidence/) · [Coverage and gaps](docs/COVERAGE.md) · [Methodology](METHODOLOGY.md)
 
@@ -12,11 +12,11 @@ One entity can have several assessments for different uses or parameters. One pu
 
 ## What does RS256 tell you?
 
-In the JOSE namespace (`iana.jose.alg`), `RS256` identifies the signature scheme. The `risk` view also needs the RSA modulus length to select an assessment.
+In the JOSE namespace (`iana.jose.alg`), `RS256` identifies the signature scheme. The RSA modulus length is a separate observation.
 
 | Observed input | Signature authenticity |
 | --- | --- |
-| `RS256` alone | `conditional` until the modulus length is known |
+| `RS256` alone | `conditional` because the modulus length is unknown |
 | `RS256` with a measured 1024-bit modulus | `weak` under [criterion R16-A](METHODOLOGY.md#weak-today-weak) |
 
 This scanner observation implies neither JOSE compliance nor a recommendation to use a 1024-bit key.
