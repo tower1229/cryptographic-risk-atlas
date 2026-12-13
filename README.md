@@ -2,6 +2,8 @@
 
 Source-backed data on cryptographic risks for scanners and researchers. Each published decision identifies an applicable case, one final status, the project reason and the supporting passages. Schema 0.6.0 uses Methodology 0.3.0 and adds evidence-backed parameter domains and query applicability details.
 
+The [Phase 1 plan (中文)](docs/PHASE_1.zh-CN.md) sets out the proposed data package, acceptance cases, work sequence and open release decisions.
+
 ## Query and export
 
 Run from the repository root with Node.js 24.

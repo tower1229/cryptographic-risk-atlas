@@ -1,5 +1,7 @@
 # Release review
 
+The [condition design study](../CONDITION_DESIGN.zh-CN.md) examines how qualitative premises affect queries at `beb2ebd`. It includes a [condition inventory](condition-inventory.zh-CN.md) and an in-memory experiment. The current [data contract](../DATA_CONTRACT.md) remains in force.
+
 The [final design revision](../SCHEMA_0.5.0_REVISION.md) sets the acceptance conditions. The [migration ledger](migration-0.5.0.json) maps each reviewed judgment at `c16ee07` to its current cases and records scope or precedence changes. The migration auditor reads the reviewed YAML directly from that Git revision and compares it with the public export. Imported review dates refer to that corpus.
 
 From the repository root, with Node.js 24 and the baseline available in Git:
