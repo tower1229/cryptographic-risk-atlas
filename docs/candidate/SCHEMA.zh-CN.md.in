@@ -1,6 +1,8 @@
 # Schema 0.6.0 与公开导出边界
 
-`public.json` 是已审核记录的展开视图。根部的 `schema_version` 指明结构版本，`release` 给出数据版本、方法学版本及判据摘要。消费时按稳定 ID 连接 `criteria`、实体和事实、`evidence`、`decisions`、`bindings`、`projections`、`parameters` 及反查索引。 [公开字段和查询契约](DATA_CONTRACT.md#exports-and-lookup) · [0.6.0 修订说明](SCHEMA_0.6.0_REVISION.md)
+`public.json` 是已审核记录的展开视图。根部的 `schema_version` 指明结构版本，`release` 给出数据版本、方法学版本及判据摘要。消费时按稳定 ID 连接 `criteria`、实体和事实、`evidence`、`decisions`、`bindings`、`projections`、`parameters` 及反查索引。 [公开字段和查询契约](DATA_CONTRACT.md#exports-and-lookup)
+
+Schema 0.5.0 确立了按作用域记录事实、直接裁决、绑定及投影的模型。0.6.0 新增可选的 `parameter_domain` 定义事实，来源记录写入该字段时使用 0.6.0。仓库发布器读取两版审核记录，参考查询能校验并加载两版公开快照。0.5.0 的快照仅含当时已发布的事实。随包的独立读包示例面向 0.6.0。 [作用域与判据](../METHODOLOGY.md)
 
 交付的三个 JSON Schema 面向源仓库的审核记录。`entity.schema.json` 校验单个实体及其作者字段，`evidence.schema.json` 校验单个证据源，二者引用 `common.schema.json` 的共享类型。它们适合解释字段约束。整个公开 JSON 的跨引用、不相交范围、发布摘要和派生视图由维护侧 `assertPublicSnapshot` 校验。该入口由源仓库提供。 [实体 Schema](../schemas/entity.schema.json) · [证据 Schema](../schemas/evidence.schema.json) · [共享定义](../schemas/common.schema.json)
 

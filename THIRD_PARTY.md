@@ -11,6 +11,6 @@ The [project licenses](LICENSE_POLICY.md) apply only to original project materia
 
 ## Other sources and downstream use
 
-Academic publications, external specifications, advisories, software manuals and code references follow their own terms. The [source index](docs/reviews/A6a-sources.zh-CN.md) groups the reviewed sources. The [text review](docs/reviews/A6a-R1.zh-CN.md) identifies possible source wording and remaining uncertainties. It is a review of a fixed snapshot, not a warranty of clearance. Check the publisher's terms before reproducing external expression, obtain any required permission, or retain references and use independent factual descriptions.
+Academic publications, external specifications, advisories, software manuals and code references follow their own terms. The rights review at source revision `c3d68a3` groups sources by publisher and identifies possible source wording and remaining uncertainties. The evidence records give the source IDs, versions, URLs and locators. It is a review of a fixed snapshot, not a warranty of clearance. Check the publisher's terms before reproducing external expression, obtain any required permission, or retain references and use independent factual descriptions.
 
 The software's development dependencies carry their own licenses. Review the individual packages before bundling them. No endorsement by a source, standards body or publisher is implied.

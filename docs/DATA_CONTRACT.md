@@ -1,6 +1,6 @@
 # Data contract 0.6.0
 
-Schema 0.6.0 adds an optional authored fact field and extends the existing lookup response. The [0.6.0 revision notes](SCHEMA_0.6.0_REVISION.md) describe compatibility. The [0.5.0 design revision](SCHEMA_0.5.0_REVISION.md) defines the underlying scoped decision model. The [classification methodology](../METHODOLOGY.md) and [machine-readable criteria](../methodology/criteria.json) define the project tests. Source records use the [common definitions](../schemas/common.schema.json), [entity schema](../schemas/entity.schema.json) and [evidence schema](../schemas/evidence.schema.json).
+Schema 0.6.0 adds an optional authored fact field and extends the existing lookup response. The publisher and reference lookup support Schema 0.5.0 and 0.6.0. Author a parameter domain in 0.6.0 records. The [classification methodology](../METHODOLOGY.md) and [machine-readable criteria](../methodology/criteria.json) define the project tests. Source records use the [common definitions](../schemas/common.schema.json), [entity schema](../schemas/entity.schema.json) and [evidence schema](../schemas/evidence.schema.json).
 
 ## Reviewed YAML
 
@@ -79,7 +79,7 @@ node scripts/lookup.mjs @scopeArgs @strengthArgs --param signature_interface=pur
 node scripts/lookup.mjs @scopeArgs @strengthArgs ML-DSA-44
 ```
 
-These return a matched category 2 scope with the matched verdict, an excluded verdict, and a conditional verdict requesting both local keys, respectively. The old `--condition` sentences plus strength used to match the verdict. Under T3c they leave both new keys unresolved, even when replayed verbatim. Supply structured values only after checking the underlying evidence. Old sentences cannot override an explicit contradiction. [Trial receipt](reviews/T3c.zh-CN.md)
+These return a matched category 2 scope with the matched verdict, an excluded verdict, and a conditional verdict requesting both local keys, respectively. Earlier snapshots accepted prose conditions and strength for this verdict. With the structured premises, those inputs leave both keys unresolved. Supply structured values only after checking the underlying evidence. Old sentences cannot override an explicit contradiction.
 
 ## Release comparison
 
@@ -87,4 +87,4 @@ Enumerate the union of entities, evidence, facts, criteria, numeric criterion ch
 
 Record a disjoint, exhaustive partition of every old decision and projection into retained, replaced or withdrawn ranges. A replacement accounts only for the supported intersection. Qualitative premises participate in the coverage proof. The legacy migration ledger records reviewed before and after wording for equivalent premises and requires an explicit disposition for an uncovered remainder. Unresolved cases remain on the individual-review list, or receive a reviewed `to-confirm` decision when the uncertainty itself is ready for release. A header-only methodology revision does not reopen an unchanged case.
 
-Run `npm run check` and `npm run check:release` from a checkout containing `c16ee07`. The [release review](reviews/README.md) describes the generated records and how to reproduce the acceptance.
+Run `npm run check` and `npm run check:release` from a checkout containing `c16ee07`. Follow the [release approval procedure](../releases/README.md) to verify and extend the approval chain.

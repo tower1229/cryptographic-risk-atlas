@@ -31,6 +31,8 @@ For other published changes, run `node scripts/review-release.mjs old-public.jso
 
 The [release approval procedure](../../releases/README.md) describes verification of the original approval and how to append the next reviewed receipt.
 
+The rights review for the initial 0.6.0 snapshot includes a [source index](A6a-sources.zh-CN.md) and a [text review](A6a-R1.zh-CN.md).
+
 ## Quantitative criterion consistency
 
 Run `npm run --silent diagnose:criteria > criteria-report.json` on the current source or add `-- --snapshot public.json` for a specific validated public export. Standard output contains the JSON report and standard error gives the summary. A diagnostic finding is a review item and leaves the check's exit status at zero. Invalid input exits nonzero.

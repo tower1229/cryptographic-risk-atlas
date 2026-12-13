@@ -1,0 +1,33 @@
+import { assertRelativeLinks, renderPackageDoc } from './package-docs.mjs';
+
+const reader = 'examples/public-reader';
+
+export function consumerFiles(publicBytes, manifest, read) {
+  const copied = [
+    'LICENSE', 'LICENSES/0BSD.txt', 'LICENSES/CC0-1.0.txt', 'LICENSES/Apache-2.0.txt',
+    'methodology/criteria.json', 'schemas/common.schema.json',
+    'schemas/entity.schema.json', 'schemas/evidence.schema.json',
+    `${reader}/integration-demo.mjs`, `${reader}/run.mjs`, `${reader}/read-public.mjs`,
+    `${reader}/fixtures/rs256.input.json`, `${reader}/fixtures/rs256.output.json`,
+    `${reader}/fixtures/kem-conflict.input.json`, `${reader}/fixtures/kem-conflict.output.json`,
+  ];
+  const files = new Map(copied.map((path) => [path, read(path)]));
+  const docs = [
+    'LICENSE_POLICY.md', 'THIRD_PARTY.md', 'SOURCE_POLICY.md',
+    'docs/COVERAGE.md', 'docs/DATA_CONTRACT.md', 'METHODOLOGY.md',
+    `${reader}/INTEGRATION.zh-CN.md`,
+  ];
+  for (const path of docs) files.set(path, renderPackageDoc(path, read(path)));
+  const templates = [
+    ['README.zh-CN.md', 'README.zh-CN'],
+    ['docs/SCHEMA.zh-CN.md', 'SCHEMA.zh-CN'],
+    ['docs/CITATION.zh-CN.md', 'CITATION.zh-CN'],
+    [`${reader}/README.md`, 'reader.zh-CN'],
+  ];
+  for (const [path, name] of templates) files.set(path, read(`docs/candidate/${name}.md.in`));
+  files.set('verify.mjs', read('scripts/t6/verify.mjs'));
+  files.set('public.json', publicBytes);
+  files.set('version.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
+  assertRelativeLinks(files);
+  return files;
+}

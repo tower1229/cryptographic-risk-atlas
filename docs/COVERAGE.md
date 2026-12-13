@@ -1,6 +1,6 @@
 # Coverage
 
-The [CycloneDX family review](reviews/cyclonedx-50-family-risk-review.zh-CN.md) reports identification, definite risk grades and unresolved cases across the pinned 98-family catalogue.
+The pinned CycloneDX catalogue has 98 families. Of these, 59 have at least one definite case, 29 have only unresolved cases, and 10 are absent. One covered member counts toward family coverage. The absent families are Skipjack, 3GPP-XOR, CAST6, RC5, RC6, HC, RABBIT, A5/2, CMEA and Yarrow.
 
 The denominators below apply to the stated source or sample. Queries may resolve additional linked objects, and the surrounding protocols or registries may contain additional entries.
 
