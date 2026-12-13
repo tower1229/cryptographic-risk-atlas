@@ -9,6 +9,7 @@ From the repository root, with Node.js 24 and the baseline available in Git:
 ```sh
 npm run check
 npm run check:release
+npm run check:release:actual
 ```
 
 The release check writes the following files under `dist/acceptance-0.6.0/` by default. Pass an output directory after `--` to place the artifacts elsewhere.
@@ -23,6 +24,28 @@ The scope trial changes only the literal `key-establishment` applicability. The 
 The formal release's threshold is 112 bits. The hypothetical higher floors select the two DSA lower bounds for individual review. They support no new DSA verdict for those parameter pairs. The formal `to-confirm` decisions retain previously reviewed questions on SSH and IPsec extrapolation for 64-bit block ciphers, and on HMAC-MD5 authentication and unforgeability.
 
 For other published changes, run `node scripts/review-release.mjs old-public.json proposed-public.json` to enumerate the two releases and get the review queue. Append the review receipt path to validate its change coverage and scoped dispositions.
+
+## Actual version approval
+
+`npm run check:release:actual` builds the current public export and verifies the approved history. CI runs the same command with `--snapshot` pointing to the public export it has just built and reproduced. The first approval rebuilds T1, reconciles the preserved T3a/T3b/T3c dispositions against the T5b endpoint, and checks the exact impact index and full receipt against their recorded digests. [T5b impact index](T5b-release.json) · [T5b sign-off and receipt digest](../tasks/T5b.md)
+
+For the next data change:
+
+1. Use a full local history and start with the last approved source commit. The first such commit is `c3d68a3073c3301e084957b1a940216896e9c1dd9760b9042cc0402a98388176`. Rebuild its public snapshot, then export the proposed version from the changes under review. Keep the exact bytes and compare the two. With the current schema and methodology, the following commands build both files from the repository root. PowerShell users need version 7.4+ for native byte redirection.
+
+   ```sh
+   node --input-type=module -e "import { rebuildSnapshot, serializeSnapshot } from './docs/reviews/T3a-baseline.mjs'; process.stdout.write(serializeSnapshot(rebuildSnapshot(process.argv[1])));" c3d68a3073c3301e084957b1a940216896e9c1dd9760b9042cc0402a98388176 > old-public.json
+   node scripts/export-public.mjs > proposed-public.json
+   node scripts/review-release.mjs old-public.json proposed-public.json > change-queue.json
+   ```
+
+2. Review each changed published object and criterion item, including affected paths. Specify every old direct and projected case's retained, replaced or withdrawn ranges. Use `buildReceipt(before, after, { trigger, replacements, explainChange, reviewFact })` from the native verifier to enumerate the receipt and partition same-ID or explicitly mapped replacements. Supply the reviewed reasons and dispositions in the two callbacks. Check its partitions and adjust the scope and reasons where the review requires a finer split. Keep unresolved individual reviews as `individual-review`. Verify the resulting complete JSON by passing it as the third argument to `scripts/review-release.mjs`. [Native comparison and verifier](../../scripts/review-release.mjs)
+
+3. Commit that receipt under `docs/reviews/` and append one approved entry to [release-approvals.json](release-approvals.json). Set `before_commit` to the full approved source Git ID, `after_sha256` to the new public export's SHA-256, `receipt` to its JSON basename, and `receipt_sha256` to the receipt file's SHA-256. The approved entry and the receipt belong in the same reviewed data change. Both hashes are of the original bytes and use lowercase hexadecimal. Keep LF when saving the committed receipt.
+
+4. Run `npm run check:release:actual` on the proposed source. Its endpoint must match the new approval. For the next change, use a retained Git commit that exports those same approved bytes as the new `before_commit`. The check rebuilds intermediate endpoints from those Git references. Schema or methodology migrations need their own compatible history reconstruction before switching the approval.
+
+Repository review establishes who approved the data and reason text. The automated check reconciles exact bytes, version headers, change coverage, criterion items and old scope partitions. Changes to the approval ledger and verifier are themselves subject to repository review. CLI or documentation changes that produce identical export bytes use the existing approval.
 
 ## Four independent acceptance findings
 
@@ -47,4 +70,4 @@ Rehearsal case 05 assumes a fictional correction to the RSA estimate for digital
 
 Case 06 applies Rehearsal 2 of the same fictional document. It updates the source locator to the amended worksheet's scoped comparison row and retains the 96-bit estimate. Case 07 clarifies the choice of supporting evidence while keeping the sources, scope and status. `npm run check:release` emits full and public snapshots and a reconciled review for each case. The formal export contains no rehearsal evidence.
 
-The observation-query acceptance matrix uses the [A1–A8 query tests](../../tests/query-contract/observation-query.test.mjs). Set `PQC_OBSERVATION_AFTER` to the saved 0.6.0 public export and `PQC_OBSERVATION_BEFORE` to the original 0.5.0 export from `527e93a`. Run `node --test tests/query-contract/observation-query.test.mjs` with both paths for independent replay.
+The observation-query acceptance matrix uses the [A1–A8 query tests](../../tests/query-contract/observation-query.test.mjs). Run `node scripts/rebuild-a8.mjs a8.json` to rebuild and verify the original 0.5.0 export from `527e93a`. Set `PQC_OBSERVATION_AFTER` to the saved 0.6.0 public export and `PQC_OBSERVATION_BEFORE` to that verified A8 file. Run `npm run check` with both paths for the full replay.

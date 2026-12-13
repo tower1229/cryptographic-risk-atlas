@@ -34,6 +34,7 @@ The [offline public-package example](examples/public-reader/README.md) reads a v
 ```sh
 npm run check
 npm run check:release
+npm run check:release:actual
 ```
 
 The [release review](docs/reviews/README.md) describes the baseline migration, complete release snapshots and change receipts. The [coverage table](docs/COVERAGE.md), [NIST IR 8547 source matrix](docs/IR8547_SOURCE_MATRIX.md) and [issue register](docs/KNOWN_ISSUES.md) document reviewed coverage and its boundaries.

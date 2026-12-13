@@ -18,6 +18,7 @@
     "export:data": "node scripts/export-data.mjs",
     "lookup": "node scripts/lookup.mjs",
     "check:release": "node scripts/check-release.mjs",
+    "check:release:actual": "node scripts/check-real-release.mjs",
     "build:candidate": "node scripts/t6/build.mjs"
   },
   "devDependencies": {

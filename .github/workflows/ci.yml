@@ -30,12 +30,16 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
-      - name: Validate data, queries, and documentation links
-        run: npm run check
-      - name: Audit the 0.5.0 migration and complete comparison rehearsals
-        run: npm run check:release -- "$RUNNER_TEMP/pqc-release"
       - name: Check that the public snapshot is reproducible
         run: |
           npm run --silent export:public > "$RUNNER_TEMP/pqc-first.json"
           npm run --silent export:public > "$RUNNER_TEMP/pqc-second.json"
           cmp "$RUNNER_TEMP/pqc-first.json" "$RUNNER_TEMP/pqc-second.json"
+      - name: Verify actual version dispositions against approved receipts
+        run: npm run check:release:actual -- --snapshot "$RUNNER_TEMP/pqc-first.json"
+      - name: Validate data, queries, and documentation links
+        run: |
+          node scripts/rebuild-a8.mjs "$RUNNER_TEMP/pqc-a8.json"
+          PQC_OBSERVATION_BEFORE="$RUNNER_TEMP/pqc-a8.json" PQC_OBSERVATION_AFTER="$RUNNER_TEMP/pqc-first.json" npm run check
+      - name: Audit the 0.5.0 migration and complete comparison rehearsals
+        run: npm run check:release -- "$RUNNER_TEMP/pqc-release"
