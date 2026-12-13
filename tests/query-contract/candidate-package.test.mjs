@@ -13,26 +13,22 @@ function readWithoutHistory(path) {
   return readFileSync(new URL(path, root));
 }
 
-test('candidate payload accepts revised prose with historical reports and Schema revision files absent', () => {
-  const read = (path) => {
-    const bytes = readWithoutHistory(path);
-    if (path === 'docs/COVERAGE.md') {
-      return Buffer.from(bytes.toString().replace('The pinned CycloneDX catalogue has 98 families.',
-        'The coverage denominator for CycloneDX is 98 families.'));
-    }
-    if (path === integration) {
-      return Buffer.from(bytes.toString().replace('可运行的接入样例', '离线接入示例') +
-        '\n```javascript\n// Illustrative prose block.\n```\n');
-    }
-    return bytes;
-  };
-  const files = consumerFiles(snapshot, {}, read);
+test('candidate payload uses current documents without historical reports or Schema revision files', () => {
+  const files = consumerFiles(snapshot, {}, readWithoutHistory);
   assert.deepEqual(files.get('public.json'), snapshot);
   assert.deepEqual(files.get(example), readWithoutHistory(example));
-  assert.match(files.get('docs/COVERAGE.md').toString(), /coverage denominator for CycloneDX is 98 families/);
-  assert.match(files.get(integration).toString(), /离线接入示例/);
   assert.match(files.get('METHODOLOGY.md').toString(), /\]\(docs\/SCHEMA\.zh-CN\.md\)/);
   assert.ok(files.has('docs/SCHEMA.zh-CN.md'));
+});
+
+test('candidate packaging is independent of prose, headings and inline example code', () => {
+  const revised = new Map([
+    ['docs/COVERAGE.md', Buffer.from('# Coverage limits\n\nThe catalogue includes 98 families.\n')],
+    [integration, Buffer.from('# 离线接入示例\n\n[代码](integration-demo.mjs)\n\n```javascript\n// Illustration only.\n```\n')],
+  ]);
+  const files = consumerFiles(snapshot, {}, (path) => revised.get(path) ?? readWithoutHistory(path));
+  for (const [path, bytes] of revised) assert.deepEqual(files.get(path), bytes);
+  assert.deepEqual(files.get(example), readWithoutHistory(example));
 });
 
 test('candidate payload fails when a required notice or the offline example is missing', () => {
