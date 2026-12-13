@@ -1,0 +1,1482 @@
+{
+  "snapshots": {
+    "t1": {
+      "bytes": 1820034,
+      "sha256": "5d8a758851873ebe884d4c482f6862cec277e11e5f1d2e8cff2089fdaefdcd7e",
+      "schema": "0.6.0",
+      "release": {
+        "methodology_revision": "0.3.0",
+        "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+        "data_revision": "sha256:13b70225321448b64a484054ffc8d5c0237336dc4b413580c0f97e1c296b62aa"
+      }
+    },
+    "candidate": {
+      "bytes": 1818037,
+      "sha256": "03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f",
+      "schema": "0.6.0",
+      "release": {
+        "methodology_revision": "0.3.0",
+        "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+        "data_revision": "sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f"
+      }
+    }
+  },
+  "receipt": {
+    "bytes": 267642,
+    "sha256": "7c8ea2fb8313c0456be98405c39e90aae1129a73b2afed873f09eb3abd77bf7d"
+  },
+  "inventory": {
+    "entities": {
+      "before": 216,
+      "after": 216,
+      "union": 216,
+      "unchanged": 210
+    },
+    "evidence": {
+      "before": 348,
+      "after": 350,
+      "union": 350,
+      "unchanged": 348
+    },
+    "facts": {
+      "before": 839,
+      "after": 838,
+      "union": 839,
+      "unchanged": 827
+    },
+    "criteria": {
+      "before": 6,
+      "after": 6,
+      "union": 6,
+      "unchanged": 6
+    },
+    "criterion_checks": {
+      "before": 145,
+      "after": 144,
+      "union": 145,
+      "unchanged": 139
+    },
+    "decisions": {
+      "before": 237,
+      "after": 236,
+      "union": 237,
+      "unchanged": 230
+    },
+    "bindings": {
+      "before": 83,
+      "after": 83,
+      "union": 83,
+      "unchanged": 81
+    },
+    "projections": {
+      "before": 41,
+      "after": 41,
+      "union": 41,
+      "unchanged": 40
+    },
+    "parameters": {
+      "before": 199,
+      "after": 199,
+      "union": 199,
+      "unchanged": 194
+    }
+  },
+  "changes": [
+    {
+      "kind": "entities",
+      "id": "dsa-1024-160-signature",
+      "fields": [
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "The scoped strength fact changes provenance for the existing note. [T3a]"
+    },
+    {
+      "kind": "entities",
+      "id": "dsa-fips186-2-signature",
+      "fields": [
+        "name",
+        "notes",
+        "provenance",
+        "synonyms"
+      ],
+      "action": "replaced",
+      "reason": "The name and note describe historical coverage, with the old display name retained for lookup. The note distinguishes the narrower SSH risk binding. [T3a]"
+    },
+    {
+      "kind": "entities",
+      "id": "dsa-signature-fips186",
+      "fields": [
+        "institutional_stances",
+        "notes",
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "The short-parameter explanation follows the documented pairs. The historical verification stance retains the independent approval and timing prerequisite alongside typed lengths. [T3a]"
+    },
+    {
+      "kind": "entities",
+      "id": "hmac-md5",
+      "fields": [
+        "notes",
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "The structured MAC scope remains on the note. Its explanation and fact reference stay intact. [T3b]"
+    },
+    {
+      "kind": "entities",
+      "id": "ml-dsa-44",
+      "fields": [
+        "notes",
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "Two category notes explain the FIPS minimum and recommendation in their respective structured ranges. [T3c]"
+    },
+    {
+      "kind": "entities",
+      "id": "ssh-dss",
+      "fields": [
+        "notes"
+      ],
+      "action": "replaced",
+      "reason": "The note records the first-phase risk boundary and preserves the format, registry and separate signature-hash context. [T3a]"
+    },
+    {
+      "kind": "evidence",
+      "id": "fips186-2-change-notice-1-modulus",
+      "fields": [
+        "document_id",
+        "document_version",
+        "id",
+        "license_note",
+        "locator",
+        "publisher",
+        "reviewed_at",
+        "source_published_at",
+        "specification_status",
+        "title",
+        "url"
+      ],
+      "action": "new",
+      "reason": "Separately cites the later 1024-bit recommendation. [T3a]"
+    },
+    {
+      "kind": "evidence",
+      "id": "rfc8332-ssh-dss-context",
+      "fields": [
+        "document_id",
+        "document_version",
+        "id",
+        "license_note",
+        "locator",
+        "publisher",
+        "reviewed_at",
+        "source_published_at",
+        "specification_status",
+        "title",
+        "url"
+      ],
+      "action": "new",
+      "reason": "Cites §1 for the SSH description. The existing §2–3 evidence continues to support RSA. [T3a]"
+    },
+    {
+      "kind": "facts",
+      "id": "dsa-1024-160-classical-strength",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The exact observed pair now expresses the repeated premise. SP 800-57 Table 2 continues to support the <=80-bit estimate. [T3a]"
+    },
+    {
+      "kind": "facts",
+      "id": "dsa-fips186-2-classical-strength",
+      "fields": [
+        "evidence",
+        "scope",
+        "sources",
+        "statement",
+        "values"
+      ],
+      "action": "replaced",
+      "reason": "FIPS 186-2 §4 supplies nine pairs. SP 800-131A Rev. 2 Table 2 supplies the strict <112-bit bound across those pairs. [T3a]"
+    },
+    {
+      "kind": "facts",
+      "id": "dsa-fips186-2-parameters",
+      "fields": [
+        "evidence",
+        "scope",
+        "sources",
+        "statement"
+      ],
+      "action": "replaced",
+      "reason": "The typed historical pair replaces prose. FIPS 186-2 §4 defines the domain and Change Notice 1 gives the later recommendation. [T3a]"
+    },
+    {
+      "kind": "facts",
+      "id": "dsa-short-sig-range-strength",
+      "fields": [
+        "evidence",
+        "scope",
+        "sources",
+        "statement"
+      ],
+      "action": "replaced",
+      "reason": "D1 and D3 support the nine historical pairs. The previous L<2048 remainder lacks support in this assessment. [T3a]"
+    },
+    {
+      "kind": "facts",
+      "id": "dsa-short-sig-range-strength-subgroup",
+      "fields": [
+        "evidence",
+        "id",
+        "kind",
+        "scope",
+        "sources",
+        "statement",
+        "valuation",
+        "values"
+      ],
+      "action": "withdrawn",
+      "reason": "The old N<224 branch excludes L<2048, so it has no intersection with the nine documented short pairs. [T3a]"
+    },
+    {
+      "kind": "facts",
+      "id": "dsa-short-sig-verify-legacy-range",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The existing typed pair covers the numeric prerequisite. Signature generation timing and approval at that time remain required. [T3a]"
+    },
+    {
+      "kind": "facts",
+      "id": "hmac-md5-rfc6151-mac-assessment",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "RFC 6151 §§2 and 2.3 support the existing assessment statement. Identity, use and property delimit the fact. [T3b]"
+    },
+    {
+      "kind": "facts",
+      "id": "ml-dsa-44-assessment",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Keep the IR 8547 assessment inside the pure-direct route with approved and compliant key-generation randomness and the FIPS 204 minimum. [T3c]"
+    },
+    {
+      "kind": "facts",
+      "id": "ml-dsa-44-category-1",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Keep the category value and its existing bit interval under the independently evidenced interface and key-generation premises. [T3c]"
+    },
+    {
+      "kind": "facts",
+      "id": "ml-dsa-44-category-2",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Keep the category value and its existing bit interval under the independently evidenced interface and key-generation premises. [T3c]"
+    },
+    {
+      "kind": "facts",
+      "id": "ssh-dss-binding",
+      "fields": [
+        "evidence",
+        "sources",
+        "statement"
+      ],
+      "action": "replaced",
+      "reason": "RFC 4253 supports the wire format and SHA-1. FIPS 186-2 §4 supports the bit length of q independently of the signature integer encodings. [T3a]"
+    },
+    {
+      "kind": "facts",
+      "id": "ssh-dss-binds-dsa-fips186-2-signature",
+      "fields": [
+        "evidence",
+        "scope",
+        "sources",
+        "statement"
+      ],
+      "action": "replaced",
+      "reason": "The project narrows the risk path to independent 1024/160 observations. RFC 4253 defines the format. RFC 8332 §1 describes 1024-bit ssh-dss. [T3a]"
+    },
+    {
+      "kind": "criterion_checks",
+      "id": "M-QV-002/ml-dsa-44-category-1",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Carry the revised category fact scope into the unchanged numeric comparison. [T3c]"
+    },
+    {
+      "kind": "criterion_checks",
+      "id": "M-QV-002/ml-dsa-44-category-2",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Carry the revised category fact scope into the unchanged numeric comparison. [T3c]"
+    },
+    {
+      "kind": "criterion_checks",
+      "id": "R16-A/dsa-1024-160-classical-strength",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The exact observed pair now expresses the repeated premise. SP 800-57 Table 2 continues to support the <=80-bit estimate. [T3a]"
+    },
+    {
+      "kind": "criterion_checks",
+      "id": "R16-A/dsa-fips186-2-classical-strength",
+      "fields": [
+        "scope",
+        "strength"
+      ],
+      "action": "replaced",
+      "reason": "FIPS 186-2 §4 supplies nine pairs. SP 800-131A Rev. 2 Table 2 supplies the strict <112-bit bound across those pairs. [T3a]"
+    },
+    {
+      "kind": "criterion_checks",
+      "id": "R16-A/dsa-short-sig-range-strength",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "D1 and D3 support the nine historical pairs. The previous L<2048 remainder lacks support in this assessment. [T3a]"
+    },
+    {
+      "kind": "criterion_checks",
+      "id": "R16-A/dsa-short-sig-range-strength-subgroup",
+      "fields": [
+        "criterion",
+        "fact",
+        "id",
+        "result",
+        "scope",
+        "strength"
+      ],
+      "action": "withdrawn",
+      "reason": "The old N<224 branch excludes L<2048, so it has no intersection with the nine documented short pairs. [T3a]"
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-1024-160-r16-a",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The exact observed pair now expresses the repeated premise. SP 800-57 Table 2 continues to support the <=80-bit estimate. [T3a]"
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-fips186-2-r16-a",
+      "fields": [
+        "citations",
+        "provenance",
+        "reason",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "FIPS 186-2 §4 supplies nine pairs. SP 800-131A Rev. 2 Table 2 supplies the strict <112-bit bound across those pairs. [T3a]"
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-short-sig-r16-a-modulus",
+      "fields": [
+        "citations",
+        "provenance",
+        "reason",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "D1 and D3 support the nine historical pairs. The previous L<2048 remainder lacks support in this assessment. [T3a]"
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-short-sig-r16-a-subgroup",
+      "fields": [
+        "basis",
+        "citations",
+        "criteria",
+        "id",
+        "provenance",
+        "reason",
+        "scope",
+        "status"
+      ],
+      "action": "withdrawn",
+      "reason": "The old N<224 branch excludes L<2048, so it has no intersection with the nine documented short pairs. [T3a]"
+    },
+    {
+      "kind": "decisions",
+      "id": "hmac-md5-confirm-message-authentication-code-mac-unforgeability",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The old input still reaches the same to-confirm question. Independent identity, MAC use and property now suffice. [T3b]"
+    },
+    {
+      "kind": "decisions",
+      "id": "hmac-md5-confirm-message-authentication-code-message-authentication",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The old input still reaches the same to-confirm question. Independent identity, MAC use and property now suffice. [T3b]"
+    },
+    {
+      "kind": "decisions",
+      "id": "ml-dsa-44-qs",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "Preserve the M-QS-001 status, basis and supported intersection. Require structured observations for affirmative coverage. [T3c]"
+    },
+    {
+      "kind": "bindings",
+      "id": "dsa-1024-160-signature-specialization",
+      "fields": [
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "The cited fact has an exact typed scope. The fixed values and reuse:false stay intact. [T3a]"
+    },
+    {
+      "kind": "bindings",
+      "id": "ssh-dss-binds-dsa-fips186-2-signature",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The project narrows the risk path to independent 1024/160 observations. RFC 4253 defines the format. RFC 8332 §1 describes 1024-bit ssh-dss. [T3a]"
+    },
+    {
+      "kind": "projections",
+      "id": "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature",
+      "fields": [
+        "citations",
+        "provenance",
+        "reason",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The project narrows the risk path to independent 1024/160 observations. RFC 4253 defines the format. RFC 8332 §1 describes 1024-bit ssh-dss. The inherited historical strength bound is <112 bits. [T3a]"
+    },
+    {
+      "kind": "parameters",
+      "id": "dsa-1024-160-classical-strength/L",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The exact observed pair now expresses the repeated premise. SP 800-57 Table 2 continues to support the <=80-bit estimate. [T3a]"
+    },
+    {
+      "kind": "parameters",
+      "id": "dsa-1024-160-classical-strength/N",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The exact observed pair now expresses the repeated premise. SP 800-57 Table 2 continues to support the <=80-bit estimate. [T3a]"
+    },
+    {
+      "kind": "parameters",
+      "id": "dsa-fips186-2-parameters/N",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "N=160 retains its value. The defining fact now publishes both observed selectors and directly cites FIPS 186-2. [T3a]"
+    },
+    {
+      "kind": "parameters",
+      "id": "ssh-dss-binding/N",
+      "fields": [
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "RFC 4253 supports the wire format and SHA-1. FIPS 186-2 §4 supports the bit length of q independently of the signature integer encodings. [T3a]"
+    },
+    {
+      "kind": "parameters",
+      "id": "ssh-dss-binding/signature_hash",
+      "fields": [
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "RFC 4253 supports the wire format and SHA-1. FIPS 186-2 §4 supports the bit length of q independently of the signature integer encodings. [T3a]"
+    }
+  ],
+  "reviewMetadataChanges": [
+    {
+      "id": "dsa-1024-160-signature",
+      "before": {
+        "reviewed_at": "2026-12-09T05:13:33Z",
+        "imported_from": "c16ee07"
+      },
+      "after": {
+        "reviewed_at": "2026-12-13T05:13:15Z",
+        "imported_from": "c16ee07"
+      }
+    },
+    {
+      "id": "dsa-fips186-2-signature",
+      "before": {
+        "reviewed_at": "2026-12-09T05:13:33Z",
+        "imported_from": "c16ee07"
+      },
+      "after": {
+        "reviewed_at": "2026-12-13T05:13:15Z",
+        "imported_from": "c16ee07"
+      }
+    },
+    {
+      "id": "dsa-signature-fips186",
+      "before": {
+        "reviewed_at": "2026-12-09T05:13:33Z",
+        "imported_from": "c16ee07"
+      },
+      "after": {
+        "reviewed_at": "2026-12-13T05:13:15Z",
+        "imported_from": "c16ee07"
+      }
+    },
+    {
+      "id": "ssh-dss",
+      "before": {
+        "reviewed_at": "2026-12-09T05:13:33Z",
+        "imported_from": "c16ee07"
+      },
+      "after": {
+        "reviewed_at": "2026-12-13T05:13:15Z",
+        "imported_from": "c16ee07"
+      }
+    }
+  ],
+  "criterionReview": [
+    {
+      "criterion": "M-QS-001",
+      "fact": "ml-dsa-44-assessment",
+      "from": "individual",
+      "to": "individual",
+      "paths": [],
+      "disposition": "individual-review",
+      "reason": "Manual review of FIPS 204 §§3.6.1, 4 and 5 and IR 8547 Table 3 supports the original verdict in both compliant pure-direct intervals. Independent sign-off is pending. [T3c]"
+    },
+    {
+      "criterion": "M-QV-002",
+      "fact": "ml-dsa-44-category-1",
+      "from": "excluded",
+      "to": "excluded",
+      "paths": [],
+      "disposition": "retained",
+      "reason": "The reported category stays above the threshold for M-QV-002. A numeric exclusion supplies no affirmative verdict. [T3c]"
+    },
+    {
+      "criterion": "M-QV-002",
+      "fact": "ml-dsa-44-category-2",
+      "from": "excluded",
+      "to": "excluded",
+      "paths": [],
+      "disposition": "retained",
+      "reason": "The reported category stays above the threshold for M-QV-002. A numeric exclusion supplies no affirmative verdict. [T3c]"
+    },
+    {
+      "criterion": "R16-A",
+      "fact": "dsa-1024-160-classical-strength",
+      "from": "matched",
+      "to": "matched",
+      "paths": [],
+      "disposition": "approved",
+      "reason": "The exact observed pair now expresses the repeated premise. SP 800-57 Table 2 continues to support the <=80-bit estimate. [T3a]"
+    },
+    {
+      "criterion": "R16-A",
+      "fact": "dsa-fips186-2-classical-strength",
+      "from": "matched",
+      "to": "matched",
+      "paths": [
+        "ssh-dss-binds-dsa-fips186-2-signature"
+      ],
+      "disposition": "approved",
+      "reason": "FIPS 186-2 §4 supplies nine pairs. SP 800-131A Rev. 2 Table 2 supplies the strict <112-bit bound across those pairs. [T3a]"
+    },
+    {
+      "criterion": "R16-A",
+      "fact": "dsa-short-sig-range-strength",
+      "from": "matched",
+      "to": "matched",
+      "paths": [],
+      "disposition": "approved",
+      "reason": "D1 and D3 support the nine historical pairs. The previous L<2048 remainder lacks support in this assessment. [T3a]"
+    },
+    {
+      "criterion": "R16-A",
+      "fact": "dsa-short-sig-range-strength-subgroup",
+      "from": "matched",
+      "to": "not-applicable",
+      "paths": [],
+      "disposition": "approved",
+      "reason": "The old N<224 branch excludes L<2048, so it has no intersection with the nine documented short pairs. [T3a]"
+    }
+  ],
+  "partitionCounts": {
+    "decisions": {
+      "old": 237,
+      "retained": 230,
+      "replaced": 6,
+      "withdrawn": 4
+    },
+    "projections": {
+      "old": 41,
+      "retained": 40,
+      "replaced": 1,
+      "withdrawn": 1
+    }
+  },
+  "changedOldRanges": [
+    {
+      "kind": "decisions",
+      "id": "dsa-1024-160-r16-a",
+      "parts": [
+        [
+          "replaced",
+          "dsa-1024-160-r16-a"
+        ]
+      ]
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-fips186-2-r16-a",
+      "parts": [
+        [
+          "replaced",
+          "dsa-fips186-2-r16-a"
+        ],
+        [
+          "withdrawn"
+        ]
+      ]
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-short-sig-r16-a-modulus",
+      "parts": [
+        [
+          "replaced",
+          "dsa-short-sig-r16-a-modulus"
+        ],
+        [
+          "withdrawn"
+        ]
+      ]
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-short-sig-r16-a-subgroup",
+      "parts": [
+        [
+          "withdrawn"
+        ]
+      ]
+    },
+    {
+      "kind": "decisions",
+      "id": "hmac-md5-confirm-message-authentication-code-mac-unforgeability",
+      "parts": [
+        [
+          "replaced",
+          "hmac-md5-confirm-message-authentication-code-mac-unforgeability"
+        ]
+      ]
+    },
+    {
+      "kind": "decisions",
+      "id": "hmac-md5-confirm-message-authentication-code-message-authentication",
+      "parts": [
+        [
+          "replaced",
+          "hmac-md5-confirm-message-authentication-code-message-authentication"
+        ]
+      ]
+    },
+    {
+      "kind": "decisions",
+      "id": "ml-dsa-44-qs",
+      "parts": [
+        [
+          "replaced",
+          "ml-dsa-44-qs"
+        ],
+        [
+          "withdrawn"
+        ]
+      ]
+    },
+    {
+      "kind": "projections",
+      "id": "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature",
+      "parts": [
+        [
+          "replaced",
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ],
+        [
+          "withdrawn"
+        ]
+      ]
+    }
+  ],
+  "newRanges": [
+    {
+      "kind": "decisions",
+      "id": "dsa-1024-160-r16-a",
+      "scope": {
+        "entity": "dsa-1024-160-signature",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "when": {
+          "L": {
+            "eq": 1024,
+            "unit": "bits"
+          },
+          "N": {
+            "eq": 160,
+            "unit": "bits"
+          }
+        },
+        "except": [
+          {
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "when": {
+              "L": {
+                "eq": 1024,
+                "unit": "bits"
+              },
+              "N": {
+                "eq": 160,
+                "unit": "bits"
+              }
+            },
+            "conditions": [
+              "Applies to DSA digital signatures with L = 1024 bits and N = 160 bits."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-fips186-2-r16-a",
+      "scope": {
+        "entity": "dsa-fips186-2-signature",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "when": {
+          "L": {
+            "in": [
+              512,
+              576,
+              640,
+              704,
+              768,
+              832,
+              896,
+              960,
+              1024
+            ],
+            "unit": "bits"
+          },
+          "N": {
+            "eq": 160,
+            "unit": "bits"
+          }
+        },
+        "except": [
+          {
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "when": {
+              "L": {
+                "in": [
+                  512,
+                  576,
+                  640,
+                  704,
+                  768,
+                  832,
+                  896,
+                  960,
+                  1024
+                ],
+                "unit": "bits"
+              },
+              "N": {
+                "eq": 160,
+                "unit": "bits"
+              }
+            },
+            "conditions": [
+              "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decisions",
+      "id": "dsa-short-sig-r16-a-modulus",
+      "scope": {
+        "entity": "dsa-signature-fips186",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "when": {
+          "L": {
+            "in": [
+              512,
+              576,
+              640,
+              704,
+              768,
+              832,
+              896,
+              960,
+              1024
+            ],
+            "unit": "bits"
+          },
+          "N": {
+            "eq": 160,
+            "unit": "bits"
+          }
+        },
+        "except": [
+          {
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "when": {
+              "L": {
+                "in": [
+                  512,
+                  576,
+                  640,
+                  704,
+                  768,
+                  832,
+                  896,
+                  960,
+                  1024
+                ],
+                "unit": "bits"
+              },
+              "N": {
+                "eq": 160,
+                "unit": "bits"
+              }
+            },
+            "conditions": [
+              "Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decisions",
+      "id": "hmac-md5-confirm-message-authentication-code-mac-unforgeability",
+      "scope": {
+        "entity": "hmac-md5",
+        "use": "message-authentication-code",
+        "property": "mac-unforgeability",
+        "except": [
+          {
+            "use": "message-authentication-code",
+            "property": "mac-unforgeability",
+            "conditions": [
+              "Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital signatures do not directly transfer to HMAC-MD5."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decisions",
+      "id": "hmac-md5-confirm-message-authentication-code-message-authentication",
+      "scope": {
+        "entity": "hmac-md5",
+        "use": "message-authentication-code",
+        "property": "message-authentication",
+        "except": [
+          {
+            "use": "message-authentication-code",
+            "property": "message-authentication",
+            "conditions": [
+              "Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital signatures do not directly transfer to HMAC-MD5."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decisions",
+      "id": "ml-dsa-44-qs",
+      "scope": {
+        "entity": "ml-dsa-44",
+        "use": "digital-signature",
+        "property": "signature-unforgeability",
+        "threat": "An adversary with quantum computing capabilities.",
+        "when": {
+          "signature_interface": "pure-direct",
+          "keygen_rbg_approved_and_compliant": true,
+          "rbg_strength": {
+            "ge": 128,
+            "unit": "bits"
+          }
+        },
+        "except": [
+          {
+            "use": "digital-signature",
+            "property": "signature-unforgeability",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "rbg_strength": {
+                "ge": 128,
+                "unit": "bits"
+              },
+              "signature_interface": "pure-direct",
+              "keygen_rbg_approved_and_compliant": true
+            },
+            "conditions": [
+              "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+              "The original message is signed directly using the standard's pure signature interface."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "projections",
+      "id": "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature",
+      "scope": {
+        "entity": "ssh-dss",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "when": {
+          "L": {
+            "eq": 1024,
+            "unit": "bits"
+          },
+          "N": {
+            "eq": 160,
+            "unit": "bits"
+          }
+        },
+        "except": [
+          {
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "when": {
+              "L": {
+                "eq": 1024,
+                "unit": "bits"
+              },
+              "N": {
+                "eq": 160,
+                "unit": "bits"
+              }
+            },
+            "conditions": [
+              "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "negativeCases": [
+    "missingChange",
+    "missingOldCase",
+    "missingOldRemainder",
+    "missingCriterionReview"
+  ],
+  "reverseIndexChanges": [
+    "fips186-2-historical-dsa-parameters",
+    "nist-sp800-131ar2-table2-digital-signatures",
+    "nist-sp800-57pt1r5-table2-asymmetric-strengths",
+    "rfc4253-ssh-pubkey-and-kex",
+    "fips186-2-change-notice-1-modulus",
+    "rfc8332-ssh-dss-context"
+  ],
+  "evidenceUsage": {
+    "fips186-2-historical-dsa-parameters": {
+      "facts": {
+        "before": 1,
+        "after": 5,
+        "removed": [],
+        "added": [
+          "dsa-fips186-2-parameters",
+          "dsa-fips186-2-classical-strength",
+          "dsa-short-sig-range-strength",
+          "ssh-dss-binding"
+        ],
+        "changed": [
+          "dsa-short-sig-verify-legacy-range",
+          "dsa-fips186-2-parameters",
+          "dsa-fips186-2-classical-strength",
+          "dsa-short-sig-range-strength",
+          "ssh-dss-binding"
+        ]
+      },
+      "decisions": {
+        "before": 0,
+        "after": 2,
+        "removed": [],
+        "added": [
+          "dsa-fips186-2-r16-a",
+          "dsa-short-sig-r16-a-modulus"
+        ],
+        "changed": [
+          "dsa-fips186-2-r16-a",
+          "dsa-short-sig-r16-a-modulus"
+        ]
+      },
+      "projections": {
+        "before": 0,
+        "after": 1,
+        "removed": [],
+        "added": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ],
+        "changed": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ]
+      }
+    },
+    "fips186-2-change-notice-1-modulus": {
+      "facts": {
+        "before": 0,
+        "after": 1,
+        "removed": [],
+        "added": [
+          "dsa-fips186-2-parameters"
+        ],
+        "changed": [
+          "dsa-fips186-2-parameters"
+        ]
+      },
+      "decisions": {
+        "before": 0,
+        "after": 1,
+        "removed": [],
+        "added": [
+          "dsa-fips186-2-r16-a"
+        ],
+        "changed": [
+          "dsa-fips186-2-r16-a"
+        ]
+      },
+      "projections": {
+        "before": 0,
+        "after": 1,
+        "removed": [],
+        "added": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ],
+        "changed": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ]
+      }
+    },
+    "nist-sp800-57pt1r5-table2-asymmetric-strengths": {
+      "facts": {
+        "before": 34,
+        "after": 31,
+        "removed": [
+          "dsa-fips186-2-classical-strength",
+          "dsa-short-sig-range-strength",
+          "dsa-short-sig-range-strength-subgroup"
+        ],
+        "added": [],
+        "changed": [
+          "dsa-1024-160-classical-strength",
+          "dsa-fips186-2-classical-strength",
+          "dsa-short-sig-range-strength",
+          "dsa-short-sig-range-strength-subgroup"
+        ]
+      },
+      "decisions": {
+        "before": 16,
+        "after": 13,
+        "removed": [
+          "dsa-fips186-2-r16-a",
+          "dsa-short-sig-r16-a-modulus",
+          "dsa-short-sig-r16-a-subgroup"
+        ],
+        "added": [],
+        "changed": [
+          "dsa-1024-160-r16-a",
+          "dsa-fips186-2-r16-a",
+          "dsa-short-sig-r16-a-modulus",
+          "dsa-short-sig-r16-a-subgroup"
+        ]
+      },
+      "projections": {
+        "before": 23,
+        "after": 22,
+        "removed": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ],
+        "added": [],
+        "changed": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ]
+      }
+    },
+    "nist-sp800-131ar2-table2-digital-signatures": {
+      "facts": {
+        "before": 21,
+        "after": 19,
+        "removed": [
+          "dsa-fips186-2-parameters",
+          "dsa-short-sig-range-strength-subgroup"
+        ],
+        "added": [],
+        "changed": [
+          "dsa-fips186-2-parameters",
+          "dsa-fips186-2-classical-strength",
+          "dsa-short-sig-range-strength",
+          "dsa-short-sig-verify-legacy-range",
+          "dsa-short-sig-range-strength-subgroup"
+        ]
+      },
+      "decisions": {
+        "before": 5,
+        "after": 4,
+        "removed": [
+          "dsa-short-sig-r16-a-subgroup"
+        ],
+        "added": [],
+        "changed": [
+          "dsa-fips186-2-r16-a",
+          "dsa-short-sig-r16-a-modulus",
+          "dsa-short-sig-r16-a-subgroup"
+        ]
+      },
+      "projections": {
+        "before": 13,
+        "after": 13,
+        "removed": [],
+        "added": [],
+        "changed": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ]
+      }
+    },
+    "rfc4253-ssh-pubkey-and-kex": {
+      "facts": {
+        "before": 14,
+        "after": 13,
+        "removed": [
+          "dsa-fips186-2-parameters"
+        ],
+        "added": [],
+        "changed": [
+          "dsa-fips186-2-parameters",
+          "ssh-dss-binding",
+          "ssh-dss-binds-dsa-fips186-2-signature"
+        ]
+      },
+      "decisions": {
+        "before": 4,
+        "after": 3,
+        "removed": [
+          "dsa-fips186-2-r16-a"
+        ],
+        "added": [],
+        "changed": [
+          "dsa-fips186-2-r16-a"
+        ]
+      },
+      "projections": {
+        "before": 2,
+        "after": 2,
+        "removed": [],
+        "added": [],
+        "changed": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ]
+      }
+    },
+    "rfc8332-ssh-dss-context": {
+      "facts": {
+        "before": 0,
+        "after": 1,
+        "removed": [],
+        "added": [
+          "ssh-dss-binds-dsa-fips186-2-signature"
+        ],
+        "changed": [
+          "ssh-dss-binds-dsa-fips186-2-signature"
+        ]
+      },
+      "decisions": {
+        "before": 0,
+        "after": 0,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "projections": {
+        "before": 0,
+        "after": 1,
+        "removed": [],
+        "added": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ],
+        "changed": [
+          "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature"
+        ]
+      }
+    },
+    "rfc6151-md5-security-considerations": {
+      "facts": {
+        "before": 11,
+        "after": 11,
+        "removed": [],
+        "added": [],
+        "changed": [
+          "hmac-md5-rfc6151-mac-assessment"
+        ]
+      },
+      "decisions": {
+        "before": 6,
+        "after": 6,
+        "removed": [],
+        "added": [],
+        "changed": [
+          "hmac-md5-confirm-message-authentication-code-message-authentication",
+          "hmac-md5-confirm-message-authentication-code-mac-unforgeability"
+        ]
+      },
+      "projections": {
+        "before": 0,
+        "after": 0,
+        "removed": [],
+        "added": [],
+        "changed": []
+      }
+    },
+    "fips204-signature-parameter-sets": {
+      "facts": {
+        "before": 20,
+        "after": 20,
+        "removed": [],
+        "added": [],
+        "changed": [
+          "ml-dsa-44-assessment",
+          "ml-dsa-44-category-2",
+          "ml-dsa-44-category-1"
+        ]
+      },
+      "decisions": {
+        "before": 3,
+        "after": 3,
+        "removed": [],
+        "added": [],
+        "changed": [
+          "ml-dsa-44-qs"
+        ]
+      },
+      "projections": {
+        "before": 0,
+        "after": 0,
+        "removed": [],
+        "added": [],
+        "changed": []
+      }
+    },
+    "nist-ir8547-pq-signatures-table3": {
+      "facts": {
+        "before": 46,
+        "after": 46,
+        "removed": [],
+        "added": [],
+        "changed": [
+          "ml-dsa-44-assessment",
+          "ml-dsa-44-category-2",
+          "ml-dsa-44-category-1"
+        ]
+      },
+      "decisions": {
+        "before": 15,
+        "after": 15,
+        "removed": [],
+        "added": [],
+        "changed": [
+          "ml-dsa-44-qs"
+        ]
+      },
+      "projections": {
+        "before": 0,
+        "after": 0,
+        "removed": [],
+        "added": [],
+        "changed": []
+      }
+    }
+  },
+  "sshTrace": {
+    "t1": {
+      "facts": [
+        {
+          "id": "dsa-fips186-2-parameters",
+          "evidence": [
+            "rfc4253-ssh-pubkey-and-kex",
+            "nist-sp800-131ar2-table2-digital-signatures"
+          ]
+        },
+        {
+          "id": "dsa-fips186-2-classical-strength",
+          "evidence": [
+            "nist-sp800-57pt1r5-table2-asymmetric-strengths",
+            "nist-sp800-131ar2-table2-digital-signatures"
+          ]
+        },
+        {
+          "id": "ssh-dss-binds-dsa-fips186-2-signature",
+          "evidence": [
+            "rfc4253-ssh-pubkey-and-kex"
+          ]
+        }
+      ],
+      "direct": "dsa-fips186-2-r16-a",
+      "path": {
+        "id": "ssh-dss-binds-dsa-fips186-2-signature",
+        "scope": {
+          "entity": "ssh-dss",
+          "use": "digital-signature",
+          "property": "signature-authenticity"
+        },
+        "target": "dsa-fips186-2-signature",
+        "binding_facts": [
+          "ssh-dss-binds-dsa-fips186-2-signature"
+        ],
+        "parameters": {},
+        "reuse": true
+      },
+      "projection": "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature",
+      "projectionScope": {
+        "entity": "ssh-dss",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "when": {
+          "L": {
+            "ge": 512,
+            "le": 1024,
+            "unit": "bits"
+          },
+          "N": {
+            "eq": 160,
+            "unit": "bits"
+          }
+        },
+        "conditions": [
+          "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
+        ]
+      },
+      "fixed": {}
+    },
+    "candidate": {
+      "facts": [
+        {
+          "id": "dsa-fips186-2-parameters",
+          "evidence": [
+            "fips186-2-historical-dsa-parameters",
+            "fips186-2-change-notice-1-modulus"
+          ]
+        },
+        {
+          "id": "dsa-fips186-2-classical-strength",
+          "evidence": [
+            "fips186-2-historical-dsa-parameters",
+            "nist-sp800-131ar2-table2-digital-signatures"
+          ]
+        },
+        {
+          "id": "ssh-dss-binds-dsa-fips186-2-signature",
+          "evidence": [
+            "rfc4253-ssh-pubkey-and-kex",
+            "rfc8332-ssh-dss-context"
+          ]
+        }
+      ],
+      "direct": "dsa-fips186-2-r16-a",
+      "path": {
+        "id": "ssh-dss-binds-dsa-fips186-2-signature",
+        "scope": {
+          "entity": "ssh-dss",
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "when": {
+            "L": {
+              "eq": 1024,
+              "unit": "bits"
+            },
+            "N": {
+              "eq": 160,
+              "unit": "bits"
+            }
+          }
+        },
+        "target": "dsa-fips186-2-signature",
+        "binding_facts": [
+          "ssh-dss-binds-dsa-fips186-2-signature"
+        ],
+        "parameters": {},
+        "reuse": true
+      },
+      "projection": "dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature",
+      "projectionScope": {
+        "entity": "ssh-dss",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "when": {
+          "L": {
+            "eq": 1024,
+            "unit": "bits"
+          },
+          "N": {
+            "eq": 160,
+            "unit": "bits"
+          }
+        }
+      },
+      "fixed": {}
+    }
+  }
+}

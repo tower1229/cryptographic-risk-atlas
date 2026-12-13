@@ -21,7 +21,7 @@ The RS256 lookup finds a `weak` result for signature authenticity on the observe
 
 The [methodology](METHODOLOGY.md) defines the four statuses and the strict 112-bit Weak today criterion. The [data contract](docs/DATA_CONTRACT.md) documents the fields and the full export.
 
-The [offline public-package example](examples/public-reader/README.md) reads a verified T3c `public.json` using Node.js 24 built-ins. It includes fixed RS256 and ML-KEM-768 inputs and outputs.
+The [offline public-package example](examples/public-reader/README.md) reads a verified T3c `public.json` using Node.js 24 built-ins. It includes fixed RS256 and ML-KEM-768 inputs and outputs. The [offline integration guide (中文)](examples/public-reader/INTEGRATION.zh-CN.md) covers observation mapping, conflicts and evidence tracing.
 
 ## Review and contributions
 
