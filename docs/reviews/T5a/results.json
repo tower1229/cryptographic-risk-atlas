@@ -1,0 +1,603 @@
+{
+  "mode": "final",
+  "material": {
+    "bytes": 1818037,
+    "sha256": "03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f"
+  },
+  "schema": "0.6.0",
+  "release": {
+    "methodology_revision": "0.3.0",
+    "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+    "data_revision": "sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f"
+  },
+  "rows": [
+    {"id":"jose","assetId":"gw-stage/sessions#verify-17","request":{"value":"RS256","namespace":"iana.jose.alg","view":"risk","observations":{"when":{},"use":"digital-signature","property":"signature-authenticity","protocol":"JWS"}},"notes":[],"disposition":"conditional","reader":{"status":"conditional","identity":{"status":"matched","candidates":["jose-rs256"],"selected":"jose-rs256","registryProtocol":"JWS"},"normative":{"required_modulus_length":{"value":{"ge":2048,"unit":"bits"},"fact":"jose-rs256-key-requirement","sources":["rfc7518-jose-rs"]}},"applicableDecisions":[],"branches":[{"id":"rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"conditional","recordedStatus":"weak","missing":[{"field":"when","parameter":"observed_modulus_length","expected":{"lt":2048,"unit":"bits"}}],"conflicts":[]},{"id":"rsa-2048-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"conditional","recordedStatus":"quantum-vulnerable","missing":[{"field":"threat","expected":"CRQC running Shor’s algorithm"},{"field":"when","parameter":"observed_modulus_length","expected":{"eq":2048,"unit":"bits"}}],"conflicts":[]},{"id":"rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"conditional","recordedStatus":"quantum-vulnerable","missing":[{"field":"threat","expected":"CRQC running Shor’s algorithm"},{"field":"when","parameter":"observed_modulus_length","expected":{"gt":2048,"unit":"bits"}}],"conflicts":[]}]}},
+    {"id":"kem","assetId":"edge-module/demo-04#encapsulation","request":{"value":"ML-KEM-768","view":"risk","observations":{"when":{},"threat":"An adversary with access to a quantum computer.","use":"key-establishment","property":"shared-secret-confidentiality"}},"notes":[],"disposition":"conditional","lengthCheck":{"status":"consistent","checks":[{"field":"publicKeyBytes","parameter":"encapsulation_key_size","observed":1184,"expected":1184,"unit":"bytes","comparison":"consistent"},{"field":"ciphertextBytes","parameter":"ciphertext_size","observed":1088,"expected":1088,"unit":"bytes","comparison":"consistent"}],"fact":"ml-kem-768-encoded-sizes","sources":[{"id":"fips203-table3-encodings","url":"https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf","locator":"Section 8 Table 3, all four columns in bytes.","document":"FIPS 203","version":"August 2024 Final"}]},"reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-kem-768"],"selected":"ml-kem-768","memberCandidates":["ml-kem-768"],"domain":{"values":["ML-KEM-512","ML-KEM-768","ML-KEM-1024"],"fact":"ml-kem-parameter-set-domain"},"specialization":{"path":"ml-kem-768-parameter-set","reuse":false,"target":"ml-kem","parameterSet":{"value":"ML-KEM-768","fact":"ml-kem-768-parameter-set"}}},"normative":{"k":{"expected":{"eq":3,"unit":"count"},"comparison":"unmeasured","fact":"ml-kem-768-parameters","sources":["fips203-parameter-sets"]}},"applicableDecisions":[],"branches":[{"id":"ml-kem-768-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}},{"field":"conditions","expected":"Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."}],"conflicts":[]}]}},
+    {"id":"dsa","assetId":"build-sandbox/attestation#sig-29","request":{"value":"ML-DSA-44","view":"risk","observations":{"when":{},"threat":"An adversary with quantum computing capabilities.","use":"digital-signature","property":"signature-unforgeability"}},"notes":[],"disposition":"conditional","reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-dsa-44"],"selected":"ml-dsa-44","memberCandidates":["ml-dsa-44"],"domain":{"values":["ML-DSA-44","ML-DSA-65","ML-DSA-87"],"fact":"ml-dsa-parameter-domain"},"specialization":{"path":"ml-dsa-44-family-parameter","reuse":false,"target":"ml-dsa","parameterSet":{"value":"ML-DSA-44","fact":"ml-dsa-44-family-parameter"}}},"normative":{},"applicableDecisions":[],"branches":[{"id":"ml-dsa-44-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"unit":"bits"}}],"conflicts":[]}],"categoryFacts":[{"value":{"eq":2,"unit":"category"},"fact":"ml-dsa-44-category-2","applicability":"conditional","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}}],"conflicts":[]},{"value":{"eq":1,"unit":"category"},"fact":"ml-dsa-44-category-1","applicability":"conditional","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"lt":192,"unit":"bits"}}],"conflicts":[]}]}},
+    {"id":"jose-modulus","assetId":"gw-stage/sessions#verify-17","from":"jose","change":{"field":"modulusBits","before":null,"after":3072},"request":{"value":"RS256","namespace":"iana.jose.alg","view":"risk","observations":{"when":{"observed_modulus_length":{"eq":3072,"unit":"bits"}},"use":"digital-signature","property":"signature-authenticity","protocol":"JWS"}},"notes":[],"disposition":"conditional","reader":{"status":"conditional","identity":{"status":"matched","candidates":["jose-rs256"],"selected":"jose-rs256","registryProtocol":"JWS"},"normative":{"required_modulus_length":{"value":{"ge":2048,"unit":"bits"},"fact":"jose-rs256-key-requirement","sources":["rfc7518-jose-rs"]}},"applicableDecisions":[],"branches":[{"id":"rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[],"conflicts":[{"field":"when","parameter":"observed_modulus_length","expected":{"lt":2048,"unit":"bits"},"observed":{"eq":3072,"unit":"bits"}}]},{"id":"rsa-2048-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[{"field":"threat","expected":"CRQC running Shor’s algorithm"}],"conflicts":[{"field":"when","parameter":"observed_modulus_length","expected":{"eq":2048,"unit":"bits"},"observed":{"eq":3072,"unit":"bits"}}]},{"id":"rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"conditional","recordedStatus":"quantum-vulnerable","missing":[{"field":"threat","expected":"CRQC running Shor’s algorithm"}],"conflicts":[]}]}},
+    {"id":"jose-other-context","assetId":"gw-stage/sessions#verify-17","from":"jose-modulus","change":{"field":"scanContext","before":"jose-compact","after":"tls-certificate-inventory"},"request":{"value":"RS256","namespace":"iana.jose.alg","view":"risk","observations":{"when":{"observed_modulus_length":{"eq":3072,"unit":"bits"}},"use":"digital-signature","property":"signature-authenticity","protocol":"tls"}},"notes":[],"disposition":"excluded","reader":{"status":"excluded","identity":{"status":"matched","candidates":["jose-rs256"],"selected":"jose-rs256","registryProtocol":"JWS"},"normative":{"required_modulus_length":{"value":{"ge":2048,"unit":"bits"},"fact":"jose-rs256-key-requirement","sources":["rfc7518-jose-rs"]}},"applicableDecisions":[],"branches":[{"id":"rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[],"conflicts":[{"field":"protocol","expected":"JWS","observed":"tls"}]},{"id":"rsa-2048-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[],"conflicts":[{"field":"protocol","expected":"JWS","observed":"tls"}]},{"id":"rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[],"conflicts":[{"field":"protocol","expected":"JWS","observed":"tls"}]}]}},
+    {"id":"jose-conflicting-key-type","assetId":"gw-stage/sessions#verify-17","from":"jose-modulus","change":{"field":"keyType","before":"RSA","after":"EC"},"notes":[{"field":"keyType","observed":"EC","reason":"Conflicting key type for the claimed RS256 observation"}],"disposition":"local-conflict"},
+    {"id":"kem-family","assetId":"edge-module/demo-04#encapsulation","from":"kem","change":{"field":"inventoryModel","before":"ML-KEM-768","after":"ML-KEM"},"request":{"value":"ML-KEM","view":"risk","observations":{"when":{},"threat":"An adversary with access to a quantum computer.","use":"key-establishment","property":"shared-secret-confidentiality"}},"notes":[],"disposition":"unresolved-identity","reader":{"status":"unresolved-identity","reason":"parameter_set is required to select a member","identity":{"status":"matched","candidates":["ml-kem"],"selected":"ml-kem","domain":{"values":["ML-KEM-512","ML-KEM-768","ML-KEM-1024"],"fact":"ml-kem-parameter-set-domain"}},"normative":{},"applicableDecisions":[],"branches":[]}},
+    {"id":"kem-family-profile","assetId":"edge-module/demo-04#encapsulation","from":"kem-family","change":{"field":"configuredProfile","before":null,"after":"768"},"request":{"value":"ML-KEM","view":"risk","observations":{"when":{"parameter_set":"ML-KEM-768"},"threat":"An adversary with access to a quantum computer.","use":"key-establishment","property":"shared-secret-confidentiality"}},"notes":[],"disposition":"conditional","lengthCheck":{"status":"consistent","checks":[{"field":"publicKeyBytes","parameter":"encapsulation_key_size","observed":1184,"expected":1184,"unit":"bytes","comparison":"consistent"},{"field":"ciphertextBytes","parameter":"ciphertext_size","observed":1088,"expected":1088,"unit":"bytes","comparison":"consistent"}],"fact":"ml-kem-768-encoded-sizes","sources":[{"id":"fips203-table3-encodings","url":"https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf","locator":"Section 8 Table 3, all four columns in bytes.","document":"FIPS 203","version":"August 2024 Final"}]},"reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-kem"],"selected":"ml-kem-768","memberCandidates":["ml-kem-768"],"domain":{"values":["ML-KEM-512","ML-KEM-768","ML-KEM-1024"],"fact":"ml-kem-parameter-set-domain"},"specialization":{"path":"ml-kem-768-parameter-set","reuse":false,"target":"ml-kem","parameterSet":{"value":"ML-KEM-768","fact":"ml-kem-768-parameter-set"}}},"normative":{"k":{"expected":{"eq":3,"unit":"count"},"comparison":"unmeasured","fact":"ml-kem-768-parameters","sources":["fips203-parameter-sets"]}},"applicableDecisions":[],"branches":[{"id":"ml-kem-768-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}},{"field":"conditions","expected":"Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."}],"conflicts":[]}]}},
+    {"id":"kem-partial","assetId":"edge-module/demo-04#encapsulation","from":"kem","change":{"field":"ciphertextBytes","before":1088,"after":null},"request":{"value":"ML-KEM-768","view":"risk","observations":{"when":{},"threat":"An adversary with access to a quantum computer.","use":"key-establishment","property":"shared-secret-confidentiality"}},"notes":[],"disposition":"conditional","lengthCheck":{"status":"incomplete","checks":[{"field":"publicKeyBytes","parameter":"encapsulation_key_size","observed":1184,"expected":1184,"unit":"bytes","comparison":"consistent"},{"field":"ciphertextBytes","parameter":"ciphertext_size","observed":null,"expected":1088,"unit":"bytes","comparison":"unmeasured"}],"fact":"ml-kem-768-encoded-sizes","sources":[{"id":"fips203-table3-encodings","url":"https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf","locator":"Section 8 Table 3, all four columns in bytes.","document":"FIPS 203","version":"August 2024 Final"}]},"reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-kem-768"],"selected":"ml-kem-768","memberCandidates":["ml-kem-768"],"domain":{"values":["ML-KEM-512","ML-KEM-768","ML-KEM-1024"],"fact":"ml-kem-parameter-set-domain"},"specialization":{"path":"ml-kem-768-parameter-set","reuse":false,"target":"ml-kem","parameterSet":{"value":"ML-KEM-768","fact":"ml-kem-768-parameter-set"}}},"normative":{"k":{"expected":{"eq":3,"unit":"count"},"comparison":"unmeasured","fact":"ml-kem-768-parameters","sources":["fips203-parameter-sets"]}},"applicableDecisions":[],"branches":[{"id":"ml-kem-768-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}},{"field":"conditions","expected":"Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."}],"conflicts":[]}]}},
+    {"id":"kem-conflict","assetId":"edge-module/demo-04#encapsulation","from":"kem","change":{"field":"publicKeyBytes","before":1184,"after":1185},"request":{"value":"ML-KEM-768","view":"risk","observations":{"when":{},"threat":"An adversary with access to a quantum computer.","use":"key-establishment","property":"shared-secret-confidentiality"}},"notes":[],"disposition":"local-conflict","lengthCheck":{"status":"conflict","checks":[{"field":"publicKeyBytes","parameter":"encapsulation_key_size","observed":1185,"expected":1184,"unit":"bytes","comparison":"conflict"},{"field":"ciphertextBytes","parameter":"ciphertext_size","observed":1088,"expected":1088,"unit":"bytes","comparison":"consistent"}],"fact":"ml-kem-768-encoded-sizes","sources":[{"id":"fips203-table3-encodings","url":"https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf","locator":"Section 8 Table 3, all four columns in bytes.","document":"FIPS 203","version":"August 2024 Final"}]},"reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-kem-768"],"selected":"ml-kem-768","memberCandidates":["ml-kem-768"],"domain":{"values":["ML-KEM-512","ML-KEM-768","ML-KEM-1024"],"fact":"ml-kem-parameter-set-domain"},"specialization":{"path":"ml-kem-768-parameter-set","reuse":false,"target":"ml-kem","parameterSet":{"value":"ML-KEM-768","fact":"ml-kem-768-parameter-set"}}},"normative":{"k":{"expected":{"eq":3,"unit":"count"},"comparison":"unmeasured","fact":"ml-kem-768-parameters","sources":["fips203-parameter-sets"]}},"applicableDecisions":[],"branches":[{"id":"ml-kem-768-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}},{"field":"conditions","expected":"Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."}],"conflicts":[]}]}},
+    {"id":"dsa-call","assetId":"build-sandbox/attestation#sig-29","from":"dsa","change":{"field":"callTrace","before":null,"after":{"eventId":"sign-29","entryPoint":"ML-DSA.Sign","inputKind":"message","output":"signature"}},"request":{"value":"ML-DSA-44","view":"risk","observations":{"when":{},"threat":"An adversary with quantum computing capabilities.","use":"digital-signature","property":"signature-unforgeability"}},"notes":[{"field":"callTrace","reason":"Missing verified input lineage for the signing event"}],"disposition":"conditional","reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-dsa-44"],"selected":"ml-dsa-44","memberCandidates":["ml-dsa-44"],"domain":{"values":["ML-DSA-44","ML-DSA-65","ML-DSA-87"],"fact":"ml-dsa-parameter-domain"},"specialization":{"path":"ml-dsa-44-family-parameter","reuse":false,"target":"ml-dsa","parameterSet":{"value":"ML-DSA-44","fact":"ml-dsa-44-family-parameter"}}},"normative":{},"applicableDecisions":[],"branches":[{"id":"ml-dsa-44-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"unit":"bits"}}],"conflicts":[]}],"categoryFacts":[{"value":{"eq":2,"unit":"category"},"fact":"ml-dsa-44-category-2","applicability":"conditional","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}}],"conflicts":[]},{"value":{"eq":1,"unit":"category"},"fact":"ml-dsa-44-category-1","applicability":"conditional","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"lt":192,"unit":"bits"}}],"conflicts":[]}]}},
+    {"id":"dsa-linked-keygen","assetId":"build-sandbox/attestation#sig-29","from":"dsa-call","change":{"field":"keyGenerationRecord","before":null,"after":{"keyId":"attest-k29","entryPoint":"ML-DSA.KeyGen","entropySource":"approved-csprng","status":"success"}},"request":{"value":"ML-DSA-44","view":"risk","observations":{"when":{},"threat":"An adversary with quantum computing capabilities.","use":"digital-signature","property":"signature-unforgeability"}},"notes":[{"field":"callTrace","reason":"Missing verified input lineage for the signing event"},{"field":"keyGenerationRecord","reason":"Generation event lacks linked approval and fresh-seed evidence"}],"disposition":"conditional","reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-dsa-44"],"selected":"ml-dsa-44","memberCandidates":["ml-dsa-44"],"domain":{"values":["ML-DSA-44","ML-DSA-65","ML-DSA-87"],"fact":"ml-dsa-parameter-domain"},"specialization":{"path":"ml-dsa-44-family-parameter","reuse":false,"target":"ml-dsa","parameterSet":{"value":"ML-DSA-44","fact":"ml-dsa-44-family-parameter"}}},"normative":{},"applicableDecisions":[],"branches":[{"id":"ml-dsa-44-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"unit":"bits"}}],"conflicts":[]}],"categoryFacts":[{"value":{"eq":2,"unit":"category"},"fact":"ml-dsa-44-category-2","applicability":"conditional","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}}],"conflicts":[]},{"value":{"eq":1,"unit":"category"},"fact":"ml-dsa-44-category-1","applicability":"conditional","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"lt":192,"unit":"bits"}}],"conflicts":[]}]}},
+    {"id":"dsa-unlinked-keygen","assetId":"build-sandbox/attestation#sig-29","from":"dsa-linked-keygen","change":{"field":"keyGenerationRecord","before":{"keyId":"attest-k29","entryPoint":"ML-DSA.KeyGen","entropySource":"approved-csprng","status":"success"},"after":{"keyId":"attest-k30","entryPoint":"ML-DSA.KeyGen","entropySource":"approved-csprng","status":"success"}},"request":{"value":"ML-DSA-44","view":"risk","observations":{"when":{},"threat":"An adversary with quantum computing capabilities.","use":"digital-signature","property":"signature-unforgeability"}},"notes":[{"field":"callTrace","reason":"Missing verified input lineage for the signing event"},{"field":"keyGenerationRecord","reason":"Generation event does not establish evidence for this signing key"}],"disposition":"conditional","reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-dsa-44"],"selected":"ml-dsa-44","memberCandidates":["ml-dsa-44"],"domain":{"values":["ML-DSA-44","ML-DSA-65","ML-DSA-87"],"fact":"ml-dsa-parameter-domain"},"specialization":{"path":"ml-dsa-44-family-parameter","reuse":false,"target":"ml-dsa","parameterSet":{"value":"ML-DSA-44","fact":"ml-dsa-44-family-parameter"}}},"normative":{},"applicableDecisions":[],"branches":[{"id":"ml-dsa-44-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"unit":"bits"}}],"conflicts":[]}],"categoryFacts":[{"value":{"eq":2,"unit":"category"},"fact":"ml-dsa-44-category-2","applicability":"conditional","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}}],"conflicts":[]},{"value":{"eq":1,"unit":"category"},"fact":"ml-dsa-44-category-1","applicability":"conditional","missing":[{"field":"when","parameter":"signature_interface","expected":"pure-direct"},{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"lt":192,"unit":"bits"}}],"conflicts":[]}]}},
+    {"id":"jose-legacy-modulus","assetId":"gw-stage/sessions#verify-17","from":"jose-modulus","change":{"field":"modulusBits","before":3072,"after":1536},"request":{"value":"RS256","namespace":"iana.jose.alg","view":"risk","observations":{"when":{"observed_modulus_length":{"eq":1536,"unit":"bits"}},"use":"digital-signature","property":"signature-authenticity","protocol":"JWS"}},"notes":[],"disposition":"matched","reader":{"status":"matched","identity":{"status":"matched","candidates":["jose-rs256"],"selected":"jose-rs256","registryProtocol":"JWS"},"normative":{"required_modulus_length":{"value":{"ge":2048,"unit":"bits"},"fact":"jose-rs256-key-requirement","sources":["rfc7518-jose-rs"]}},"applicableDecisions":[{"id":"rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","status":"weak"}],"branches":[{"id":"rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"matched","recordedStatus":"weak","missing":[],"conflicts":[]},{"id":"rsa-2048-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[{"field":"threat","expected":"CRQC running Shor’s algorithm"}],"conflicts":[{"field":"when","parameter":"observed_modulus_length","expected":{"eq":2048,"unit":"bits"},"observed":{"eq":1536,"unit":"bits"}}]},{"id":"rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[{"field":"threat","expected":"CRQC running Shor’s algorithm"}],"conflicts":[{"field":"when","parameter":"observed_modulus_length","expected":{"gt":2048,"unit":"bits"},"observed":{"eq":1536,"unit":"bits"}}]}]}},
+    {"id":"kem-vector-observed","assetId":"edge-module/demo-04#encapsulation","from":"kem","change":{"field":"publicKeyVectorSlots","beforeAbsent":true,"after":[0,1,2]},"request":{"value":"ML-KEM-768","view":"risk","observations":{"when":{"k":{"eq":3,"unit":"count"}},"threat":"An adversary with access to a quantum computer.","use":"key-establishment","property":"shared-secret-confidentiality"}},"notes":[],"disposition":"conditional","lengthCheck":{"status":"consistent","checks":[{"field":"publicKeyBytes","parameter":"encapsulation_key_size","observed":1184,"expected":1184,"unit":"bytes","comparison":"consistent"},{"field":"ciphertextBytes","parameter":"ciphertext_size","observed":1088,"expected":1088,"unit":"bytes","comparison":"consistent"}],"fact":"ml-kem-768-encoded-sizes","sources":[{"id":"fips203-table3-encodings","url":"https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf","locator":"Section 8 Table 3, all four columns in bytes.","document":"FIPS 203","version":"August 2024 Final"}]},"reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-kem-768"],"selected":"ml-kem-768","memberCandidates":["ml-kem-768"],"domain":{"values":["ML-KEM-512","ML-KEM-768","ML-KEM-1024"],"fact":"ml-kem-parameter-set-domain"},"specialization":{"path":"ml-kem-768-parameter-set","reuse":false,"target":"ml-kem","parameterSet":{"value":"ML-KEM-768","fact":"ml-kem-768-parameter-set"}}},"normative":{"k":{"expected":{"eq":3,"unit":"count"},"observed":{"eq":3,"unit":"count"},"comparison":"consistent","fact":"ml-kem-768-parameters","sources":["fips203-parameter-sets"]}},"applicableDecisions":[],"branches":[{"id":"ml-kem-768-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}},{"field":"conditions","expected":"Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."}],"conflicts":[]}]}},
+    {"id":"kem-vector-conflict","assetId":"edge-module/demo-04#encapsulation","from":"kem-vector-observed","change":{"field":"publicKeyVectorSlots","before":[0,1,2],"after":[0,1,2,3]},"request":{"value":"ML-KEM-768","view":"risk","observations":{"when":{"k":{"eq":4,"unit":"count"}},"threat":"An adversary with access to a quantum computer.","use":"key-establishment","property":"shared-secret-confidentiality"}},"notes":[],"disposition":"conflict","lengthCheck":{"status":"consistent","checks":[{"field":"publicKeyBytes","parameter":"encapsulation_key_size","observed":1184,"expected":1184,"unit":"bytes","comparison":"consistent"},{"field":"ciphertextBytes","parameter":"ciphertext_size","observed":1088,"expected":1088,"unit":"bytes","comparison":"consistent"}],"fact":"ml-kem-768-encoded-sizes","sources":[{"id":"fips203-table3-encodings","url":"https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf","locator":"Section 8 Table 3, all four columns in bytes.","document":"FIPS 203","version":"August 2024 Final"}]},"reader":{"status":"conflict","reason":"observed k conflicts with the fixed specification","identity":{"status":"matched","candidates":["ml-kem-768"],"selected":"ml-kem-768","memberCandidates":["ml-kem-768"],"domain":{"values":["ML-KEM-512","ML-KEM-768","ML-KEM-1024"],"fact":"ml-kem-parameter-set-domain"},"specialization":{"path":"ml-kem-768-parameter-set","reuse":false,"target":"ml-kem","parameterSet":{"value":"ML-KEM-768","fact":"ml-kem-768-parameter-set"}}},"normative":{"k":{"expected":{"eq":3,"unit":"count"},"observed":{"eq":4,"unit":"count"},"comparison":"conflict","fact":"ml-kem-768-parameters","sources":["fips203-parameter-sets"]}},"applicableDecisions":[],"branches":[]}},
+    {"id":"dsa-audited-call","assetId":"build-sandbox/attestation#sig-29","from":"dsa-linked-keygen","change":{"field":"callTrace","before":{"eventId":"sign-29","entryPoint":"ML-DSA.Sign","inputKind":"message","output":"signature"},"after":{"eventId":"sign-29","entryPoint":"ML-DSA.Sign","inputKind":"message","output":"signature","lineage":{"reviewRef":"app-flow-29","signerArgument":"original-message-bytes"}}},"request":{"value":"ML-DSA-44","view":"risk","observations":{"when":{"signature_interface":"pure-direct"},"threat":"An adversary with quantum computing capabilities.","use":"digital-signature","property":"signature-unforgeability"}},"notes":[{"field":"keyGenerationRecord","reason":"Generation event lacks linked approval and fresh-seed evidence"}],"disposition":"conditional","reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-dsa-44"],"selected":"ml-dsa-44","memberCandidates":["ml-dsa-44"],"domain":{"values":["ML-DSA-44","ML-DSA-65","ML-DSA-87"],"fact":"ml-dsa-parameter-domain"},"specialization":{"path":"ml-dsa-44-family-parameter","reuse":false,"target":"ml-dsa","parameterSet":{"value":"ML-DSA-44","fact":"ml-dsa-44-family-parameter"}}},"normative":{},"applicableDecisions":[],"branches":[{"id":"ml-dsa-44-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"unit":"bits"}}],"conflicts":[]}],"categoryFacts":[{"value":{"eq":2,"unit":"category"},"fact":"ml-dsa-44-category-2","applicability":"conditional","missing":[{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}}],"conflicts":[]},{"value":{"eq":1,"unit":"category"},"fact":"ml-dsa-44-category-1","applicability":"conditional","missing":[{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"lt":192,"unit":"bits"}}],"conflicts":[]}]}},
+    {"id":"dsa-audited-keygen","assetId":"build-sandbox/attestation#sig-29","from":"dsa-audited-call","change":{"field":"keyGenerationRecord","before":{"keyId":"attest-k29","entryPoint":"ML-DSA.KeyGen","entropySource":"approved-csprng","status":"success"},"after":{"keyId":"attest-k29","entryPoint":"ML-DSA.KeyGen","status":"success","moduleMode":"mock-module-7/approved-mode-2","approvalReview":{"ref":"approval-review-7","moduleMode":"mock-module-7/approved-mode-2","approvedAndCompliantApartFromStrength":true},"seedAudit":{"ref":"seed-audit-29","fresh":true},"strengthReview":{"ref":"rbg-mode-review-7","moduleMode":"mock-module-7/approved-mode-2","bits":128}}},"request":{"value":"ML-DSA-44","view":"risk","observations":{"when":{"signature_interface":"pure-direct","keygen_rbg_approved_and_compliant":true,"rbg_strength":{"eq":128,"unit":"bits"}},"threat":"An adversary with quantum computing capabilities.","use":"digital-signature","property":"signature-unforgeability"}},"notes":[],"disposition":"matched","reader":{"status":"matched","identity":{"status":"matched","candidates":["ml-dsa-44"],"selected":"ml-dsa-44","memberCandidates":["ml-dsa-44"],"domain":{"values":["ML-DSA-44","ML-DSA-65","ML-DSA-87"],"fact":"ml-dsa-parameter-domain"},"specialization":{"path":"ml-dsa-44-family-parameter","reuse":false,"target":"ml-dsa","parameterSet":{"value":"ML-DSA-44","fact":"ml-dsa-44-family-parameter"}}},"normative":{},"applicableDecisions":[{"id":"ml-dsa-44-qs","status":"quantum-safe"}],"branches":[{"id":"ml-dsa-44-qs","applicability":"matched","recordedStatus":"quantum-safe","missing":[],"conflicts":[]}],"categoryFacts":[{"value":{"eq":2,"unit":"category"},"fact":"ml-dsa-44-category-2","applicability":"excluded","missing":[],"conflicts":[{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"},"observed":{"eq":128,"unit":"bits"}}]},{"value":{"eq":1,"unit":"category"},"fact":"ml-dsa-44-category-1","applicability":"matched","missing":[],"conflicts":[]}]}},
+    {"id":"dsa-audit-other-key","assetId":"build-sandbox/attestation#sig-29","from":"dsa-audited-keygen","change":{"field":"keyGenerationRecord.keyId","before":"attest-k29","after":"attest-k30"},"request":{"value":"ML-DSA-44","view":"risk","observations":{"when":{"signature_interface":"pure-direct"},"threat":"An adversary with quantum computing capabilities.","use":"digital-signature","property":"signature-unforgeability"}},"notes":[{"field":"keyGenerationRecord","reason":"Generation event does not establish evidence for this signing key"}],"disposition":"conditional","reader":{"status":"conditional","identity":{"status":"matched","candidates":["ml-dsa-44"],"selected":"ml-dsa-44","memberCandidates":["ml-dsa-44"],"domain":{"values":["ML-DSA-44","ML-DSA-65","ML-DSA-87"],"fact":"ml-dsa-parameter-domain"},"specialization":{"path":"ml-dsa-44-family-parameter","reuse":false,"target":"ml-dsa","parameterSet":{"value":"ML-DSA-44","fact":"ml-dsa-44-family-parameter"}}},"normative":{},"applicableDecisions":[],"branches":[{"id":"ml-dsa-44-qs","applicability":"conditional","recordedStatus":"quantum-safe","missing":[{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"unit":"bits"}}],"conflicts":[]}],"categoryFacts":[{"value":{"eq":2,"unit":"category"},"fact":"ml-dsa-44-category-2","applicability":"conditional","missing":[{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"}}],"conflicts":[]},{"value":{"eq":1,"unit":"category"},"fact":"ml-dsa-44-category-1","applicability":"conditional","missing":[{"field":"when","parameter":"keygen_rbg_approved_and_compliant","expected":true},{"field":"when","parameter":"rbg_strength","expected":{"ge":128,"lt":192,"unit":"bits"}}],"conflicts":[]}]}},
+    {"id":"dsa-audit-prehashed","assetId":"build-sandbox/attestation#sig-29","from":"dsa-audited-keygen","change":{"field":"callTrace.lineage.signerArgument","before":"original-message-bytes","after":"application-computed-digest"},"request":{"value":"ML-DSA-44","view":"risk","observations":{"when":{"signature_interface":"application-prehashed","keygen_rbg_approved_and_compliant":true,"rbg_strength":{"eq":128,"unit":"bits"}},"threat":"An adversary with quantum computing capabilities.","use":"digital-signature","property":"signature-unforgeability"}},"notes":[],"disposition":"excluded","reader":{"status":"excluded","identity":{"status":"matched","candidates":["ml-dsa-44"],"selected":"ml-dsa-44","memberCandidates":["ml-dsa-44"],"domain":{"values":["ML-DSA-44","ML-DSA-65","ML-DSA-87"],"fact":"ml-dsa-parameter-domain"},"specialization":{"path":"ml-dsa-44-family-parameter","reuse":false,"target":"ml-dsa","parameterSet":{"value":"ML-DSA-44","fact":"ml-dsa-44-family-parameter"}}},"normative":{},"applicableDecisions":[],"branches":[{"id":"ml-dsa-44-qs","applicability":"excluded","missing":[],"conflicts":[{"field":"when","parameter":"signature_interface","expected":"pure-direct","observed":"application-prehashed"}]}],"categoryFacts":[{"value":{"eq":2,"unit":"category"},"fact":"ml-dsa-44-category-2","applicability":"excluded","missing":[],"conflicts":[{"field":"when","parameter":"signature_interface","expected":"pure-direct","observed":"application-prehashed"},{"field":"when","parameter":"rbg_strength","expected":{"ge":192,"unit":"bits"},"observed":{"eq":128,"unit":"bits"}}]},{"value":{"eq":1,"unit":"category"},"fact":"ml-dsa-44-category-1","applicability":"excluded","missing":[],"conflicts":[{"field":"when","parameter":"signature_interface","expected":"pure-direct","observed":"application-prehashed"}]}]}},
+    {"id":"jose-modulus-crqc","assetId":"gw-stage/sessions#verify-17","from":"jose-modulus","request":{"value":"RS256","namespace":"iana.jose.alg","view":"risk","observations":{"when":{"observed_modulus_length":{"eq":3072,"unit":"bits"}},"threat":"CRQC running Shor’s algorithm","use":"digital-signature","property":"signature-authenticity","protocol":"JWS"}},"notes":[],"disposition":"matched","reader":{"status":"matched","identity":{"status":"matched","candidates":["jose-rs256"],"selected":"jose-rs256","registryProtocol":"JWS"},"normative":{"required_modulus_length":{"value":{"ge":2048,"unit":"bits"},"fact":"jose-rs256-key-requirement","sources":["rfc7518-jose-rs"]}},"applicableDecisions":[{"id":"rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","status":"quantum-vulnerable"}],"branches":[{"id":"rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[],"conflicts":[{"field":"when","parameter":"observed_modulus_length","expected":{"lt":2048,"unit":"bits"},"observed":{"eq":3072,"unit":"bits"}}]},{"id":"rsa-2048-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"excluded","missing":[],"conflicts":[{"field":"when","parameter":"observed_modulus_length","expected":{"eq":2048,"unit":"bits"},"observed":{"eq":3072,"unit":"bits"}}]},{"id":"rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding","applicability":"matched","recordedStatus":"quantum-vulnerable","missing":[],"conflicts":[]}]}}
+  ],
+  "probes": {
+  "length": {
+    "request": {
+      "value": "ML-KEM-768",
+      "view": "risk",
+      "observations": {
+        "when": {
+          "encapsulation_key_size": {
+            "eq": 1184,
+            "unit": "bytes"
+          }
+        }
+      }
+    },
+    "reader": {
+      "status": "unsupported",
+      "reason": "observation is outside the selected profile",
+      "field": "encapsulation_key_size",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          "ml-kem-768"
+        ],
+        "selected": "ml-kem-768",
+        "memberCandidates": [
+          "ml-kem-768"
+        ],
+        "domain": {
+          "values": [
+            "ML-KEM-512",
+            "ML-KEM-768",
+            "ML-KEM-1024"
+          ],
+          "fact": "ml-kem-parameter-set-domain"
+        },
+        "specialization": {
+          "path": "ml-kem-768-parameter-set",
+          "reuse": false,
+          "target": "ml-kem",
+          "parameterSet": {
+            "value": "ML-KEM-768",
+            "fact": "ml-kem-768-parameter-set"
+          }
+        }
+      },
+      "normative": {},
+      "applicableDecisions": [],
+      "branches": []
+    }
+  },
+  "policy": {
+    "request": {
+      "value": "rsa-signature-fips186",
+      "view": "policy"
+    },
+    "status": "policy",
+    "count": 4,
+    "stance": {
+      "institution": "NIST",
+      "document_version": "October 2026 Final",
+      "scope": {
+        "entity": "rsa-signature-fips186",
+        "use": "digital-signature",
+        "stage": "applying-protection",
+        "conditions": [
+          "Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.",
+          "The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.",
+          "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+        ]
+      },
+      "original_status": "Disallowed after 2035",
+      "facts": [
+        "rsa-signature-nist-disallowed",
+        "rsa-signature-legacy-verification-scope"
+      ],
+      "basis": [
+        {
+          "id": "rsa-signature-nist-disallowed",
+          "scope": {
+            "entity": "rsa-signature-fips186",
+            "use": "digital-signature",
+            "stage": "applying-protection",
+            "conditions": [
+              "Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.",
+              "The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.",
+              "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+            ]
+          },
+          "statement": "NIST plans to disallow the RSA signatures listed in Table 2 for the specified uses after 2035.",
+          "sources": [
+            {
+              "id": "nist-ir8547-signature-transition",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22",
+              "locator": "§4.1.1, printed page 15, all three Table 2 rows and the following paragraph. See §4, printed page 13, for federal priority systems and the earlier signature migration schedule.",
+              "document": "NIST IR 8547",
+              "version": "October 2026 Final"
+            },
+            {
+              "id": "nist-ir8547-transition-status",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=21",
+              "locator": "§4.1, printed page 14, the scope of SP 800-131A and the four status definitions; Appendix A, disallowed, for restrictions on applying cryptographic protection.",
+              "document": "NIST IR 8547",
+              "version": "October 2026 Final"
+            }
+          ]
+        },
+        {
+          "id": "rsa-signature-legacy-verification-scope",
+          "scope": {
+            "entity": "rsa-signature-fips186",
+            "use": "historical-signature-verification",
+            "conditions": [
+              "Definitions of terms and column values in Table 2."
+            ]
+          },
+          "statement": "NIST's definition of legacy use can include verification of previously generated signatures. The Table 2 status columns for RSA list deprecation and disallowance.",
+          "sources": [
+            {
+              "id": "nist-ir8547-transition-status",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=21",
+              "locator": "§4.1, printed page 14, the scope of SP 800-131A and the four status definitions; Appendix A, disallowed, for restrictions on applying cryptographic protection.",
+              "document": "NIST IR 8547",
+              "version": "October 2026 Final"
+            },
+            {
+              "id": "nist-ir8547-signature-transition",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22",
+              "locator": "§4.1.1, printed page 15, all three Table 2 rows and the following paragraph. See §4, printed page 13, for federal priority systems and the earlier signature migration schedule.",
+              "document": "NIST IR 8547",
+              "version": "October 2026 Final"
+            }
+          ]
+        }
+      ]
+    }
+  }
+},
+  "traces": {
+  "rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding": {
+    "projection": {
+      "id": "rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+      "scope": {
+        "entity": "rsa-signatures",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "when": {
+          "observed_modulus_length": {
+            "lt": 2048,
+            "unit": "bits"
+          }
+        }
+      },
+      "decision": "rsa-short-sig-r16-a",
+      "path": "jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+      "pathScope": {
+        "entity": "jose-rs256",
+        "use": "digital-signature",
+        "protocol": "JWS",
+        "property": "signature-authenticity",
+        "when": {
+          "signature_hash": "SHA-256"
+        }
+      },
+      "target": "rsa-signatures",
+      "fixed": {
+        "signature_hash": {
+          "value": "SHA-256",
+          "fact": "jose-rs256-settings"
+        }
+      },
+      "bindingBasis": [
+        {
+          "id": "jose-rs256-settings",
+          "scope": {
+            "entity": "jose-rs256",
+            "use": "digital-signature",
+            "protocol": "JWS",
+            "property": "signature-authenticity"
+          },
+          "statement": "RS256 signs and verifies the JWS Signing Input using RSASSA-PKCS1-v1_5 with SHA-256.",
+          "sources": [
+            {
+              "id": "rfc7518-jose-rs",
+              "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+              "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+              "document": "RFC 7518",
+              "version": "May 2015"
+            }
+          ]
+        },
+        {
+          "id": "rsassa-pkcs1-v1-5-rsa-binding",
+          "scope": {
+            "entity": "rsassa-pkcs1-v1-5",
+            "use": "digital-signature",
+            "property": "signature-authenticity"
+          },
+          "sources": [
+            {
+              "id": "rfc8017-rsassa-pkcs1-v1-5",
+              "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2",
+              "locator": "§8.2, first paragraph defining the RSA primitives and encoding; second paragraph and the subsequent security assumption paragraph for the chosen hash; Appendix A.2.4, first paragraph listing hash options.",
+              "document": "RFC 8017",
+              "version": "November 2016 (Informational)"
+            }
+          ]
+        }
+      ]
+    },
+    "decision": {
+      "id": "rsa-short-sig-r16-a",
+      "scope": {
+        "entity": "rsa-signatures",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "when": {
+          "observed_modulus_length": {
+            "lt": 2048,
+            "unit": "bits"
+          }
+        }
+      },
+      "status": "weak",
+      "criteria": [
+        "R16-A"
+      ],
+      "reason": "The reviewed NIST strength tables support the estimate across the sub-2048-bit signing range. The reviewed classical strength bound (< 112 bits) meets R16-A (< 112 bits).",
+      "basis": [
+        "rsa-short-sig-range-strength"
+      ],
+      "citations": [
+        {
+          "source": "nist-sp800-131ar2-table2-digital-signatures",
+          "fact": "rsa-short-sig-range-strength"
+        },
+        {
+          "source": "nist-sp800-57pt1r5-table2-asymmetric-strengths",
+          "fact": "rsa-short-sig-range-strength"
+        },
+        {
+          "source": "fips186-5-dsa-rsa-ecdsa-scope",
+          "fact": "rsa-short-sig-range-strength"
+        }
+      ]
+    },
+    "criteria": [
+      {
+        "id": "R16-A",
+        "applies_to": {},
+        "test": {
+          "quantity": "classical_strength",
+          "predicate": {
+            "lt": 112,
+            "unit": "bits"
+          }
+        },
+        "outcome": "weak"
+      }
+    ],
+    "basis": [
+      {
+        "id": "rsa-short-sig-range-strength",
+        "scope": {
+          "entity": "rsa-signatures",
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "when": {
+            "observed_modulus_length": {
+              "lt": 2048,
+              "unit": "bits"
+            }
+          }
+        },
+        "statement": "SP 800-57 Part 1 Rev. 5 Table 2 rates 1024-bit RSA at no more than 80 bits and 2048-bit RSA at 112 bits. SP 800-131A Rev. 2 Table 2 places sub-2048-bit signing in the below-112-bit range.",
+        "sources": [
+          {
+            "id": "nist-sp800-131ar2-table2-digital-signatures",
+            "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+            "locator": "§3, printed pp. 8–11 (PDF pp. 14–17), Table 2 (Approval Status of Algorithms Used for Digital Signature Generation and Verification), footnotes 32 and 36–40, and accompanying text for DSA, ECDSA, and RSA.",
+            "document": "NIST SP 800-131A",
+            "version": "Revision 2"
+          },
+          {
+            "id": "nist-sp800-57pt1r5-table2-asymmetric-strengths",
+            "url": "https://doi.org/10.6028/NIST.SP.800-57pt1r5",
+            "locator": "§5.6.1 and §5.6.1.1, printed pp. 52, 54–55 (PDF pp. 65, 67–68), Table 2 (Comparable security strengths of symmetric block cipher and asymmetric-key algorithms) and accompanying notes on FFC (L, N), IFC (k), ECC (f = len(n)), and non-listed sizes via IG 7.5.",
+            "document": "NIST SP 800-57 Part 1",
+            "version": "Revision 5"
+          },
+          {
+            "id": "fips186-5-dsa-rsa-ecdsa-scope",
+            "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+            "locator": "§4 (printed p. 16, PDF p. 25, DSA no longer approved for generation), §5.1 (printed p. 16, PDF p. 25, RSA modulus with even bit length >= 2048), and §6.1 Table 1 (printed pp. 20–21, PDF pp. 29–30, ECDSA len(n) >= 224 bits).",
+            "document": "FIPS PUB 186-5",
+            "version": "Final"
+          }
+        ],
+        "values": {
+          "classical_strength": {
+            "lt": 112,
+            "unit": "bits"
+          }
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "R16-A/rsa-short-sig-range-strength",
+        "criterion": "R16-A",
+        "fact": "rsa-short-sig-range-strength",
+        "scope": {
+          "entity": "rsa-signatures",
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "when": {
+            "observed_modulus_length": {
+              "lt": 2048,
+              "unit": "bits"
+            }
+          }
+        },
+        "strength": {
+          "lt": 112,
+          "unit": "bits"
+        },
+        "result": "matched"
+      }
+    ]
+  },
+  "ml-dsa-44-qs": {
+    "decision": {
+      "id": "ml-dsa-44-qs",
+      "scope": {
+        "entity": "ml-dsa-44",
+        "use": "digital-signature",
+        "property": "signature-unforgeability",
+        "threat": "An adversary with quantum computing capabilities.",
+        "when": {
+          "signature_interface": "pure-direct",
+          "keygen_rbg_approved_and_compliant": true,
+          "rbg_strength": {
+            "ge": 128,
+            "unit": "bits"
+          }
+        }
+      },
+      "status": "quantum-safe",
+      "criteria": [
+        "M-QS-001"
+      ],
+      "basis": [
+        "ml-dsa-44-assessment"
+      ],
+      "reason": "This mapping follows NIST's post-quantum signature assessment and the scope of the specific parameter set.",
+      "citations": [
+        {
+          "source": "nist-ir8547-pq-signatures-table3",
+          "fact": "ml-dsa-44-assessment"
+        },
+        {
+          "source": "fips204-signature-parameter-sets",
+          "fact": "ml-dsa-44-assessment"
+        }
+      ]
+    },
+    "criteria": [
+      {
+        "id": "M-QS-001",
+        "applies_to": {},
+        "test": {
+          "fact_kind": "resistance",
+          "requires": "Reviewed authoritative quantum resistance at or above Category 1 under the stated assumptions."
+        },
+        "outcome": "quantum-safe"
+      }
+    ],
+    "basis": [
+      {
+        "id": "ml-dsa-44-assessment",
+        "scope": {
+          "entity": "ml-dsa-44",
+          "use": "digital-signature",
+          "property": "signature-unforgeability",
+          "threat": "An adversary with quantum computing capabilities.",
+          "when": {
+            "signature_interface": "pure-direct",
+            "keygen_rbg_approved_and_compliant": true,
+            "rbg_strength": {
+              "ge": 128,
+              "unit": "bits"
+            }
+          }
+        },
+        "statement": "NIST IR 8547 includes ML-DSA-44 among the post-quantum signature parameter sets. Its assessment of resistance to forgery assumes use under the conditions prescribed by the standard.",
+        "sources": [
+          {
+            "id": "nist-ir8547-pq-signatures-table3",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23",
+            "locator": "§2.1.1, quantum-resistant signatures; §4.1.1 Table 3, ML-DSA and SLH-DSA rows, footnote 2 and the paragraph on pre-hashing after the table.",
+            "document": "NIST IR 8547",
+            "version": "October 2026 Final"
+          },
+          {
+            "id": "fips204-signature-parameter-sets",
+            "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+            "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+            "document": "FIPS 204",
+            "version": "2024-08-13 Final"
+          }
+        ]
+      }
+    ],
+    "checks": []
+  },
+  "rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding": {
+    "projection": {
+      "id": "rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+      "scope": {
+        "entity": "rsa-signatures",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "threat": "CRQC running Shor’s algorithm",
+        "when": {
+          "observed_modulus_length": {
+            "gt": 2048,
+            "unit": "bits"
+          }
+        }
+      },
+      "decision": "rsa-long-signature-authenticity",
+      "path": "jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+      "pathScope": {
+        "entity": "jose-rs256",
+        "use": "digital-signature",
+        "protocol": "JWS",
+        "property": "signature-authenticity",
+        "when": {
+          "signature_hash": "SHA-256"
+        }
+      },
+      "target": "rsa-signatures",
+      "fixed": {
+        "signature_hash": {
+          "value": "SHA-256",
+          "fact": "jose-rs256-settings"
+        }
+      },
+      "bindingBasis": [
+        {
+          "id": "jose-rs256-settings",
+          "scope": {
+            "entity": "jose-rs256",
+            "use": "digital-signature",
+            "protocol": "JWS",
+            "property": "signature-authenticity"
+          },
+          "statement": "RS256 signs and verifies the JWS Signing Input using RSASSA-PKCS1-v1_5 with SHA-256.",
+          "sources": [
+            {
+              "id": "rfc7518-jose-rs",
+              "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+              "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+              "document": "RFC 7518",
+              "version": "May 2015"
+            }
+          ]
+        },
+        {
+          "id": "rsassa-pkcs1-v1-5-rsa-binding",
+          "scope": {
+            "entity": "rsassa-pkcs1-v1-5",
+            "use": "digital-signature",
+            "property": "signature-authenticity"
+          },
+          "sources": [
+            {
+              "id": "rfc8017-rsassa-pkcs1-v1-5",
+              "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2",
+              "locator": "§8.2, first paragraph defining the RSA primitives and encoding; second paragraph and the subsequent security assumption paragraph for the chosen hash; Appendix A.2.4, first paragraph listing hash options.",
+              "document": "RFC 8017",
+              "version": "November 2016 (Informational)"
+            }
+          ]
+        }
+      ]
+    },
+    "decision": {
+      "id": "rsa-long-signature-authenticity",
+      "scope": {
+        "entity": "rsa-signatures",
+        "use": "digital-signature",
+        "property": "signature-authenticity",
+        "threat": "CRQC running Shor’s algorithm",
+        "when": {
+          "observed_modulus_length": {
+            "gt": 2048,
+            "unit": "bits"
+          }
+        }
+      },
+      "status": "quantum-vulnerable",
+      "criteria": [
+        "M-QV-001"
+      ],
+      "reason": "Under the stated CRQC premise the reviewed family assessment applies to RSA signature authenticity.",
+      "basis": [
+        "rsa-long-signature-crqc"
+      ],
+      "citations": [
+        {
+          "source": "nist-ir8547-signatures",
+          "fact": "rsa-long-signature-crqc"
+        },
+        {
+          "source": "nist-ir8105-rsa-signatures",
+          "fact": "rsa-long-signature-crqc"
+        }
+      ]
+    },
+    "criteria": [
+      {
+        "id": "M-QV-001",
+        "applies_to": {},
+        "test": {
+          "fact_kind": "quantum-attack",
+          "requires": "Reviewed effective quantum attack on the evaluated property under the stated prerequisites."
+        },
+        "outcome": "quantum-vulnerable"
+      }
+    ],
+    "basis": [
+      {
+        "id": "rsa-long-signature-crqc",
+        "scope": {
+          "entity": "rsa-signatures",
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "when": {
+            "observed_modulus_length": {
+              "gt": 2048,
+              "unit": "bits"
+            }
+          },
+          "threat": "CRQC running Shor’s algorithm"
+        },
+        "statement": "The reviewed quantum assessment of RSA signing applies under the stated Shor premise.",
+        "sources": [
+          {
+            "id": "nist-ir8547-signatures",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10",
+            "locator": "§2.1.1 Digital Signature Algorithms, printed page 3, the paragraph listing the three traditional FIPS 186 signature families and discussing Shor's algorithm and a CRQC.",
+            "document": "NIST IR 8547",
+            "version": "October 2026 Final"
+          },
+          {
+            "id": "nist-ir8105-rsa-signatures",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=7",
+            "locator": "§1, paragraphs on Shor's algorithm and the integer factorization assumption; Table 1, RSA row (including Signatures in Purpose) and the large-scale quantum computer condition.",
+            "document": "NIST IR 8105",
+            "version": "April 2016 Final"
+          }
+        ]
+      }
+    ],
+    "checks": []
+  }
+}
+}

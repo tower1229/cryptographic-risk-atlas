@@ -1,0 +1,57 @@
+{
+  "origin": "Constructed scanner observations for an independent offline trial",
+  "sources": {
+    "jose": "A parser reads the compact JWS protected header and a synthetic verifier trace. A separate key inventory can report the modulus bit length. The scan channel supplies the context label.",
+    "kem": "Two export forms of the same device component report either the full model or a family and profile. The constructed observation stands in for counting bytes of decoded raw public-key and ciphertext payloads.",
+    "dsa": "A signature event reports a label and key ID. Optional synthetic call and key-generation audit records are correlated by event and key ID. Trace data are constructed, with no claim about a real implementation."
+  },
+  "questions": [
+    "Can a scanner identify the candidate and explain the decision when context or observations are missing?",
+    "Can raw lengths support an identification and can disagreement stay visible?",
+    "Can signing and key-generation event evidence support an asset result only when the records are correlated?",
+    "Can a resolved result point to versioned evidence and leave organization policy separate?"
+  ],
+  "acceptance": [
+    "Unknown stays unknown, and data from the reference package stay separate from scanner observations.",
+    "One raw field changes per comparison; the original asset ID, raw value and source assumption remain available.",
+    "Keep returned conflicts and missing information even when no asset decision is usable.",
+    "At least one usable risk result is navigable offline to an adjudication, criterion, fact, URL and locator."
+  ],
+  "assets": {
+    "jose": {
+      "assetId": "gw-stage/sessions#verify-17",
+      "algorithmLabel": "RS256",
+      "operation": "verify-signature",
+      "scanContext": "jose-compact",
+      "keyType": "RSA",
+      "modulusBits": null
+    },
+    "kem": {
+      "assetId": "edge-module/demo-04#encapsulation",
+      "inventoryModel": "ML-KEM-768",
+      "configuredProfile": null,
+      "publicKeyBytes": 1184,
+      "ciphertextBytes": 1088
+    },
+    "dsa": {
+      "assetId": "build-sandbox/attestation#sig-29",
+      "eventId": "sign-29",
+      "algorithmLabel": "ML-DSA-44",
+      "keyId": "attest-k29",
+      "callTrace": null,
+      "keyGenerationRecord": null
+    }
+  },
+  "variants": [
+    {"id": "jose-modulus", "from": "jose", "field": "modulusBits", "value": 3072},
+    {"id": "jose-other-context", "from": "jose-modulus", "field": "scanContext", "value": "tls-certificate-inventory"},
+    {"id": "jose-conflicting-key-type", "from": "jose-modulus", "field": "keyType", "value": "EC"},
+    {"id": "kem-family", "from": "kem", "field": "inventoryModel", "value": "ML-KEM"},
+    {"id": "kem-family-profile", "from": "kem-family", "field": "configuredProfile", "value": "768"},
+    {"id": "kem-partial", "from": "kem", "field": "ciphertextBytes", "value": null},
+    {"id": "kem-conflict", "from": "kem", "field": "publicKeyBytes", "value": 1185},
+    {"id": "dsa-call", "from": "dsa", "field": "callTrace", "value": {"eventId": "sign-29", "entryPoint": "ML-DSA.Sign", "inputKind": "message", "output": "signature"}},
+    {"id": "dsa-linked-keygen", "from": "dsa-call", "field": "keyGenerationRecord", "value": {"keyId": "attest-k29", "entryPoint": "ML-DSA.KeyGen", "entropySource": "approved-csprng", "status": "success"}},
+    {"id": "dsa-unlinked-keygen", "from": "dsa-linked-keygen", "field": "keyGenerationRecord", "value": {"keyId": "attest-k30", "entryPoint": "ML-DSA.KeyGen", "entropySource": "approved-csprng", "status": "success"}}
+  ]
+}

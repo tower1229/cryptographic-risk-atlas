@@ -1,0 +1,1896 @@
+{
+  "mode": "first",
+  "material": {
+    "bytes": 1818037,
+    "sha256": "03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f"
+  },
+  "rows": [
+    {
+      "id": "jose",
+      "assetId": "gw-stage/sessions#verify-17",
+      "request": {
+        "value": "RS256",
+        "namespace": "iana.jose.alg",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-authenticity"
+        }
+      },
+      "status": "conditional",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "jose-rs256",
+            "name": "RS256",
+            "identifiers": [
+              {
+                "namespace": "iana.jose.alg",
+                "value": "RS256",
+                "facts": [
+                  "jose-rs256-registration"
+                ]
+              }
+            ]
+          }
+        ],
+        "selected": "jose-rs256",
+        "registration": [
+          {
+            "id": "jose-rs256-registration",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS"
+            },
+            "statement": "IANA registers RS256 as a JOSE alg value.",
+            "sources": [
+              {
+                "id": "iana-jose-rs256",
+                "url": "https://www.iana.org/assignments/jose/jose.xml",
+                "locator": "registry[@id=\"web-signature-encryption-algorithms\"]/record[value=\"RS256\"]. The row has date=\"2015-01-23\" and updated=\"2015-05-06\", with description RSASSA-PKCS1-v1_5 using SHA-256, usage alg, requirements Recommended, reference RFC 7518 section 3.3, and analysis n/a. The root registry updated child element reads 2026-11-16 and is separate from the row attribute.",
+                "document": "JSON Web Signature and Encryption Algorithms",
+                "version": null
+              }
+            ]
+          }
+        ],
+        "registryProtocol": "JWS"
+      },
+      "normative": {
+        "required_modulus_length": {
+          "value": {
+            "ge": 2048,
+            "unit": "bits"
+          },
+          "provenance": {
+            "id": "jose-rs256-key-requirement",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS",
+              "when": {
+                "minimum_rsa_modulus_length": {
+                  "eq": 2048,
+                  "unit": "bits"
+                }
+              }
+            },
+            "statement": "RFC 7518 §3.3 requires an RSA key of at least 2048 bits for RS256.",
+            "sources": [
+              {
+                "id": "rfc7518-jose-rs",
+                "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+                "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+                "document": "RFC 7518",
+                "version": "May 2015"
+              }
+            ]
+          }
+        }
+      },
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "recordedStatus": "weak",
+          "missing": [
+            {
+              "field": "when",
+              "parameter": "observed_modulus_length",
+              "expected": {
+                "lt": 2048,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": []
+        },
+        {
+          "recordedStatus": "quantum-vulnerable",
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "CRQC running Shor’s algorithm"
+            },
+            {
+              "field": "when",
+              "parameter": "observed_modulus_length",
+              "expected": {
+                "eq": 2048,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": []
+        },
+        {
+          "recordedStatus": "quantum-vulnerable",
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "CRQC running Shor’s algorithm"
+            },
+            {
+              "field": "when",
+              "parameter": "observed_modulus_length",
+              "expected": {
+                "gt": 2048,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "kem",
+      "assetId": "edge-module/demo-04#encapsulation",
+      "request": {
+        "value": "ML-KEM-768",
+        "view": "risk",
+        "observations": {
+          "when": {}
+        }
+      },
+      "status": "conditional",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-kem-768",
+            "name": "ML-KEM-768",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-kem-768",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-KEM-512",
+            "ML-KEM-768",
+            "ML-KEM-1024"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-kem-parameter-set-domain",
+            "scope": {
+              "entity": "ml-kem"
+            },
+            "statement": "FIPS 203 specifies three parameter sets for the ML-KEM family.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        },
+        "memberCandidates": [
+          "ml-kem-768"
+        ],
+        "specialization": {
+          "kind": "specialization",
+          "member": "ml-kem-768",
+          "target": "ml-kem",
+          "path": "ml-kem-768-parameter-set",
+          "reuse": false,
+          "parameter_set": {
+            "value": "ML-KEM-768",
+            "fact": "ml-kem-768-parameter-set"
+          },
+          "provenance": {
+            "id": "ml-kem-768-parameter-set",
+            "scope": {
+              "entity": "ml-kem-768"
+            },
+            "statement": "FIPS 203 §8 Table 2 identifies ML-KEM-768 as a parameter set of ML-KEM.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {
+        "k": {
+          "expected": {
+            "eq": 3,
+            "unit": "count"
+          },
+          "provenance": {
+            "id": "ml-kem-768-parameters",
+            "scope": {
+              "entity": "ml-kem-768"
+            },
+            "statement": "FIPS 203 §8 Table 2 specifies fixed values for ML-KEM-768 parameters k, η1, η2, du, and dv, and the constants n and q shared by all parameter sets.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          },
+          "comparison": "unmeasured"
+        }
+      },
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "recordedStatus": "quantum-safe",
+          "missing": [
+            {
+              "field": "use",
+              "expected": "key-establishment"
+            },
+            {
+              "field": "property",
+              "expected": "shared-secret-confidentiality"
+            },
+            {
+              "field": "threat",
+              "expected": "An adversary with access to a quantum computer."
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 192,
+                "unit": "bits"
+              }
+            },
+            {
+              "field": "conditions",
+              "expected": "Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+            }
+          ],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "dsa",
+      "assetId": "build-sandbox/attestation#sig-29",
+      "request": {
+        "value": "ML-DSA-44",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-authenticity"
+        }
+      },
+      "status": "excluded",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-dsa-44",
+            "name": "ML-DSA-44",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-dsa-44",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-DSA-44",
+            "ML-DSA-65",
+            "ML-DSA-87"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-dsa-parameter-domain",
+            "scope": {
+              "entity": "ml-dsa"
+            },
+            "statement": "The standard defines the listed parameter sets for ML-DSA.",
+            "sources": [
+              {
+                "id": "fips204-signature-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+                "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+                "document": "FIPS 204",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        },
+        "memberCandidates": [
+          "ml-dsa-44"
+        ],
+        "specialization": {
+          "kind": "specialization",
+          "member": "ml-dsa-44",
+          "target": "ml-dsa",
+          "path": "ml-dsa-44-family-parameter",
+          "reuse": false,
+          "parameter_set": {
+            "value": "ML-DSA-44",
+            "fact": "ml-dsa-44-family-parameter"
+          },
+          "provenance": {
+            "id": "ml-dsa-44-family-parameter",
+            "scope": {
+              "entity": "ml-dsa-44"
+            },
+            "statement": "ML-DSA-44 is one of the standard’s named parameter sets.",
+            "sources": [
+              {
+                "id": "fips204-signature-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+                "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+                "document": "FIPS 204",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {},
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 128,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        }
+      ],
+      "categoryFacts": [
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 192,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        },
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 128,
+                "lt": 192,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jose-modulus",
+      "assetId": "gw-stage/sessions#verify-17",
+      "from": "jose",
+      "change": {
+        "field": "modulusBits",
+        "before": null,
+        "after": 3072
+      },
+      "request": {
+        "value": "RS256",
+        "namespace": "iana.jose.alg",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "when": {
+            "observed_modulus_length": {
+              "eq": 3072,
+              "unit": "bits"
+            }
+          }
+        }
+      },
+      "status": "conditional",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "jose-rs256",
+            "name": "RS256",
+            "identifiers": [
+              {
+                "namespace": "iana.jose.alg",
+                "value": "RS256",
+                "facts": [
+                  "jose-rs256-registration"
+                ]
+              }
+            ]
+          }
+        ],
+        "selected": "jose-rs256",
+        "registration": [
+          {
+            "id": "jose-rs256-registration",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS"
+            },
+            "statement": "IANA registers RS256 as a JOSE alg value.",
+            "sources": [
+              {
+                "id": "iana-jose-rs256",
+                "url": "https://www.iana.org/assignments/jose/jose.xml",
+                "locator": "registry[@id=\"web-signature-encryption-algorithms\"]/record[value=\"RS256\"]. The row has date=\"2015-01-23\" and updated=\"2015-05-06\", with description RSASSA-PKCS1-v1_5 using SHA-256, usage alg, requirements Recommended, reference RFC 7518 section 3.3, and analysis n/a. The root registry updated child element reads 2026-11-16 and is separate from the row attribute.",
+                "document": "JSON Web Signature and Encryption Algorithms",
+                "version": null
+              }
+            ]
+          }
+        ],
+        "registryProtocol": "JWS"
+      },
+      "normative": {
+        "required_modulus_length": {
+          "value": {
+            "ge": 2048,
+            "unit": "bits"
+          },
+          "provenance": {
+            "id": "jose-rs256-key-requirement",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS",
+              "when": {
+                "minimum_rsa_modulus_length": {
+                  "eq": 2048,
+                  "unit": "bits"
+                }
+              }
+            },
+            "statement": "RFC 7518 §3.3 requires an RSA key of at least 2048 bits for RS256.",
+            "sources": [
+              {
+                "id": "rfc7518-jose-rs",
+                "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+                "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+                "document": "RFC 7518",
+                "version": "May 2015"
+              }
+            ]
+          }
+        }
+      },
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "missing": [],
+          "conflicts": [
+            {
+              "field": "when",
+              "parameter": "observed_modulus_length",
+              "expected": {
+                "lt": 2048,
+                "unit": "bits"
+              },
+              "observed": {
+                "eq": 3072,
+                "unit": "bits"
+              }
+            }
+          ]
+        },
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "CRQC running Shor’s algorithm"
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "when",
+              "parameter": "observed_modulus_length",
+              "expected": {
+                "eq": 2048,
+                "unit": "bits"
+              },
+              "observed": {
+                "eq": 3072,
+                "unit": "bits"
+              }
+            }
+          ]
+        },
+        {
+          "recordedStatus": "quantum-vulnerable",
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "CRQC running Shor’s algorithm"
+            }
+          ],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "jose-other-context",
+      "assetId": "gw-stage/sessions#verify-17",
+      "from": "jose-modulus",
+      "change": {
+        "field": "scanContext",
+        "before": "jose-compact",
+        "after": "tls-certificate-inventory"
+      },
+      "request": {
+        "value": "RS256",
+        "namespace": "iana.jose.alg",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "when": {
+            "observed_modulus_length": {
+              "eq": 3072,
+              "unit": "bits"
+            }
+          },
+          "protocol": "tls"
+        }
+      },
+      "status": "excluded",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "jose-rs256",
+            "name": "RS256",
+            "identifiers": [
+              {
+                "namespace": "iana.jose.alg",
+                "value": "RS256",
+                "facts": [
+                  "jose-rs256-registration"
+                ]
+              }
+            ]
+          }
+        ],
+        "selected": "jose-rs256",
+        "registration": [
+          {
+            "id": "jose-rs256-registration",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS"
+            },
+            "statement": "IANA registers RS256 as a JOSE alg value.",
+            "sources": [
+              {
+                "id": "iana-jose-rs256",
+                "url": "https://www.iana.org/assignments/jose/jose.xml",
+                "locator": "registry[@id=\"web-signature-encryption-algorithms\"]/record[value=\"RS256\"]. The row has date=\"2015-01-23\" and updated=\"2015-05-06\", with description RSASSA-PKCS1-v1_5 using SHA-256, usage alg, requirements Recommended, reference RFC 7518 section 3.3, and analysis n/a. The root registry updated child element reads 2026-11-16 and is separate from the row attribute.",
+                "document": "JSON Web Signature and Encryption Algorithms",
+                "version": null
+              }
+            ]
+          }
+        ],
+        "registryProtocol": "JWS"
+      },
+      "normative": {
+        "required_modulus_length": {
+          "value": {
+            "ge": 2048,
+            "unit": "bits"
+          },
+          "provenance": {
+            "id": "jose-rs256-key-requirement",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS",
+              "when": {
+                "minimum_rsa_modulus_length": {
+                  "eq": 2048,
+                  "unit": "bits"
+                }
+              }
+            },
+            "statement": "RFC 7518 §3.3 requires an RSA key of at least 2048 bits for RS256.",
+            "sources": [
+              {
+                "id": "rfc7518-jose-rs",
+                "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+                "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+                "document": "RFC 7518",
+                "version": "May 2015"
+              }
+            ]
+          }
+        }
+      },
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "missing": [],
+          "conflicts": [
+            {
+              "field": "protocol",
+              "expected": "JWS",
+              "observed": "tls"
+            }
+          ]
+        },
+        {
+          "missing": [],
+          "conflicts": [
+            {
+              "field": "protocol",
+              "expected": "JWS",
+              "observed": "tls"
+            }
+          ]
+        },
+        {
+          "missing": [],
+          "conflicts": [
+            {
+              "field": "protocol",
+              "expected": "JWS",
+              "observed": "tls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jose-conflicting-key-type",
+      "assetId": "gw-stage/sessions#verify-17",
+      "from": "jose-modulus",
+      "change": {
+        "field": "keyType",
+        "before": "RSA",
+        "after": "EC"
+      },
+      "request": {
+        "value": "RS256",
+        "namespace": "iana.jose.alg",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "when": {
+            "observed_modulus_length": {
+              "eq": 3072,
+              "unit": "bits"
+            }
+          }
+        }
+      },
+      "status": "conditional",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "jose-rs256",
+            "name": "RS256",
+            "identifiers": [
+              {
+                "namespace": "iana.jose.alg",
+                "value": "RS256",
+                "facts": [
+                  "jose-rs256-registration"
+                ]
+              }
+            ]
+          }
+        ],
+        "selected": "jose-rs256",
+        "registration": [
+          {
+            "id": "jose-rs256-registration",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS"
+            },
+            "statement": "IANA registers RS256 as a JOSE alg value.",
+            "sources": [
+              {
+                "id": "iana-jose-rs256",
+                "url": "https://www.iana.org/assignments/jose/jose.xml",
+                "locator": "registry[@id=\"web-signature-encryption-algorithms\"]/record[value=\"RS256\"]. The row has date=\"2015-01-23\" and updated=\"2015-05-06\", with description RSASSA-PKCS1-v1_5 using SHA-256, usage alg, requirements Recommended, reference RFC 7518 section 3.3, and analysis n/a. The root registry updated child element reads 2026-11-16 and is separate from the row attribute.",
+                "document": "JSON Web Signature and Encryption Algorithms",
+                "version": null
+              }
+            ]
+          }
+        ],
+        "registryProtocol": "JWS"
+      },
+      "normative": {
+        "required_modulus_length": {
+          "value": {
+            "ge": 2048,
+            "unit": "bits"
+          },
+          "provenance": {
+            "id": "jose-rs256-key-requirement",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS",
+              "when": {
+                "minimum_rsa_modulus_length": {
+                  "eq": 2048,
+                  "unit": "bits"
+                }
+              }
+            },
+            "statement": "RFC 7518 §3.3 requires an RSA key of at least 2048 bits for RS256.",
+            "sources": [
+              {
+                "id": "rfc7518-jose-rs",
+                "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+                "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+                "document": "RFC 7518",
+                "version": "May 2015"
+              }
+            ]
+          }
+        }
+      },
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "missing": [],
+          "conflicts": [
+            {
+              "field": "when",
+              "parameter": "observed_modulus_length",
+              "expected": {
+                "lt": 2048,
+                "unit": "bits"
+              },
+              "observed": {
+                "eq": 3072,
+                "unit": "bits"
+              }
+            }
+          ]
+        },
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "CRQC running Shor’s algorithm"
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "when",
+              "parameter": "observed_modulus_length",
+              "expected": {
+                "eq": 2048,
+                "unit": "bits"
+              },
+              "observed": {
+                "eq": 3072,
+                "unit": "bits"
+              }
+            }
+          ]
+        },
+        {
+          "recordedStatus": "quantum-vulnerable",
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "CRQC running Shor’s algorithm"
+            }
+          ],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "kem-family",
+      "assetId": "edge-module/demo-04#encapsulation",
+      "from": "kem",
+      "change": {
+        "field": "inventoryModel",
+        "before": "ML-KEM-768",
+        "after": "ML-KEM"
+      },
+      "request": {
+        "value": "ML-KEM",
+        "view": "risk",
+        "observations": {
+          "when": {}
+        }
+      },
+      "status": "unresolved-identity",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-kem",
+            "name": "ML-KEM",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-kem",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-KEM-512",
+            "ML-KEM-768",
+            "ML-KEM-1024"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-kem-parameter-set-domain",
+            "scope": {
+              "entity": "ml-kem"
+            },
+            "statement": "FIPS 203 specifies three parameter sets for the ML-KEM family.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {},
+      "reason": "parameter_set is required to select a member",
+      "applicableDecisions": [],
+      "branches": []
+    },
+    {
+      "id": "kem-family-profile",
+      "assetId": "edge-module/demo-04#encapsulation",
+      "from": "kem-family",
+      "change": {
+        "field": "configuredProfile",
+        "before": null,
+        "after": "768"
+      },
+      "request": {
+        "value": "ML-KEM",
+        "view": "risk",
+        "observations": {
+          "when": {
+            "parameter_set": "768"
+          }
+        }
+      },
+      "status": "invalid-parameter",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-kem",
+            "name": "ML-KEM",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-kem",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-KEM-512",
+            "ML-KEM-768",
+            "ML-KEM-1024"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-kem-parameter-set-domain",
+            "scope": {
+              "entity": "ml-kem"
+            },
+            "statement": "FIPS 203 specifies three parameter sets for the ML-KEM family.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {},
+      "reason": "parameter_set is outside the family domain",
+      "applicableDecisions": [],
+      "branches": []
+    },
+    {
+      "id": "kem-partial",
+      "assetId": "edge-module/demo-04#encapsulation",
+      "from": "kem",
+      "change": {
+        "field": "ciphertextBytes",
+        "before": 1088,
+        "after": null
+      },
+      "request": {
+        "value": "ML-KEM-768",
+        "view": "risk",
+        "observations": {
+          "when": {}
+        }
+      },
+      "status": "conditional",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-kem-768",
+            "name": "ML-KEM-768",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-kem-768",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-KEM-512",
+            "ML-KEM-768",
+            "ML-KEM-1024"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-kem-parameter-set-domain",
+            "scope": {
+              "entity": "ml-kem"
+            },
+            "statement": "FIPS 203 specifies three parameter sets for the ML-KEM family.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        },
+        "memberCandidates": [
+          "ml-kem-768"
+        ],
+        "specialization": {
+          "kind": "specialization",
+          "member": "ml-kem-768",
+          "target": "ml-kem",
+          "path": "ml-kem-768-parameter-set",
+          "reuse": false,
+          "parameter_set": {
+            "value": "ML-KEM-768",
+            "fact": "ml-kem-768-parameter-set"
+          },
+          "provenance": {
+            "id": "ml-kem-768-parameter-set",
+            "scope": {
+              "entity": "ml-kem-768"
+            },
+            "statement": "FIPS 203 §8 Table 2 identifies ML-KEM-768 as a parameter set of ML-KEM.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {
+        "k": {
+          "expected": {
+            "eq": 3,
+            "unit": "count"
+          },
+          "provenance": {
+            "id": "ml-kem-768-parameters",
+            "scope": {
+              "entity": "ml-kem-768"
+            },
+            "statement": "FIPS 203 §8 Table 2 specifies fixed values for ML-KEM-768 parameters k, η1, η2, du, and dv, and the constants n and q shared by all parameter sets.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          },
+          "comparison": "unmeasured"
+        }
+      },
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "recordedStatus": "quantum-safe",
+          "missing": [
+            {
+              "field": "use",
+              "expected": "key-establishment"
+            },
+            {
+              "field": "property",
+              "expected": "shared-secret-confidentiality"
+            },
+            {
+              "field": "threat",
+              "expected": "An adversary with access to a quantum computer."
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 192,
+                "unit": "bits"
+              }
+            },
+            {
+              "field": "conditions",
+              "expected": "Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+            }
+          ],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "kem-conflict",
+      "assetId": "edge-module/demo-04#encapsulation",
+      "from": "kem",
+      "change": {
+        "field": "publicKeyBytes",
+        "before": 1184,
+        "after": 1185
+      },
+      "request": {
+        "value": "ML-KEM-768",
+        "view": "risk",
+        "observations": {
+          "when": {}
+        }
+      },
+      "status": "conditional",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-kem-768",
+            "name": "ML-KEM-768",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-kem-768",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-KEM-512",
+            "ML-KEM-768",
+            "ML-KEM-1024"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-kem-parameter-set-domain",
+            "scope": {
+              "entity": "ml-kem"
+            },
+            "statement": "FIPS 203 specifies three parameter sets for the ML-KEM family.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        },
+        "memberCandidates": [
+          "ml-kem-768"
+        ],
+        "specialization": {
+          "kind": "specialization",
+          "member": "ml-kem-768",
+          "target": "ml-kem",
+          "path": "ml-kem-768-parameter-set",
+          "reuse": false,
+          "parameter_set": {
+            "value": "ML-KEM-768",
+            "fact": "ml-kem-768-parameter-set"
+          },
+          "provenance": {
+            "id": "ml-kem-768-parameter-set",
+            "scope": {
+              "entity": "ml-kem-768"
+            },
+            "statement": "FIPS 203 §8 Table 2 identifies ML-KEM-768 as a parameter set of ML-KEM.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {
+        "k": {
+          "expected": {
+            "eq": 3,
+            "unit": "count"
+          },
+          "provenance": {
+            "id": "ml-kem-768-parameters",
+            "scope": {
+              "entity": "ml-kem-768"
+            },
+            "statement": "FIPS 203 §8 Table 2 specifies fixed values for ML-KEM-768 parameters k, η1, η2, du, and dv, and the constants n and q shared by all parameter sets.",
+            "sources": [
+              {
+                "id": "fips203-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+                "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+                "document": "FIPS 203",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          },
+          "comparison": "unmeasured"
+        }
+      },
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "recordedStatus": "quantum-safe",
+          "missing": [
+            {
+              "field": "use",
+              "expected": "key-establishment"
+            },
+            {
+              "field": "property",
+              "expected": "shared-secret-confidentiality"
+            },
+            {
+              "field": "threat",
+              "expected": "An adversary with access to a quantum computer."
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 192,
+                "unit": "bits"
+              }
+            },
+            {
+              "field": "conditions",
+              "expected": "Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+            }
+          ],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "dsa-call",
+      "assetId": "build-sandbox/attestation#sig-29",
+      "from": "dsa",
+      "change": {
+        "field": "callTrace",
+        "before": null,
+        "after": {
+          "eventId": "sign-29",
+          "entryPoint": "ML-DSA.Sign",
+          "inputKind": "message",
+          "output": "signature"
+        }
+      },
+      "request": {
+        "value": "ML-DSA-44",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-authenticity"
+        }
+      },
+      "status": "excluded",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-dsa-44",
+            "name": "ML-DSA-44",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-dsa-44",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-DSA-44",
+            "ML-DSA-65",
+            "ML-DSA-87"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-dsa-parameter-domain",
+            "scope": {
+              "entity": "ml-dsa"
+            },
+            "statement": "The standard defines the listed parameter sets for ML-DSA.",
+            "sources": [
+              {
+                "id": "fips204-signature-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+                "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+                "document": "FIPS 204",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        },
+        "memberCandidates": [
+          "ml-dsa-44"
+        ],
+        "specialization": {
+          "kind": "specialization",
+          "member": "ml-dsa-44",
+          "target": "ml-dsa",
+          "path": "ml-dsa-44-family-parameter",
+          "reuse": false,
+          "parameter_set": {
+            "value": "ML-DSA-44",
+            "fact": "ml-dsa-44-family-parameter"
+          },
+          "provenance": {
+            "id": "ml-dsa-44-family-parameter",
+            "scope": {
+              "entity": "ml-dsa-44"
+            },
+            "statement": "ML-DSA-44 is one of the standard’s named parameter sets.",
+            "sources": [
+              {
+                "id": "fips204-signature-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+                "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+                "document": "FIPS 204",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {},
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 128,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        }
+      ],
+      "categoryFacts": [
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 192,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        },
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 128,
+                "lt": 192,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa-linked-keygen",
+      "assetId": "build-sandbox/attestation#sig-29",
+      "from": "dsa-call",
+      "change": {
+        "field": "keyGenerationRecord",
+        "before": null,
+        "after": {
+          "keyId": "attest-k29",
+          "entryPoint": "ML-DSA.KeyGen",
+          "entropySource": "approved-csprng",
+          "status": "success"
+        }
+      },
+      "request": {
+        "value": "ML-DSA-44",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-authenticity"
+        }
+      },
+      "status": "excluded",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-dsa-44",
+            "name": "ML-DSA-44",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-dsa-44",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-DSA-44",
+            "ML-DSA-65",
+            "ML-DSA-87"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-dsa-parameter-domain",
+            "scope": {
+              "entity": "ml-dsa"
+            },
+            "statement": "The standard defines the listed parameter sets for ML-DSA.",
+            "sources": [
+              {
+                "id": "fips204-signature-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+                "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+                "document": "FIPS 204",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        },
+        "memberCandidates": [
+          "ml-dsa-44"
+        ],
+        "specialization": {
+          "kind": "specialization",
+          "member": "ml-dsa-44",
+          "target": "ml-dsa",
+          "path": "ml-dsa-44-family-parameter",
+          "reuse": false,
+          "parameter_set": {
+            "value": "ML-DSA-44",
+            "fact": "ml-dsa-44-family-parameter"
+          },
+          "provenance": {
+            "id": "ml-dsa-44-family-parameter",
+            "scope": {
+              "entity": "ml-dsa-44"
+            },
+            "statement": "ML-DSA-44 is one of the standard’s named parameter sets.",
+            "sources": [
+              {
+                "id": "fips204-signature-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+                "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+                "document": "FIPS 204",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {},
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 128,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        }
+      ],
+      "categoryFacts": [
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 192,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        },
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 128,
+                "lt": 192,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa-unlinked-keygen",
+      "assetId": "build-sandbox/attestation#sig-29",
+      "from": "dsa-linked-keygen",
+      "change": {
+        "field": "keyGenerationRecord",
+        "before": {
+          "keyId": "attest-k29",
+          "entryPoint": "ML-DSA.KeyGen",
+          "entropySource": "approved-csprng",
+          "status": "success"
+        },
+        "after": {
+          "keyId": "attest-k30",
+          "entryPoint": "ML-DSA.KeyGen",
+          "entropySource": "approved-csprng",
+          "status": "success"
+        }
+      },
+      "request": {
+        "value": "ML-DSA-44",
+        "view": "risk",
+        "observations": {
+          "use": "digital-signature",
+          "property": "signature-authenticity"
+        }
+      },
+      "status": "excluded",
+      "identity": {
+        "status": "matched",
+        "candidates": [
+          {
+            "id": "ml-dsa-44",
+            "name": "ML-DSA-44",
+            "identifiers": []
+          }
+        ],
+        "selected": "ml-dsa-44",
+        "domain": {
+          "parameter": "parameter_set",
+          "allowed_values": [
+            "ML-DSA-44",
+            "ML-DSA-65",
+            "ML-DSA-87"
+          ],
+          "exhaustive": true,
+          "provenance": {
+            "id": "ml-dsa-parameter-domain",
+            "scope": {
+              "entity": "ml-dsa"
+            },
+            "statement": "The standard defines the listed parameter sets for ML-DSA.",
+            "sources": [
+              {
+                "id": "fips204-signature-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+                "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+                "document": "FIPS 204",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        },
+        "memberCandidates": [
+          "ml-dsa-44"
+        ],
+        "specialization": {
+          "kind": "specialization",
+          "member": "ml-dsa-44",
+          "target": "ml-dsa",
+          "path": "ml-dsa-44-family-parameter",
+          "reuse": false,
+          "parameter_set": {
+            "value": "ML-DSA-44",
+            "fact": "ml-dsa-44-family-parameter"
+          },
+          "provenance": {
+            "id": "ml-dsa-44-family-parameter",
+            "scope": {
+              "entity": "ml-dsa-44"
+            },
+            "statement": "ML-DSA-44 is one of the standard’s named parameter sets.",
+            "sources": [
+              {
+                "id": "fips204-signature-parameter-sets",
+                "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26",
+                "locator": "§4 Tables 1 and 2, the designated parameter-set rows and nominal categories; §3.6.1 for the key generation RBG; §§5.2 and 5.4 for direct signing and pre-hashing; abstract for the quantum adversary.",
+                "document": "FIPS 204",
+                "version": "2024-08-13 Final"
+              }
+            ]
+          }
+        }
+      },
+      "normative": {},
+      "applicableDecisions": [],
+      "branches": [
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 128,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        }
+      ],
+      "categoryFacts": [
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 192,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        },
+        {
+          "missing": [
+            {
+              "field": "threat",
+              "expected": "An adversary with quantum computing capabilities."
+            },
+            {
+              "field": "when",
+              "parameter": "signature_interface",
+              "expected": "pure-direct"
+            },
+            {
+              "field": "when",
+              "parameter": "keygen_rbg_approved_and_compliant",
+              "expected": true
+            },
+            {
+              "field": "when",
+              "parameter": "rbg_strength",
+              "expected": {
+                "ge": 128,
+                "lt": 192,
+                "unit": "bits"
+              }
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "property",
+              "expected": "signature-unforgeability",
+              "observed": "signature-authenticity"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
