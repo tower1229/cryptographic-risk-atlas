@@ -1,0 +1,465 @@
+{
+  "schema_version": "0.6.0",
+  "release": {
+    "methodology_revision": "0.3.0",
+    "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+    "data_revision": "sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f"
+  },
+  "input": {
+    "value": "RS256",
+    "namespace": "iana.jose.alg",
+    "view": "risk",
+    "observations": {
+      "use": "digital-signature",
+      "property": "signature-authenticity",
+      "when": {
+        "observed_modulus_length": {
+          "eq": 2047,
+          "unit": "bits"
+        }
+      }
+    }
+  },
+  "identity": {
+    "status": "matched",
+    "candidates": [
+      {
+        "id": "jose-rs256",
+        "name": "RS256",
+        "identifiers": [
+          {
+            "namespace": "iana.jose.alg",
+            "value": "RS256",
+            "facts": [
+              "jose-rs256-registration"
+            ]
+          }
+        ]
+      }
+    ],
+    "selected": "jose-rs256",
+    "registration": [
+      {
+        "id": "jose-rs256-registration",
+        "scope": {
+          "entity": "jose-rs256",
+          "use": "digital-signature",
+          "protocol": "JWS"
+        },
+        "statement": "IANA registers RS256 as a JOSE alg value.",
+        "sources": [
+          {
+            "id": "iana-jose-rs256",
+            "url": "https://www.iana.org/assignments/jose/jose.xml",
+            "locator": "registry[@id=\"web-signature-encryption-algorithms\"]/record[value=\"RS256\"]. The row has date=\"2015-01-23\" and updated=\"2015-05-06\", with description RSASSA-PKCS1-v1_5 using SHA-256, usage alg, requirements Recommended, reference RFC 7518 section 3.3, and analysis n/a. The root registry updated child element reads 2026-11-16 and is separate from the row attribute.",
+            "document": "JSON Web Signature and Encryption Algorithms",
+            "version": null
+          }
+        ]
+      }
+    ],
+    "registryProtocol": "JWS"
+  },
+  "normative": {
+    "required_modulus_length": {
+      "value": {
+        "ge": 2048,
+        "unit": "bits"
+      },
+      "provenance": {
+        "id": "jose-rs256-key-requirement",
+        "scope": {
+          "entity": "jose-rs256",
+          "use": "digital-signature",
+          "protocol": "JWS",
+          "when": {
+            "minimum_rsa_modulus_length": {
+              "eq": 2048,
+              "unit": "bits"
+            }
+          }
+        },
+        "statement": "RFC 7518 §3.3 requires an RSA key of at least 2048 bits for RS256.",
+        "sources": [
+          {
+            "id": "rfc7518-jose-rs",
+            "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+            "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+            "document": "RFC 7518",
+            "version": "May 2015"
+          }
+        ]
+      }
+    }
+  },
+  "branches": [
+    {
+      "id": "rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+      "scope": {
+        "entity": "jose-rs256",
+        "use": "digital-signature",
+        "protocol": "JWS",
+        "property": "signature-authenticity",
+        "when": {
+          "signature_hash": "SHA-256",
+          "observed_modulus_length": {
+            "lt": 2048,
+            "unit": "bits"
+          }
+        }
+      },
+      "applicability": "matched",
+      "missing": [],
+      "conflicts": [],
+      "origin": {
+        "decision": "rsa-short-sig-r16-a",
+        "scope": {
+          "entity": "rsa-signatures",
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "when": {
+            "observed_modulus_length": {
+              "lt": 2048,
+              "unit": "bits"
+            }
+          }
+        },
+        "path": "jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+        "pathScope": {
+          "entity": "jose-rs256",
+          "use": "digital-signature",
+          "protocol": "JWS",
+          "property": "signature-authenticity",
+          "when": {
+            "signature_hash": "SHA-256"
+          }
+        },
+        "target": "rsa-signatures",
+        "fixed": {
+          "signature_hash": {
+            "value": "SHA-256",
+            "fact": "jose-rs256-settings"
+          }
+        },
+        "bindingBasis": [
+          {
+            "id": "jose-rs256-settings",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS",
+              "property": "signature-authenticity"
+            },
+            "statement": "RS256 signs and verifies the JWS Signing Input using RSASSA-PKCS1-v1_5 with SHA-256.",
+            "sources": [
+              {
+                "id": "rfc7518-jose-rs",
+                "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+                "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+                "document": "RFC 7518",
+                "version": "May 2015"
+              }
+            ]
+          },
+          {
+            "id": "rsassa-pkcs1-v1-5-rsa-binding",
+            "scope": {
+              "entity": "rsassa-pkcs1-v1-5",
+              "use": "digital-signature",
+              "property": "signature-authenticity"
+            },
+            "sources": [
+              {
+                "id": "rfc8017-rsassa-pkcs1-v1-5",
+                "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2",
+                "locator": "§8.2, first paragraph defining the RSA primitives and encoding; second paragraph and the subsequent security assumption paragraph for the chosen hash; Appendix A.2.4, first paragraph listing hash options.",
+                "document": "RFC 8017",
+                "version": "November 2016 (Informational)"
+              }
+            ]
+          }
+        ]
+      },
+      "recordedStatus": "weak",
+      "reason": "The reviewed NIST strength tables support the estimate across the sub-2048-bit signing range. The reviewed classical strength bound (< 112 bits) meets R16-A (< 112 bits).",
+      "criteria": [
+        {
+          "id": "R16-A",
+          "applies_to": {},
+          "test": {
+            "quantity": "classical_strength",
+            "predicate": {
+              "lt": 112,
+              "unit": "bits"
+            }
+          },
+          "outcome": "weak"
+        }
+      ],
+      "basis": [
+        {
+          "id": "rsa-short-sig-range-strength",
+          "scope": {
+            "entity": "rsa-signatures",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "when": {
+              "observed_modulus_length": {
+                "lt": 2048,
+                "unit": "bits"
+              }
+            }
+          },
+          "statement": "SP 800-57 Part 1 Rev. 5 Table 2 rates 1024-bit RSA at no more than 80 bits and 2048-bit RSA at 112 bits. SP 800-131A Rev. 2 Table 2 places sub-2048-bit signing in the below-112-bit range.",
+          "sources": [
+            {
+              "id": "nist-sp800-131ar2-table2-digital-signatures",
+              "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+              "locator": "§3, printed pp. 8–11 (PDF pp. 14–17), Table 2 (Approval Status of Algorithms Used for Digital Signature Generation and Verification), footnotes 32 and 36–40, and accompanying text for DSA, ECDSA, and RSA.",
+              "document": "NIST SP 800-131A",
+              "version": "Revision 2"
+            },
+            {
+              "id": "nist-sp800-57pt1r5-table2-asymmetric-strengths",
+              "url": "https://doi.org/10.6028/NIST.SP.800-57pt1r5",
+              "locator": "§5.6.1 and §5.6.1.1, printed pp. 52, 54–55 (PDF pp. 65, 67–68), Table 2 (Comparable security strengths of symmetric block cipher and asymmetric-key algorithms) and accompanying notes on FFC (L, N), IFC (k), ECC (f = len(n)), and non-listed sizes via IG 7.5.",
+              "document": "NIST SP 800-57 Part 1",
+              "version": "Revision 5"
+            },
+            {
+              "id": "fips186-5-dsa-rsa-ecdsa-scope",
+              "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+              "locator": "§4 (printed p. 16, PDF p. 25, DSA no longer approved for generation), §5.1 (printed p. 16, PDF p. 25, RSA modulus with even bit length >= 2048), and §6.1 Table 1 (printed pp. 20–21, PDF pp. 29–30, ECDSA len(n) >= 224 bits).",
+              "document": "FIPS PUB 186-5",
+              "version": "Final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rsa-2048-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+      "scope": {
+        "entity": "jose-rs256",
+        "use": "digital-signature",
+        "protocol": "JWS",
+        "property": "signature-authenticity",
+        "threat": "CRQC running Shor’s algorithm",
+        "when": {
+          "signature_hash": "SHA-256",
+          "observed_modulus_length": {
+            "eq": 2048,
+            "unit": "bits"
+          }
+        }
+      },
+      "applicability": "excluded",
+      "missing": [
+        {
+          "field": "threat",
+          "expected": "CRQC running Shor’s algorithm"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "when",
+          "parameter": "observed_modulus_length",
+          "expected": {
+            "eq": 2048,
+            "unit": "bits"
+          },
+          "observed": {
+            "eq": 2047,
+            "unit": "bits"
+          }
+        }
+      ],
+      "origin": {
+        "decision": "rsa-2048-signature-authenticity",
+        "scope": {
+          "entity": "rsa-signatures",
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "threat": "CRQC running Shor’s algorithm",
+          "when": {
+            "observed_modulus_length": {
+              "eq": 2048,
+              "unit": "bits"
+            }
+          }
+        },
+        "path": "jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+        "pathScope": {
+          "entity": "jose-rs256",
+          "use": "digital-signature",
+          "protocol": "JWS",
+          "property": "signature-authenticity",
+          "when": {
+            "signature_hash": "SHA-256"
+          }
+        },
+        "target": "rsa-signatures",
+        "fixed": {
+          "signature_hash": {
+            "value": "SHA-256",
+            "fact": "jose-rs256-settings"
+          }
+        },
+        "bindingBasis": [
+          {
+            "id": "jose-rs256-settings",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS",
+              "property": "signature-authenticity"
+            },
+            "statement": "RS256 signs and verifies the JWS Signing Input using RSASSA-PKCS1-v1_5 with SHA-256.",
+            "sources": [
+              {
+                "id": "rfc7518-jose-rs",
+                "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+                "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+                "document": "RFC 7518",
+                "version": "May 2015"
+              }
+            ]
+          },
+          {
+            "id": "rsassa-pkcs1-v1-5-rsa-binding",
+            "scope": {
+              "entity": "rsassa-pkcs1-v1-5",
+              "use": "digital-signature",
+              "property": "signature-authenticity"
+            },
+            "sources": [
+              {
+                "id": "rfc8017-rsassa-pkcs1-v1-5",
+                "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2",
+                "locator": "§8.2, first paragraph defining the RSA primitives and encoding; second paragraph and the subsequent security assumption paragraph for the chosen hash; Appendix A.2.4, first paragraph listing hash options.",
+                "document": "RFC 8017",
+                "version": "November 2016 (Informational)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+      "scope": {
+        "entity": "jose-rs256",
+        "use": "digital-signature",
+        "protocol": "JWS",
+        "property": "signature-authenticity",
+        "threat": "CRQC running Shor’s algorithm",
+        "when": {
+          "signature_hash": "SHA-256",
+          "observed_modulus_length": {
+            "gt": 2048,
+            "unit": "bits"
+          }
+        }
+      },
+      "applicability": "excluded",
+      "missing": [
+        {
+          "field": "threat",
+          "expected": "CRQC running Shor’s algorithm"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "when",
+          "parameter": "observed_modulus_length",
+          "expected": {
+            "gt": 2048,
+            "unit": "bits"
+          },
+          "observed": {
+            "eq": 2047,
+            "unit": "bits"
+          }
+        }
+      ],
+      "origin": {
+        "decision": "rsa-long-signature-authenticity",
+        "scope": {
+          "entity": "rsa-signatures",
+          "use": "digital-signature",
+          "property": "signature-authenticity",
+          "threat": "CRQC running Shor’s algorithm",
+          "when": {
+            "observed_modulus_length": {
+              "gt": 2048,
+              "unit": "bits"
+            }
+          }
+        },
+        "path": "jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+        "pathScope": {
+          "entity": "jose-rs256",
+          "use": "digital-signature",
+          "protocol": "JWS",
+          "property": "signature-authenticity",
+          "when": {
+            "signature_hash": "SHA-256"
+          }
+        },
+        "target": "rsa-signatures",
+        "fixed": {
+          "signature_hash": {
+            "value": "SHA-256",
+            "fact": "jose-rs256-settings"
+          }
+        },
+        "bindingBasis": [
+          {
+            "id": "jose-rs256-settings",
+            "scope": {
+              "entity": "jose-rs256",
+              "use": "digital-signature",
+              "protocol": "JWS",
+              "property": "signature-authenticity"
+            },
+            "statement": "RS256 signs and verifies the JWS Signing Input using RSASSA-PKCS1-v1_5 with SHA-256.",
+            "sources": [
+              {
+                "id": "rfc7518-jose-rs",
+                "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+                "locator": "§3.3, paragraphs 1 and 2, define the signature scheme and minimum key size. The RS256, RS384, and RS512 rows in the alg table and the surrounding signing and verification paragraphs specify the hash functions.",
+                "document": "RFC 7518",
+                "version": "May 2015"
+              }
+            ]
+          },
+          {
+            "id": "rsassa-pkcs1-v1-5-rsa-binding",
+            "scope": {
+              "entity": "rsassa-pkcs1-v1-5",
+              "use": "digital-signature",
+              "property": "signature-authenticity"
+            },
+            "sources": [
+              {
+                "id": "rfc8017-rsassa-pkcs1-v1-5",
+                "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2",
+                "locator": "§8.2, first paragraph defining the RSA primitives and encoding; second paragraph and the subsequent security assumption paragraph for the chosen hash; Appendix A.2.4, first paragraph listing hash options.",
+                "document": "RFC 8017",
+                "version": "November 2016 (Informational)"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "applicableDecisions": [
+    {
+      "id": "rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding",
+      "status": "weak"
+    }
+  ],
+  "policy": [],
+  "status": "matched"
+}

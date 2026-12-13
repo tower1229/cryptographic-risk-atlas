@@ -1,0 +1,23 @@
+{
+  "value": "ML-KEM-768",
+  "view": "risk",
+  "observations": {
+    "use": "key-establishment",
+    "property": "shared-secret-confidentiality",
+    "threat": "An adversary with access to a quantum computer.",
+    "conditions": [
+      "Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+    ],
+    "when": {
+      "parameter_set": "ML-KEM-768",
+      "rbg_strength": {
+        "eq": 192,
+        "unit": "bits"
+      },
+      "k": {
+        "eq": 4,
+        "unit": "count"
+      }
+    }
+  }
+}

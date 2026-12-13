@@ -1,0 +1,15 @@
+{
+  "value": "RS256",
+  "namespace": "iana.jose.alg",
+  "view": "risk",
+  "observations": {
+    "use": "digital-signature",
+    "property": "signature-authenticity",
+    "when": {
+      "observed_modulus_length": {
+        "eq": 2047,
+        "unit": "bits"
+      }
+    }
+  }
+}

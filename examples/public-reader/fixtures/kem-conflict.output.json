@@ -1,0 +1,131 @@
+{
+  "schema_version": "0.6.0",
+  "release": {
+    "methodology_revision": "0.3.0",
+    "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+    "data_revision": "sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f"
+  },
+  "input": {
+    "value": "ML-KEM-768",
+    "view": "risk",
+    "observations": {
+      "use": "key-establishment",
+      "property": "shared-secret-confidentiality",
+      "threat": "An adversary with access to a quantum computer.",
+      "conditions": [
+        "Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+      ],
+      "when": {
+        "parameter_set": "ML-KEM-768",
+        "rbg_strength": {
+          "eq": 192,
+          "unit": "bits"
+        },
+        "k": {
+          "eq": 4,
+          "unit": "count"
+        }
+      }
+    }
+  },
+  "identity": {
+    "status": "matched",
+    "candidates": [
+      {
+        "id": "ml-kem-768",
+        "name": "ML-KEM-768",
+        "identifiers": []
+      }
+    ],
+    "selected": "ml-kem-768",
+    "domain": {
+      "parameter": "parameter_set",
+      "allowed_values": [
+        "ML-KEM-512",
+        "ML-KEM-768",
+        "ML-KEM-1024"
+      ],
+      "exhaustive": true,
+      "provenance": {
+        "id": "ml-kem-parameter-set-domain",
+        "scope": {
+          "entity": "ml-kem"
+        },
+        "statement": "FIPS 203 specifies three parameter sets for the ML-KEM family.",
+        "sources": [
+          {
+            "id": "fips203-parameter-sets",
+            "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+            "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+            "document": "FIPS 203",
+            "version": "2024-08-13 Final"
+          }
+        ]
+      }
+    },
+    "memberCandidates": [
+      "ml-kem-768"
+    ],
+    "specialization": {
+      "kind": "specialization",
+      "member": "ml-kem-768",
+      "target": "ml-kem",
+      "path": "ml-kem-768-parameter-set",
+      "reuse": false,
+      "parameter_set": {
+        "value": "ML-KEM-768",
+        "fact": "ml-kem-768-parameter-set"
+      },
+      "provenance": {
+        "id": "ml-kem-768-parameter-set",
+        "scope": {
+          "entity": "ml-kem-768"
+        },
+        "statement": "FIPS 203 §8 Table 2 identifies ML-KEM-768 as a parameter set of ML-KEM.",
+        "sources": [
+          {
+            "id": "fips203-parameter-sets",
+            "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+            "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+            "document": "FIPS 203",
+            "version": "2024-08-13 Final"
+          }
+        ]
+      }
+    }
+  },
+  "normative": {
+    "k": {
+      "expected": {
+        "eq": 3,
+        "unit": "count"
+      },
+      "observed": {
+        "eq": 4,
+        "unit": "count"
+      },
+      "provenance": {
+        "id": "ml-kem-768-parameters",
+        "scope": {
+          "entity": "ml-kem-768"
+        },
+        "statement": "FIPS 203 §8 Table 2 specifies fixed values for ML-KEM-768 parameters k, η1, η2, du, and dv, and the constants n and q shared by all parameter sets.",
+        "sources": [
+          {
+            "id": "fips203-parameter-sets",
+            "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf#page=48",
+            "locator": "§8 Parameter Sets, printed page 39, Table 2 rows for ML-KEM-512, ML-KEM-768, and ML-KEM-1024 and the parameter description above the table; page 40 for security categories; §3.3 Randomness generation for minimum RBG strengths.",
+            "document": "FIPS 203",
+            "version": "2024-08-13 Final"
+          }
+        ]
+      },
+      "comparison": "conflict"
+    }
+  },
+  "branches": [],
+  "applicableDecisions": [],
+  "policy": [],
+  "status": "conflict",
+  "reason": "observed k conflicts with the fixed specification"
+}
