@@ -13,6 +13,7 @@
     "test": "node --test tests/data-validation/*.test.mjs tests/query-contract/*.test.mjs",
     "check:repo": "node scripts/check-repo.mjs",
     "check": "npm run validate && npm test && npm run check:repo",
+    "check:phase1": "node scripts/check-phase1.mjs",
     "export:public": "node scripts/export-public.mjs",
     "export:data": "node scripts/export-data.mjs",
     "lookup": "node scripts/lookup.mjs",

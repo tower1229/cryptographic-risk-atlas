@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { checkPhase1 } from '../../scripts/check-phase1.mjs';
+import { assembleDataset } from '../../scripts/export-data.mjs';
+import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
+import catalog from './phase1/cyclonedx.json' with { type: 'json' };
+
+const maxBuffer = 8 * 1024 * 1024;
+const bytes = execFileSync(process.execPath, ['scripts/export-public.mjs'], { maxBuffer });
+const baseline = JSON.parse(bytes);
+
+function alteredSnapshot(mutate) {
+  const documents = publicAuthorRecords(structuredClone(baseline));
+  mutate(new Map(documents.map(({ record }) => [record.id, record])), documents);
+  const snapshot = publicDataset(assembleDataset(documents, {
+    criteria: baseline.criteria, methodologyRevision: baseline.release.methodology_revision,
+  }));
+  assertPublicSnapshot(snapshot);
+  assert.notEqual(snapshot.release.data_revision, baseline.release.data_revision);
+  return snapshot;
+}
+
+function detects(report, set, id, field) {
+  assert.equal(report.baselineMatches, false);
+  const difference = report.differences.find((row) => row.set === set && row.id === id && row.field === field);
+  assert.ok(difference, `missing diagnostic for ${set}/${id}/${field}`);
+  return difference;
+}
+
+test('Phase 1 replays the same report from source and an exported public file, and fails a corrupt file', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'pqc-phase1-'));
+  const path = join(directory, 'public.json');
+  writeFileSync(path, bytes);
+  t.after(() => {
+    unlinkSync(path);
+    rmdirSync(directory);
+  });
+
+  const run = (...args) => spawnSync(process.execPath, ['scripts/check-phase1.mjs', ...args], { maxBuffer });
+  const fromSource = run();
+  const fromFile = run('--snapshot', path);
+  assert.equal(fromSource.status, 0, fromSource.stdout.toString());
+  assert.equal(fromFile.status, 0, fromFile.stdout.toString());
+  assert.deepEqual(fromFile.stdout, fromSource.stdout);
+  const report = JSON.parse(fromFile.stdout);
+  assert.deepEqual(report.differences, []);
+  assert.ok(report.scenarios.gaps.some(({ id, controlled }) => id === 'DSA-10' && controlled));
+  assert.ok(report.scenarios.gaps.some(({ id }) => id === 'COND-04'));
+
+  writeFileSync(path, '{"schema_version":"0.6.0","release":{}}');
+  const corrupt = run('--snapshot', path);
+  assert.equal(corrupt.status, 1);
+  assert.equal(JSON.parse(corrupt.stdout).baselineMatches, false);
+  assert.match(JSON.parse(corrupt.stdout).error, /public release header|Invalid/);
+});
+
+test('Phase 1 rejects changing the Ed25519 candidate set with the same ambiguity and candidate count', () => {
+  const variant = alteredSnapshot((records) => {
+    records.get('rfc8032-ed25519').name = 'RFC 8032 Ed25519';
+    records.get('rfc8032-ed448').synonyms = ['Ed25519'];
+  });
+  const report = checkPhase1(variant);
+  assert.deepEqual(report.identity.counts, { matched: 45, restricted: 8, ambiguous: 3 });
+  const difference = detects(report, 'identities', 'ID-06', 'entities');
+  assert.deepEqual(difference.expected, ['jose-ed25519', 'rfc8032-ed25519']);
+  assert.deepEqual(difference.actual, ['jose-ed25519', 'rfc8032-ed448']);
+});
+
+test('Phase 1 rejects swapping two valid parameter assignments with 18 values still uniquely mapped', () => {
+  const variant = alteredSnapshot((records) => {
+    const fixed = (id) => records.get(id).facts.find((fact) => fact.id === id + '-parameter-set');
+    fixed('ml-kem-512').values.parameter_set = 'ML-KEM-768';
+    fixed('ml-kem-768').values.parameter_set = 'ML-KEM-512';
+  });
+  const report = checkPhase1(variant);
+  assert.equal(report.variants.uniquelyLocated, 18);
+  const difference = detects(report, 'variants', 'VAR-ml-kem-768', 'members');
+  assert.deepEqual(difference.expected, ['ml-kem-768']);
+  assert.deepEqual(difference.actual, ['ml-kem-512']);
+});
+
+test('Phase 1 reports a missing mapped entity in a structurally valid public snapshot', () => {
+  const variant = alteredSnapshot((records, documents) => {
+    documents.splice(documents.findIndex(({ record }) => record === records.get('j-pake')), 1);
+  });
+  const report = checkPhase1(variant);
+  detects(report, 'cyclonedx', 'CDX-16', 'entities');
+  detects(report, 'cyclonedx', 'CDX-16', 'pending');
+  assert.deepEqual(report.cyclonedx.historicalChanges, [
+    { number: 16, name: 'J-PAKE', previous: 'pending', current: 'missing' },
+  ]);
+});
+
+test('Phase 1 detects catalog omission even when a duplicate keeps the denominator at 98', () => {
+  const families = catalog.families;
+  const report = checkPhase1(baseline, { catalogFamilies: [...families.slice(0, -1), families.at(-2)] });
+  assert.equal(report.cyclonedx.denominator, 98);
+  detects(report, 'cyclonedx', 'manifest', 'number.duplicates');
+  detects(report, 'cyclonedx', 'manifest', 'name.duplicates');
+  detects(report, 'cyclonedx', 'manifest', 'orderedNames.sha256');
+});
