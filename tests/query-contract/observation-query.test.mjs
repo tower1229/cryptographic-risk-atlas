@@ -8,7 +8,7 @@ import { after, test } from 'node:test';
 import { assembleDataset, buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { casesFor, lookup } from '../../scripts/lookup.mjs';
-import { rebuildT1 } from '../../docs/reviews/T3a-baseline.mjs';
+import { rebuildT1 } from '../../scripts/release/rebuild-snapshot.mjs';
 
 const full = buildDataset();
 const built = publicDataset(full);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { rebuildT3a } from '../../docs/reviews/T3b-baseline.mjs';
+import { rebuildT3a } from '../../scripts/release/rebuild-dsa-snapshot.mjs';
 import { buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from '../../scripts/export-public.mjs';
 import { lookup } from '../../scripts/lookup.mjs';

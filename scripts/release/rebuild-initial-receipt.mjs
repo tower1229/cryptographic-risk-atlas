@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { assertPublicSnapshot } from '../../scripts/export-public.mjs';
-import { indexes } from '../../scripts/release-model.mjs';
-import { assertReceipt, buildReceipt } from '../../scripts/review-release.mjs';
-import { coveredBy, overlaps } from '../../scripts/scope.mjs';
-import { sha256 } from './T3a-baseline.mjs';
+import { assertPublicSnapshot } from '../export-public.mjs';
+import { indexes } from '../release-model.mjs';
+import { assertReceipt, buildReceipt } from '../review-release.mjs';
+import { coveredBy, overlaps } from '../scope.mjs';
+import { sha256 } from './rebuild-snapshot.mjs';
 
 const [, , t1, candidate, receiptFile, extra] = process.argv;
 if (!t1 || !candidate || !receiptFile || extra) {
-  throw new Error('Usage: node docs/reviews/T5b-release.mjs <t1.json> <candidate.json> <receipt.json>');
+  throw new Error('Usage: node scripts/release/rebuild-initial-receipt.mjs <t1.json> <candidate.json> <receipt.json>');
 }
 const inputs = [t1, candidate].map((file) => readFileSync(file));
 const hashes = inputs.map(sha256);
@@ -23,8 +23,13 @@ const [before, after] = inputs.map((bytes) => {
   return snapshot;
 });
 const snapshots = { t1: before, candidate: after };
-const history = ['T3a', 'T3b', 'T3c'].map((batch) => ({
-  batch, ...JSON.parse(readFileSync(new URL(batch + '-release.json', import.meta.url), 'utf8')),
+const dispositions = new URL('../../releases/0.6.0/', import.meta.url);
+const history = [
+  ['T3a', 'dsa-ssh-dispositions.json'],
+  ['T3b', 'hmac-md5-dispositions.json'],
+  ['T3c', 'ml-dsa-44-dispositions.json'],
+].map(([batch, file]) => ({
+  batch, ...JSON.parse(readFileSync(new URL(file, dispositions), 'utf8')),
 }));
 const key = ({ kind, id }) => `${kind}/${id}`;
 const queueKey = ({ criterion, fact }) => `${criterion}/${fact}`;

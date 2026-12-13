@@ -7,9 +7,9 @@ import { test } from 'node:test';
 import { checkPhase1 } from '../../scripts/check-phase1.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
-import { rebuildT1, serializeSnapshot } from '../../docs/reviews/T3a-baseline.mjs';
-import { rebuildT3a } from '../../docs/reviews/T3b-baseline.mjs';
-import { rebuildT3b } from '../../docs/reviews/T3c-baseline.mjs';
+import { rebuildT1, serializeSnapshot } from '../../scripts/release/rebuild-snapshot.mjs';
+import { rebuildT3a } from '../../scripts/release/rebuild-dsa-snapshot.mjs';
+import { rebuildT3b } from '../../scripts/release/rebuild-hmac-snapshot.mjs';
 import catalog from './phase1/cyclonedx.json' with { type: 'json' };
 import { scenarios } from './phase1/scenarios.mjs';
 

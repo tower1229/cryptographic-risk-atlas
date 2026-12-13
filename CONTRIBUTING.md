@@ -6,7 +6,7 @@ Use Node.js 24 and run `npm run check` before submitting a change.
 - Keep unreviewed submissions in [candidates](data/candidates/). Record reviewed facts and cases under [reviewed data](data/reviewed/). The [templates](templates/) show the minimum record structure.
 - Separate definitions, policy statements, numeric estimates and attack or resistance findings into independently reviewable facts. Record fixed values in the fact establishing them. Use typed predicates when a measurable value determines applicability.
 - A decision states one use and property, the operative conditions, the winning criterion, the supporting facts and a reason. Preserve competing sources when they warrant individual adjudication.
-- Changes to sources, criteria or reusable bindings require a complete old/new comparison and scoped dispositions. See the [data contract](docs/DATA_CONTRACT.md#release-comparison) and [release review](docs/reviews/README.md).
+- Changes to sources, criteria or reusable bindings require a complete old/new comparison and scoped dispositions. See the [data contract](docs/DATA_CONTRACT.md#release-comparison) and [release approval procedure](releases/README.md).
 
 Report a data correction using the [issue template](.github/ISSUE_TEMPLATE/data-correction.md).
 

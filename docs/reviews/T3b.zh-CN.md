@@ -52,9 +52,9 @@
 
 三版 Schema 均为 0.6.0，方法学均为 0.3.0，判据摘要均为 `sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27`。T3a 从已验提交重建后与改动前原始导出逐字节一致。A8 的原始 0.5.0 公开导出由 `527e93a` 的必要子目录重建，1,091,381 字节，SHA-256 为 `c89b29c731c01abb68ee6d28b60c5749783c103db690ffa56e3e4d3e1e85994e`。 [T3a-R1 起点与验收](../tasks/T3a-R1.md)
 
-两份完整快照均通过 `assertPublicSnapshot`。比较器列出 4 项实际变动，分别是实体备注及其事实出处视图、MAC 事实的范围、两条直接裁决的范围及其事实出处视图。全快照再逐字段核对，唯一的其他变化是数据摘要。216 个实体、838 条事实和 236 条直接裁决的总数无增减。350 条证据、6 条判据、144 条判据检查、83 条绑定、41 条投影及 199 条参数记录逐项一致，本次判据个审队列为空。 [实际差异附件](T3b-release.json)
+两份完整快照均通过 `assertPublicSnapshot`。比较器列出 4 项实际变动，分别是实体备注及其事实出处视图、MAC 事实的范围、两条直接裁决的范围及其事实出处视图。全快照再逐字段核对，唯一的其他变化是数据摘要。216 个实体、838 条事实和 236 条直接裁决的总数无增减。350 条证据、6 条判据、144 条判据检查、83 条绑定、41 条投影及 199 条参数记录逐项一致，本次判据个审队列为空。 [实际差异附件](../../releases/0.6.0/hmac-md5-dispositions.json)
 
-RFC 6151 的 `evidence_usage` 两侧均列 11 条事实、6 条直接裁决和 0 条投影，引用 ID 逐项相同。HKDF、PBKDF2、MD5 的引用和记录经全量核对一致。236 条旧直接裁决和 41 条旧投影均通过范围分区。两条 MAC 旧范围由同 ID 裁决完整承接，各为一项 `replaced`，无范围撤回。新增独立命中仅出现在相同的 HMAC-MD5 身份、MAC 用途与指定属性交集内。附件中的 `newlyMatched` 给出新旧范围之差及实际输入，`conditional → matched` 表明问题可直接取得，其状态仍为 `to-confirm`。 [范围处置和证据反查](T3b-release.json)
+RFC 6151 的 `evidence_usage` 两侧均列 11 条事实、6 条直接裁决和 0 条投影，引用 ID 逐项相同。HKDF、PBKDF2、MD5 的引用和记录经全量核对一致。236 条旧直接裁决和 41 条旧投影均通过范围分区。两条 MAC 旧范围由同 ID 裁决完整承接，各为一项 `replaced`，无范围撤回。新增独立命中仅出现在相同的 HMAC-MD5 身份、MAC 用途与指定属性交集内。附件中的 `newlyMatched` 给出新旧范围之差及实际输入，`conditional → matched` 表明问题可直接取得，其状态仍为 `to-confirm`。 [范围处置和证据反查](../../releases/0.6.0/hmac-md5-dispositions.json)
 
 ## 回归实测
 
@@ -74,7 +74,7 @@ A6 直接用 MAC 用途和属性取待确认问题。A7 的历史 subgroup 排�
 
 ## 从干净检出复验
 
-在包含 T3a-R1 和旧 A8 提交的 T3b 检出中，使用 Node.js 24 和已有依赖，在仓库根目录用 PowerShell 执行。T1 和 T3a 的重建直接从 Git 读取指定版本 YAML，复用现有导出器并核对原始字节。 [T1 重建脚本](T3a-baseline.mjs) · [T3a 重建脚本](T3b-baseline.mjs) · [T3a 验收流程](T3a.zh-CN.md#复现与交接边界)
+在包含 T3a-R1 和旧 A8 提交的 T3b 检出中，使用 Node.js 24 和已有依赖，在仓库根目录用 PowerShell 执行。T1 和 T3a 的重建直接从 Git 读取指定版本 YAML，复用现有导出器并核对原始字节。 [T1 重建脚本](../../scripts/release/rebuild-snapshot.mjs) · [T3a 重建脚本](../../scripts/release/rebuild-dsa-snapshot.mjs) · [T3a 验收流程](T3a.zh-CN.md#复现与交接边界)
 
 ```powershell
 New-Item -ItemType Directory -Path dist/t3b-local -Force

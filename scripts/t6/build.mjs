@@ -3,9 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rebuildT1, serializeSnapshot } from '../../docs/reviews/T3a-baseline.mjs';
+import { rebuildT1, serializeSnapshot } from '../release/rebuild-snapshot.mjs';
 import { buildDataset } from '../export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from '../export-public.mjs';
+import initialApproval from '../../releases/0.6.0/approval.json' with { type: 'json' };
 import { assertPinnedPublic, checksumText, fileInfo, pinnedPublic, requireNode24, sha256, verifyConsumer } from './verify.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -15,7 +16,6 @@ const readText = (path) => read(path).toString('utf8').replaceAll('\r\n', '\n');
 const json = (value) => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const template = (name) => read(`docs/candidate/${name}.md.in`);
 const reader = 'examples/public-reader';
-const receiptSha256 = '7c8ea2fb8313c0456be98405c39e90aae1129a73b2afed873f09eb3abd77bf7d';
 
 function adapt(path, replacements) {
   let content = readText(path);
@@ -166,7 +166,7 @@ function build() {
     ['README.zh-CN.md', template('MAINTAINER.zh-CN')],
     ['full.json', fullBytes],
     ['t1-public.json', t1Bytes],
-    ['impact-index.json', read('docs/reviews/T5b-release.json')],
+    ['impact-index.json', read('releases/0.6.0/initial-impact-index.json')],
   ]);
   assertClean();
   mkdirSync(dirname(destination), { recursive: true });
@@ -177,11 +177,12 @@ function build() {
   const consumerChecksums = writeChecksums(consumerDir, consumer);
   writeFiles(maintainerDir, maintainer);
   const receiptPath = join(maintainerDir, 'release-receipt.json');
-  const impact = execFileSync(process.execPath, [join(root, 'docs/reviews/T5b-release.mjs'),
+  const impact = execFileSync(process.execPath, [join(root, 'scripts/release/rebuild-initial-receipt.mjs'),
     join(maintainerDir, 't1-public.json'), join(consumerDir, 'public.json'), receiptPath], { cwd: root });
+  assert.equal(sha256(impact), initialApproval.index, 'Initial approved impact index digest');
   assert.deepEqual(impact, maintainer.get('impact-index.json'), 'T5b impact index drift');
   const receipt = readFileSync(receiptPath);
-  assert.equal(sha256(receipt), receiptSha256, 'T5b complete release receipt drift');
+  assert.equal(sha256(receipt), initialApproval.receipt, 'T5b complete release receipt drift');
   maintainer.set('release-receipt.json', receipt);
   const versions = json({
     git_commit: commit, consumer_checksums: consumerChecksums,

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { rebuildSnapshot, serializeSnapshot, sha256 } from './T3a-baseline.mjs';
+import { rebuildSnapshot, serializeSnapshot, sha256 } from './rebuild-snapshot.mjs';
 
 export const t3b = {
   commit: '4dc0d5a14f97e0fb260d50444c5cb637a0873ede97a5283efcf978b376d18a1f',
@@ -25,6 +25,6 @@ export function rebuildT3b() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [, , output, extra] = process.argv;
-  if (!output || extra) throw new Error('Usage: node docs/reviews/T3c-baseline.mjs <t3b-public.json>');
+  if (!output || extra) throw new Error('Usage: node scripts/release/rebuild-hmac-snapshot.mjs <t3b-public.json>');
   writeFileSync(output, serializeSnapshot(rebuildT3b()), { flag: 'wx' });
 }

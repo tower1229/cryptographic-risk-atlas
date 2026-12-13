@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { assertPublicSnapshot } from '../../scripts/export-public.mjs';
 import { assertReceipt, buildReceipt } from '../../scripts/review-release.mjs';
 import { coveredBy, overlaps } from '../../scripts/scope.mjs';
-import { sha256 } from './T3a-baseline.mjs';
+import { sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
 
 const exact = 'dsa-1024-160-classical-strength';
 const definition = 'dsa-fips186-2-parameters';

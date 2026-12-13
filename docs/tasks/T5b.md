@@ -4,7 +4,7 @@
 
 ## 负责人签收与处置
 
-接收提交 `49db98bc5bca7754f4ab2883aeea01f0bb0901ba2ba0a7018a67d96c1da9dcf6`、[执行回执](../reviews/T5b.zh-CN.md)、[原文核验索引](../reviews/T5b-sources.zh-CN.md)与[版本附件](../reviews/T5b-release.json)，已快进合入本地 master。负责人独立复验如下。
+接收提交 `49db98bc5bca7754f4ab2883aeea01f0bb0901ba2ba0a7018a67d96c1da9dcf6`、[执行回执](../reviews/T5b.zh-CN.md)、[原文核验索引](../reviews/T5b-sources.zh-CN.md)与[版本附件](../../releases/0.6.0/initial-impact-index.json)，已快进合入本地 master。负责人独立复验如下。
 
 - **A1 通过。** 固定 98 族中 59 族有明确场景、29 族仅待确认、10 族缺失。56 个身份与候选符合预期，18 个变体可从公开关系定位。接受上述已披露缺口。不得外推为扫描准确率。
 - **A2 在规定分母内通过。** 独立从事实和来源重建两端反向引用，核对候选 236 条直接裁决、41 条投影共 648 条引用。接收 21 组原文命题及其核验边界。负责人本轮重点重开下列决定涉及的标准，其余沿用同版复核。未对 350 项证据逐份重审。数值筛查没有发现同范围反向命中，缺少可比数值的范围仍需研究判断。
@@ -21,7 +21,7 @@
 ## 固定输入
 
 - 本机分支 `codex/phase1-t5b-review`。核对派单提交、`git status -sb` 和续作差异，保护已有成果。复用 Node.js 24、既有依赖和 Git 对象。先读[数据契约](../DATA_CONTRACT.md)、[发布审核](../reviews/README.md)、[方法学](../../METHODOLOGY.md)、[来源政策](../../SOURCE_POLICY.md)和 [T2 复核](../reviews/T2.zh-CN.md)。证据审核使用 [crypto-evidence-review](../../.agents/skills/crypto-evidence-review/SKILL.md) 及相关指引。
-- 旧版用 [T3a-baseline.mjs](../reviews/T3a-baseline.mjs) 重建 [T1](T1.md) 公开包。原始文件 SHA-256 为 `5d8a758851873ebe884d4c482f6862cec277e11e5f1d2e8cff2089fdaefdcd7e`。新版本机导出应与 [T3c](T3c.md) 一致，1,818,037 字节，SHA-256 为 `03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f`。两版均用 `assertPublicSnapshot` 校验，分别记录原始摘要、数据及判据摘要、Schema 和方法学版本。候选不一致时先定位，禁止刷新预期掩盖漂移。
+- 旧版用 [T3a-baseline.mjs](../../scripts/release/rebuild-snapshot.mjs) 重建 [T1](T1.md) 公开包。原始文件 SHA-256 为 `5d8a758851873ebe884d4c482f6862cec277e11e5f1d2e8cff2089fdaefdcd7e`。新版本机导出应与 [T3c](T3c.md) 一致，1,818,037 字节，SHA-256 为 `03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f`。两版均用 `assertPublicSnapshot` 校验，分别记录原始摘要、数据及判据摘要、Schema 和方法学版本。候选不一致时先定位，禁止刷新预期掩盖漂移。
 - 优先按[已验复现命令](../reviews/T3c.zh-CN.md)构造所需历史输入。一个候选快照复用于各项检查。临时文件先说明用途、位置和清理条件。原试用包已清理，如需重放可按 [T5a](T5a.md) 文末步骤重建。
 
 ## 核对与交付
@@ -44,7 +44,7 @@
 ### A4 · 真实版本总回执
 
 1. 直接对 T1 与候选两份完整快照运行 [review-release.mjs](../../scripts/review-release.mjs)。用原生比较和回执机制生成并校验完整回执。覆盖全部变化、判据复核队列和旧范围分区。旧直接裁决与投影逐项保留、替换或撤回，说明新增适用范围和未决个审。区分程序认可个审标记与研究判断已有依据。
-2. 对照 [T3a](../reviews/T3a-release.json)、[T3b](../reviews/T3b-release.json)、[T3c](../reviews/T3c-release.json) 的已验处置。复用可核实的理由，说明两端净变化与中间批次差异的对应关系。不得直接相加、拼接回执或用演练替代。至少选择一条真实涉及 SSH 投影的 DSA 变化，沿新旧 `evidence_usage` 追到事实、直接裁决、绑定及投影，交叉核对完整清单，区分引用到的对象与实际改变的对象。另说明只改适用范围时为何不能仅靠文献变化识别影响。
+2. 对照 [T3a](../../releases/0.6.0/dsa-ssh-dispositions.json)、[T3b](../../releases/0.6.0/hmac-md5-dispositions.json)、[T3c](../../releases/0.6.0/ml-dsa-44-dispositions.json) 的已验处置。复用可核实的理由，说明两端净变化与中间批次差异的对应关系。不得直接相加、拼接回执或用演练替代。至少选择一条真实涉及 SSH 投影的 DSA 变化，沿新旧 `evidence_usage` 追到事实、直接裁决、绑定及投影，交叉核对完整清单，区分引用到的对象与实际改变的对象。另说明只改适用范围时为何不能仅靠文献变化识别影响。
 3. 提供一条可重复生成完整回执的命令，再运行 `node scripts/review-release.mjs <t1.json> <candidate.json> <receipt.json>`。用内存反例证明遗漏真实变更或旧范围处置会被拒绝。提交紧凑摘要、处置及复现脚本，完整可再生快照和大回执留在临时目录。
 
 ## 交回标准

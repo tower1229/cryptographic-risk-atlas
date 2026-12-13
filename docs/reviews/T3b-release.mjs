@@ -5,8 +5,8 @@ import { lookup } from '../../scripts/lookup.mjs';
 import { assertReceipt, buildReceipt } from '../../scripts/review-release.mjs';
 import { coveredBy, overlaps } from '../../scripts/scope.mjs';
 import { scenarios } from '../../tests/query-contract/phase1/scenarios.mjs';
-import { sha256 } from './T3a-baseline.mjs';
-import { assertT3a } from './T3b-baseline.mjs';
+import { sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
+import { assertT3a } from '../../scripts/release/rebuild-dsa-snapshot.mjs';
 
 const [, , previousFile, candidateFile, receiptFile, extra] = process.argv;
 if (!previousFile || !candidateFile || !receiptFile || extra) {

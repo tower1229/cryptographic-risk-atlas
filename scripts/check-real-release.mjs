@@ -5,19 +5,14 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { rebuildSnapshot, rebuildT1, serializeSnapshot, sha256 } from '../docs/reviews/T3a-baseline.mjs';
+import { rebuildSnapshot, rebuildT1, serializeSnapshot, sha256 } from './release/rebuild-snapshot.mjs';
 import { buildDataset } from './export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from './export-public.mjs';
 import { assertReceipt } from './review-release.mjs';
+import t5bApproval from '../releases/0.6.0/approval.json' with { type: 'json' };
 
-const reviewDir = new URL('../docs/reviews/', import.meta.url);
+const releaseDir = new URL('../releases/', import.meta.url);
 const digest = /^[0-9a-f]{64}$/;
-const t5bApproval = {
-  commit: 'c3d68a3073c3301e084957b1a940216896e9c1dd9760b9042cc0402a98388176',
-  snapshot: '03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f',
-  index: 'bbab4eece62f4b3c6c7ae09b4a8f38763e5c20fce9b6fe2fe8829f0de6d89a6e',
-  receipt: '7c8ea2fb8313c0456be98405c39e90aae1129a73b2afed873f09eb3abd77bf7d',
-};
 const checkedSnapshot = (bytes) => {
   const snapshot = JSON.parse(bytes);
   assertPublicSnapshot(snapshot);
@@ -34,7 +29,7 @@ function verifyT5b(afterBytes) {
   const before = rebuildT1();
   const beforeBytes = serializeSnapshot(before);
   assert.equal(sha256(afterBytes), t5bApproval.snapshot, 'T5b after snapshot digest');
-  const signedIndex = readFileSync(new URL('T5b-release.json', reviewDir));
+  const signedIndex = readFileSync(new URL('0.6.0/initial-impact-index.json', releaseDir));
   assert.equal(sha256(signedIndex), t5bApproval.index, 'T5b signed-off index digest');
 
   // The historical generator applies the preserved T3a/b/c dispositions.
@@ -46,7 +41,7 @@ function verifyT5b(afterBytes) {
     const receiptPath = join(directory, 'receipt.json');
     writeFileSync(from, beforeBytes);
     writeFileSync(to, afterBytes);
-    const index = execFileSync(process.execPath, [fileURLToPath(new URL('T5b-release.mjs', reviewDir)), from, to, receiptPath]);
+    const index = execFileSync(process.execPath, [fileURLToPath(new URL('./release/rebuild-initial-receipt.mjs', import.meta.url)), from, to, receiptPath]);
     assert.deepEqual(index, signedIndex, 'T5b replay differs from the signed-off impact index');
     const receiptBytes = readFileSync(receiptPath);
     assert.equal(sha256(receiptBytes), t5bApproval.receipt, 'T5b complete receipt digest');
@@ -77,13 +72,13 @@ function readApprovals(file) {
 
 function run() {
   const { values } = parseArgs({ options: { snapshot: { type: 'string' }, approvals: { type: 'string' } } });
-  const approvals = resolve(values.approvals ?? fileURLToPath(new URL('release-approvals.json', reviewDir)));
+  const approvals = resolve(values.approvals ?? fileURLToPath(new URL('approvals.json', releaseDir)));
   const updates = readApprovals(approvals);
   const actual = values.snapshot ? readFileSync(values.snapshot) : serializeSnapshot(publicDataset(buildDataset()));
   const actualSha = sha256(actual);
   const approvedSha = updates.at(-1)?.after_sha256 ?? t5bApproval.snapshot;
   if (actualSha !== approvedSha) {
-    throw new Error(`Unapproved public export ${actualSha}. Approved endpoint is ${approvedSha}. See docs/reviews/README.md.`);
+    throw new Error(`Unapproved public export ${actualSha}. Approved endpoint is ${approvedSha}. See releases/README.md.`);
   }
   const t5bBytes = updates.length ? serializeSnapshot(rebuildSnapshot(t5bApproval.commit)) : actual;
   const t5b = verifyT5b(t5bBytes);

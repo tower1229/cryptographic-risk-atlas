@@ -4,9 +4,9 @@ import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { assembleDataset } from '../../scripts/export-data.mjs';
-import { assertPublicSnapshot, publicDataset } from '../../scripts/export-public.mjs';
-import { parseYaml } from '../../scripts/validate-data.mjs';
+import { assembleDataset } from '../export-data.mjs';
+import { assertPublicSnapshot, publicDataset } from '../export-public.mjs';
+import { parseYaml } from '../validate-data.mjs';
 
 const commit = 'b82c6a1aba24ca2cc13321185e861186f42d6ecae7d8cd40f48b1e53e7266b8a';
 const git = (args, options = {}) => execFileSync('git', args,
@@ -48,6 +48,6 @@ export function rebuildT1() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [, , output, extra] = process.argv;
-  if (!output || extra) throw new Error('Usage: node docs/reviews/T3a-baseline.mjs <old-public.json>');
+  if (!output || extra) throw new Error('Usage: node scripts/release/rebuild-snapshot.mjs <old-public.json>');
   writeFileSync(output, serializeSnapshot(rebuildT1()), { flag: 'wx' });
 }

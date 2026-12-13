@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { sha256 } from '../docs/reviews/T3a-baseline.mjs';
+import { sha256 } from './release/rebuild-snapshot.mjs';
 
 const original = '527e93a';
 const expected = 'c89b29c731c01abb68ee6d28b60c5749783c103db690ffa56e3e4d3e1e85994e';

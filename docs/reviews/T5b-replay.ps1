@@ -17,7 +17,7 @@ try {
     $receipt = Join-Path $out 'receipt.json'
     New-Item -ItemType Directory -Path "$out/a8" | Out-Null
 
-    node docs/reviews/T3a-baseline.mjs $t1
+    node scripts/release/rebuild-snapshot.mjs $t1
     node scripts/export-public.mjs > $candidate
     git archive --format=tar "--output=$out/a8-input.tar" 527e93a data schemas scripts methodology
     tar -xf "$out/a8-input.tar" -C "$out/a8"
@@ -32,7 +32,7 @@ try {
     node docs/reviews/T5b-check.mjs $t1 $candidate > "$out/audit.json"
     node docs/reviews/T5b-offline.mjs $candidate "$out/intake" > "$out/offline.json"
     node scripts/review-release.mjs $t1 $candidate > "$out/comparison.json"
-    node docs/reviews/T5b-release.mjs $t1 $candidate $receipt > "$out/release-summary.json"
+    node scripts/release/rebuild-initial-receipt.mjs $t1 $candidate $receipt > "$out/release-summary.json"
     node scripts/review-release.mjs $t1 $candidate $receipt
 
     $savedBefore = $env:PQC_OBSERVATION_BEFORE
@@ -55,7 +55,7 @@ try {
         const read = (file) => readFileSync(join(out, file));
         assert.deepEqual(read("phase1-source.json"), read("phase1-snapshot.json"));
         assert.deepEqual(read("candidate.json"), read("rehearsal/public.json"));
-        assert.deepEqual(read("release-summary.json"), readFileSync("docs/reviews/T5b-release.json"));
+        assert.deepEqual(read("release-summary.json"), readFileSync("releases/0.6.0/initial-impact-index.json"));
         const lines = read("rehearsal/SHA256SUMS").toString("utf8").trim().split(/\r?\n/);
         assert.equal(lines.length, 25);
         for (const line of lines) {

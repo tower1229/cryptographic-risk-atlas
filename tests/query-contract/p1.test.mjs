@@ -276,7 +276,7 @@ test('P1-2 two directions over genuinely unresolved DSA lower bounds never inven
 let baseline;
 function migrationInputs() {
   baseline ??= legacyRecords();
-  const ledger = readFileSync(new URL('../../docs/reviews/migration-0.5.0.json', import.meta.url), 'utf8');
+  const ledger = readFileSync(new URL('../../releases/migration-0.5.0.json', import.meta.url), 'utf8');
   return [baseline, JSON.parse(ledger)];
 }
 

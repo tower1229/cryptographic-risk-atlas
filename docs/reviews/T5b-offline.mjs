@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sha256 } from './T3a-baseline.mjs';
+import { sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
 
 const [candidate, destination, ...extra] = process.argv.slice(2);
 assert.ok(candidate && destination && !extra.length,

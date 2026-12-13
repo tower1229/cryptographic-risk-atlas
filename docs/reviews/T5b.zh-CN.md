@@ -104,7 +104,7 @@ T4 的 77 条对照逐字节复现，现有工程测试的 94 条读包器断言
 
 ## A4 · 实际版本总回执
 
-用原生比较器直接打开两端所有记录，再用 `buildReceipt` 生成完整回执。T3a、T3b、T3c 用作已验理由与交叉核验，核对中间数据摘要衔接、稳定 ID、动作、变化字段与判据项。两端净变化与三批变更 ID 无重叠，分别对应 30 项 DSA/SSH、4 项 HMAC-MD5、7 项 ML-DSA-44。本次仍以端点重新求差异、旧范围分区和新增范围。工程演练另外运行。 [生成器](T5b-release.mjs) · [紧凑附件](T5b-release.json) · [T3a](T3a-release.json) · [T3b](T3b-release.json) · [T3c](T3c-release.json)
+用原生比较器直接打开两端所有记录，再用 `buildReceipt` 生成完整回执。T3a、T3b、T3c 用作已验理由与交叉核验，核对中间数据摘要衔接、稳定 ID、动作、变化字段与判据项。两端净变化与三批变更 ID 无重叠，分别对应 30 项 DSA/SSH、4 项 HMAC-MD5、7 项 ML-DSA-44。本次仍以端点重新求差异、旧范围分区和新增范围。工程演练另外运行。 [生成器](../../scripts/release/rebuild-initial-receipt.mjs) · [紧凑附件](../../releases/0.6.0/initial-impact-index.json) · [T3a](../../releases/0.6.0/dsa-ssh-dispositions.json) · [T3b](../../releases/0.6.0/hmac-md5-dispositions.json) · [T3c](../../releases/0.6.0/ml-dsa-44-dispositions.json)
 
 | 视图 | T1 → 候选 | 同 ID 逐项一致 | 变动 |
 |---|---:|---:|---:|
@@ -127,7 +127,7 @@ T4 的 77 条对照逐字节复现，现有工程测试的 94 条读包器断言
 | 通用 DSA subgroup | 整支撤回，旧分支已排除 L<2048，无法归入九点。 |
 | SSH 历史投影 | 与实测 1024/160 的交集承接，其他 L 的旧余部撤回。新增不需旧句的 1024/160 输入适用范围。实际首期只评数字签名。 |
 | HMAC-MD5 两裁决 | 同 ID 替换完整旧范围，无撤回。新增同机制、用途与所问属性下不回填解释文字的范围，等级仍 `to-confirm`。 |
-| ML-DSA-44 | 旧句与新结构化前提的交集保留等级。交集外的旧范围撤回，有证据的新结构化输入补进候选范围。旧句单独回放仍条件，和明确否定同给则排除。 [T3c 实测见证](T3c-release.json) |
+| ML-DSA-44 | 旧句与新结构化前提的交集保留等级。交集外的旧范围撤回，有证据的新结构化输入补进候选范围。旧句单独回放仍条件，和明确否定同给则排除。 [T3c 实测见证](../../releases/0.6.0/ml-dsa-44-dispositions.json) |
 
 判据队列七项。R16-A 精确、历史、通用 modulus 三项 `matched → matched`，subgroup 一项 `matched → not-applicable`，均有 T3a 研究处置。M-QV-002 的两个 ML-DSA-44 类别比较 `excluded → excluded`，这是阈值比较。M-QS-001 对 `ml-dsa-44-assessment` 为 `individual → individual`，按原文核对支持窄用法内继续使用，但回执保留 `individual-review`。程序认可该标记及覆盖完整性，独立研究签收仍待负责人。
 
@@ -135,7 +135,7 @@ T4 的 77 条对照逐字节复现，现有工程测试的 94 条读包器断言
 
 从 `fips186-2-historical-dsa-parameters` 的新旧 `evidence_usage` 反查。T1 中仅引用到通用历史验证事实（1/0/0 个事实／直接裁决／投影），候选为 5/2/1。候选的 `dsa-fips186-2-parameters` 和 `dsa-fips186-2-classical-strength` 分别补上九点定义与强度对照。后一事实由旧 SP 800-57 的估计改为 FIPS 186-2 加 SP 800-131A Rev. 2 表 2，界从 ≤80 变为 <112。二者沿 `dsa-fips186-2-r16-a` 到同 ID 的 SSH 投影。精确 1024/160 配置另有 ≤80 事实。
 
-绑定事实 `ssh-dss-binds-dsa-fips186-2-signature` 从只引 RFC 4253 改为同时引用 RFC 8332 §1，只有后者新增证据记录。反查该新增来源得到 1/0/1，命中绑定事实和投影，未上溯成直接裁决依据。实际路径新增 L=1024、N=160 的范围限制，`parameters` 仍为空，两值必须独立观测。独立的格式事实 `ssh-dss-binding` 另补 FIPS 186-2 的 q 依据。逐项与比较清单核对，改变的是历史定义与强度事实、原裁决、绑定事实和路径、投影，以及部分参数的出处。共享的 NIST SP 800-57 在候选中有 31/13/22 个引用对象，变更交集只有 4/4/1。RSA 等共享对象可在完整清单中查证。 [逐端追溯与清单交集](T5b-release.json)
+绑定事实 `ssh-dss-binds-dsa-fips186-2-signature` 从只引 RFC 4253 改为同时引用 RFC 8332 §1，只有后者新增证据记录。反查该新增来源得到 1/0/1，命中绑定事实和投影，未上溯成直接裁决依据。实际路径新增 L=1024、N=160 的范围限制，`parameters` 仍为空，两值必须独立观测。独立的格式事实 `ssh-dss-binding` 另补 FIPS 186-2 的 q 依据。逐项与比较清单核对，改变的是历史定义与强度事实、原裁决、绑定事实和路径、投影，以及部分参数的出处。共享的 NIST SP 800-57 在候选中有 31/13/22 个引用对象，变更交集只有 4/4/1。RSA 等共享对象可在完整清单中查证。 [逐端追溯与清单交集](../../releases/0.6.0/initial-impact-index.json)
 
 HMAC-MD5 的 RFC 6151 反查保持 11/6/0，变更交集仍有 1 个事实和 2 条裁决。ML-DSA-44 的 FIPS 204 与 IR 8547 反查 ID 也全等，但三条事实与一条裁决改变范围。只盯文献或链接增减会漏掉这两类适用性变化，应同时比较事实、判据检查及派生裁决的范围。
 

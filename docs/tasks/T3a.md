@@ -26,7 +26,7 @@
 1. 在旧版和候选版对照 [T1 DSA-01 至 15](../../tests/query-contract/phase1/scenarios.mjs) 与 [T2 历史矩阵、通用 DSA 和 SSH 用途](../reviews/T2.mjs)。保留旧句回放并另测独立输入，检查定义、适用性、判据、裁决依据、投影路径与缺项。旧句不能覆盖错误观测。既有 ID 发生变化时保留新旧映射。
 2. 对历史和通用短参数分支覆盖九个合法点及 511、513、1025、错误或缺失的 N、缺 L。补 1024/159、2048/160，均不得肯定命中该短参数裁决。2048/224、2048/256、3072/256 的其他有据行为不回归。SSH 覆盖 512、576、1024、513，1024 缺 N、缺 L 且 N=160 时保留条件，明确越界即排除该投影。对错误用途、独立注册和格式、政策视图分别断言。排除某条路径不等于资产安全。
 3. 保留 [T1 测试](../../tests/query-contract/phase1.test.mjs) 的历史预期、负例和旧快照重放能力。候选预期单独维护，明确选版，逐项列出允许变化的 ID、字段、旧值、新值和理由。可增设候选入口或显式参数。不得按实测生成预期、以摘要自动放行、忽略整组或将未解释差异改为成功。T1 旧版仍应零差异，候选与旧版的原始差异可见，候选验收无意外差异。56 个身份、18 组映射、98 族覆盖类别不变，目录裁决 ID 随实际处置对账。未处理的非 DSA 缺口继续保留。
-4. 对照 [迁移审核](../../scripts/audit-migration.mjs) 和[台账](../reviews/migration-0.5.0.json)，逐段说明保留、改写、合并与撤回，旧范围分区互斥且完整。范围纠错不得登记为等价改写。保留旧数据的原义及原文。核对 [A7](../../tests/query-contract/observation-query.test.mjs)、[历史 DSA 回归](../../tests/query-contract/query.test.mjs) 和[演练预期](../../tests/query-contract/rehearsal-expectations.mjs)。若撤回旧例，改用隔离样本或其他有效场景继续验证 `except` 方向、缺项和排除语义。不得削弱审计、删测或新增跳过来通过检查。
+4. 对照 [迁移审核](../../scripts/audit-migration.mjs) 和[台账](../../releases/migration-0.5.0.json)，逐段说明保留、改写、合并与撤回，旧范围分区互斥且完整。范围纠错不得登记为等价改写。保留旧数据的原义及原文。核对 [A7](../../tests/query-contract/observation-query.test.mjs)、[历史 DSA 回归](../../tests/query-contract/query.test.mjs) 和[演练预期](../../tests/query-contract/rehearsal-expectations.mjs)。若撤回旧例，改用隔离样本或其他有效场景继续验证 `except` 方向、缺项和排除语义。不得削弱审计、删测或新增跳过来通过检查。
 5. 用两份已校验的完整公开快照运行[版本对比](../DATA_CONTRACT.md#release-comparison)，交回逐项差异、范围处置及复测证据。比对不相关实体、裁决和投影。T5 再做最终同版回执与集成验收。不得以预设演练替代真实差异。
 
 ## 交付

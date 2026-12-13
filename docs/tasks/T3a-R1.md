@@ -14,11 +14,11 @@
 
 - 抽核 FIPS 186-2 Change Notice 1、SP 800-131A Rev. 2、SP 800-57 Part 1 Rev. 5、RFC 4253 与 RFC 8332 的相关段落。四个实体及两份新增证据符合 T2 裁定。对固定 N=160、L 从 510 到 1026 的每个整数，四条路径共 2068 次独立查询，历史和通用各命中九点，SSH 与精确配置各只命中 1024。另查两种错误用途，均未误命中。
 - T1、T3a、历史 A8 三份公开快照均重建至回执原始摘要。T1 无差异，T3a 两入口一致，31 个字段差异符合预期，错用 T1 预期时非零退出。原 13 个场景偏差剩 PQC-02、COND-04、MAC-01、MAC-03。18 个变体的族名查询仍由 T4 处理。
-- 完整版本比较与处置校验通过，30 项发布变化与 [T3a-release.json](../reviews/T3a-release.json) 逐项一致。提供两版 A8 文件后 `npm run check` 89/89 通过。发布演练 10 次完成，25 项校验和一致。审核所用临时副本已清理。
+- 完整版本比较与处置校验通过，30 项发布变化与 [T3a-release.json](../../releases/0.6.0/dsa-ssh-dispositions.json) 逐项一致。提供两版 A8 文件后 `npm run check` 89/89 通过。发布演练 10 次完成，25 项校验和一致。审核所用临时副本已清理。
 
 ## 唯一阻塞项
 
-[reconcilePredicate](../../scripts/audit-migration.mjs#L133) 在没有处置条目时检查 `covers(original, current)`。原范围包含一个更小的现行范围就会通过。删除[迁移台账](../reviews/migration-0.5.0.json)中的任意一条或整个 `predicate_corrections` 后，两个历史阈值仍可由同一个九点子集通过审核，遗漏的范围在参数审核输出中没有去向。审计末尾的检查只防多余条目。旧裁决的独立分区仍有保护，不能代替旧参数规则的核对。
+[reconcilePredicate](../../scripts/audit-migration.mjs#L133) 在没有处置条目时检查 `covers(original, current)`。原范围包含一个更小的现行范围就会通过。删除[迁移台账](../../releases/migration-0.5.0.json)中的任意一条或整个 `predicate_corrections` 后，两个历史阈值仍可由同一个九点子集通过审核，遗漏的范围在参数审核输出中没有去向。审计末尾的检查只防多余条目。旧裁决的独立分区仍有保护，不能代替旧参数规则的核对。
 
 当前签入的两条处置均正确。负责人在内存中删项后观察到 `errors.length === 0`，且对应 `predicates` 行失去 `retained` 和 `withdrawn`。单独缩小已登记的撤回范围、遗漏旧证据移除理由或漏掉旧裁决撤回均能被拦截。请补齐整条处置缺失的检查。
 

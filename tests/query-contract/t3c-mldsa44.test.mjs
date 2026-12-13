@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
-import { rebuildT3b } from '../../docs/reviews/T3c-baseline.mjs';
+import { rebuildT3b } from '../../scripts/release/rebuild-hmac-snapshot.mjs';
 import { assembleDataset, buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { lookup } from '../../scripts/lookup.mjs';

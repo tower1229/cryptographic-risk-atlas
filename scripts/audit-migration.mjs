@@ -8,7 +8,7 @@ import { assertPublicSnapshot, publicEvidence } from './export-public.mjs';
 import { indexes, canonical } from './release-model.mjs';
 import { coveredBy, covers, intersectScopes, overlaps } from './scope.mjs';
 
-const migration = JSON.parse(readFileSync(new URL('../docs/reviews/migration-0.5.0.json', import.meta.url)));
+const migration = JSON.parse(readFileSync(new URL('../releases/migration-0.5.0.json', import.meta.url)));
 const same = (a, b) => isDeepStrictEqual(canonical(a), canonical(b));
 
 // Read only the reviewed YAML blobs, directly from the nominated Git revision.

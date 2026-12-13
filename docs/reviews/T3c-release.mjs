@@ -5,8 +5,8 @@ import { lookup } from '../../scripts/lookup.mjs';
 import { assertReceipt, buildReceipt } from '../../scripts/review-release.mjs';
 import { coveredBy, intersectScopes, overlaps } from '../../scripts/scope.mjs';
 import { scenarios } from '../../tests/query-contract/phase1/scenarios.mjs';
-import { sha256 } from './T3a-baseline.mjs';
-import { assertT3b } from './T3c-baseline.mjs';
+import { sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
+import { assertT3b } from '../../scripts/release/rebuild-hmac-snapshot.mjs';
 
 const [, , beforePath, afterPath, receiptPath, extra] = process.argv;
 if (!beforePath || !afterPath || !receiptPath || extra) {

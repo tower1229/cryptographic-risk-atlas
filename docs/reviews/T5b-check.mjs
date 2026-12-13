@@ -7,7 +7,7 @@ import { lookup } from '../../scripts/lookup.mjs';
 import { criterionApplies, effectiveFactScope, indexes } from '../../scripts/release-model.mjs';
 import { coveredBy, covers, intersectScopes, overlaps } from '../../scripts/scope.mjs';
 import { scenarios } from '../../tests/query-contract/phase1/scenarios.mjs';
-import { sha256 } from './T3a-baseline.mjs';
+import { sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
 
 const root = new URL('../..', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root));

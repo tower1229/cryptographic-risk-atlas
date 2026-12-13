@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { rebuildSnapshot, serializeSnapshot, sha256 } from '../../docs/reviews/T3a-baseline.mjs';
+import { rebuildSnapshot, serializeSnapshot, sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { buildReceipt } from '../../scripts/review-release.mjs';
@@ -16,7 +16,7 @@ test('the CI entry verifies the actual export against the independently signed-o
   const output = run();
   assert.equal(output.status, 0, output.stderr);
   const report = JSON.parse(output.stdout);
-  const { updates } = JSON.parse(readFileSync('docs/reviews/release-approvals.json'));
+  const { updates } = JSON.parse(readFileSync('releases/approvals.json'));
   assert.equal(report.t5b.receipt_sha256, '7c8ea2fb8313c0456be98405c39e90aae1129a73b2afed873f09eb3abd77bf7d');
   assert.deepEqual(report.t5b.counts, { changes: 41, criterion_review: 7, decisions: 237, projections: 41 });
   assert.equal(report.t5b.after_sha256, '03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f');
