@@ -324,6 +324,69 @@ test('P1-3 a reviewed narrower scope reconciles only with its explicitly account
   assert.ok(!overlaps(partition.intersections[0].scope, partition.withdrawals[0].scope));
 });
 
+const shortDsaRules = ['dsa-short-l-below-2048', 'dsa-short-n-below-224'];
+const uncoveredPredicates = ({ errors }) => errors
+  .filter(({ reason }) => reason === 'uncovered legacy predicate range requires an explicit correction')
+  .map(({ id }) => id);
+
+test('T3a-R1 the signed ledger accounts for all nine old parameter predicates', () => {
+  const [legacy, ledger] = migrationInputs();
+  const audit = auditMigration(official, legacy, ledger);
+  assert.deepEqual(audit.errors, []);
+  assert.deepEqual(audit.predicates.map(({ old }) => old), [
+    ...shortDsaRules, 'dsa-verify-legacy-historic-pairs', 'sp80056a-fa-1024-160',
+    'noncompliant-ffc-dh-short-p', 'noncompliant-ffc-dh-short-q', 'rsa-ke-below-2048',
+    'rsa-sig-below-2048', 'rsa-sig-verify-legacy-historic-lengths',
+  ]);
+  assert.deepEqual(audit.predicates.filter(({ retained }) => retained).map(({ old }) => old), shortDsaRules);
+  for (const id of shortDsaRules) {
+    const { retained, withdrawn } = audit.predicates.find(({ old }) => old === id);
+    assert.deepEqual({ retained, withdrawn }, {
+      retained: ledger.predicate_corrections[id].retained, withdrawn: ledger.predicate_corrections[id].withdrawn,
+    });
+  }
+  const p = audit.predicates.find(({ old }) => old === 'noncompliant-ffc-dh-short-p');
+  const q = audit.predicates.find(({ old }) => old === 'noncompliant-ffc-dh-short-q');
+  assert.ok(p.current.includes('ffc-dh-short-r16-a-legacy-fa'));
+  assert.ok(q.current.includes('ffc-dh-short-r16-a-legacy-fa'));
+  assert.ok(q.current.includes('ffc-dh-short-r16-a-modulus'));
+  assert.ok(q.current.includes('ffc-dh-short-r16-a-subgroup'));
+});
+
+test('T3a-R1 omitting either DSA correction or the entire section reports every affected rule', () => {
+  const [legacy, ledger] = migrationInputs();
+  for (const removed of [[shortDsaRules[0]], [shortDsaRules[1]], shortDsaRules]) {
+    const incomplete = structuredClone(ledger);
+    if (removed.length === 2) delete incomplete.predicate_corrections;
+    else delete incomplete.predicate_corrections[removed[0]];
+    const audit = auditMigration(official, legacy, incomplete);
+    assert.deepEqual(audit.errors.map(({ id }) => id), removed);
+    assert.deepEqual(uncoveredPredicates(audit), removed);
+    assert.ok(audit.decisions.every(({ parts }) => parts.every(({ complete }) => complete)));
+  }
+});
+
+test('T3a-R1 an incomplete or overlapping predicate partition names the old rule', () => {
+  const [legacy, ledger] = migrationInputs();
+  const [id] = shortDsaRules;
+  const incomplete = structuredClone(ledger);
+  incomplete.predicate_corrections[id].withdrawn.except.push({ when: { L: bits('eq', 513), N: bits('eq', 160) } });
+  const overlapping = structuredClone(ledger);
+  delete overlapping.predicate_corrections[id].withdrawn.except;
+  for (const altered of [incomplete, overlapping]) {
+    assert.throws(() => auditMigration(official, legacy, altered), { message: `invalid predicate partition for ${id}` });
+  }
+});
+
+test('T3a-R1 FFC DH exclusions leave a gap if the old judgment loses its mapped FA branch', () => {
+  const [legacy, ledger] = migrationInputs();
+  const judgment = ledger.decisions['ffc-dh-short-r16-a'];
+  judgment.targets = judgment.targets.filter((id) => id !== 'ffc-dh-short-r16-a-legacy-fa');
+  assert.deepEqual(uncoveredPredicates(auditMigration(official, legacy, ledger)), [
+    'noncompliant-ffc-dh-short-p', 'noncompliant-ffc-dh-short-q',
+  ]);
+});
+
 test('P1-4 source record with a stale premise-bound basis fails the actual dataset compiler', () => {
   assert.throws(() => compile(trial, (entities) => {
     const record = byId(entities.get('rsa-signatures').decisions, rsa);

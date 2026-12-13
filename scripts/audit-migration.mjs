@@ -130,23 +130,32 @@ function reconcileBranch(id, claim, row, oldScope, candidates, errors) {
     ...(review.length && { qualitative_review: review }) };
 }
 
-function reconcilePredicate(ruleId, original, relevant, correction) {
-  const scopes = relevant.filter((row) => row.scope.when).map((row) => ({
+function reconcilePredicate(ruleId, original, relevant, siblings, correction, errors) {
+  const withScopes = (rows) => rows.filter((row) => row.scope.when).map((row) => ({
     id: row.id, scope: { entity: original.entity, when: row.scope.when, ...(row.scope.except && { except: row.scope.except }) },
   }));
+  const directlyMapped = withScopes(relevant);
+  const siblingScopes = withScopes(siblings).filter(({ scope }) => overlaps(scope, original));
+  const scopes = [...directlyMapped, ...siblingScopes];
+  const current = [...relevant, ...siblingScopes].map(({ id }) => id);
   if (!correction) {
-    required(scopes.some(({ scope }) => covers(original, { entity: scope.entity, when: scope.when })),
+    // Preserve the directly mapped predicate check. Coverage of the old range
+    // is a separate test over the union, with all exclusions in force.
+    required(directlyMapped.some(({ scope }) => covers(original, { entity: scope.entity, when: scope.when })),
       `missing typed predicate from ${ruleId}`);
-    return { old: ruleId, scope: original, current: relevant.map((row) => row.id) };
+    if (!coveredBy(scopes.map(({ scope }) => scope), original)) {
+      errors.push({ id: ruleId, old: original, reason: 'uncovered legacy predicate range requires an explicit correction', candidates: scopes });
+    }
+    return { old: ruleId, scope: original, current };
   }
   const { retained, withdrawn, reason } = correction;
   required(reason?.trim() && retained?.id && retained.scope && withdrawn &&
-    scopes.some(({ id, scope }) => id === retained.id && same(scope, retained.scope)) &&
+    directlyMapped.some(({ id, scope }) => id === retained.id && same(scope, retained.scope)) &&
     overlaps(retained.scope, retained.scope) && overlaps(withdrawn, withdrawn) &&
     covers(original, retained.scope) && covers(original, withdrawn) &&
     !overlaps(retained.scope, withdrawn) && coveredBy([retained.scope, withdrawn], original) &&
     !scopes.some(({ scope }) => overlaps(scope, withdrawn)), `invalid predicate partition for ${ruleId}`);
-  return { old: ruleId, scope: original, current: relevant.map((row) => row.id), retained, withdrawn, reason };
+  return { old: ruleId, scope: original, current, retained, withdrawn, reason };
 }
 
 export function auditMigration(snapshot, legacy = legacyRecords(), ledger = migration) {
@@ -197,12 +206,18 @@ export function auditMigration(snapshot, legacy = legacyRecords(), ledger = migr
       const original = { entity: entity.id, when: Object.fromEntries(rule.all_of.map(({ parameter, operator, value, unit }) =>
         [oldParameter(parameter), { [operator]: value, unit }])) };
       const sourceIds = new Set(rule.claim_ids.flatMap((id) => [id, ...((ledger.decisions[id]?.targets) ?? [])]));
+      const entityCases = cases.filter(({ scope }) => scope.entity === entity.id);
       const relevant = [
         ...entity.facts.filter((fact) => [...sourceIds].some((id) => fact.id === id || fact.id === id + '-subgroup')),
-        ...cases.filter((decision) => decision.scope.entity === entity.id &&
-          (sourceIds.has(decision.id) || decision.basis.some((id) => sourceIds.has(id)))),
+        ...entityCases.filter((decision) => sourceIds.has(decision.id) || decision.basis.some((id) => sourceIds.has(id))),
       ];
-      predicates.push(reconcilePredicate(rule.rule_id, original, relevant, ledger.predicate_corrections?.[rule.rule_id]));
+      // An old judgment can cite this rule's claim and a separately scoped
+      // companion claim. Its reviewed targets can account for both pieces.
+      const siblingTargets = new Set(previous.claims
+        .filter((claim) => claim.source_claim_ids?.some((id) => rule.claim_ids.includes(id)))
+        .flatMap((claim) => ledger.decisions[claim.claim_id]?.targets ?? []));
+      const siblings = entityCases.filter((row) => siblingTargets.has(row.decision ?? row.id) && !relevant.includes(row));
+      predicates.push(reconcilePredicate(rule.rule_id, original, relevant, siblings, ledger.predicate_corrections?.[rule.rule_id], errors));
     }
     for (const previousStance of previous.institutional_stances ?? []) {
       const current = entity.institutional_stances.find((item) => item.institution === previousStance.institution &&
