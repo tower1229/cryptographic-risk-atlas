@@ -250,22 +250,24 @@ function parameterChecks(entity, maps, observations, inferred, reportCheck) {
   return checks;
 }
 
-function fixedSpecificationChecks(entity, { entities, evidence }, observations) {
+function fixedSpecificationChecks(entity, { evidence }, observations) {
   const parameter = 'k';
   if (!Object.hasOwn(observations.when ?? {}, parameter)) return [];
-  // FIPS 203 Table 2 defines k for each member. The legacy public facts
-  // have no fixed-specification tag, so limit this check to that table.
+  // The published specialization establishes whether this observation must
+  // be checked even if the fixed specification's citation is unusable.
+  const isMlKemMember = entity.facts.some(({ relation }) =>
+    relation?.kind === 'specialization' && relation.target === 'ml-kem');
+  if (!isMlKemMember) return [];
+
   const isParameterTable = (id) => {
     const source = evidence.get(id);
-    return source?.document_id === 'FIPS 203' && /\bTable 2\b/.test(source.locator) && Boolean(source.url);
+    if (source?.document_id !== 'FIPS 203' || !source.url || typeof source.locator !== 'string') return false;
+    const tables = source.locator.match(/\btables?\s+\d+(?:[.-]\d+)*[a-z]?(?:\s+(?:and|or|to)\s+\d+)?\b/gi);
+    return tables?.every((table) => /^table\s+2$/i.test(table)) ?? false;
   };
   const fromTable = (fact) => fact.evidence?.some(isParameterTable);
-  const fromFamily = entity.facts.some(({ relation }) => relation?.kind === 'specialization' &&
-    entities.get(relation.target)?.facts.some((fact) =>
-      fact.parameter_domain?.parameter === 'parameter_set' && fromTable(fact)));
   const candidates = entity.facts.filter((fact) => !fact.relation &&
     (fact.kind === 'definition' || fact.kind === undefined) && Object.hasOwn(fact.values ?? {}, parameter) && fromTable(fact));
-  if (!fromFamily && !candidates.length) return [];
 
   const value = observations.when[parameter];
   const unit = 'count';

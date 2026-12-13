@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { readPublic } from '../../examples/public-reader/read-public.mjs';
 import { assembleDataset, buildDataset } from '../../scripts/export-data.mjs';
-import { publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
+import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { casesFor, lookup } from '../../scripts/lookup.mjs';
 import { scenarios } from './phase1/scenarios.mjs';
 
@@ -30,8 +30,9 @@ function cli(args) {
 }
 
 function argsFor(view, observations, value = 'ML-KEM-768') {
-  return ['--view', view, '--use', observations.use, '--property', observations.property, '--threat', observations.threat,
-    ...observations.conditions.flatMap((value) => ['--condition', value]),
+  return ['--view', view, ...['use', 'property', 'threat'].flatMap((key) =>
+    observations[key] === undefined ? [] : ['--' + key, observations[key]]),
+    ...(observations.conditions ?? []).flatMap((value) => ['--condition', value]),
     ...Object.entries(observations.when).flatMap(([name, value]) => ['--param', name + '=' + JSON.stringify(value)]), value];
 }
 
@@ -143,4 +144,94 @@ test('fixed k follows an applicable, traceable specification in the supplied rel
     blocked(mutated);
     assert.equal(fixed(mutated).result, 'unverified');
   }
+});
+
+function withKSource(change) {
+  const docs = publicAuthorRecords(structuredClone(snapshot));
+  const { record } = docs.find(({ record }) => record.id === 'fips203-parameter-sets');
+  change(record);
+  const release = publicDataset(assembleDataset(docs));
+  assertPublicSnapshot(release);
+  return release;
+}
+
+for (const [name, mutate, expected] of [
+  ['lowercase table', (source) => { source.locator = source.locator.replace('Table 2', 'table 2'); }, 'conflict'],
+  ['section only', (source) => { source.locator = '§ 8'; }, 'unverified'],
+  ['wrong table', (source) => { source.locator = '§ 8, Table 3'; }, 'unverified'],
+  ['ambiguous table', (source) => { source.locator = '§ 8, Table 2 or Table 3'; }, 'unverified'],
+  ['wrong document', (source) => { source.document_id = 'FIPS 204'; }, 'unverified'],
+]) {
+  test(`COND-04 still blocks after a shared source change (${name})`, () => {
+    const release = withKSource(mutate);
+    const path = join(directory, name + '.json');
+    save(path, release);
+    const { observations } = scenarios.find(({ id }) => id === 'COND-04').input;
+    for (const view of ['risk', 'full']) {
+      for (const value of ['ML-KEM-768', 'ML-KEM']) {
+        const answer = lookup(release, value, undefined, view, observations);
+        const run = cli(['--snapshot', path, ...argsFor(view, observations, value)]);
+        assert.equal(run.status, 0, run.stderr);
+        assert.deepEqual(JSON.parse(run.stdout), answer);
+        assert.equal(row(answer).id, member);
+        blocked(answer);
+        assert.equal(fixed(answer).result, expected);
+        if (expected === 'unverified') {
+          assert.equal(fixed(answer).expected, undefined);
+          assert.equal(answer.observation_checks.k, undefined);
+          assert.ok(answer.unchecked_parameters.includes('k'));
+        } else {
+          assert.deepEqual(fixed(answer).expected, quantity(3));
+          assert.equal(answer.observation_checks.k[0].result, 'conflict');
+          assert.ok(!answer.unchecked_parameters.includes('k'));
+        }
+      }
+    }
+    assert.deepEqual(casesFor(release, member, observations), []);
+  });
+}
+
+test('unusable k evidence blocks all ML-KEM members only when k is supplied', () => {
+  const release = withKSource((source) => { source.locator = '§ 8'; });
+  const path = join(directory, 'unusable-k.json');
+  save(path, release);
+  for (const [id, name, k] of [
+    ['ml-kem-512', 'ML-KEM-512', 2], [member, 'ML-KEM-768', 3], ['ml-kem-1024', 'ML-KEM-1024', 4],
+  ]) {
+    const supplied = { when: { parameter_set: name, k: quantity(k + 1) } };
+    for (const value of [name, 'ML-KEM']) {
+      for (const view of ['risk', 'full']) {
+        const answer = lookup(release, value, undefined, view, supplied);
+        if (view === 'risk') {
+          const run = cli(['--snapshot', path, ...argsFor(view, supplied, value)]);
+          assert.equal(run.status, 0, run.stderr);
+          assert.deepEqual(JSON.parse(run.stdout), answer);
+        }
+        assert.equal(row(answer).id, id);
+        blocked(answer);
+        assert.equal(fixed(answer).result, 'unverified');
+        assert.equal(answer.observation_checks.k, undefined);
+        assert.ok(answer.unchecked_parameters.includes('k'));
+      }
+      const omitted = lookup(release, value, undefined, 'risk', { when: { parameter_set: name } });
+      assert.equal(row(omitted).decision_coverage, 'conditional');
+      assert.equal(fixed(omitted), undefined);
+    }
+    assert.deepEqual(casesFor(release, id, supplied), []);
+    assert.equal(fixed(query({ when: { parameter_set: name, k: quantity(k) } }, release, id)).result, 'unverified');
+  }
+  const { k, ...withoutK } = complete.when;
+  const omitted = query({ ...complete, when: withoutK }, release);
+  assert.equal(row(omitted).decision_coverage, 'matched');
+  assert.equal(fixed(omitted), undefined);
+
+  const other = { when: { parameter_set: 'ML-DSA-44' } };
+  const accepted = query(other, release, 'ml-dsa-44');
+  const unknown = query({ when: { ...other.when, k: quantity(4) } }, release, 'ml-dsa-44');
+  assert.deepEqual(row(unknown), row(accepted));
+  assert.deepEqual(unknown.unchecked_parameters, ['k']);
+  const policy = lookup(release, 'ML-KEM-768', undefined, 'policy', complete);
+  assert.deepEqual(row(policy), row(lookup(release, 'ML-KEM-768', undefined, 'policy')));
+  assert.equal(policy.observation_checks, undefined);
+  assert.equal(policy.unchecked_parameters, undefined);
 });
