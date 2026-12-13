@@ -1,0 +1,40 @@
+# PQC Risk DB 第一阶段内部候选包
+
+**仅供内部技术验收及约定的离线使用。项目许可未定。本候选包和校验结果均不构成发布授权或开放许可。** [许可状态](LICENSE_POLICY.md) · [第三方材料与引用](docs/CITATION.zh-CN.md)
+
+## 离线起步
+
+完整复制 `consumer/` 即可使用。在该目录打开终端，使用 Node.js 24。先通过可信交付渠道取得候选提交和 `SHA256SUMS` 的 SHA-256。用已有可信工具先核对清单摘要，再运行包内程序。在 PowerShell 中执行以下命令。若任一步失败，停止使用当前副本并核对交付来源。
+
+```powershell
+Get-FileHash SHA256SUMS -Algorithm SHA256
+node --permission --allow-fs-read=. verify.mjs
+node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/rs256.input.json
+node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/kem-conflict.input.json
+node --permission --allow-fs-read=. examples/public-reader/integration-demo.mjs
+```
+
+把可信渠道提供的提交作为 `verify.mjs` 的最后一个实参，可以同时锁定候选 Git 版本。校验入口检查列出的全部载荷、缺件与额外文件、公开数据固定字节和版本，以及独立判据文件与公开数据的一致性。`SHA256SUMS` 自身摘要由交付方单独提供。将自建输入和输出存到副本之外，以便对同一副本重复校验。
+
+- RS256 样本提供实测 2047 bits，返回 `matched / weak`，保留 JOSE 最低模长和风险依据。 [固定输出](examples/public-reader/fixtures/rs256.output.json)
+- ML-KEM-768 样本给出 `k=4 count`，与固定 `k=3 count` 冲突，结果为 `conflict`，适用裁决为空。 [固定输出](examples/public-reader/fixtures/kem-conflict.output.json)
+- 接入样例输出三行 JSON，依次展示 RSA 裁决与独立政策、ML-KEM 定位和尺寸核对、ML-DSA-44 调用链与密钥生成证据。 [接入说明](examples/public-reader/INTEGRATION.zh-CN.md)
+
+## 参考 CLI 的两项已知限制
+
+参考 CLI 是源仓库功能。离线消费请以档案、公开关系和被核实的资产观测为输入。
+
+- **PQC-02**。CLI 对族名 `ML-KEM` 加合法 `parameter_set=ML-KEM-768` 报 `allowed / no-decision`，停在族。消费方应沿封闭域和 `reuse:false` 专化定位成员，再按成员自己的完整前提判断。
+- **COND-04**。对 `ML-KEM-768`，实测 `k=4 count` 与规范 `k=3 count` 冲突，参考 CLI 在其他前提满足时仍可能报 `matched / quantum-safe`。**发现固定规格冲突必须停止资产判级，即使 CLI 给出肯定等级。** 规范尺寸应在适配层核对，尺寸一致无法解除向量冲突。规范值、复合文字前提和研究假设均须与独立观测分开记录。
+
+消费方负责核实资产标识、真实参数、适用用途和威胁、证据真实性及同一事件或密钥归属。缺项、排除、未知和待确认应保存原状态。机构政策应结合辖区、对象与时间单独解释。 [读包器能力与返回值](examples/public-reader/README.md)
+
+## 查阅资料
+
+| 用途 | 文件 |
+|---|---|
+| 核对版本及交付边界 | [版本清单](version.json)、[载荷清单](SHA256SUMS)、[Schema 说明](docs/SCHEMA.zh-CN.md) |
+| 集成和研究 | [数据契约](docs/DATA_CONTRACT.md)、[方法学](METHODOLOGY.md)、[机器判据](methodology/criteria.json)、[来源政策](SOURCE_POLICY.md) |
+| 查看覆盖与引用候选 | [覆盖与缺口](docs/COVERAGE.md)、[引用与第三方材料](docs/CITATION.zh-CN.md) |
+
+SHA-256 校验用于检查取得的文件是否与可信清单一致。维护者另用仓库的原生校验器核对公开 JSON 的引用、范围与派生视图。来源真实性、原文支持程度及部署适用性须按文献和观测证据复核。
