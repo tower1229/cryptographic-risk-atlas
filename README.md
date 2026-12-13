@@ -9,10 +9,10 @@ Run from the repository root with Node.js 24.
 ```sh
 npm ci --ignore-scripts
 npm run --silent lookup -- --view risk --modulus 1024 RS256 iana.jose.alg
-npm run --silent export:public > public.json
+node scripts/export-public.mjs > public.json
 ```
 
-The RS256 query finds a `weak` signature-authenticity case for the observed modulus. Queries can also read a saved public export with `--snapshot public.json`. Use a shell that preserves native output bytes, such as Bash or PowerShell 7.4+.
+The RS256 query finds a `weak` signature-authenticity case for the observed modulus. Queries can also read a saved public export with `--snapshot public.json`. Save an export with the direct Node command above in Bash or PowerShell 7.4+ to preserve its bytes.
 
 - [Data contract](docs/DATA_CONTRACT.md) · [Classification methodology](METHODOLOGY.md) · [Coverage and gaps](docs/COVERAGE.md)
 - [Offline reader and integration examples (中文)](examples/public-reader/README.md)

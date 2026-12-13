@@ -23,7 +23,7 @@ Each object in a published binding is independently resolvable. A component or a
 
 ### Modeling applicability
 
-Give a predicate to the fact or binding that establishes it. Use a dedicated scope dimension first. Use `when` for additional stable quantities, enumerations or verifiable assertions. Define new keys with their object, stage, accepted values or units, and observation source. Allocate a new key when its meaning changes incompatibly. A standard's minimum or an unrelated component's value supplies no observation. Only documented binding `fixed` values can fill premises in lookup.
+Give a predicate to the fact or binding that establishes it. Use a dedicated scope dimension first. Use `when` for additional stable quantities, enumerations or verifiable assertions. Define new keys with their object, stage, accepted values or units, and observation source. Allocate a new key when its meaning changes incompatibly. A standard's minimum or an unrelated component's value supplies no observation. A binding-supplied parameter needs documented `fixed` provenance.
 
 Keep a qualitative `conditions` entry when the decision still requires that premise. Its exact text can be asserted by a caller who has evidence for it. Omit unknown values. Explicit `false` and zero are values, while omission leaves the corresponding requirement open. A recorded predicate describes a requirement, so copying it back into a query supplies no evidence. General validation of asset observations, extension fields and source provenance remains with the caller.
 
@@ -37,7 +37,7 @@ The authoring Schemas apply to individual [entities](../schemas/entity.schema.js
 
 ## Exports and lookup
 
-Use `npm run --silent export:public` for the complete reviewed public JSON. It includes:
+From the source checkout, `npm run --silent export:public` prints the complete reviewed public JSON. To preserve the original bytes in a file, use `node scripts/export-public.mjs > public.json` in Bash or PowerShell 7.4+. The export includes:
 
 - `release` with the data digest, methodology revision and criteria digest.
 - `criteria`, `entities` with their reviewed facts, and `evidence` with source/version, URL, locator and review provenance.
