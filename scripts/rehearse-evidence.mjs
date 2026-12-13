@@ -44,6 +44,7 @@ function applyErratum(records) {
     schema_version: '0.5.0', record_type: 'evidence', review_status: 'reviewed', specification_status: 'final',
     id: erratumId, publisher: 'pqc-risk-db release rehearsal',
     title: 'Hypothetical correction of the RSA-2048 signature strength estimate',
+    // Frozen synthetic source identifier. Preserving it keeps the rehearsal snapshots reproducible.
     url: 'https://github.com/tower1229/pqc-risk-db/blob/feat/schema-0.5.0/docs/reviews/README.md#hypothetical-evidence-correction',
     document_id: 'pqc-risk-db RSA-2048 evidence rehearsal', document_version: 'Rehearsal 1',
     locator: 'Hypothetical erratum, RSA digital-signature authenticity at an observed modulus of exactly 2048 bits',

@@ -17,9 +17,23 @@ Write source estimates, institutional thresholds and applicable conditions in th
 
 For a numeric decision, put one `{{comparison}}` in the authored reason where the generated comparison belongs. Omit `reason` if the comparison alone explains the decision. The same placeholder carries a determinate classical exclusion when a quantum-vulnerable decision relies on that bound alongside quantum attack evidence. The publisher fills the placeholder from the active versioned predicate and a reviewed bound covering the case. A strength fact can supply a short `rating_label`. The published reason is complete prose, including the maintainer's context.
 
-Qualitative decisions and `to-confirm` retain their reviewed author `reason`. Fact statements, notes, operational assumptions and maintainer explanations can explain evidence, competing findings and scope. Current criterion comparisons and verdicts belong to the typed assessment. Historical project wording remains available in its archived revision and the migration ledger.
+Qualitative decisions and `to-confirm` retain their reviewed author `reason`. Fact statements, notes, operational assumptions and maintainer explanations can explain evidence, competing findings and scope. Current criterion comparisons and verdicts belong to the typed assessment. Historical wording is available in Git and the migration ledger.
 
 Each object in a published binding is independently resolvable. A component or a navigation-only relation supplies no risk inheritance. A fact about a strength or an attack can remain visible even when a different criterion wins. Typed scope checking rejects overlapping final verdicts. Reviewers evaluate the meaning of qualitative conditions, including whether apparent overlaps need explicit case partitions.
+
+### Modeling applicability
+
+Give a predicate to the fact or binding that establishes it. Use a dedicated scope dimension first. Use `when` for additional stable quantities, enumerations or verifiable assertions. Define new keys with their object, stage, accepted values or units, and observation source. Allocate a new key when its meaning changes incompatibly. A standard's minimum or an unrelated component's value supplies no observation. Only documented binding `fixed` values can fill premises in lookup.
+
+Keep a qualitative `conditions` entry when the decision still requires that premise. Its exact text can be asserted by a caller who has evidence for it. Omit unknown values. Explicit `false` and zero are values, while omission leaves the corresponding requirement open. A recorded predicate describes a requirement, so copying it back into a query supplies no evidence. General validation of asset observations, extension fields and source provenance remains with the caller.
+
+Before moving a condition, verify that identity, scope or another predicate implies it on every affected path. Preserve the meaning of conjunctions, alternatives, exceptions and ordering requirements. Check definitions, direct decisions and projections independently. A value recorded only in `values` does not constrain the lookup of its definition. Review any wider or narrower set of matches, including changes for old callers that still supply prose.
+
+### Schema compatibility
+
+Schema 0.5.0 introduced scoped facts, decisions, bindings and projections. Schema 0.6.0 adds the optional `parameter_domain` on definition facts. The publisher accepts reviewed YAML from both versions. Use 0.6.0 to author a domain. The reference query validates and loads public snapshots of either version. Each snapshot can establish only the facts it publishes. The [independent reader](../examples/public-reader/README.md) targets 0.6.0.
+
+The authoring Schemas apply to individual [entities](../schemas/entity.schema.json) and [evidence](../schemas/evidence.schema.json) and share [common definitions](../schemas/common.schema.json). The repository's `assertPublicSnapshot` checks the complete public export, including cross-references, scope, derived views and release digests.
 
 ## Exports and lookup
 
@@ -87,4 +101,4 @@ Enumerate the union of entities, evidence, facts, criteria, numeric criterion ch
 
 Record a disjoint, exhaustive partition of every old decision and projection into retained, replaced or withdrawn ranges. A replacement accounts only for the supported intersection. Qualitative premises participate in the coverage proof. The legacy migration ledger records reviewed before and after wording for equivalent premises and requires an explicit disposition for an uncovered remainder. Unresolved cases remain on the individual-review list, or receive a reviewed `to-confirm` decision when the uncertainty itself is ready for release. A header-only methodology revision does not reopen an unchanged case.
 
-Run `npm run check` and `npm run check:release` from a checkout containing `c16ee07`. Follow the [release approval procedure](../releases/README.md) to verify and extend the approval chain.
+For a schema or input change, document the version, field mapping and expected behavior for both old and new observations. Retain the original public bytes or a reproducible source revision. Verify both versions and account for newly matched and no longer matched cases. Preserve IDs and evidence provenance where the underlying object or claim is the same. Use the [release approval procedure](../releases/README.md) to validate and extend the approval chain.

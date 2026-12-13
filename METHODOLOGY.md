@@ -2,7 +2,7 @@
 
 Version 0.3.0 · 2026-12-10
 
-The [final design revision](docs/SCHEMA_0.5.0_REVISION.md) records the scoped decision and release review procedure. The [data contract](docs/DATA_CONTRACT.md) defines how to encode facts and decisions.
+The [data contract](docs/DATA_CONTRACT.md) defines the encoding of facts and decisions. The [machine criteria](methodology/criteria.json) encode the versioned predicates.
 
 ## 1. Assessment scope and layers
 
@@ -45,10 +45,10 @@ A post-quantum name, standardization listing, quantum-resistant component in a c
 
 A covered case has one status. Apply the Weak today tests first. If none applies, test for quantum vulnerability, then test for positive evidence of quantum safety. Use `to-confirm` only for a reviewed question whose evidence cannot settle the case. Specify the question, supporting sources and what would resolve it. A missing observation leaves a conditional case available for the reader. Some objects and uses have no decision.
 
+Reviewers decide what the evidence can support and which prerequisites delimit that conclusion. Callers supply independently established observations or declared analysis premises. A query evaluates those inputs against the reviewed scope. A matched prerequisite cannot settle an open research question.
+
 ## 4. Evidence and changes
 
 Preserve separate facts about strength, attack prerequisites and resistance. Keep the exact type of estimate or bound. A changed criterion or source can invalidate a verdict even if a summary label is unchanged. Preserve conflicting sources and require a maintainer's stated decision. Partition overlapping final decisions by the supported use, property and premises. Scope distinctions conveyed only by prose require reviewer judgment.
 
-Compare the full old and proposed releases when a criterion, source or binding changes. Check the old scope, the new scope and the cases that depended on the prior basis. Rebuild each affected decision from its current evidence. Record replacements, withdrawals and individual review with their reasons.
-
-The machine-readable `R16-A` criterion in [criteria.json](methodology/criteria.json) uses a strict 112-bit threshold. The release regressions compare this methodology revision with independent hypothetical changes and verify the unchanged formal export separately.
+Follow the [release comparison procedure](docs/DATA_CONTRACT.md#release-comparison) when a criterion, source or binding changes.

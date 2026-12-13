@@ -11,6 +11,8 @@ The [project licenses](LICENSE_POLICY.md) apply only to original project materia
 
 ## Other sources and downstream use
 
-Academic publications, external specifications, advisories, software manuals and code references follow their own terms. The rights review at source revision `c3d68a3` groups sources by publisher and identifies possible source wording and remaining uncertainties. The evidence records give the source IDs, versions, URLs and locators. It is a review of a fixed snapshot, not a warranty of clearance. Check the publisher's terms before reproducing external expression, obtain any required permission, or retain references and use independent factual descriptions.
+Academic publications, external specifications, advisories, software manuals and code references follow their own terms. Review potential source wording in statements, conditions, policy fields, reasons, notes and generated examples as well as explicit excerpts. Check the terms of the actual edition, obtain any required permission, or retain references and use independent factual descriptions. Full exports and old Git revisions may contain additional third-party wording.
+
+The initial rights review of source revision `c3d68a3` identifies passages requiring care, including potential-update workbooks for FIPS 203 and 204, FIPS 206 workshop material, RFC 7465 and 7568 body text, and publication-specific restrictions on research such as Sweet32 and Logjam. Find the source index and text review with `git show 725d644:docs/reviews/A6a-sources.zh-CN.md` and `git show 725d644:docs/reviews/A6a-R1.zh-CN.md`. The historical review applies to that snapshot. The evidence records provide the source IDs, editions, URLs and locators for checking current material.
 
 The software's development dependencies carry their own licenses. Review the individual packages before bundling them. No endorsement by a source, standards body or publisher is implied.

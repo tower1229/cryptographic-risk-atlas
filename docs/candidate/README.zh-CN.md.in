@@ -20,17 +20,13 @@ node --permission --allow-fs-read=. examples/public-reader/integration-demo.mjs
 - ML-KEM-768 样本给出 `k=4 count`，与固定 `k=3 count` 冲突，结果为 `conflict`，适用裁决为空。 [固定输出](examples/public-reader/fixtures/kem-conflict.output.json)
 - 接入样例输出三行 JSON，依次展示 RSA 裁决与独立政策、ML-KEM 定位和尺寸核对、ML-DSA-44 调用链与密钥生成证据。 [接入说明](examples/public-reader/INTEGRATION.zh-CN.md)
 
-## 仓库参考 CLI
-
-参考 CLI 随源仓库提供。族名加精确参数集可沿封闭域和专化定位成员，随后使用成员裁决。固定规格冲突会保留成员身份并返回 `invalid-parameter` 和空裁决。显式参数的检查范围见 `observation_checks` 与 `unchecked_parameters`。需要核对规范尺寸时，在消费方适配层完成。 [入口对照与命令](examples/public-reader/INTEGRATION.zh-CN.md)
-
-消费方负责核实资产标识、真实参数、适用用途和威胁、证据真实性及同一事件或密钥归属。缺项、排除、未知和待确认应保存原状态。机构政策应结合辖区、对象与时间单独解释。 [读包器能力与返回值](examples/public-reader/README.md)
+关于参数采集、读包器返回值和源仓库参考 CLI，见[读包器](examples/public-reader/README.md)与[接入说明](examples/public-reader/INTEGRATION.zh-CN.md)。核实观测和证据是否属于同一事件或密钥，分别保留缺项、排除、未知和待确认状态。机构政策按辖区、对象与时间解释。
 
 ## 查阅资料
 
 | 用途 | 文件 |
 |---|---|
-| 核对版本及交付边界 | [版本清单](version.json)、[载荷清单](SHA256SUMS)、[Schema 说明](docs/SCHEMA.zh-CN.md) |
+| 核对版本及交付边界 | [版本清单](version.json)、[载荷清单](SHA256SUMS)、[Schema 兼容性](docs/DATA_CONTRACT.md#schema-compatibility) |
 | 集成和研究 | [数据契约](docs/DATA_CONTRACT.md)、[方法学](METHODOLOGY.md)、[机器判据](methodology/criteria.json)、[来源政策](SOURCE_POLICY.md) |
 | 查看覆盖与引用候选 | [覆盖与缺口](docs/COVERAGE.md)、[引用与第三方材料](docs/CITATION.zh-CN.md) |
 

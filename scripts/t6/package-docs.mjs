@@ -16,12 +16,6 @@ export function renderPackageDoc(path, bytes) {
     segment.replace(inlineLink, (original, label, target) => {
       if (external(target)) return original;
       const resolved = resolveTarget(path, target.split('#')[0]);
-      // The frozen methodology link points at the historical design in a source checkout.
-      // The candidate ships a compatibility summary and has no dependency on that revision file.
-      if (resolved === 'docs/SCHEMA_0.5.0_REVISION.md') {
-        const compatibility = posix.relative(posix.dirname(path), 'docs/SCHEMA.zh-CN.md');
-        return `[Schema compatibility](${compatibility})`;
-      }
       if (repositoryOnly.has(resolved)) return `${label} (source repository)`;
       return original;
     })).join(''));

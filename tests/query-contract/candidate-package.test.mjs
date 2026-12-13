@@ -9,7 +9,7 @@ const example = 'examples/public-reader/integration-demo.mjs';
 const snapshot = Buffer.from('{"fixture":"serialization is checked by the builder"}\n');
 
 function readWithoutHistory(path) {
-  assert.doesNotMatch(path, /^docs\/(?:tasks\/|reviews\/|SCHEMA_0\.[56]\.0_REVISION\.md$)/);
+  assert.doesNotMatch(path, /^docs\/(?:tasks\/|reviews\/|(?:PHASE_1\.zh-CN|CONDITION_DESIGN\.zh-CN|IR8547_SOURCE_MATRIX|KNOWN_ISSUES|SCHEMA_0\.[56]\.0_REVISION)\.md$)/);
   return readFileSync(new URL(path, root));
 }
 
@@ -17,8 +17,10 @@ test('candidate payload uses current documents without historical reports or Sch
   const files = consumerFiles(snapshot, {}, readWithoutHistory);
   assert.deepEqual(files.get('public.json'), snapshot);
   assert.deepEqual(files.get(example), readWithoutHistory(example));
-  assert.match(files.get('METHODOLOGY.md').toString(), /\]\(docs\/SCHEMA\.zh-CN\.md\)/);
-  assert.ok(files.has('docs/SCHEMA.zh-CN.md'));
+  assert.match(files.get('METHODOLOGY.md').toString(), /\]\(docs\/DATA_CONTRACT\.md\)/);
+  assert.equal(files.has('docs/SCHEMA.zh-CN.md'), false);
+  assert.deepEqual(files.get('examples/public-reader/README.md'),
+    Buffer.from(readWithoutHistory('examples/public-reader/README.md').toString().replaceAll('\r\n', '\n')));
 });
 
 test('candidate packaging is independent of prose, headings and inline example code', () => {
@@ -32,7 +34,8 @@ test('candidate packaging is independent of prose, headings and inline example c
 });
 
 test('candidate payload fails when a required notice or the offline example is missing', () => {
-  for (const missing of ['THIRD_PARTY.md', example]) {
+  for (const missing of ['THIRD_PARTY.md', 'LICENSES/CC0-1.0.txt', 'methodology/criteria.json',
+    'schemas/entity.schema.json', example]) {
     const read = (path) => readWithoutHistory(path === missing ? `${path}.absent` : path);
     assert.throws(() => consumerFiles(snapshot, {}, read), { code: 'ENOENT' });
   }

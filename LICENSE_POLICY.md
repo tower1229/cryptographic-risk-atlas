@@ -14,6 +14,6 @@ The [BSD Zero Clause License](https://opensource.org/license/0bsd) (SPDX `0BSD`)
 
 The same boundaries apply inside YAML, JSON, documentation, fixtures, generated exports and sample output. An export or a test does not change the rights in its input. Third-party wording, standards, extracts, registry content and dependencies retain their own terms. This project makes no exclusive claim to facts or identifiers. No patent or trademark rights are granted here.
 
-See the repository's [third-party notices](https://github.com/tower1229/pqc-risk-db/blob/master/THIRD_PARTY.md) and the evidence record's source, version and locator. A `license_note` describes use and does not confer permission. For research reproducibility, optionally cite the project, revision, record ID and source location. Original source requirements still apply.
+See the repository's [third-party notices](THIRD_PARTY.md) and the evidence record's source, version and locator. A `license_note` describes use and does not confer permission. For research reproducibility, optionally cite the project, revision, record ID and source location. Original source requirements still apply.
 
 Historical reviews describe the decisions at the time. This policy supersedes earlier proposals for project material in this revision. A separately distributed archive must be checked against its own revision and included notices.

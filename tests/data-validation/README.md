@@ -1,3 +1,3 @@
 # Data validation tests
 
-Run `npm test` with Node.js 24. The synthetic records exercise authoring validation, reference integrity, bounds, decisions, conflicting evidence and bindings. The checked-in IANA XML fixture verifies row-level dates and registration provenance independently of current remote state.
+Run `npm test` with Node.js 24. Synthetic records cover authoring validation and semantic regressions. The [IANA XML fixture](fixtures/jose-row-dates.xml) verifies registration dates and row provenance offline.

@@ -21,3 +21,15 @@ For the next data change:
 Repository review establishes who approved the data and reason text. The automated check reconciles exact bytes, version headers, change coverage, criterion items and old scope partitions. Changes to the approval ledger and verifier are themselves subject to repository review. CLI or documentation changes that produce identical export bytes use the existing approval.
 
 The frozen 0.6.0 approval includes the original DSA and SSH, HMAC-MD5, and ML-DSA-44 dispositions in `0.6.0/`. The separate [0.5.0 migration ledger](migration-0.5.0.json) accounts for the reviewed source at `c16ee07`. The migration audit runs as part of `npm run check:release`.
+
+## Migration and rehearsal checks
+
+From the repository root with Node.js 24, locked dependencies and a full Git history, run `npm run check:release -- <output-directory>`. The default is `dist/acceptance-0.6.0/`. The command writes full and public exports, the migration accounting, complete rehearsal snapshots and receipts, an index and `SHA256SUMS`. It reopens the generated snapshots and recomputes their digests. The rehearsals cover scope changes, numeric threshold changes in both directions, binding changes, the winning criterion and evidence changes. The thresholds and RSA-2048 evidence correction in those exercises are hypothetical. The approved export remains subject to the actual-version check above.
+
+The observation matrix uses the verified prior public export reconstructed by `node scripts/rebuild-a8.mjs <new-json-path>` and a new current public export. Set `PQC_OBSERVATION_BEFORE` and `PQC_OBSERVATION_AFTER` to those JSON paths before running `npm run check`. [Query regression scope](../tests/query-contract/README.md)
+
+## Quantitative criterion diagnostics
+
+Run `npm run --silent diagnose:criteria` on the current source or add `-- --snapshot public.json` to inspect a saved export. Findings appear in JSON and keep exit status zero. Invalid input exits nonzero.
+
+The screen compares `R16-A` bounds with both quantum verdicts and `M-QV-002` bounds with `quantum-safe`. For a conflict, reopen the cited fact and source, compare the bound and unit, and review overlap in use, property, threat and conditions. Follow the originating decision and path for a projection. `review-needed` flags hits requiring basis or qualitative review. `information-insufficient` indicates an incomplete range or incomparable values, and `no-overlapping-bound` records the lack of a shared scope. Review qualitative implications and intermediate component facts separately. [Criteria and precedence](../METHODOLOGY.md#3-final-statuses)

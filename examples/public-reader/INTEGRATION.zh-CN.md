@@ -44,4 +44,4 @@ node --permission --allow-fs-read=. examples/public-reader/integration-demo.mjs 
 ```
 
 - **ML-KEM。** `parameter_set` 使用公开域中的精确值，裸族不默认选成员。长度来自去掉文本编码与容器封装后的原始公钥或密文字节。1184／1088 是 768 的规范尺寸，缺失时留待补采，冲突时在适配层停止资产判级。规范 `k=3 count` 表示向量规格。只有已核实属于该实现的向量结构才可提交 `k` 观测。即使尺寸和向量都一致，仍需本次评估的威胁、实际 RBG 强度，以及有据的 FIPS 203 运行要求和研究假设。保留返回的复合前提待确认。
-- **ML-DSA-44。** 上例四项依次为 `conditional`、`matched / quantum-safe`（类别 1）、`conditional`、`excluded`。只有浅日志时省略三个键。调用链需追到实际签名事件和原始消息来源，明确区分 `pure-direct`、标准 `prehash` 与 `application-prehashed`。密钥生成记录需归属同一密钥，确认模块、批准模式、适用运行要求及新鲜种子，并单独证实 `rbg_strength`。缺证据时省略，已有同范围明确否定证据时传布尔 `false`。验证审计记录和标识的真实性及归属是调用方责任。示例中的 `keyReview` 表示这些检查已经完成的构造结果。
+- **ML-DSA-44。** 上例四项依次为 `conditional`、`matched / quantum-safe`（类别 1）、`conditional`、`excluded`。调用链需追到实际签名事件和原始消息，区分 `pure-direct`、标准 `prehash` 与 `application-prehashed`。按可信且非空的事件、密钥与模块模式标识关联记录，核对审批、种子、强度和调用链的来源引用。关联失败时省略受影响的键，保留独立证实的其余键。确认同一密钥生成的批准模式、适用要求及新鲜种子，并单独证实 `rbg_strength`。缺证据时省略；同范围有明确否定证据时传布尔 `false`。示例中的 `keyReview` 表示这些检查已经完成的构造结果。

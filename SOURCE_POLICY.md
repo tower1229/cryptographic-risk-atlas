@@ -24,6 +24,8 @@ does not establish a protocol-level security conclusion.
 
 Split independently correctable facts into separate groups. Keep each fact focused on what the source establishes, the conditions that matter and the supported bound with its unit. Use a decision to record the applicable criterion, complete basis and reason. See the [data contract](docs/DATA_CONTRACT.md#reviewed-yaml).
 
+For a premise that changes applicability, record how a caller could verify it independently and which operation, event or key the observation belongs to. Distinguish configuration from actual use, a value from its source or compliance evidence, and a measured property from an analyst's threat assumption. Check that the source and typed condition describe the same scope. [Modeling applicability](docs/DATA_CONTRACT.md#modeling-applicability)
+
 Reuse an evidence ID when publisher, document version, and supporting passage match. Update the evidence record if its existing `locator` or reviewed scope does not cover a new claim. Cite distinct provisions, registry rows with distinct dates, or document versions separately whenever the distinction could affect future re-review.
 
 ### Locator conventions

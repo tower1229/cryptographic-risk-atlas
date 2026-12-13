@@ -45,6 +45,6 @@ description: 在 PQC Risk DB 收集一手资料、核验密码资产与工程绑
 
 ## 核对变更
 
-按来源政策完成候选、复核、提升。有数据变更时运行 `npm run validate`，整批完成后运行 `npm run check`。涉及来源、判据、裁决或绑定的发布变更，沿 `evidence_usage` 及绑定关系找出待复核对象，由人逐项决定保留、修订或撤回。按[发布对比](../../../docs/DATA_CONTRACT.md#release-comparison)核对实际基线和拟发布快照。用[发布审核命令](../../../docs/reviews/README.md)生成差异清单，提供回执后再校验处置。另跑 `npm run check:release` 验证迁移和演练。缺少实际基线或回执时单列未验范围。
+按来源政策完成候选、复核、提升。有数据变更时运行 `npm run validate`，整批完成后运行 `npm run check`。涉及来源、判据、裁决或绑定的发布变更，沿 `evidence_usage` 及绑定关系找出待复核对象，由人逐项决定保留、修订或撤回。按[发布对比](../../../docs/DATA_CONTRACT.md#release-comparison)核对实际基线和拟发布快照。用[发布审核命令](../../../releases/README.md)生成差异清单，提供回执后再校验处置。另跑 `npm run check:release` 验证迁移和演练。缺少实际基线或回执时单列未验范围。
 
 报告分母、已查范围、未决项及漏报误报的实际修正，结构校验、逐条语义复核和查询实测分别计数。
