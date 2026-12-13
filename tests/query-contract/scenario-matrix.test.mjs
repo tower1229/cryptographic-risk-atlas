@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { checkScenarios } from '../../scripts/check-query-scenarios.mjs';
+import { checkQueryScenarios } from '../../scripts/check-query-scenarios.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { rebuildT1, serializeSnapshot } from '../../scripts/release/rebuild-snapshot.mjs';
@@ -121,7 +121,7 @@ test('Scenario matrix checks current query behavior from both source and a publi
   const report = JSON.parse(fromFile.stdout);
   assert.deepEqual(report.differences, []);
   assert.deepEqual(report.scenarios.gaps, []);
-  assert.deepEqual(report.rawDifferences, checkScenarios(candidate).differences);
+  assert.deepEqual(report.rawDifferences, checkQueryScenarios(candidate).differences);
   assert.deepEqual(report.approvedChanges.map(({ set, id, field, before, after }) =>
     ({ set, id, field, expected: before, actual: after })), report.rawDifferences);
 });
@@ -131,7 +131,7 @@ test('Scenario matrix rejects changing the Ed25519 candidate set with the same a
     records.get('rfc8032-ed25519').name = 'RFC 8032 Ed25519';
     records.get('rfc8032-ed448').synonyms = ['Ed25519'];
   });
-  const report = checkScenarios(variant);
+  const report = checkQueryScenarios(variant);
   assert.deepEqual(report.identity.counts, { matched: 45, restricted: 8, ambiguous: 3 });
   const difference = detects(report, 'identities', 'ID-06', 'entities');
   assert.deepEqual(difference.expected, ['jose-ed25519', 'rfc8032-ed25519']);
@@ -144,7 +144,7 @@ test('Scenario matrix rejects swapping two valid parameter assignments with 18 v
     fixed('ml-kem-512').values.parameter_set = 'ML-KEM-768';
     fixed('ml-kem-768').values.parameter_set = 'ML-KEM-512';
   });
-  const report = checkScenarios(variant);
+  const report = checkQueryScenarios(variant);
   assert.equal(report.variants.uniquelyLocated, 18);
   const difference = detects(report, 'variants', 'VAR-ml-kem-768', 'members');
   assert.deepEqual(difference.expected, ['ml-kem-768']);
@@ -155,7 +155,7 @@ test('Scenario matrix reports a missing mapped entity in a structurally valid pu
   const variant = alteredSnapshot((records, documents) => {
     documents.splice(documents.findIndex(({ record }) => record === records.get('j-pake')), 1);
   });
-  const report = checkScenarios(variant);
+  const report = checkQueryScenarios(variant);
   detects(report, 'cyclonedx', 'CDX-16', 'entities');
   detects(report, 'cyclonedx', 'CDX-16', 'pending');
   assert.deepEqual(report.cyclonedx.historicalChanges, [
@@ -165,7 +165,7 @@ test('Scenario matrix reports a missing mapped entity in a structurally valid pu
 
 test('Scenario matrix detects catalog omission even when a duplicate keeps the denominator at 98', () => {
   const families = catalog.families;
-  const report = checkScenarios(baseline, { catalogFamilies: [...families.slice(0, -1), families.at(-2)] });
+  const report = checkQueryScenarios(baseline, { catalogFamilies: [...families.slice(0, -1), families.at(-2)] });
   assert.equal(report.cyclonedx.denominator, 98);
   detects(report, 'cyclonedx', 'manifest', 'number.duplicates');
   detects(report, 'cyclonedx', 'manifest', 'name.duplicates');
@@ -177,7 +177,7 @@ test('T3a candidate expectations reject restoring the old exact-configuration pr
     const configuration = records.get('dsa-1024-160-signature');
     configuration.decisions[0].scope.conditions = ['Applies to DSA digital signatures with L = 1024 bits and N = 160 bits.'];
   }, t3a);
-  const report = checkScenarios(reverted, { expect: 't3a' });
+  const report = checkQueryScenarios(reverted, { expect: 't3a' });
   const difference = detects(report, 'scenarios', 'DSA-01', 'coverage');
   assert.deepEqual(difference.expected, ['matched']);
   assert.deepEqual(difference.actual, ['conditional']);
@@ -190,7 +190,7 @@ test('T3b candidate expectations reject restoring the old MAC explanation as an 
       .find(({ scope }) => scope.property === 'message-authentication');
     authentication.scope.conditions = premise;
   }, t3b);
-  const report = checkScenarios(reverted, { expect: 't3b' });
+  const report = checkQueryScenarios(reverted, { expect: 't3b' });
   const coverage = detects(report, 'scenarios', 'MAC-01', 'coverage');
   assert.deepEqual(coverage.expected, ['matched']);
   assert.deepEqual(coverage.actual, ['conditional']);

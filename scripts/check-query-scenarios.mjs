@@ -265,7 +265,7 @@ function checkScenarios(maps, query, examples, compare, candidate) {
   return { denominator: examples.length, groups, controls, gaps };
 }
 
-export function checkScenarios(snapshot, { catalogFamilies = catalog.families, expect = 't1' } = {}) {
+export function checkQueryScenarios(snapshot, { catalogFamilies = catalog.families, expect = 't1' } = {}) {
   if (!Object.hasOwn(expectations, expect)) throw new Error(`expect must be one of ${Object.keys(expectations).join(', ')}`);
   assertPublicSnapshot(snapshot);
   const maps = indexes(snapshot);
@@ -309,7 +309,7 @@ function run() {
     snapshot: { type: 'string' }, expect: { type: 'string' },
   } });
   const input = snapshot === undefined ? publicDataset(buildDataset()) : JSON.parse(readFileSync(snapshot, 'utf8'));
-  const report = checkScenarios(input, { expect });
+  const report = checkQueryScenarios(input, { expect });
   process.stdout.write(JSON.stringify(report, null, 2) + '\n');
   if (!report.baselineMatches) process.exitCode = 1;
 }
