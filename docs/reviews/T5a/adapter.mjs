@@ -1,4 +1,6 @@
 const quantity = (eq, unit) => ({ eq, unit });
+const hasText = (value) => typeof value === 'string' && value.trim().length > 0;
+const sameText = (expected, observed) => hasText(expected) && expected === observed;
 const dsaRoutes = new Map([
   ['original-message-bytes', 'pure-direct'],
   ['application-computed-digest', 'application-prehashed'],
@@ -39,22 +41,26 @@ export function adapt({ group, raw, threat }) {
   Object.assign(observations, { use: 'digital-signature', property: 'signature-unforgeability' });
   const call = raw.callTrace;
   const route = dsaRoutes.get(call?.lineage?.signerArgument);
-  if (call?.eventId === raw.eventId && call.entryPoint === 'ML-DSA.Sign' && call.lineage?.reviewRef && route) {
+  if (sameText(raw.eventId, call?.eventId) && call.entryPoint === 'ML-DSA.Sign' && hasText(call.lineage?.reviewRef) && route) {
     when.signature_interface = route;
   } else if (call) {
     notes.push({ field: 'callTrace', reason: 'Missing verified input lineage for the signing event' });
   }
 
   const keygen = raw.keyGenerationRecord;
-  if (keygen?.keyId === raw.keyId && keygen.entryPoint === 'ML-DSA.KeyGen' && keygen.status === 'success') {
+  if (sameText(raw.keyId, keygen?.keyId) && keygen.entryPoint === 'ML-DSA.KeyGen' && keygen.status === 'success') {
     const { approvalReview: approval, seedAudit: seed, strengthReview: strength, moduleMode } = keygen;
-    if (approval?.ref && moduleMode && approval.moduleMode === moduleMode &&
-        approval.approvedAndCompliantApartFromStrength === true && seed?.ref && seed.fresh === true) {
+    const approved = sameText(moduleMode, approval?.moduleMode) && hasText(approval.ref)
+      ? approval.approvedAndCompliantApartFromStrength : undefined;
+    const fresh = hasText(moduleMode) && hasText(seed?.ref) ? seed.fresh : undefined;
+    if (approved === false || fresh === false) {
+      when.keygen_rbg_approved_and_compliant = false;
+    } else if (approved === true && fresh === true) {
       when.keygen_rbg_approved_and_compliant = true;
     } else {
       notes.push({ field: 'keyGenerationRecord', reason: 'Generation event lacks linked approval and fresh-seed evidence' });
     }
-    if (strength?.ref && moduleMode && strength.moduleMode === moduleMode &&
+    if (sameText(moduleMode, strength?.moduleMode) && hasText(strength.ref) &&
         Number.isSafeInteger(strength.bits) && strength.bits > 0) {
       when.rbg_strength = quantity(strength.bits, 'bits');
     }
