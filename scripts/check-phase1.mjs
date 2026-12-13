@@ -14,14 +14,15 @@ import { scenarios } from '../tests/query-contract/phase1/scenarios.mjs';
 import { candidateCatalog, candidateScenarios } from '../tests/query-contract/phase1/t3a-expectations.mjs';
 import { t3bScenarios } from '../tests/query-contract/phase1/t3b-expectations.mjs';
 import { t3cScenarios } from '../tests/query-contract/phase1/t3c-expectations.mjs';
-import { t9Scenarios } from '../tests/query-contract/phase1/t9-expectations.mjs';
+import { t9Scenarios, t9Variants } from '../tests/query-contract/phase1/t9-expectations.mjs';
 
 const expectations = {
   t1: {},
   t3a: { cyclonedx: candidateCatalog, scenarios: candidateScenarios },
   t3b: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios } },
   t3c: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios } },
-  t9: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios, ...t9Scenarios } },
+  t9: { cyclonedx: candidateCatalog, variants: t9Variants,
+    scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios, ...t9Scenarios } },
 };
 
 const dataBaseline = {
@@ -63,7 +64,7 @@ function checkIdentities(query, entries, compare) {
   return { denominator: entries.length, counts };
 }
 
-function checkVariants(snapshot, maps, query, families, compare) {
+function checkVariants(snapshot, maps, query, families, compare, current) {
   const manifest = compare('variants', 'manifest');
   manifest('familySizes', { 'ml-kem': 3, 'ml-dsa': 3, 'slh-dsa': 12 },
     Object.fromEntries(families.map(({ family, variants }) => [family, variants.length])));
@@ -121,6 +122,11 @@ function checkVariants(snapshot, maps, query, families, compare) {
         directRow?.decisions.map((decision) => [decision.id, decision.applicability, decision.status, decision.path ?? null]));
       check('family.coverage', 'no-decision', familyRow?.decision_coverage);
       check('family.decisions', [], familyRow?.decisions.map(({ id }) => id));
+      if (current) {
+        check('family.selection', { family, domain, parameter_set: value, path: factId, fact: factId,
+          specialization: factId, reuse: false }, familyRow?.identification.selection);
+        check('family.member_decisions', directRow?.decisions, familyRow?.decisions);
+      }
       rows.push({
         id: 'VAR-' + id, family, parameter_set: value, members: owners.map(({ scope }) => scope.entity),
         direct: directRow?.decision_coverage ?? null, familyLookup: familyRow?.decision_coverage ?? null,
@@ -285,7 +291,7 @@ export function checkPhase1(snapshot, { catalogFamilies = catalog.families, expe
   };
   const query = (value, namespace, view = 'risk', observations) => lookup(snapshot, value, namespace, view, observations);
   const identityReport = checkIdentities(query, identities, compare);
-  const variants = checkVariants(snapshot, maps, query, variantFamilies, compare);
+  const variants = checkVariants(snapshot, maps, query, variantFamilies, compare, expect === 't9');
   const cyclonedx = checkCatalog(snapshot, maps, query, catalogFamilies, compare);
   const scenarioReport = checkScenarios(maps, query, scenarios, compare, candidate.scenarios ?? {});
   if (unchecked.size) throw new Error(`unexercised ${expect} expectations: ${[...unchecked].join(', ')}`);

@@ -119,7 +119,7 @@ test('Phase 1 checks current query behavior from both source and a public file',
   assert.deepEqual(fromFile.stdout, fromSource.stdout);
   const report = JSON.parse(fromFile.stdout);
   assert.deepEqual(report.differences, []);
-  assert.deepEqual(report.scenarios.gaps.map(({ id }) => id), ['PQC-02']);
+  assert.deepEqual(report.scenarios.gaps, []);
   assert.deepEqual(report.rawDifferences, checkPhase1(candidate).differences);
   assert.deepEqual(report.approvedChanges.map(({ set, id, field, before, after }) =>
     ({ set, id, field, expected: before, actual: after })), report.rawDifferences);

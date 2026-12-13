@@ -20,12 +20,9 @@ node --permission --allow-fs-read=. examples/public-reader/integration-demo.mjs
 - ML-KEM-768 样本给出 `k=4 count`，与固定 `k=3 count` 冲突，结果为 `conflict`，适用裁决为空。 [固定输出](examples/public-reader/fixtures/kem-conflict.output.json)
 - 接入样例输出三行 JSON，依次展示 RSA 裁决与独立政策、ML-KEM 定位和尺寸核对、ML-DSA-44 调用链与密钥生成证据。 [接入说明](examples/public-reader/INTEGRATION.zh-CN.md)
 
-## 参考 CLI 的两项已知限制
+## 仓库参考 CLI
 
-参考 CLI 是源仓库功能。离线消费请以档案、公开关系和被核实的资产观测为输入。
-
-- **PQC-02**。CLI 对族名 `ML-KEM` 加合法 `parameter_set=ML-KEM-768` 报 `allowed / no-decision`，停在族。消费方应沿封闭域和 `reuse:false` 专化定位成员，再按成员自己的完整前提判断。
-- **COND-04**。对 `ML-KEM-768`，实测 `k=4 count` 与规范 `k=3 count` 冲突，参考 CLI 在其他前提满足时仍可能报 `matched / quantum-safe`。**发现固定规格冲突必须停止资产判级，即使 CLI 给出肯定等级。** 规范尺寸应在适配层核对，尺寸一致无法解除向量冲突。规范值、复合文字前提和研究假设均须与独立观测分开记录。
+参考 CLI 随源仓库提供。族名加精确参数集可沿封闭域和专化定位成员，随后使用成员裁决。固定规格冲突会保留成员身份并返回 `invalid-parameter` 和空裁决。显式参数的检查范围见 `observation_checks` 与 `unchecked_parameters`。需要核对规范尺寸时，在消费方适配层完成。 [入口对照与命令](examples/public-reader/INTEGRATION.zh-CN.md)
 
 消费方负责核实资产标识、真实参数、适用用途和威胁、证据真实性及同一事件或密钥归属。缺项、排除、未知和待确认应保存原状态。机构政策应结合辖区、对象与时间单独解释。 [读包器能力与返回值](examples/public-reader/README.md)
 

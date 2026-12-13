@@ -53,3 +53,5 @@ node --permission --allow-fs-read=. run.mjs public.json rs256-2048.input.json
 签署合规、观测采集和完整资产校验由调用者负责。示例覆盖 T4 的 JOSE RS256、RSA 政策、三个 PQC 族的身份定位和窄分支读取。专化固定的参数集仅用于身份检查。公包缺少可用域、路径、依据或定位时，结果保留停止原因。无法解释的必要条件也会停止。
 
 数值判据检查 `criterion_checks`、反查 `evidence_usage`、其余参数事实与 `parameters` 汇总、备注、运行假设、审核元数据、来源反推和完整查询别名查找均在示例范围之外。示例直接读取所需事实、判据与绑定；不会重新计算裁决或推断文本蕴含。集合谓词 `in`、范围减法 `except` 和其他查询族需要另行实现。已记录的证据 URL 仅输出为文本。
+
+仓库参考 CLI 和独立读包器各有返回契约。对同一 ML-KEM-768 固定规格冲突，参考 CLI 的风险覆盖为 `invalid-parameter`，独立读包器的 `status` 为 `conflict`，两侧均保留选中的身份和冲突来源，适用分支为空。独立示例对超出试点范围的输入可能返回停止状态。 [入口对照与可运行样例](INTEGRATION.zh-CN.md)

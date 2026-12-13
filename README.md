@@ -23,6 +23,8 @@ npm run --silent export:public > /tmp/pqc-risk-db.json
 
 The RS256 lookup finds a `weak` result for signature authenticity on the observed short modulus. The binding retains JWS and SHA-256, and a separate fact records the JOSE minimum modulus. Without an observed key length, the lookup lists the condition on each applicable branch. Follow the decision basis and binding facts to their source locators.
 
+`lookup --view risk --param parameter_set=ML-KEM-768 ML-KEM` selects the member through its published specialization and lists the remaining applicability requirements. A supplied `k` conflicting with the member's fixed specification blocks all risk branches. Check `observation_checks` and `unchecked_parameters` for each explicit input. [Runnable member, conflict and unchecked-input examples](examples/public-reader/INTEGRATION.zh-CN.md#仓库参考-cli)
+
 The [methodology](METHODOLOGY.md) defines the four statuses and the strict 112-bit Weak today criterion. The [data contract](docs/DATA_CONTRACT.md) documents the fields and the full export.
 
 The [offline public-package example](examples/public-reader/README.md) reads a verified T3c `public.json` using Node.js 24 built-ins. It includes fixed RS256 and ML-KEM-768 inputs and outputs. The [offline integration guide (中文)](examples/public-reader/INTEGRATION.zh-CN.md) covers observation mapping, conflicts and evidence tracing.
