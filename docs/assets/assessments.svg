@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="266" viewBox="0 0 350 266" role="img" aria-labelledby="title desc">
+<title id="title">236 direct assessments</title>
+<desc id="desc">weak 71, quantum-vulnerable 57, quantum-safe 49, to-confirm 59. 41 projections excluded.</desc>
+<style>
+text { font-family: "Segoe UI", Arial, sans-serif; fill: #162f49; font-weight: 600 }
+.panel { fill: #f1f6fb } .track { fill: #d9e4ef } .note { fill: #415c76; font-weight: 400 }
+@media (prefers-color-scheme: dark) {
+  text { fill: #edf5ff } .panel { fill: #172638 } .track { fill: #32465c } .note { fill: #c0d2e5 }
+  .bar { filter: brightness(1.35) }
+}
+</style>
+<rect class="panel" width="100%" height="100%" rx="12"/>
+<text x="18" y="34" font-size="22">236 direct assessments</text>
+<g transform="translate(18 65)">
+  <text font-size="15">weak</text>
+  <text x="314" text-anchor="end" font-size="17">71</text>
+  <rect class="track" y="9" width="314" height="6" rx="3"/>
+  <rect class="bar" y="9" width="314.00" height="6" rx="3" fill="#c33f51"/>
+</g>
+<g transform="translate(18 108)">
+  <text font-size="15">quantum-vulnerable</text>
+  <text x="314" text-anchor="end" font-size="17">57</text>
+  <rect class="track" y="9" width="314" height="6" rx="3"/>
+  <rect class="bar" y="9" width="252.08" height="6" rx="3" fill="#b56512"/>
+</g>
+<g transform="translate(18 151)">
+  <text font-size="15">quantum-safe</text>
+  <text x="314" text-anchor="end" font-size="17">49</text>
+  <rect class="track" y="9" width="314" height="6" rx="3"/>
+  <rect class="bar" y="9" width="216.70" height="6" rx="3" fill="#07816b"/>
+</g>
+<g transform="translate(18 194)">
+  <text font-size="15">to-confirm</text>
+  <text x="314" text-anchor="end" font-size="17">59</text>
+  <rect class="track" y="9" width="314" height="6" rx="3"/>
+  <rect class="bar" y="9" width="260.93" height="6" rx="3" fill="#68778d"/>
+</g>
+<text class="note" x="18" y="249" font-size="15">41 projections excluded</text>
+</svg>
