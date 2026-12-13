@@ -14,8 +14,8 @@ const git = (args, options = {}) => execFileSync('git', args,
 export const serializeSnapshot = (snapshot) => Buffer.from(JSON.stringify(snapshot, null, 2) + '\n');
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
-export function rebuildT1() {
-  const blobs = git(['ls-tree', '-rz', commit, '--', 'data/reviewed', 'data/candidates'], { encoding: 'utf8' })
+export function rebuildSnapshot(revision) {
+  const blobs = git(['ls-tree', '-rz', revision, '--', 'data/reviewed', 'data/candidates'], { encoding: 'utf8' })
     .split('\0').filter((line) => /\.ya?ml$/.test(line)).map((line) => {
       const [, oid, path] = /^100644 blob ([a-f0-9]+)\t(.+)$/.exec(line);
       return { oid, path };
@@ -36,6 +36,11 @@ export function rebuildT1() {
   assert.equal(offset, batch.length);
   const snapshot = publicDataset(assembleDataset(documents));
   assertPublicSnapshot(snapshot);
+  return snapshot;
+}
+
+export function rebuildT1() {
+  const snapshot = rebuildSnapshot(commit);
   assert.equal(snapshot.release.data_revision, 'sha256:13b70225321448b64a484054ffc8d5c0237336dc4b413580c0f97e1c296b62aa');
   assert.equal(sha256(serializeSnapshot(snapshot)), '5d8a758851873ebe884d4c482f6862cec277e11e5f1d2e8cff2089fdaefdcd7e');
   return snapshot;

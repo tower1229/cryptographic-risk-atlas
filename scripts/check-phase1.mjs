@@ -12,6 +12,13 @@ import identities from '../tests/query-contract/phase1/identities.json' with { t
 import variantFamilies from '../tests/query-contract/phase1/variants.json' with { type: 'json' };
 import { scenarios } from '../tests/query-contract/phase1/scenarios.mjs';
 import { candidateCatalog, candidateScenarios } from '../tests/query-contract/phase1/t3a-expectations.mjs';
+import { t3bScenarios } from '../tests/query-contract/phase1/t3b-expectations.mjs';
+
+const expectations = {
+  t1: {},
+  t3a: { cyclonedx: candidateCatalog, scenarios: candidateScenarios },
+  t3b: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios } },
+};
 
 const dataBaseline = {
   commit: 'beb2ebdcac5fe1e68a596094fb128b4a25d6584e40e5abdf1445d0cea220ebd7',
@@ -249,13 +256,13 @@ function checkScenarios(maps, query, examples, compare, candidate) {
 }
 
 export function checkPhase1(snapshot, { catalogFamilies = catalog.families, expect = 't1' } = {}) {
-  if (expect !== 't1' && expect !== 't3a') throw new Error('expect must be t1 or t3a');
+  if (!Object.hasOwn(expectations, expect)) throw new Error('expect must be t1, t3a or t3b');
   assertPublicSnapshot(snapshot);
   const maps = indexes(snapshot);
   const differences = [];
   const approvedChanges = [];
   const rawDifferences = [];
-  const candidate = expect === 't3a' ? { cyclonedx: candidateCatalog, scenarios: candidateScenarios } : {};
+  const candidate = expectations[expect];
   const unchecked = new Set(Object.entries(candidate).flatMap(([set, rows]) =>
     Object.entries(rows).flatMap(([id, { fields }]) => Object.keys(fields).map((field) => `${set}/${id}/${field}`))));
   const compare = (set, id) => (field, expected, actual) => {
@@ -263,7 +270,7 @@ export function checkPhase1(snapshot, { catalogFamilies = catalog.families, expe
     const change = candidate[set]?.[id];
     if (change && Object.hasOwn(change.fields, field)) {
       const after = change.fields[field];
-      if (!change.reason || isDeepStrictEqual(expected, after)) throw new Error(`invalid T3a expectation for ${set}/${id}/${field}`);
+      if (!change.reason || isDeepStrictEqual(expected, after)) throw new Error(`invalid ${expect} expectation for ${set}/${id}/${field}`);
       unchecked.delete(`${set}/${id}/${field}`);
       approvedChanges.push({ set, id, field, before: expected, after, reason: change.reason });
       expected = after;
@@ -277,13 +284,13 @@ export function checkPhase1(snapshot, { catalogFamilies = catalog.families, expe
   const variants = checkVariants(snapshot, maps, query, variantFamilies, compare);
   const cyclonedx = checkCatalog(snapshot, maps, query, catalogFamilies, compare);
   const scenarioReport = checkScenarios(maps, query, scenarios, compare, candidate.scenarios ?? {});
-  if (unchecked.size) throw new Error(`unexercised T3a expectations: ${[...unchecked].join(', ')}`);
+  if (unchecked.size) throw new Error(`unexercised ${expect} expectations: ${[...unchecked].join(', ')}`);
   return {
     baselineMatches: differences.length === 0,
     version: { schema: snapshot.schema_version, ...snapshot.release },
     dataBaseline,
     identity: identityReport, variants, cyclonedx, scenarios: scenarioReport, differences,
-    ...(expect === 't3a' && { expect, approvedChanges, rawDifferences }),
+    ...(expect !== 't1' && { expect, approvedChanges, rawDifferences }),
   };
 }
 

@@ -1,0 +1,276 @@
+{
+  "from": {
+    "methodology_revision": "0.3.0",
+    "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+    "data_revision": "sha256:ee23c27558c1e58e49c7ba385843b14b7967893ddc71413aea8f17f313662c42"
+  },
+  "to": {
+    "methodology_revision": "0.3.0",
+    "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
+    "data_revision": "sha256:6ebece1ab33432366eb43b2793c38ee4a19c541b8720bac9215dc98bceb985ee"
+  },
+  "bytes": {
+    "from": 1819114,
+    "to": 1818310
+  },
+  "sha256": {
+    "from": "bba1c5c53c8b8eabfdeac9320fe7089a0a1ed8a93f5103c51f269338c19d7a11",
+    "to": "f93038bc6864f7680b1d8ba5549bb96f6b860a414b3cef92e1141108d5f1f6c1"
+  },
+  "inventory": {
+    "entities": {
+      "before": 216,
+      "after": 216,
+      "union": 216,
+      "unchanged": 215
+    },
+    "evidence": {
+      "before": 350,
+      "after": 350,
+      "union": 350,
+      "unchanged": 350
+    },
+    "facts": {
+      "before": 838,
+      "after": 838,
+      "union": 838,
+      "unchanged": 837
+    },
+    "criteria": {
+      "before": 6,
+      "after": 6,
+      "union": 6,
+      "unchanged": 6
+    },
+    "criterion_checks": {
+      "before": 144,
+      "after": 144,
+      "union": 144,
+      "unchanged": 144
+    },
+    "decisions": {
+      "before": 236,
+      "after": 236,
+      "union": 236,
+      "unchanged": 234
+    },
+    "bindings": {
+      "before": 83,
+      "after": 83,
+      "union": 83,
+      "unchanged": 83
+    },
+    "projections": {
+      "before": 41,
+      "after": 41,
+      "union": 41,
+      "unchanged": 41
+    },
+    "parameters": {
+      "before": 199,
+      "after": 199,
+      "union": 199,
+      "unchanged": 199
+    }
+  },
+  "changes": [
+    {
+      "kind": "entities",
+      "id": "hmac-md5",
+      "fields": [
+        "notes",
+        "provenance"
+      ],
+      "action": "replaced",
+      "reason": "The structured MAC scope remains on the note. Its explanation and fact reference stay intact."
+    },
+    {
+      "kind": "facts",
+      "id": "hmac-md5-rfc6151-mac-assessment",
+      "fields": [
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "RFC 6151 §§2 and 2.3 support the existing assessment statement. Identity, use and property delimit the fact."
+    },
+    {
+      "kind": "decisions",
+      "id": "hmac-md5-confirm-message-authentication-code-mac-unforgeability",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The old input still reaches the same to-confirm question. Independent identity, MAC use and property now suffice."
+    },
+    {
+      "kind": "decisions",
+      "id": "hmac-md5-confirm-message-authentication-code-message-authentication",
+      "fields": [
+        "provenance",
+        "scope"
+      ],
+      "action": "replaced",
+      "reason": "The old input still reaches the same to-confirm question. Independent identity, MAC use and property now suffice."
+    }
+  ],
+  "criterion_review": [],
+  "partitionCounts": {
+    "decisions": 236,
+    "projections": 41
+  },
+  "affectedOldRanges": [
+    {
+      "id": "hmac-md5-confirm-message-authentication-code-mac-unforgeability",
+      "parts": [
+        {
+          "action": "replaced",
+          "replacement": "hmac-md5-confirm-message-authentication-code-mac-unforgeability",
+          "scope": {
+            "entity": "hmac-md5",
+            "use": "message-authentication-code",
+            "property": "mac-unforgeability",
+            "conditions": [
+              "Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital signatures do not directly transfer to HMAC-MD5."
+            ]
+          },
+          "reason": "The old input still reaches the same to-confirm question. Independent identity, MAC use and property now suffice."
+        }
+      ]
+    },
+    {
+      "id": "hmac-md5-confirm-message-authentication-code-message-authentication",
+      "parts": [
+        {
+          "action": "replaced",
+          "replacement": "hmac-md5-confirm-message-authentication-code-message-authentication",
+          "scope": {
+            "entity": "hmac-md5",
+            "use": "message-authentication-code",
+            "property": "message-authentication",
+            "conditions": [
+              "Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital signatures do not directly transfer to HMAC-MD5."
+            ]
+          },
+          "reason": "The old input still reaches the same to-confirm question. Independent identity, MAC use and property now suffice."
+        }
+      ]
+    }
+  ],
+  "newlyMatched": {
+    "hmac-md5-confirm-message-authentication-code-message-authentication": {
+      "scope": {
+        "entity": "hmac-md5",
+        "use": "message-authentication-code",
+        "property": "message-authentication",
+        "except": [
+          {
+            "use": "message-authentication-code",
+            "property": "message-authentication",
+            "conditions": [
+              "Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital signatures do not directly transfer to HMAC-MD5."
+            ]
+          }
+        ]
+      },
+      "scenario": "MAC-01",
+      "input": {
+        "value": "HMAC-MD5",
+        "view": "risk",
+        "observations": {
+          "use": "message-authentication-code",
+          "property": "message-authentication"
+        }
+      },
+      "coverage": [
+        "conditional",
+        "matched"
+      ],
+      "status": "to-confirm",
+      "reason": "Removing the explanatory premise admits independent observations inside the same typed MAC scope."
+    },
+    "hmac-md5-confirm-message-authentication-code-mac-unforgeability": {
+      "scope": {
+        "entity": "hmac-md5",
+        "use": "message-authentication-code",
+        "property": "mac-unforgeability",
+        "except": [
+          {
+            "use": "message-authentication-code",
+            "property": "mac-unforgeability",
+            "conditions": [
+              "Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital signatures do not directly transfer to HMAC-MD5."
+            ]
+          }
+        ]
+      },
+      "scenario": "MAC-03",
+      "input": {
+        "value": "HMAC-MD5",
+        "view": "risk",
+        "observations": {
+          "use": "message-authentication-code",
+          "property": "mac-unforgeability"
+        }
+      },
+      "coverage": [
+        "conditional",
+        "matched"
+      ],
+      "status": "to-confirm",
+      "reason": "Removing the explanatory premise admits independent observations inside the same typed MAC scope."
+    }
+  },
+  "evidence_usage": {
+    "rfc6151-md5-security-considerations": {
+      "before": {
+        "facts": [
+          "hkdf-hmac-md5-evidence-limit",
+          "hmac-md5-rfc6151-mac-assessment",
+          "hmac-md5-rfc6151-prf-uncertainty",
+          "hmac-md5-rfc6151-new-protocol-stance",
+          "hmac-md5-component-md5",
+          "md5-rfc1321-digest-length",
+          "md5-signature-collision-strength",
+          "md5-x509-rogue-ca-practical-collision",
+          "md5-rfc6151-usage-boundary",
+          "md5-rfc6151-signature-unacceptable",
+          "pbkdf2-hmac-md5-evidence-limit"
+        ],
+        "decisions": [
+          "hmac-md5-confirm-message-authentication-code-message-authentication",
+          "hmac-md5-confirm-message-authentication-code-mac-unforgeability",
+          "md5-signature-r16-a",
+          "md5-x509-signature-r16-b-x509-certificate-signature-collision-resistance",
+          "md5-x509-signature-r16-b-x509-certificate-signature-certificate-signature-unforgeability",
+          "pbkdf2-confirm-hmac-md5-prf"
+        ],
+        "projections": []
+      },
+      "after": {
+        "facts": [
+          "hkdf-hmac-md5-evidence-limit",
+          "hmac-md5-rfc6151-mac-assessment",
+          "hmac-md5-rfc6151-prf-uncertainty",
+          "hmac-md5-rfc6151-new-protocol-stance",
+          "hmac-md5-component-md5",
+          "md5-rfc1321-digest-length",
+          "md5-signature-collision-strength",
+          "md5-x509-rogue-ca-practical-collision",
+          "md5-rfc6151-usage-boundary",
+          "md5-rfc6151-signature-unacceptable",
+          "pbkdf2-hmac-md5-evidence-limit"
+        ],
+        "decisions": [
+          "hmac-md5-confirm-message-authentication-code-message-authentication",
+          "hmac-md5-confirm-message-authentication-code-mac-unforgeability",
+          "md5-signature-r16-a",
+          "md5-x509-signature-r16-b-x509-certificate-signature-collision-resistance",
+          "md5-x509-signature-r16-b-x509-certificate-signature-certificate-signature-unforgeability",
+          "pbkdf2-confirm-hmac-md5-prf"
+        ],
+        "projections": []
+      }
+    }
+  }
+}

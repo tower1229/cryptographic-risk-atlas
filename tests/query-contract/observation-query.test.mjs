@@ -358,15 +358,14 @@ test('A6 zero-decisions expose definitions while reviewed to-confirm retains the
   assert.ok(byId(pbkdf2.evidence, 'rfc8018-risk-review')?.locator);
 
   const mac = { use: 'message-authentication-code', property: 'mac-unforgeability' };
-  const pending = first(query('HMAC-MD5', undefined, mac)).decisions[0];
-  const confirmedPending = query('HMAC-MD5', undefined, { ...mac, conditions: pending.scope.conditions });
-  assert.equal(first(confirmedPending).decision_coverage, 'matched');
-  const [row] = first(confirmedPending).decisions;
+  const pending = query('HMAC-MD5', undefined, mac);
+  assert.equal(first(pending).decision_coverage, 'matched');
+  const [row] = first(pending).decisions;
   assert.equal(row.id, 'hmac-md5-confirm-message-authentication-code-mac-unforgeability');
   assert.equal(row.status, 'to-confirm');
   assert.equal(row.scope.property, 'mac-unforgeability');
   assert.ok(row.question && row.resolution_needed && row.citations[0]);
-  assert.ok(byId(confirmedPending.evidence, row.citations[0].source)?.locator);
+  assert.ok(byId(pending.evidence, row.citations[0].source)?.locator);
   assert.equal(first(query('sha1-signature-hash', undefined, collision)).decisions[0].id, 'sha1-signature-r16-a');
   const hmac = query('HMAC-SHA1', undefined, mac);
   assert.equal(first(hmac).decision_coverage, 'no-decision');
@@ -379,7 +378,7 @@ test('A7 except retains its direction and branch, with no missing predicates on 
   const historical = rebuildT1();
   const id = 'dsa-short-sig-r16-a-subgroup';
   const dsa = 'dsa-signature-fips186';
-  const { conditions } = byId(historical.decisions, id).scope;
+  const conditions = ['Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N.'];
   const assess = (when) => first(lookup(historical, dsa, undefined, 'risk', { ...signature, conditions, when }));
   const incomplete = byId(assess({ N: bits(160) }).decisions, id);
   assert.equal(incomplete.applicability, 'conditional');
@@ -407,11 +406,13 @@ test('A7 synthetic nested except keeps both levels, and one excluded restriction
   const docs = publicAuthorRecords(structuredClone(snapshot));
   const { record } = docs.find(({ record }) => record.id === 'hmac-md5');
   const decision = record.decisions.find((d) => d.scope.property === 'mac-unforgeability');
+  const conditions = ['FIXTURE base premise'];
+  decision.scope.conditions = conditions;
   decision.scope.except = [{ when: { tag: 'short' }, except: [{ conditions: ['FIXTURE override'] }] },
     { stage: 'FIXTURE obsolete', conditions: ['FIXTURE unavailable input'] }];
   const fixture = load(saveFixture('synthetic-nested-except', publicDataset(assembleDataset(docs))));
-  const observations = { use: decision.scope.use, property: decision.scope.property, stage: 'FIXTURE current',
-    conditions: decision.scope.conditions, when: { tag: 'short' } };
+  const observations = { use: 'message-authentication-code', property: 'mac-unforgeability', stage: 'FIXTURE current',
+    conditions, when: { tag: 'short' } };
   const [row] = first(lookup(fixture, record.id, undefined, 'risk', observations)).decisions;
   assert.equal(row.applicability, 'conditional');
   const [nested, excluded] = row.applicability_details.except;

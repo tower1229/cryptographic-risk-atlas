@@ -8,12 +8,15 @@ import { checkPhase1 } from '../../scripts/check-phase1.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { rebuildT1, serializeSnapshot } from '../../docs/reviews/T3a-baseline.mjs';
+import { rebuildT3a } from '../../docs/reviews/T3b-baseline.mjs';
 import catalog from './phase1/cyclonedx.json' with { type: 'json' };
+import { scenarios } from './phase1/scenarios.mjs';
 
 const maxBuffer = 8 * 1024 * 1024;
 const bytes = execFileSync(process.execPath, ['scripts/export-public.mjs'], { maxBuffer });
 const candidate = JSON.parse(bytes);
 const baseline = rebuildT1();
+const t3a = rebuildT3a();
 
 function alteredSnapshot(mutate, base = baseline) {
   const documents = publicAuthorRecords(structuredClone(base));
@@ -33,21 +36,24 @@ function detects(report, set, id, field) {
   return difference;
 }
 
-test('Phase 1 replays T1 and explicitly checks T3a from both source and a public file, and fails a corrupt file', (t) => {
+test('Phase 1 replays T1 and T3a and checks T3b from both source and a public file', (t) => {
   const directory = mkdtempSync(join(tmpdir(), 'pqc-phase1-'));
   const path = join(directory, 'public.json');
   const historical = join(directory, 't1.json');
+  const previous = join(directory, 't3a.json');
   writeFileSync(path, bytes);
   writeFileSync(historical, serializeSnapshot(baseline));
+  writeFileSync(previous, serializeSnapshot(t3a));
   t.after(() => {
     unlinkSync(path);
     unlinkSync(historical);
+    unlinkSync(previous);
     rmdirSync(directory);
   });
 
   const run = (...args) => spawnSync(process.execPath, ['scripts/check-phase1.mjs', ...args], { maxBuffer });
-  const fromSource = run('--expect', 't3a');
-  const fromFile = run('--expect', 't3a', '--snapshot', path);
+  const fromSource = run('--expect', 't3b');
+  const fromFile = run('--expect', 't3b', '--snapshot', path);
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
   assert.equal(fromFile.status, 0, fromFile.stdout.toString());
   assert.deepEqual(fromFile.stdout, fromSource.stdout);
@@ -58,13 +64,24 @@ test('Phase 1 replays T1 and explicitly checks T3a from both source and a public
   const frozen = JSON.parse(old.stdout);
   assert.deepEqual(frozen.differences, []);
   assert.ok(frozen.scenarios.gaps.some(({ id, controlled }) => id === 'DSA-10' && controlled));
-  assert.deepEqual(report.scenarios.gaps, frozen.scenarios.gaps.filter(({ id }) => !id.startsWith('DSA-')));
+  const previousRun = run('--expect', 't3a', '--snapshot', previous);
+  assert.equal(previousRun.status, 0, previousRun.stdout.toString());
+  const previousReport = JSON.parse(previousRun.stdout);
+  assert.deepEqual(previousReport.differences, []);
+  assert.deepEqual(previousReport.scenarios.gaps, frozen.scenarios.gaps.filter(({ id }) => !id.startsWith('DSA-')));
+  assert.deepEqual(report.scenarios.gaps.map(({ id }) => id), ['PQC-02', 'COND-04']);
   assert.deepEqual(report.cyclonedx.counts, frozen.cyclonedx.counts);
   assert.deepEqual(report.rawDifferences, checkPhase1(candidate).differences);
   assert.deepEqual(report.approvedChanges.map(({ set, id, field, before, after }) =>
     ({ set, id, field, expected: before, actual: after })), report.rawDifferences);
   assert.equal(run('--snapshot', path).status, 1);
   assert.equal(run('--expect', 't3a', '--snapshot', historical).status, 1);
+  assert.equal(run('--expect', 't3b', '--snapshot', previous).status, 1);
+  const wrongExpect = run('--expect', 't3a', '--snapshot', path);
+  assert.equal(wrongExpect.status, 1);
+  const changes = JSON.parse(wrongExpect.stdout).differences;
+  assert.deepEqual(changes.map(({ id, field }) => [id, field]),
+    ['MAC-01', 'MAC-03'].flatMap((id) => ['coverage', 'decisions', 'requirements'].map((field) => [id, field])));
 
   writeFileSync(path, '{"schema_version":"0.6.0","release":{}}');
   const corrupt = run('--snapshot', path);
@@ -123,9 +140,24 @@ test('T3a candidate expectations reject restoring the old exact-configuration pr
   const reverted = alteredSnapshot((records) => {
     const configuration = records.get('dsa-1024-160-signature');
     configuration.decisions[0].scope.conditions = ['Applies to DSA digital signatures with L = 1024 bits and N = 160 bits.'];
-  }, candidate);
+  }, t3a);
   const report = checkPhase1(reverted, { expect: 't3a' });
   const difference = detects(report, 'scenarios', 'DSA-01', 'coverage');
   assert.deepEqual(difference.expected, ['matched']);
   assert.deepEqual(difference.actual, ['conditional']);
+});
+
+test('T3b candidate expectations reject restoring the old MAC explanation as an applicability premise', () => {
+  const premise = scenarios.find(({ id }) => id === 'MAC-02').input.observations.conditions;
+  const reverted = alteredSnapshot((records) => {
+    const authentication = records.get('hmac-md5').decisions
+      .find(({ scope }) => scope.property === 'message-authentication');
+    authentication.scope.conditions = premise;
+  }, candidate);
+  const report = checkPhase1(reverted, { expect: 't3b' });
+  const coverage = detects(report, 'scenarios', 'MAC-01', 'coverage');
+  assert.deepEqual(coverage.expected, ['matched']);
+  assert.deepEqual(coverage.actual, ['conditional']);
+  const requirements = detects(report, 'scenarios', 'MAC-01', 'requirements');
+  assert.deepEqual(Object.values(requirements.actual), [[{ field: 'conditions', predicate: premise[0] }]]);
 });

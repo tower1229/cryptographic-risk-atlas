@@ -17,9 +17,6 @@ facts:
       property:
         - message-authentication
         - mac-unforgeability
-      conditions:
-        - Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital
-          signatures do not directly transfer to HMAC-MD5.
     statement: RFC 6151 (§2 and §2.3) distinguishes HMAC-MD5 from collision-dependent MD5 uses such as digital
       signatures. It reports that related-key attacks on NMAC-MD5 do not appear applicable to HMAC-MD5, and
       while Wang et al. (EUROCRYPT 2009) gave a distinguishing-H attack requiring 2^97 queries (probability
@@ -71,9 +68,6 @@ decisions:
       entity: hmac-md5
       use: message-authentication-code
       property: message-authentication
-      conditions: &a1
-        - Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital
-          signatures do not directly transfer to HMAC-MD5.
     status: to-confirm
     basis: &a2
       - hmac-md5-rfc6151-mac-assessment
@@ -87,7 +81,6 @@ decisions:
       entity: hmac-md5
       use: message-authentication-code
       property: mac-unforgeability
-      conditions: *a1
     status: to-confirm
     basis: *a2
     question: Does the reviewed evidence support a risk decision for mac-unforgeability in this
@@ -106,7 +99,6 @@ notes:
       property:
         - message-authentication
         - mac-unforgeability
-      conditions: *a1
     statement: RFC 6151 §2.3 reports no practical MAC vulnerability. Resolving MAC unforgeability requires a
       dedicated classical and quantum strength assessment that accounts for key length and tag truncation.
     facts: *a2
