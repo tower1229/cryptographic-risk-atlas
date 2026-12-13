@@ -46,6 +46,7 @@ function assertRelativeLinks(files) {
 
 function consumerFiles(publicBytes, manifest) {
   const copied = [
+    'LICENSE', 'LICENSES/0BSD.txt', 'LICENSES/CC0-1.0.txt', 'LICENSES/Apache-2.0.txt',
     'METHODOLOGY.md', 'methodology/criteria.json', 'schemas/common.schema.json',
     'schemas/entity.schema.json', 'schemas/evidence.schema.json',
     `${reader}/run.mjs`, `${reader}/read-public.mjs`,
@@ -59,6 +60,10 @@ function consumerFiles(publicBytes, manifest) {
     ['docs/CITATION.zh-CN.md', template('CITATION.zh-CN')],
     ['LICENSE_POLICY.md', adapt('LICENSE_POLICY.md', [
       ['[package.json](package.json)', 'the source repository’s `package.json` (repository material)'],
+    ])],
+    ['THIRD_PARTY.md', adapt('THIRD_PARTY.md', [
+      ['(docs/reviews/A6a-sources.zh-CN.md)', '(https://github.com/tower1229/pqc-risk-db/blob/master/docs/reviews/A6a-sources.zh-CN.md)'],
+      ['(docs/reviews/A6a-R1.zh-CN.md)', '(https://github.com/tower1229/pqc-risk-db/blob/master/docs/reviews/A6a-R1.zh-CN.md)'],
     ])],
     ['SOURCE_POLICY.md', adapt('SOURCE_POLICY.md', [
       ['[data/candidates](data/candidates/)', '`data/candidates/` (source repository)'],

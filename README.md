@@ -2,7 +2,11 @@
 
 Source-backed data on cryptographic risks for scanners and researchers. Each published decision identifies an applicable case, one final status, the project reason and the supporting passages. Schema 0.6.0 uses Methodology 0.3.0 and adds evidence-backed parameter domains and query applicability details.
 
-The [Phase 1 internal candidate (中文)](docs/tasks/T6.md) passed technical acceptance. Its build commit, checksums and known limits are recorded there. [Licensing](LICENSE_POLICY.md) and public release remain pending. See the [Phase 1 plan (中文)](docs/PHASE_1.zh-CN.md) for the acceptance criteria and scope.
+The [Phase 1 internal candidate (中文)](docs/tasks/T6.md) passed technical acceptance. Its build commit, checksums and known limits are recorded there. This repository provides the sources and reproducible exports. The internal candidate is a separate validation artifact. See the [Phase 1 plan (中文)](docs/PHASE_1.zh-CN.md) for the acceptance criteria and scope.
+
+## License
+
+Original database and documentation use [CC0 1.0](LICENSES/CC0-1.0.txt). Original software and JSON Schemas use [0BSD](LICENSES/0BSD.txt). Both allow commercial use without attribution. See the [scope](LICENSE_POLICY.md) and [third-party notices](THIRD_PARTY.md) before redistributing source material.
 
 ## Query and export
 
@@ -32,4 +36,4 @@ npm run check:release
 
 The [release review](docs/reviews/README.md) describes the baseline migration, complete release snapshots and change receipts. The [coverage table](docs/COVERAGE.md), [NIST IR 8547 source matrix](docs/IR8547_SOURCE_MATRIX.md) and [issue register](docs/KNOWN_ISSUES.md) document reviewed coverage and its boundaries.
 
-Use the [contribution guide](CONTRIBUTING.md) to submit evidence or use the [data correction template](.github/ISSUE_TEMPLATE/data-correction.md). See the [license status](LICENSE_POLICY.md) for project and third-party material.
+Use the [contribution guide](CONTRIBUTING.md) to submit evidence or use the [data correction template](.github/ISSUE_TEMPLATE/data-correction.md).

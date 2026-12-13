@@ -1,6 +1,6 @@
 # PQC Risk DB 第一阶段内部候选包
 
-**仅供内部技术验收及约定的离线使用。项目许可未定。本候选包和校验结果均不构成发布授权或开放许可。** [许可状态](LICENSE_POLICY.md) · [第三方材料与引用](docs/CITATION.zh-CN.md)
+**本包用于第一阶段技术验收，未作为独立正式版本发布。** 项目自有数据、文档与软件按[许可范围](LICENSE_POLICY.md)使用。另请核对[第三方声明](THIRD_PARTY.md)及[引用建议](docs/CITATION.zh-CN.md)。
 
 ## 离线起步
 

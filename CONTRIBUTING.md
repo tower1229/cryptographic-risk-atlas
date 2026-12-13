@@ -9,3 +9,5 @@ Use Node.js 24 and run `npm run check` before submitting a change.
 - Changes to sources, criteria or reusable bindings require a complete old/new comparison and scoped dispositions. See the [data contract](docs/DATA_CONTRACT.md#release-comparison) and [release review](docs/reviews/README.md).
 
 Report a data correction using the [issue template](.github/ISSUE_TEMPLATE/data-correction.md).
+
+Submit original contributions under the [terms for the relevant component](LICENSE_POLICY.md). Only contribute material you have the right to share. Identify third-party sources, versions and any required notices. Prefer independent factual summaries with precise source locations.

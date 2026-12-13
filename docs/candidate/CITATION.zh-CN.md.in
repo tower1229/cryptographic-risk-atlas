@@ -1,5 +1,7 @@
 # 如何引用本候选包及其来源
 
+项目自有材料免署名。下列写法供研究复现选用，第三方材料仍需遵守原始来源的条件。
+
 引用项目裁决时，列出项目名 **PQC Risk DB**、**第一阶段 T6 内部候选**、`version.json` 中的 Git 提交、Schema 与方法学版本、`release.data_revision` 和 `release.criteria_revision`、`public.json` 的 SHA-256，并给出所用稳定 ID 与适用范围。有投影时同时写原裁决和绑定路径。 [版本清单](../version.json)
 
 例如，从固定 RS256 输出进入 `rsa-short-sig-r16-a`，再记 `origin.path`、判据 `R16-A`、依据事实 `rsa-short-sig-range-strength` 和 `sources` 的原始定位。区分规范要求、来源支持的数值和项目给出的非标准模长推论。引用机构政策时另写机构、原始状态、范围与文档版本。 [RS256 固定输出](../examples/public-reader/fixtures/rs256.output.json)
