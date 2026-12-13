@@ -8,11 +8,11 @@ import { test } from 'node:test';
 import { buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from '../../scripts/export-public.mjs';
 import { lookup } from '../../scripts/lookup.mjs';
-import { scenarios } from './phase1/scenarios.mjs';
-import { cases } from './phase1/t4-cases.mjs';
-import { compareReader } from './phase1/reader-comparison.mjs';
-import frozenComparison from './phase1/reader-comparison.json' with { type: 'json' };
-import families from './phase1/variants.json' with { type: 'json' };
+import { scenarios } from './fixtures/scenarios.mjs';
+import { cases } from './fixtures/reader-cases.mjs';
+import { compareReader } from './fixtures/reader-comparison.mjs';
+import frozenComparison from './fixtures/reader-comparison.json' with { type: 'json' };
+import families from './fixtures/variants.json' with { type: 'json' };
 
 const snapshot = publicDataset(buildDataset());
 const inputs = Object.fromEntries(scenarios.map(({ id, input }) => [id, input]));

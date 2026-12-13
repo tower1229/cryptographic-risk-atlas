@@ -15,11 +15,11 @@
 在源仓库根部，对照 `version.json` 切换到干净候选提交。使用已锁定依赖、Git 和 Node.js 24。以下 PowerShell 命令以独立交付目录为例。另存时替换 `$kit`，并保留两类目录并列。
 
 ```powershell
-$kit = 'dist/phase1-candidate-new'
-node scripts/t6/verify-maintainer.mjs $kit
+$kit = 'dist/release-candidate'
+node scripts/candidate/verify-maintainer.mjs $kit
 node scripts/review-release.mjs "$kit/maintainer/t1-public.json" "$kit/consumer/public.json" "$kit/maintainer/release-receipt.json"
 npm run check:release:actual -- --snapshot "$kit/consumer/public.json"
-node scripts/rebuild-a8.mjs dist/a8-for-candidate.json
+node scripts/release/rebuild-observation-baseline.mjs dist/a8-for-candidate.json
 $previousBefore = $env:PQC_OBSERVATION_BEFORE
 $previousAfter = $env:PQC_OBSERVATION_AFTER
 try {
@@ -33,6 +33,6 @@ try {
 npm run check:release -- dist/candidate-release-rehearsals
 ```
 
-从干净同版检出用 `npm run build:candidate -- dist/phase1-candidate-repeat` 重建。构建将保护已存在的输出目录。复验输出用于 A8、发布演练和重复构建。进程都退出且回执证据已记录后可清理该目录；复验过程中的原始文件可按同一命令重建。
+从干净同版检出用 `npm run build:candidate -- dist/release-candidate-repeat` 重建。构建将保护已存在的输出目录。复验输出用于 A8、发布演练和重复构建。进程都退出且回执证据已记录后可清理该目录；复验过程中的原始文件可按同一命令重建。
 
 原生快照验证直接读取交付的公开 JSON，检查发布摘要、字段、引用、范围和派生视图。真实回执比对 T1 和候选，发布演练仅在复验目录生成。来源真实性及研究解释以原文和已签处置核对。

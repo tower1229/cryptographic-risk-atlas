@@ -6,7 +6,7 @@ import { assembleDataset, buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { lookup } from '../../scripts/lookup.mjs';
 import { explainScopeMatch } from '../../scripts/scope.mjs';
-import { scenarios } from './phase1/scenarios.mjs';
+import { scenarios } from './fixtures/scenarios.mjs';
 
 const candidate = publicDataset(buildDataset());
 const id = 'ml-dsa-44';

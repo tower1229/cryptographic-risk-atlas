@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { readPublic } from '../../examples/public-reader/read-public.mjs';
 import { assertPublicSnapshot } from '../../scripts/export-public.mjs';
-import { cases } from './phase1/t4-cases.mjs';
+import { cases } from './fixtures/reader-cases.mjs';
 
 const bytes = process.env.PQC_OBSERVATION_AFTER
   ? readFileSync(process.env.PQC_OBSERVATION_AFTER)

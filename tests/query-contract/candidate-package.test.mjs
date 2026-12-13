@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { consumerFiles } from '../../scripts/t6/consumer-files.mjs';
+import { consumerFiles } from '../../scripts/candidate/consumer-files.mjs';
 
 const root = new URL('../../', import.meta.url);
 const integration = 'examples/public-reader/INTEGRATION.zh-CN.md';

@@ -39,7 +39,7 @@ jobs:
         run: npm run check:release:actual -- --snapshot "$RUNNER_TEMP/pqc-first.json"
       - name: Validate data, queries, and documentation links
         run: |
-          node scripts/rebuild-a8.mjs "$RUNNER_TEMP/pqc-a8.json"
+          node scripts/release/rebuild-observation-baseline.mjs "$RUNNER_TEMP/pqc-a8.json"
           PQC_OBSERVATION_BEFORE="$RUNNER_TEMP/pqc-a8.json" PQC_OBSERVATION_AFTER="$RUNNER_TEMP/pqc-first.json" npm run check
       - name: Audit the 0.5.0 migration and complete comparison rehearsals
         run: npm run check:release -- "$RUNNER_TEMP/pqc-release"

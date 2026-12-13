@@ -8,7 +8,7 @@ import { readPublic } from '../../examples/public-reader/read-public.mjs';
 import { assembleDataset, buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { casesFor, lookup } from '../../scripts/lookup.mjs';
-import { scenarios } from './phase1/scenarios.mjs';
+import { scenarios } from './fixtures/scenarios.mjs';
 
 const snapshot = publicDataset(buildDataset());
 const directory = mkdtempSync(join(tmpdir(), 'pqc-t9a-'));

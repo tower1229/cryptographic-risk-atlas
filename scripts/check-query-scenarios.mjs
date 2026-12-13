@@ -7,14 +7,14 @@ import { buildDataset } from './export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from './export-public.mjs';
 import { lookup } from './lookup.mjs';
 import { indexes } from './release-model.mjs';
-import catalog from '../tests/query-contract/phase1/cyclonedx.json' with { type: 'json' };
-import identities from '../tests/query-contract/phase1/identities.json' with { type: 'json' };
-import variantFamilies from '../tests/query-contract/phase1/variants.json' with { type: 'json' };
-import { scenarios } from '../tests/query-contract/phase1/scenarios.mjs';
-import { candidateCatalog, candidateScenarios } from '../tests/query-contract/phase1/t3a-expectations.mjs';
-import { t3bScenarios } from '../tests/query-contract/phase1/t3b-expectations.mjs';
-import { t3cScenarios } from '../tests/query-contract/phase1/t3c-expectations.mjs';
-import { t9Scenarios, t9Variants } from '../tests/query-contract/phase1/t9-expectations.mjs';
+import catalog from '../tests/query-contract/fixtures/cyclonedx.json' with { type: 'json' };
+import identities from '../tests/query-contract/fixtures/identities.json' with { type: 'json' };
+import variantFamilies from '../tests/query-contract/fixtures/variants.json' with { type: 'json' };
+import { scenarios } from '../tests/query-contract/fixtures/scenarios.mjs';
+import { candidateCatalog, candidateScenarios } from '../tests/query-contract/fixtures/dsa-scope-expectations.mjs';
+import { t3bScenarios } from '../tests/query-contract/fixtures/hmac-md5-expectations.mjs';
+import { t3cScenarios } from '../tests/query-contract/fixtures/ml-dsa-44-expectations.mjs';
+import { t9Scenarios, t9Variants } from '../tests/query-contract/fixtures/parameter-query-expectations.mjs';
 
 const expectations = {
   t1: {},
@@ -265,7 +265,7 @@ function checkScenarios(maps, query, examples, compare, candidate) {
   return { denominator: examples.length, groups, controls, gaps };
 }
 
-export function checkPhase1(snapshot, { catalogFamilies = catalog.families, expect = 't1' } = {}) {
+export function checkScenarios(snapshot, { catalogFamilies = catalog.families, expect = 't1' } = {}) {
   if (!Object.hasOwn(expectations, expect)) throw new Error(`expect must be one of ${Object.keys(expectations).join(', ')}`);
   assertPublicSnapshot(snapshot);
   const maps = indexes(snapshot);
@@ -309,7 +309,7 @@ function run() {
     snapshot: { type: 'string' }, expect: { type: 'string' },
   } });
   const input = snapshot === undefined ? publicDataset(buildDataset()) : JSON.parse(readFileSync(snapshot, 'utf8'));
-  const report = checkPhase1(input, { expect });
+  const report = checkScenarios(input, { expect });
   process.stdout.write(JSON.stringify(report, null, 2) + '\n');
   if (!report.baselineMatches) process.exitCode = 1;
 }

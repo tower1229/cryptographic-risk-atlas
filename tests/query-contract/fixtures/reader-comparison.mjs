@@ -1,6 +1,6 @@
 import { readPublic } from '../../../examples/public-reader/read-public.mjs';
 import { lookup } from '../../../scripts/lookup.mjs';
-import { cases } from './t4-cases.mjs';
+import { cases } from './reader-cases.mjs';
 
 const state = (entity, status, branches, suffix = '') =>
   [entity || '∅', status, branches && '[' + branches + ']', suffix].filter(Boolean).join(' · ');

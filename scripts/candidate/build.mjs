@@ -33,7 +33,7 @@ function writeChecksums(directory, files) {
 
 function build() {
   requireNode24();
-  const [target = 'dist/phase1-t6-candidate', ...extra] = process.argv.slice(2);
+  const [target = 'dist/release-candidate', ...extra] = process.argv.slice(2);
   assert.equal(extra.length, 0, 'Usage: npm run build:candidate -- [new-output-directory]');
   const destination = resolve(target);
   assert.ok(!lstatSync(destination, { throwIfNoEntry: false }), `Choose a new output directory: ${destination}`);

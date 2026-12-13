@@ -4,14 +4,14 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { checkPhase1 } from '../../scripts/check-phase1.mjs';
+import { checkScenarios } from '../../scripts/check-query-scenarios.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { rebuildT1, serializeSnapshot } from '../../scripts/release/rebuild-snapshot.mjs';
 import { rebuildT3a } from '../../scripts/release/rebuild-dsa-snapshot.mjs';
 import { rebuildT3b } from '../../scripts/release/rebuild-hmac-snapshot.mjs';
-import catalog from './phase1/cyclonedx.json' with { type: 'json' };
-import { scenarios } from './phase1/scenarios.mjs';
+import catalog from './fixtures/cyclonedx.json' with { type: 'json' };
+import { scenarios } from './fixtures/scenarios.mjs';
 
 const maxBuffer = 8 * 1024 * 1024;
 const bytes = execFileSync(process.execPath, ['scripts/export-public.mjs'], { maxBuffer });
@@ -38,12 +38,13 @@ function detects(report, set, id, field) {
   return difference;
 }
 
-test('Phase 1 replays T1, T3a, T3b and T3c using the historical query engine', (t) => {
+test('Scenario matrix replays T1, T3a, T3b and T3c using the historical query engine', (t) => {
   mkdirSync('dist', { recursive: true });
-  const directory = mkdtempSync('dist/pqc-phase1-history-');
+  const directory = mkdtempSync('dist/pqc-history-scenarios-');
   t.after(() => rmSync(directory, { recursive: true }));
   const commit = '4e44598fc5e8e2484a2879bae02a969ba8f531128b91143d49a44c7b59211653';
   const archive = join(directory, 'query.tar');
+  // Use the fixture and CLI paths that exist in the pinned historical tree.
   execFileSync('git', ['archive', '--format=tar', '--output=' + archive, commit,
     'data', 'methodology', 'schemas', 'scripts', 'tests/query-contract/phase1']);
   execFileSync('tar', ['-xf', archive, '-C', directory]);
@@ -106,12 +107,12 @@ test('Phase 1 replays T1, T3a, T3b and T3c using the historical query engine', (
   assert.match(JSON.parse(corrupt.stdout).error, /public release header|Invalid/);
 });
 
-test('Phase 1 checks current query behavior from both source and a public file', (t) => {
-  const directory = mkdtempSync(join(tmpdir(), 'pqc-phase1-current-'));
+test('Scenario matrix checks current query behavior from both source and a public file', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'pqc-current-scenarios-'));
   t.after(() => rmSync(directory, { recursive: true }));
   const path = join(directory, 'public.json');
   writeFileSync(path, bytes);
-  const run = (...args) => spawnSync(process.execPath, ['scripts/check-phase1.mjs', ...args], { maxBuffer });
+  const run = (...args) => spawnSync(process.execPath, ['scripts/check-query-scenarios.mjs', ...args], { maxBuffer });
   const fromSource = run('--expect', 't9');
   const fromFile = run('--expect', 't9', '--snapshot', path);
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
@@ -120,41 +121,41 @@ test('Phase 1 checks current query behavior from both source and a public file',
   const report = JSON.parse(fromFile.stdout);
   assert.deepEqual(report.differences, []);
   assert.deepEqual(report.scenarios.gaps, []);
-  assert.deepEqual(report.rawDifferences, checkPhase1(candidate).differences);
+  assert.deepEqual(report.rawDifferences, checkScenarios(candidate).differences);
   assert.deepEqual(report.approvedChanges.map(({ set, id, field, before, after }) =>
     ({ set, id, field, expected: before, actual: after })), report.rawDifferences);
 });
 
-test('Phase 1 rejects changing the Ed25519 candidate set with the same ambiguity and candidate count', () => {
+test('Scenario matrix rejects changing the Ed25519 candidate set with the same ambiguity and candidate count', () => {
   const variant = alteredSnapshot((records) => {
     records.get('rfc8032-ed25519').name = 'RFC 8032 Ed25519';
     records.get('rfc8032-ed448').synonyms = ['Ed25519'];
   });
-  const report = checkPhase1(variant);
+  const report = checkScenarios(variant);
   assert.deepEqual(report.identity.counts, { matched: 45, restricted: 8, ambiguous: 3 });
   const difference = detects(report, 'identities', 'ID-06', 'entities');
   assert.deepEqual(difference.expected, ['jose-ed25519', 'rfc8032-ed25519']);
   assert.deepEqual(difference.actual, ['jose-ed25519', 'rfc8032-ed448']);
 });
 
-test('Phase 1 rejects swapping two valid parameter assignments with 18 values still uniquely mapped', () => {
+test('Scenario matrix rejects swapping two valid parameter assignments with 18 values still uniquely mapped', () => {
   const variant = alteredSnapshot((records) => {
     const fixed = (id) => records.get(id).facts.find((fact) => fact.id === id + '-parameter-set');
     fixed('ml-kem-512').values.parameter_set = 'ML-KEM-768';
     fixed('ml-kem-768').values.parameter_set = 'ML-KEM-512';
   });
-  const report = checkPhase1(variant);
+  const report = checkScenarios(variant);
   assert.equal(report.variants.uniquelyLocated, 18);
   const difference = detects(report, 'variants', 'VAR-ml-kem-768', 'members');
   assert.deepEqual(difference.expected, ['ml-kem-768']);
   assert.deepEqual(difference.actual, ['ml-kem-512']);
 });
 
-test('Phase 1 reports a missing mapped entity in a structurally valid public snapshot', () => {
+test('Scenario matrix reports a missing mapped entity in a structurally valid public snapshot', () => {
   const variant = alteredSnapshot((records, documents) => {
     documents.splice(documents.findIndex(({ record }) => record === records.get('j-pake')), 1);
   });
-  const report = checkPhase1(variant);
+  const report = checkScenarios(variant);
   detects(report, 'cyclonedx', 'CDX-16', 'entities');
   detects(report, 'cyclonedx', 'CDX-16', 'pending');
   assert.deepEqual(report.cyclonedx.historicalChanges, [
@@ -162,9 +163,9 @@ test('Phase 1 reports a missing mapped entity in a structurally valid public sna
   ]);
 });
 
-test('Phase 1 detects catalog omission even when a duplicate keeps the denominator at 98', () => {
+test('Scenario matrix detects catalog omission even when a duplicate keeps the denominator at 98', () => {
   const families = catalog.families;
-  const report = checkPhase1(baseline, { catalogFamilies: [...families.slice(0, -1), families.at(-2)] });
+  const report = checkScenarios(baseline, { catalogFamilies: [...families.slice(0, -1), families.at(-2)] });
   assert.equal(report.cyclonedx.denominator, 98);
   detects(report, 'cyclonedx', 'manifest', 'number.duplicates');
   detects(report, 'cyclonedx', 'manifest', 'name.duplicates');
@@ -176,7 +177,7 @@ test('T3a candidate expectations reject restoring the old exact-configuration pr
     const configuration = records.get('dsa-1024-160-signature');
     configuration.decisions[0].scope.conditions = ['Applies to DSA digital signatures with L = 1024 bits and N = 160 bits.'];
   }, t3a);
-  const report = checkPhase1(reverted, { expect: 't3a' });
+  const report = checkScenarios(reverted, { expect: 't3a' });
   const difference = detects(report, 'scenarios', 'DSA-01', 'coverage');
   assert.deepEqual(difference.expected, ['matched']);
   assert.deepEqual(difference.actual, ['conditional']);
@@ -189,7 +190,7 @@ test('T3b candidate expectations reject restoring the old MAC explanation as an 
       .find(({ scope }) => scope.property === 'message-authentication');
     authentication.scope.conditions = premise;
   }, t3b);
-  const report = checkPhase1(reverted, { expect: 't3b' });
+  const report = checkScenarios(reverted, { expect: 't3b' });
   const coverage = detects(report, 'scenarios', 'MAC-01', 'coverage');
   assert.deepEqual(coverage.expected, ['matched']);
   assert.deepEqual(coverage.actual, ['conditional']);

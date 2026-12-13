@@ -38,7 +38,7 @@ export function verifyMaintainer(kit, expectedCommit) {
 if (import.meta.main) {
   try {
     const [kit, expectedCommit, ...extra] = process.argv.slice(2);
-    assert.ok(kit && !extra.length, 'Usage: node scripts/t6/verify-maintainer.mjs <candidate-directory> [expected-git-commit]');
+    assert.ok(kit && !extra.length, 'Usage: node scripts/candidate/verify-maintainer.mjs <candidate-directory> [expected-git-commit]');
     console.log(JSON.stringify(verifyMaintainer(kit, expectedCommit), null, 2));
   } catch (error) {
     console.error(error.message);

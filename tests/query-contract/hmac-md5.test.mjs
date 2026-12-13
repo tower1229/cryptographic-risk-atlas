@@ -4,7 +4,7 @@ import { rebuildT3a } from '../../scripts/release/rebuild-dsa-snapshot.mjs';
 import { buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from '../../scripts/export-public.mjs';
 import { lookup } from '../../scripts/lookup.mjs';
-import { scenarios } from './phase1/scenarios.mjs';
+import { scenarios } from './fixtures/scenarios.mjs';
 
 const before = rebuildT3a();
 const after = publicDataset(buildDataset());

@@ -23,7 +23,7 @@ export function consumerFiles(publicBytes, manifest, read) {
     ['docs/CITATION.zh-CN.md', 'CITATION.zh-CN'],
   ];
   for (const [path, name] of templates) files.set(path, read(`docs/candidate/${name}.md.in`));
-  files.set('verify.mjs', read('scripts/t6/verify.mjs'));
+  files.set('verify.mjs', read('scripts/candidate/verify.mjs'));
   files.set('public.json', publicBytes);
   files.set('version.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
   assertRelativeLinks(files);
