@@ -6,7 +6,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 
 const [dataset = 'dist/phase1-t6-candidate', mode = '--summary', ...extra] = process.argv.slice(2);
 const candidate = resolve(dataset);
-const modes = ['--summary', '--evidence', '--stances', '--excerpts'];
+const modes = ['--summary', '--evidence', '--stances', '--excerpts', '--overlaps'];
 assert.ok(modes.includes(mode) && extra.length === 0, `Usage: node scripts/a6a/inspect.mjs [candidate] [${modes.join('|')}]`);
 
 const read = (file) => readFileSync(join(candidate, file));
@@ -29,6 +29,29 @@ assert.deepEqual(digests, pinned);
 const snapshot = json('consumer/public.json');
 const full = json('maintainer/full.json');
 const t1 = json('maintainer/t1-public.json');
+
+const nistSite = 'https://csrc.nist.gov/disclaimer';
+const nistSeries = 'https://www.nist.gov/open/license';
+const cmacPublication = 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38b.pdf';
+const nistMaterials = new Map([
+  ['nist-fips206-development', ['NIST-PRESENTATION', '2025 workshop slides (PDF)', nistSite,
+    'slide-specific republication permission unresolved']],
+  ['nist-approved-hmac-mac', ['NIST-PROJECT', 'CSRC project page and Approved Algorithms list', nistSite,
+    'CSRC page terms for unmarked information; FIPS 198-1 is a separate publication']],
+  ['nist-approved-hkdf-key-agreement', ['NIST-PROJECT', 'CMVP HTML supplement, section 6.2.7 and changelog', nistSite,
+    'CSRC page terms for unmarked information; linked RFC 5869 follows its own terms']],
+  ['fips203-potential-updates', ['NIST-XLSX', 'unnumbered potential updates workbook, Sheet1', nistSite,
+    'workbook reuse permission unresolved; see earlier verification of rows and bytes']],
+  ['fips204-potential-updates', ['NIST-XLSX', 'potential updates workbook, Sheet1 dated 2026-07-31', nistSite,
+    'workbook reuse permission unresolved; see earlier verification of rows and bytes']],
+  ['fips203-csrc-abstract', ['NIST-PUBLICATION-PAGE', 'CSRC Abstract plus separately maintained Planning Note and Errata link', nistSite,
+    'abstract also appears in the publication; CSRC page terms for the planning note, workbook terms unresolved',
+    'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf']],
+  ['nist-sp80038b-cmac-definition', ['NIST-PUBLICATION-PAGE', 'CSRC Abstract with parallel text in the publication front matter', nistSite,
+    'CSRC page terms for web abstract; publication terms for parallel NIST-authored PDF abstract', cmacPublication]],
+  ['nist-sp80038b-cmac-guessing', ['NIST-SERIES', 'SP 800-38B publication appendices reached via CSRC landing page', nistSeries,
+    'NIST employee-authored publication conditions; check third-party exceptions', cmacPublication]],
+]);
 
 const sources = new Map([
   ['iana-jose-', 'IANA-JOSE'], ['iana-ssh-', 'IANA-SSH'], ['iana-tls-', 'IANA-TLS'],
@@ -64,9 +87,14 @@ const sources = new Map([
 
 function sourceGroup(source) {
   const id = source.id;
+  if (nistMaterials.has(id)) return nistMaterials.get(id)[0];
   const prefix = [...sources.keys()].find((key) => id.startsWith(key));
   if (prefix) return sources.get(prefix);
-  if (id.startsWith('fips') || id.startsWith('nist-')) return 'NIST-SERIES';
+  const { hostname, pathname } = new URL(source.url);
+  const publicationId = /^(?:FIPS|(?:NIST )?(?:SP|IR) )/i.test(source.document_id);
+  const publicationUrl = (hostname === 'doi.org' && /^\/10\.6028\/NIST\.(?:FIPS|SP|IR)\./i.test(pathname)) ||
+    ((hostname === 'nvlpubs.nist.gov' || hostname === 'csrc.nist.gov') && /\.pdf$/i.test(pathname));
+  if (publicationId && publicationUrl) return 'NIST-SERIES';
   if (id.startsWith('cfrg-')) return 'RFC-DRAFT';
   const number = Number(id.match(/^rfc(\d+)-/)?.[1] ?? source.document_id?.match(/^RFC (\d+)$/)?.[1]);
   if ([1319, 1320, 1321].includes(number)) return 'RFC-1992';
@@ -83,6 +111,7 @@ function sourceGroup(source) {
 }
 
 const sourceMap = new Map(snapshot.evidence.map((source) => [source.id, source]));
+const groupById = new Map(snapshot.evidence.map((source) => [source.id, sourceGroup(source)]));
 const facts = new Map(snapshot.entities.flatMap((entity) => entity.facts.map((fact) => [fact.id, fact])));
 const citedNotes = snapshot.entities.flatMap((entity) => (entity.notes ?? []).flatMap((note, index) =>
   note.facts ? [{ field: `${entity.id}.notes[${index}]`, facts: note.facts }] : []));
@@ -126,11 +155,12 @@ const excerpts = full.evidence.filter((source) => present(source.excerpt)).map((
 });
 
 const evidence = snapshot.evidence.map((source) => {
-  const group = sourceGroup(source);
+  const group = groupById.get(source.id);
   const { facts, decisions, projections } = snapshot.evidence_usage[source.id];
-  const rights = group.startsWith('IANA-') ? 'registry terms verified; RFC links separate' :
+  const material = nistMaterials.get(source.id);
+  const rights = material?.[3] ?? (group.startsWith('IANA-') ? 'registry terms verified; RFC links separate' :
     group === 'CDX' ? 'upstream file and terms traced; exact web snapshot bytes unresolved' :
-      'apply group finding in A6a-sources; no blanket clearance';
+      'apply group finding in A6a-sources; no blanket clearance');
   let use = 'citation metadata and linked facts or project analysis; see additional occurrences';
   if (facts.length + decisions.length + projections.length === 0) use = 'citation metadata only; no reverse references';
   if (['CDX', 'ETSI-CAT'].includes(group)) use = 'catalogue labels or selected names; inspect field/coverage document';
@@ -138,6 +168,11 @@ const evidence = snapshot.evidence.map((source) => {
   return { id: source.id, group, publisher: source.publisher, document: source.document_id,
     title: source.title, url: source.url, version: source.document_version, source_published_at: source.source_published_at ?? null,
     source_updated_at: source.source_updated_at ?? null, locator: source.locator, use, rights,
+    ...((material || group === 'NIST-SERIES') && {
+      carrier: material?.[1] ?? 'NIST Technical Series publication (PDF or DOI)',
+      terms_reference: material?.[2] ?? nistSeries,
+      ...(material?.[4] && { publication_url: material[4] }),
+    }),
     facts, decisions, projections, linked_notes: citedNotes.filter((row) => row.facts.some((id) => facts.includes(id)))
       .map((row) => row.field), stance_fields: stances.filter((row) => row.sources.some(([id]) => id === source.id))
       .map(({ entity, field }) => `${entity}.${field}`), maintenance_excerpt: excerpts.some((row) => row.id === source.id) };
@@ -146,6 +181,129 @@ const evidence = snapshot.evidence.map((source) => {
 function occurrences(value, key) {
   if (!value || typeof value !== 'object') return 0;
   return Object.entries(value).reduce((count, [name, child]) => count + Number(name === key && present(child)) + occurrences(child, key), 0);
+}
+
+// The labels link each pair to the reviewer’s source-specific analysis in A6a-R1.
+const overlapReview = new Map([
+  ['schneier-1994-blowfish-specification', ['BLOWFISH', 'technical-fact']],
+  ['fips46-3-des-specification', ['DES-FIPS', 'project-summary']],
+  ['nist-sp800-57pt1r5-symmetric-strength', ['NIST-57-PROSE', 'source-wording']],
+  ['eff-1998-des-cracker-faq', ['DES-EFF', 'technical-fact']],
+  ['nist-fr-2005-fips46-3-withdrawal', ['DES-WITHDRAWAL', 'source-wording']],
+  ['fips186-5-dsa-rsa-ecdsa-scope', ['FIPS186-5-DSA', 'source-wording']],
+  ['fips186-4-dsa-and-p192-parameters', ['FIPS186-4-DSA', 'technical-fact']],
+  ['rfc6151-md5-security-considerations', ['RFC6151', 'source-wording']],
+  ['stevens-2009-md5-rogue-ca', ['STEVENS', 'project-summary']],
+  ['vanhoef-piessens-2015-rc4-nomore', ['RC4-NOMORE', 'project-summary']],
+  ['rfc7465-prohibiting-rc4-tls', ['RFC7465', 'source-wording']],
+  ['nist-sp800-57pt1r5-table2-asymmetric-strengths', ['NIST-57-PROSE', 'source-wording']],
+  ['drown-usenix2016-ssl20-oracle', ['DROWN', 'project-summary']],
+  ['rfc6176-prohibiting-ssl20', ['RFC6176', 'source-wording']],
+  ['rfc7568-deprecating-ssl30', ['RFC7568', 'source-wording']],
+  ['nist-sp800-57pt1r5-table2-classical-strength', ['NIST-57-TABLE', 'technical-fact']],
+  ['nist-sp800-131ar2-tdea-transition', ['NIST-131A-TDEA', 'source-wording']],
+  ['nist-sp800-67r2-tdea-specification', ['NIST-67-WITHDRAWAL', 'source-wording']],
+  ['bhargavan-leurent-2016-sweet32', ['SWEET32', 'project-summary']],
+  ['rfc10015-deprecating-tls12-dh-rsa', ['RFC10015', 'source-wording']],
+  ['logjam-ccs2015-dhe-export', ['LOGJAM', 'project-summary']],
+  ['rfc9325-tls-cipher-guidelines', ['RFC9325', 'source-wording']],
+  ['rfc4346-tls11-handshake-cbc-and-export', ['RFC4346', 'source-wording']],
+  ['smack-freak-sp2015-rsa-export', ['FREAK', 'unresolved-source']],
+  ['nist-sp800-131ar2-rsa-key-transport', ['NIST-131A-RSA', 'project-summary']],
+]);
+
+function overlapDisposition(id, pointer) {
+  if (id === 'fips186-5-dsa-rsa-ecdsa-scope' && pointer === '/entities/38/facts/1/statement') {
+    return ['FIPS186-5-ECDSA', 'technical-fact'];
+  }
+  if (id === 'nist-sp800-57pt1r5-table2-classical-strength' && /^\/entities\/(179|180)\//.test(pointer)) {
+    return ['NIST-57-PROSE', 'source-wording'];
+  }
+  if (id === 'nist-sp800-67r2-tdea-specification' && /^\/entities\/(180\/facts\/[01]|181\/facts\/2)\//.test(pointer)) {
+    return ['NIST-67-TECHNICAL', 'technical-fact'];
+  }
+  if (id === 'nist-sp800-131ar2-tdea-transition' && pointer.endsWith('/original_status')) {
+    return ['NIST-131A-TDEA-STATUS', 'project-summary'];
+  }
+  if (id === 'nist-sp800-131ar2-rsa-key-transport' && pointer === '/entities/195/facts/5/statement') {
+    return ['NIST-131A-RSA-THRESHOLD', 'technical-fact'];
+  }
+  if (id === 'rfc10015-deprecating-tls12-dh-rsa' && /^\/entities\/(186|197)\/.+\/statement$/.test(pointer)) {
+    return ['RFC10015-IANA', 'source-wording'];
+  }
+  if (pointer.includes('/scope/conditions/')) {
+    if (id === 'rfc10015-deprecating-tls12-dh-rsa') return ['RFC10015-CONDITIONS', 'project-summary'];
+    if (id === 'rfc9325-tls-cipher-guidelines') return ['RFC9325-CONDITIONS', 'project-summary'];
+  }
+  assert.ok(overlapReview.has(id), `Missing overlap disposition: ${id} ${pointer}`);
+  return overlapReview.get(id);
+}
+
+function overlapLocation(path) {
+  const [collection, index, section, childIndex] = path;
+  const record = snapshot[collection][index];
+  if (collection === 'entities') {
+    const item = record[section][childIndex];
+    const field = path.slice(4).filter((key) => !/^\d+$/.test(key)).join('.');
+    return { field: `${collection}.${section}.${field}`, entity_id: record.id,
+      ...(section === 'facts' && { fact_id: item.id }),
+      facts: section === 'facts' ? [item.id] : item.facts ?? [] };
+  }
+  assert.equal(collection, 'decisions', `Unexpected overlap at ${path.join('/')}`);
+  const field = path.slice(2).filter((key) => !/^\d+$/.test(key)).join('.');
+  return { field: `${collection}.${field}`, decision_id: record.id, facts: record.basis,
+    citations: record.citations.map(({ source }) => source) };
+}
+
+function* stringFields(value, path = []) {
+  if (typeof value === 'string') yield [value, path];
+  else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) yield* stringFields(child, [...path, key]);
+  }
+}
+
+function* windows(text) {
+  const words = text.trim().toLowerCase().split(/\s+/u);
+  for (let i = 0; i + 8 <= words.length; i += 1) yield words.slice(i, i + 8).join(' ');
+}
+
+function compareExcerpts() {
+  const index = new Map();
+  for (const source of full.evidence.filter((row) => present(row.excerpt))) {
+    for (const window of new Set(windows(source.excerpt))) {
+      if (!index.has(window)) index.set(window, []);
+      index.get(window).push(source.id);
+    }
+  }
+  const pairs = [];
+  for (const [value, path] of stringFields(snapshot)) {
+    const hits = new Set();
+    for (const window of windows(value)) {
+      for (const id of index.get(window) ?? []) hits.add(id);
+    }
+    if (!hits.size) continue;
+    const pointer = '/' + path.map((key) => key.replaceAll('~', '~0').replaceAll('/', '~1')).join('/');
+    const { citations = [], ...location } = overlapLocation(path);
+    const linked = [...new Set([...location.facts.flatMap((id) => facts.get(id).evidence), ...citations])].sort();
+    for (const id of [...hits].sort()) {
+      const [disposition, classification] = overlapDisposition(id, pointer);
+      const source = sourceMap.get(id);
+      pairs.push({ excerpt_id: id, path: pointer, ...location, text_sha256: sha256(value),
+        excerpt_source: { group: groupById.get(id), url: source.url, version: source.document_version, locator: source.locator },
+        linked_source_ids: linked, directly_linked: linked.includes(id), disposition, classification });
+    }
+  }
+  const uniquePaths = new Map(pairs.map(({ path, field }) => [path, field]));
+  const summary = { window_tokens: 8, excerpt_ids: new Set(pairs.map((row) => row.excerpt_id)).size,
+    unique_paths: uniquePaths.size, pairs: pairs.length, fields: countBy([...uniquePaths.values()], (field) => field),
+    dispositions: countBy(pairs, (row) => row.disposition), classifications: countBy(pairs, (row) => row.classification) };
+  assert.deepEqual([summary.excerpt_ids, summary.unique_paths, summary.pairs], [25, 89, 90]);
+  assert.deepEqual(summary.fields, {
+    'decisions.reason': 1, 'decisions.scope.conditions': 2, 'entities.facts.scope.conditions': 8,
+    'entities.facts.statement': 51, 'entities.institutional_stances.original_status': 15,
+    'entities.institutional_stances.scope.conditions': 10, 'entities.notes.statement': 2,
+  });
+  return { summary, pairs };
 }
 
 function readOutput(name, input) {
@@ -209,6 +367,7 @@ const figures = {
 };
 
 if (mode === '--summary') {
+  figures.excerpt_overlaps = compareExcerpts().summary;
   figures.markdown_links = { consumer: checkMarkdownLinks('consumer'), maintainer: checkMarkdownLinks('maintainer') };
   assert.equal(figures.markdown_links.consumer.relative + figures.markdown_links.maintainer.relative, 63);
   const example = 'consumer/examples/public-reader/';
@@ -228,5 +387,6 @@ if (mode === '--summary') {
   assert.equal(figures.examples.integration.original_status, 4);
 }
 
-const outputs = { '--summary': figures, '--evidence': evidence, '--stances': stances, '--excerpts': excerpts };
+const outputs = { '--summary': figures, '--evidence': evidence, '--stances': stances, '--excerpts': excerpts,
+  '--overlaps': mode === '--overlaps' ? compareExcerpts() : null };
 console.log(JSON.stringify(outputs[mode], null, 2));
