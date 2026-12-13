@@ -39,7 +39,7 @@
 
 ## 逐组溯源及处置
 
-表中数字为候选对数。`source-wording` 包括原片段或近原文，可能与结构事实共处。技术事实可以独立表述，项目摘要仍受项目权属确认约束。`FREAK` 对整条合成条件保留来源未闭合标记。下列条款均于本次日期查阅。NIST 正文实际保留原文或衍生材料时，先确认员工创作范围和第三方例外，附原书目及 NIST 请求的 courtesy credit。IETF 未改片段按发布版声明与适用 TLP 保留署名和出处，改作需独立依据。 [NIST 系列条款](https://www.nist.gov/open/license) · [IETF 版本存档](https://trustee.ietf.org/documents/trust-legal-provisions/)
+表中数字为候选对数。`source-wording` 包括原片段或近原文，可能与结构事实共处。技术事实可以独立表述，项目摘要仍受项目权属确认约束。下列条款均于本次日期查阅。NIST 正文实际保留原文或衍生材料时，先确认员工创作范围和第三方例外，附原书目及 NIST 请求的 courtesy credit。IETF 未改片段按发布版声明与适用 TLP 保留署名和出处，改作需独立依据。 [NIST 系列条款](https://www.nist.gov/open/license) · [IETF 版本存档](https://trustee.ietf.org/documents/trust-legal-provisions/)
 
 | 处置组与对数 | 原件对照、判断及后续最小处置 |
 | --- | --- |
@@ -61,9 +61,9 @@
 | `STEVENS` 1 | CRYPTO 2009 机构库正式版 §4–5 与表 3。重合来自研究时间、条件和结果的项目综合，原段是分开叙述。PDF 首附机构库 **General rights**，限私人学习／研究并允许分享 URL，未见覆盖商业再分发的许可。保留独立摘要和证据定位，不沿用纸版表达或图表。 [TU/e 机构库原件](https://pure.tue.nl/ws/files/3191443/Metis227808.pdf) |
 | `RC4-NOMORE` 1、`DROWN` 2 | 分别复看作者公开的 USENIX 2015 摘要及 §6、2016 摘要及 §1。RC4 事实重合来自项目组合研究对象与条件。DROWN 重合一条为事实摘要，另一条是项目裁决对其事实的重述。纸版材料由作者保有权利，USENIX 开放访问未发现可供此包使用的商业原文许可。留项目摘要、条件和定位，确需复制原文另核授权。T6 两条 PDF 直链未展开，使用作者站的对应会议版核对。 [RC4 会议版](https://www.rc4nomore.com/vanhoef-usenix2015.pdf) · [DROWN 会议版](https://drownattack.com/drown-attack-paper.pdf) · [USENIX 版权政策](https://www.usenix.org/conferences/author-resources/submissions-policy) |
 | `SWEET32` 1、`LOGJAM` 1 | Sweet32 §5 原文先列未实测的协议，再以指代概括未测范围。消费字段合写限制与缓解，是项目摘要。Logjam 摘要／§1 与事实字段重合的是工程术语和研究条件，项目重组其关系。Sweet32 首面的著作权通知与仅为政府目的的政府复用权、Logjam 的个人／课堂条件均不足以授权发布包中的论文原文。保留独立摘要、限制及文献，原文复制需按相应首面通知处理。 [Sweet32 原件](https://sweet32.info/SWEET32_CCS16.pdf) · [Logjam 原件](https://weakdh.org/imperfect-forward-secrecy-ccs15.pdf) |
-| `FREAK` 4 | IEEE S&P 2015 §V-D 支持主要条件和部分产品事实。库内同一合成条件传播到事实条件、注释和两个裁决条件。论文 §V-D 的汇总清单未列 Mono。Mono 2015 官方公告另证受影响，未据此确认该厂商在此条件中被统一描述的具体行文和机制。整条表述无单一已证来源。保留原论文能单独支撑的事实、项目条件和稳定 ID。保留 Mono 例示前应明确版次及直接来源，或移去该例示。实际复制 IEEE 原文须按原件版次查商业再用权限，目前未取得。 [IEEE 会议原件](https://www.ieee-security.org/TC/SP2015/papers-archived/6949a535.pdf#page=11) · [IEEE 权限说明](https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html) · [Mono 公告](https://www.mono-project.com/news/2015/03/07/mono-tls-vulnerability/) |
+| `FREAK` 4 | 同一项目摘要传播到事实条件、注释和两个裁决条件。IEEE S&P 2015 [Mono 专段](https://www.ieee-security.org/TC/SP2015/papers-archived/6949a535.pdf#page=9)第四项及其结论直接指向 [§V-D 标题及正文](https://www.ieee-security.org/TC/SP2015/papers-archived/6949a535.pdf#page=11)。标题列有 Mono，[该节末尾的产品汇总](https://www.ieee-security.org/TC/SP2015/papers-archived/6949a535.pdf#page=12)未列 Mono。结合两处可以追溯该历史例示，[Mono 公告](https://www.mono-project.com/news/2015/03/07/mono-tls-vulnerability/)另说明修复版本。保留项目独立归纳与历史限定，后续补核源记录页码及 Mono 专段定位。未取得 [IEEE 原文商业转载许可](https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html)。 |
 
-合计 31 组、90 对。按对计有 10 对技术事实、25 对项目摘要、51 对原文或近原文、4 对整条合成来源未闭合。计数包含同源表达跨字段的重复，只用于回查。已查原件和条款提供处置依据，实际改写、保留某段原文或授权范围须由后续批次决定。
+合计 31 组、90 对。按对计有 10 对技术事实、29 对项目摘要、51 对原文或近原文。负责人于 2026-12-13 复核时将原提交 `8a523e6` 的 4 对 `FREAK` 从来源未闭合改列项目摘要，依据见上行。51 对对应 50 个唯一路径。命中数量不代表侵权数量。实际改写、保留某段原文或授权范围须由后续批次决定。
 
 ## 公开范围与遗留事项
 
@@ -74,7 +74,7 @@
 | 当前仓库 | 正式源记录与生成包分开核查。涉及同一表达时由稳定 ID 回查 YAML、测试与样例，原树中的目录、XML、贡献问题沿用原判。 |
 | 含 Git 历史仓库 | 现行处置也不能覆盖旧版本的文字或授权。可达对象、历史贡献和旧素材的公开范围仍按原回执决定。 |
 
-本次新增的明确遗留是两份 XLSX 的附件级版权与原字节复查、FIPS 206 部分素材的重印条件、少数历史网页／论文的准确再用许可，以及 FREAK 合成条件的来源闭合。CycloneDX 原网站锁定快照等原 A6a 已标未知继续保留。负责人首轮接受的权属待确认与署名边界继续适用。 [原回执](A6a.zh-CN.md) · [NIST 材料索引](A6a-sources.zh-CN.md)
+本次新增的明确遗留是两份 XLSX 的附件级版权与原字节复查、FIPS 206 部分素材的重印条件、少数历史网页／论文的准确再用许可，以及 FREAK 证据定位复核。CycloneDX 原网站锁定快照等原 A6a 已标未知继续保留。负责人首轮接受的权属待确认与署名边界继续适用。 [原回执](A6a.zh-CN.md) · [NIST 材料索引](A6a-sources.zh-CN.md)
 
 ## 本地复验与交付
 
@@ -97,4 +97,4 @@ git diff --name-status $base HEAD
 git status --short --branch
 ```
 
-统计应显示 27／7 个文件、350 个唯一证据 ID 并对应 69 个索引组、124 个状态路径及 54 种状态、55 条维护摘录。89 个命中路径与 90 对均有处置。T6 三摘要与签收一致。仓库链接检查、工作区及暂存区差异检查通过。只交回 [补正脚本](../../scripts/a6a/inspect.mjs)、本回执及 [主回执](A6a.zh-CN.md) 和 [来源索引](A6a-sources.zh-CN.md) 的补正。精确结束提交可用 `git log -1 --format=%H -- docs/reviews/A6a-R1.zh-CN.md` 取得。A6a-R1 留在本地任务分支等待验收。
+统计应显示 27／7 个文件、350 个唯一证据 ID 并对应 69 个索引组、124 个状态路径及 54 种状态、55 条维护摘录。89 个命中路径与 90 对均有处置。T6 三摘要与签收一致。仓库链接检查、工作区及暂存区差异检查通过。只交回 [补正脚本](../../scripts/a6a/inspect.mjs)、本回执及 [主回执](A6a.zh-CN.md) 和 [来源索引](A6a-sources.zh-CN.md) 的补正。执行提交为 `8a523e6bf8997ecea58d3ce1b5b5087dd6a96441e6d938d29b54f162208c0dba`。后续负责人复验结论见[任务单](../tasks/A6a-R1.md)。

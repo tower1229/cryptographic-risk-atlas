@@ -208,7 +208,7 @@ const overlapReview = new Map([
   ['logjam-ccs2015-dhe-export', ['LOGJAM', 'project-summary']],
   ['rfc9325-tls-cipher-guidelines', ['RFC9325', 'source-wording']],
   ['rfc4346-tls11-handshake-cbc-and-export', ['RFC4346', 'source-wording']],
-  ['smack-freak-sp2015-rsa-export', ['FREAK', 'unresolved-source']],
+  ['smack-freak-sp2015-rsa-export', ['FREAK', 'project-summary']],
   ['nist-sp800-131ar2-rsa-key-transport', ['NIST-131A-RSA', 'project-summary']],
 ]);
 
