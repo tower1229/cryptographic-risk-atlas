@@ -1,0 +1,33 @@
+# PQC Risk DB Phase 1 internal candidate
+
+This bundle is for Phase 1 technical acceptance. It has no standalone release status. See the license scope for project-authored data, documentation, and software. [License scope](LICENSE_POLICY.md) · [Third-party notices](THIRD_PARTY.md) · [Citation guidance](docs/CITATION.md)
+
+## Get started offline
+
+Copy the entire `consumer/` directory and open a terminal there with Node.js 24. Obtain the candidate Git commit and the SHA-256 of `SHA256SUMS` through a trusted delivery channel. Check the manifest digest with a tool you already trust before running code from the bundle. If any check fails, stop using the copy and verify where it came from.
+
+```sh
+node --input-type=module -e "import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs'; console.log(createHash('sha256').update(readFileSync('SHA256SUMS')).digest('hex'));"
+node --permission --allow-fs-read=. verify.mjs
+node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/rs256.input.json
+node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/kem-conflict.input.json
+node --permission --allow-fs-read=. examples/public-reader/integration-demo.mjs
+```
+
+Pass the commit from the trusted channel as the last argument to `verify.mjs` to pin the candidate Git revision as well. The verifier checks every listed payload, detects missing and extra files, verifies the pinned public snapshot bytes and version, and checks that the standalone criteria match the snapshot. The distributor provides the digest of `SHA256SUMS` separately. Store your own inputs and outputs outside the bundle so you can verify the same copy again.
+
+- The RS256 sample supplies a measured 2047-bit modulus and returns `matched / weak`, with the JOSE minimum modulus length and the supporting risk evidence. [Fixed output](examples/public-reader/fixtures/rs256.output.json)
+- The ML-KEM-768 sample supplies `k=4 count`, which conflicts with the fixed value of `k=3 count`. It returns `conflict` with an empty list of applicable decisions. [Fixed output](examples/public-reader/fixtures/kem-conflict.output.json)
+- The integration example emits three JSON lines covering an RSA decision and separate policy statements, ML-KEM member selection and size checks, and the signing call chain and key-generation evidence for ML-DSA-44. [Integration guide](examples/public-reader/INTEGRATION.md)
+
+When collecting observations, verify that each observation and its evidence refer to the same event or key. Track missing inputs, exclusions, unknown values, and premises to confirm. Interpret institutional policy by jurisdiction, subject, and time. [Offline reader](examples/public-reader/README.md) · [Integration guide and source-repository CLI](examples/public-reader/INTEGRATION.md)
+
+## Reference material
+
+| Task | Files |
+|---|---|
+| Verify the version and bundle contents | [Version manifest](version.json) · [Payload checksums](SHA256SUMS) · [Schema compatibility](docs/DATA_CONTRACT.md#schema-compatibility) |
+| Integrate or research the data | [Data contract](docs/DATA_CONTRACT.md) · [Methodology](METHODOLOGY.md) · [Machine-readable criteria](methodology/criteria.json) · [Source policy](SOURCE_POLICY.md) |
+| Check coverage and cite the candidate | [Coverage and gaps](docs/COVERAGE.md) · [Citations and third-party material](docs/CITATION.md) |
+
+SHA-256 checks that the files match a trusted manifest. Maintainers also use the repository's native validator to check references, scopes, and derived views in the public JSON. To verify source authenticity, assess how far a passage supports a claim, or determine whether a decision applies to a deployment, review the original documents and the evidence for the observations.

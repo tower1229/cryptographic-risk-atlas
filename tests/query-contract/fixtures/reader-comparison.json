@@ -9,7 +9,7 @@
     ["RSA-06", "jose-rs256 · matched · [quantum-vulnerable]", "jose-rs256 · matched · [quantum-vulnerable]", "jose-rs256 · matched · [quantum-vulnerable]"],
     ["RSA-07", "jose-rs256 · excluded", "jose-rs256 · excluded", "jose-rs256 · no-decision"],
     ["RSA-08", "jose-rs256 · excluded", "jose-rs256 · excluded", "jose-rs256 · excluded"],
-    ["RSA-09", "rsa-signature-fips186 · policy", "rsa-signature-fips186 · policy · 4 项政策", "rsa-signature-fips186 · policy · 4 项政策"],
+    ["RSA-09", "rsa-signature-fips186 · policy", "rsa-signature-fips186 · policy · 4 policy statements", "rsa-signature-fips186 · policy · 4 policy statements"],
     ["RSA-namespace", "∅ · unresolved-identity", "∅ · unresolved-identity · unrecognized", "∅ · unresolved-identity · unrecognized"],
     ["PQC-01", "ml-kem-768 · matched · [quantum-safe] · k=consistent", "ml-kem-768 · matched · [quantum-safe] · k=consistent", "ml-kem-768 · matched · [quantum-safe]"],
     ["PQC-02", "ml-kem-768 · matched · [quantum-safe] · k=consistent", "ml-kem-768 · matched · [quantum-safe] · k=consistent", "ml-kem · no-decision"],

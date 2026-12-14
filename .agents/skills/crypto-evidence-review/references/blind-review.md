@@ -1,18 +1,18 @@
-# 密码资产盲审任务单
+# Cryptographic asset blind review brief
 
-派单时填好下列信息，提供在研究者环境中可读取的材料。可以先用一小批试交付，核对原文和查询结果能否复查，再扩大样本。
+Complete the fields below and provide materials the researcher can access in their environment. A small pilot batch can confirm that the original sources and query results are reproducible before you expand the sample.
 
-| 派单字段 | 填写内容 |
+| Brief field | What to provide |
 |---|---|
-| 数据与规则 | 固定提交或快照摘要、方法学版本、正式记录和判据的读取入口 |
-| 检查范围 | 实体或记录 ID、要核查的命题类型、明确的范围限制 |
-| 公开行为 | 查询命令与快照，或同一版本的实际输入和完整输出；标明谁执行 |
+| Data and rules | Pinned commit or snapshot digest, methodology version, and where to find the authoritative records and criteria |
+| Review scope | Entity or record IDs, the kinds of claims to check, and explicit scope limits |
+| Public behavior | Query commands and snapshot, or actual inputs and complete outputs from the same version. Identify who ran the queries. |
 
-逐项核查后，交回可独立复查的记录。
+Return independently reproducible records after checking each item.
 
-1. 写出记录 ID、库中原断言及其作用域。保留条件、单位、威胁和机构政策的适用范围。对怀疑遗漏的场景，另写一句拟补命题。
-2. 重开一手原文，记下版本、章节或表格行，说明它直接支持哪部分、还缺哪部分。遇到限流、搜索未命中或表格截断，优先复核同版完整原件。仍不可得时，记录访问限制和待核命题。
-3. 对查询或展示问题，交回真实输入、版本、实际输出中的相关字段与期望差异。区分亲自执行、阅读调度者提供的结果和仅检查源文件。
-4. 每项候选给出最强的相反证据或排除条件、对现有结论的影响和建议。分清已有断言错误、覆盖缺口与编辑建议。一次检查可得出零项发现。
+1. Record the ID, original repository claim, and scope. Preserve conditions, units, threats, and the applicability of institutional policy. For a scenario that may be missing, write a separate claim to add.
+2. Reopen the primary source and record the version, section or table row, what it directly supports, and what evidence is still missing. If access is rate-limited, search finds no match, or a table is truncated, try to review the complete original at the same version first. If it remains unavailable, record the access limitation and the claim still to verify.
+3. For query or display findings, return the actual input, version, relevant output fields, and difference from the expected result. Distinguish queries you ran, results supplied by the coordinator, and source files you inspected.
+4. For each candidate finding, give the strongest counterevidence or exclusion condition, its impact on the existing conclusion, and your recommendation. Distinguish an error in an existing claim, a coverage gap, and an editorial suggestion. A review may find zero issues.
 
-按样本 ID 交回已查、未查及原因。将多次看到的同一命题合并，分别统计实体数、已查命题数和候选数，列出可重算的小计。
+Report checked and unchecked items by sample ID, with reasons for unchecked items. Merge repeated instances of the same claim. Count entities, checked claims, and candidate findings separately and include subtotals that can be recalculated.

@@ -37,7 +37,7 @@ Use `npm run export:data -- --output full.json` for the full maintainer export. 
 
 Omit `--modulus 1024` to see the conditional result. Add `--snapshot public.json` to query the saved export.
 
-[Data contract](docs/DATA_CONTRACT.md) · [JSON Schemas](schemas/) · [Offline reader (中文)](examples/public-reader/README.md) · [Contributing](CONTRIBUTING.md) · [Release review](releases/README.md)
+[Data contract](docs/DATA_CONTRACT.md) · [JSON Schemas](schemas/) · [Offline reader](examples/public-reader/README.md) · [Contributing](CONTRIBUTING.md) · [Release review](releases/README.md)
 
 ## License
 

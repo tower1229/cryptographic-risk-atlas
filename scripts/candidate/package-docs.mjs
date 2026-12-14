@@ -8,7 +8,8 @@ const prose = (markdown) => markdown.split(fencedCode).filter((_, index) => inde
 const external = (target) => /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(target);
 const resolveTarget = (source, path) => path ? posix.join(posix.dirname(source), path) : source;
 
-const repositoryOnly = new Set(['package.json', 'data/candidates/', '.github/ISSUE_TEMPLATE/data-correction.md', 'releases/README.md']);
+const repositoryOnly = new Set(['package.json', 'data/candidates/', '.github/ISSUE_TEMPLATE/data-correction.md',
+  'releases/README.md', 'examples/reference-lookup.mjs']);
 
 export function renderPackageDoc(path, bytes) {
   const markdown = bytes.toString('utf8').replaceAll('\r\n', '\n');

@@ -4,6 +4,7 @@ import { cases } from './reader-cases.mjs';
 
 const state = (entity, status, branches, suffix = '') =>
   [entity || '∅', status, branches && '[' + branches + ']', suffix].filter(Boolean).join(' · ');
+const policyCount = (count) => `${count} policy ${count === 1 ? 'statement' : 'statements'}`;
 
 // Row order matches the frozen fixture: ID, manual expectation, independent reader, reference query.
 export function compareReader(snapshot) {
@@ -14,9 +15,9 @@ export function compareReader(snapshot) {
     const exampleLevels = example.branches.filter((branch) => branch.recordedStatus).map((branch) => branch.recordedStatus);
     const referenceLevels = reference.entities.flatMap((entity) => entity.decisions ?? []).map((branch) => branch.status);
     const exampleDetail = example.normative.k ? 'k=' + example.normative.k.comparison
-      : example.policy.length ? example.policy.length + ' 项政策'
+      : example.policy.length ? policyCount(example.policy.length)
       : !example.identity.selected ? example.identity.status : '';
-    const referenceDetail = view === 'policy' ? reference.entities.flatMap((row) => row.institutional_stances).length + ' 项政策'
+    const referenceDetail = view === 'policy' ? policyCount(reference.entities.flatMap((row) => row.institutional_stances).length)
       : reference.identification !== 'matched' ? reference.identification : '';
     const refStatus = [...new Set(reference.entities.map((entity) => entity.decision_coverage).filter(Boolean))].join('/')
       || (view === 'policy' ? 'policy' : 'unresolved-identity');

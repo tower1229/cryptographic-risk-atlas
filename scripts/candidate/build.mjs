@@ -62,7 +62,7 @@ function build() {
   };
   const consumer = consumerFiles(bytes, manifest, read);
   const maintainer = new Map([
-    ['README.zh-CN.md', template('MAINTAINER.zh-CN')],
+    ['README.md', template('MAINTAINER')],
     ['full.json', fullBytes],
     ['t1-public.json', t1Bytes],
     ['impact-index.json', read('releases/0.6.0/initial-impact-index.json')],

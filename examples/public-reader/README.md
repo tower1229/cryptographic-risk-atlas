@@ -1,19 +1,19 @@
-# 独立读取 public.json
+# Read public.json offline
 
-使用 Node.js 24 和已校验的 Schema 0.6.0 公开快照。取得候选包时，先按包首页核对可信清单，再在 `consumer/` 根部运行。用源仓库时可提供本地导出的同版快照。 [公开数据契约](../../docs/DATA_CONTRACT.md#schema-compatibility)
+Use Node.js 24 and a verified Schema 0.6.0 public snapshot. If you received a candidate bundle, verify the trusted manifest as described in the bundle's README and run from the `consumer/` directory. In the source repository, you can supply a local export of the same version. [Public data contract](../../docs/DATA_CONTRACT.md#schema-compatibility)
 
 ```sh
 node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/rs256.input.json
 node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/kem-conflict.input.json
 ```
 
-| 构造样本 | 预期 |
+| Constructed input | Expected result |
 | --- | --- |
-| [RS256 输入](fixtures/rs256.input.json) · [输出](fixtures/rs256.output.json) | 2047 位实测模长命中 `weak` 投影。返回原裁决、绑定、判据和证据，另列 JOSE 规范下限。改为 2048 位仍需补充威胁前提。 |
-| [ML-KEM-768 输入](fixtures/kem-conflict.input.json) · [输出](fixtures/kem-conflict.output.json) | 实测 `k=4 count` 与规范 `3 count` 冲突，保留成员身份和依据，`status` 为 `conflict`，适用裁决为空。 |
+| [RS256 input](fixtures/rs256.input.json) · [output](fixtures/rs256.output.json) | A measured 2047-bit modulus matches a `weak` projection. The result includes the original decision, binding, criterion, and evidence, and gives the JOSE minimum modulus length separately. At 2048 bits, the threat premise still needs to be supplied. |
+| [ML-KEM-768 input](fixtures/kem-conflict.input.json) · [output](fixtures/kem-conflict.output.json) | An observed `k=4 count` conflicts with the specified value of `3 count`. The result retains the member identity and evidence, reports `status: "conflict"`, and has no applicable decisions. |
 
-命令接收快照与查询 JSON 路径。也可直接调用 `readPublic(snapshot, request)`。用 `value` 提供精确 ID、名称或注册值，RS256 风险查询使用 `iana.jose.alg`。用 `observations` 提供用途、属性和有依据的前提。数值观测使用 `{"eq": 数值, "unit": "单位"}`。文字前提仅在能确认时按原句提交。
+The command takes the snapshot path and the request JSON path. You can also call `readPublic(snapshot, request)` directly. Supply an exact ID, name, or registered value in `value` and use `iana.jose.alg` for RS256 risk queries. Pass the use, security property, and verified premises in `observations`. For example, represent an exact numeric observation as `{"eq": 2047, "unit": "bits"}`. Submit a text premise verbatim only when you can verify it.
 
-从 `identity` 查看候选、选中对象和身份依据。规范值见 `normative` 与 `origin.fixed`，实测保留在 `input`。分支的 `missing` 是缺项，`conflicts` 是冲突，`applicableDecisions` 只列本次适用的裁决。ML-DSA-44 的类别适用性见 `categoryFacts`。`view: "policy"` 可单独查询机构政策。命令遇到不可读取的输入退出 1，合法查询用 JSON 的 `status` 报告处理结果。
+Find candidate and selected entities and their supporting evidence in `identity`. Specification values appear in `normative` and `origin.fixed`, and observed values remain in `input`. Each branch lists missing inputs in `missing` and conflicts in `conflicts`. The `applicableDecisions` array contains only decisions that apply to the request. See `categoryFacts` for ML-DSA-44 category applicability. Use `view: "policy"` for a separate institutional policy query. The command exits with status 1 for unreadable input and reports the outcome of valid queries in the JSON `status` field.
 
-该示例覆盖 JOSE RS256、RSA 签名政策、ML-KEM／ML-DSA／SLH-DSA 的成员定位及窄场景裁决。支持必要数值谓词的 `eq/lt/le/gt/ge` 合取、固定规格比较和出处定位。集合 `in`、范围减法 `except`、判据复算、全文推理和通用扫描超出示例范围。遇到无法解释的必要条件会保留停止原因。 [观测采集、接入程序与参考 CLI 对照](INTEGRATION.zh-CN.md)
+The example covers JOSE RS256, RSA signature policy, and member selection and narrowly scoped decisions for ML-KEM, ML-DSA, and SLH-DSA. It handles conjunctions of the numeric predicates `eq`, `lt`, `le`, `gt`, and `ge`, compares observations with fixed specifications, and locates supporting evidence. Set membership via `in`, scope subtraction via `except`, recomputation of criteria, reasoning over full source text, and general-purpose scanning are outside its scope. It reports the reason when it cannot evaluate a required condition. [Observation collection, integration example, and reference CLI](INTEGRATION.md)
