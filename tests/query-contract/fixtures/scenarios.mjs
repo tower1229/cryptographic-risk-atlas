@@ -69,7 +69,7 @@ const legacyDecision = 'dsa-fips186-2-r16-a';
 const legacyFacts = ['dsa-fips186-2-parameters', 'dsa-fips186-2-classical-strength'];
 const legacyEvidence = ['rfc4253-ssh-pubkey-and-kex', 'nist-sp800-131ar2-table2-digital-signatures'];
 const sshPath = 'ssh-dss-binds-dsa-fips186-2-signature';
-const legacyTarget = 'FIPS 186-2 的 L 按 64 bits 步进。L=513 时，所评范围的定义及裁决应排除。';
+const legacyTarget = 'FIPS 186-2 allows L in 64-bit increments. L=513 should exclude both the definition and the decision for the assessed scope.';
 
 const mac = ['HMAC-MD5'];
 const macUse = 'message-authentication-code';
@@ -135,7 +135,7 @@ export const scenarios = [
   }),
   scenario('PQC-02', ['ML-KEM'], kemComplete, 'ml-kem', 'no-decision', {
     controlled: true, checks: [domainCheck('ML-KEM-768', 'allowed')], evidence: ['fips203-parameter-sets'],
-  }, '先沿公开参数域和专化关系定位 ml-kem-768，再按同一组前提得到与 PQC-01 相同的直接裁决。'),
+  }, 'Use the public parameter domain and specialization to identify ml-kem-768, then use the same premises to obtain the direct decision from PQC-01.'),
   scenario('PQC-03', ['ML-KEM'], {}, 'ml-kem', 'no-decision', {
     checks: [], evidence: ['fips203-parameter-sets'],
   }),
@@ -170,21 +170,21 @@ export const scenarios = [
     'ml-kem-768', 'matched', {
       controlled: true, decisions: [kemDecision], checks: [domainCheck('ML-KEM-768', 'allowed')], evidence: kemEvidence,
       fixed: ['ml-kem-768-parameters', 'k', { eq: 3, unit: 'count' }, 'fips203-parameter-sets'],
-    }, '识别 k=4 count 与定义中的 k=3 count 冲突，停止肯定判级。'),
+    }, 'Detect the conflict between k=4 count and the defined k=3 count, and withhold a positive verdict.'),
   scenario('DSA-01', dsa, ln(1024, 160), dsa[0], 'conditional', {
     decisions: [dsaBranch('conditional')], requirements: { 'dsa-1024-160-r16-a': [condition(dsaPremise)] },
     evidence: dsaEvidence,
-  }, 'L=1024、N=160 已满足数字适用范围，应在无需回填重复英文条件时命中 weak。'),
+  }, 'L=1024 and N=160 satisfy the numeric scope. The weak decision should match without resubmitting the redundant prose condition.'),
   scenario('DSA-02', dsa, ln(1024, null), dsa[0], 'conditional', {
     decisions: [dsaBranch('conditional')],
     requirements: { 'dsa-1024-160-r16-a': [when('N', bits(160)), condition(dsaPremise)] },
     evidence: dsaEvidence,
-  }, '缺 N 时保留条件分支，仅请求 N。'),
+  }, 'Keep the branch conditional when N is missing and request only N.'),
   scenario('DSA-03', dsa, ln(null, 160), dsa[0], 'conditional', {
     decisions: [dsaBranch('conditional')],
     requirements: { 'dsa-1024-160-r16-a': [when('L', bits(1024)), condition(dsaPremise)] },
     evidence: dsaEvidence,
-  }, '缺 L 时保留条件分支，仅请求 L。'),
+  }, 'Keep the branch conditional when L is missing and request only L.'),
   scenario('DSA-04', dsa, ln(1024, 161), dsa[0], 'excluded', { excluded: ['dsa-1024-160-r16-a'] }),
   scenario('DSA-05', dsa, ln(1023, 160), dsa[0], 'excluded', { excluded: ['dsa-1024-160-r16-a'] }),
   scenario('DSA-06', dsa, ln(1024, 160, dsaPremise), dsa[0], 'matched', {
@@ -199,11 +199,11 @@ export const scenarios = [
         decisions: [[branch, 'conditional', 'weak', legacyFacts]],
         requirements: { [branch]: [condition(legacyPremise)] },
         definitions: { [definition]: index ? 'matched' : 'conditional' }, evidence: legacyEvidence,
-      }, index ? 'L=513 不在历史范围内，SSH 投影应排除。SSH 标识的定义可独立有效。' : legacyTarget),
+      }, index ? 'L=513 falls outside the historical scope and should exclude the SSH projection. The SSH identifier definition can still apply independently.' : legacyTarget),
       scenario(index ? 'DSA-10' : 'DSA-08', selector, ln(513, 160, legacyPremise), id, 'matched', {
         controlled: true, decisions: [[branch, 'matched', 'weak', legacyFacts]],
         definitions: { [definition]: 'matched' }, evidence: legacyEvidence,
-      }, index ? '即使确认旧句，L=513 仍应排除 SSH 投影。' : legacyTarget),
+      }, index ? 'L=513 should exclude the SSH projection even when the legacy prose condition is confirmed.' : legacyTarget),
     ];
   }),
   ...[512, 576, 1024].map((L, index) => scenario('DSA-' + (11 + index),
@@ -213,11 +213,11 @@ export const scenarios = [
     })),
   scenario('DSA-14', [legacyId], ln(576, 161, legacyPremise), legacyId, 'excluded', {
     controlled: true, excluded: [legacyDecision], definitions: { [legacyFacts[0]]: 'matched' },
-  }, 'N=161 时历史参数定义应排除，直接裁决已排除。'),
+  }, 'N=161 should exclude the historical parameter definition. The direct decision is already excluded.'),
   scenario('DSA-15', [legacyId], ln(576, null, legacyPremise), legacyId, 'conditional', {
     controlled: true, decisions: [[legacyDecision, 'conditional', 'weak', legacyFacts]],
     requirements: { [legacyDecision]: [when('N', bits(160))] }, definitions: { [legacyFacts[0]]: 'matched' },
-  }, '缺 N 时历史参数定义与直接裁决均应保留条件。'),
+  }, 'Keep both the historical parameter definition and the direct decision conditional when N is missing.'),
   scenario('TLS-01', ['0x13,0x01', 'iana.tls-cipher-suites'], {}, 'tls-aes-128-gcm-sha256', 'no-decision', {
     evidence: ['iana-tls-cipher-suites-1301', 'rfc9846-cipher-suite'],
   }),
@@ -237,7 +237,7 @@ export const scenarios = [
       scenario(index ? 'MAC-03' : 'MAC-01', mac, observations, 'hmac-md5', 'conditional', {
         ...pending, decisions: [[branch, 'conditional', 'to-confirm', macBasis]],
         requirements: { [branch]: [condition(macPremise)] },
-      }, '已知 MAC 用途和属性时直接返回适用的待解决问题，无需确认解释文字。'),
+      }, 'When the MAC use and property are known, return the applicable open question without requiring confirmation of the explanatory prose.'),
       scenario(index ? 'MAC-04' : 'MAC-02', mac, { ...observations, conditions: [macPremise] }, 'hmac-md5', 'matched', {
         ...pending, controlled: true, decisions: [[branch, 'matched', 'to-confirm', macBasis]],
       }),

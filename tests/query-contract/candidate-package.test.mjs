@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { consumerFiles } from '../../scripts/candidate/consumer-files.mjs';
 
 const root = new URL('../../', import.meta.url);
-const integration = 'examples/public-reader/INTEGRATION.zh-CN.md';
+const integration = 'examples/public-reader/INTEGRATION.md';
 const example = 'examples/public-reader/integration-demo.mjs';
 const snapshot = Buffer.from('{"fixture":"serialization is checked by the builder"}\n');
 
@@ -18,6 +18,9 @@ test('candidate payload uses current documents without historical reports or Sch
   assert.deepEqual(files.get('public.json'), snapshot);
   assert.deepEqual(files.get(example), readWithoutHistory(example));
   assert.match(files.get('METHODOLOGY.md').toString(), /\]\(docs\/DATA_CONTRACT\.md\)/);
+  assert.match(files.get('README.md').toString(), /\]\(docs\/CITATION\.md\)/);
+  assert.ok(files.has('docs/CITATION.md'));
+  assert.match(files.get(integration).toString(), /Reference CLI inputs \(source repository\)/);
   assert.equal(files.has('docs/SCHEMA.zh-CN.md'), false);
   assert.deepEqual(files.get('examples/public-reader/README.md'),
     Buffer.from(readWithoutHistory('examples/public-reader/README.md').toString().replaceAll('\r\n', '\n')));
@@ -26,7 +29,7 @@ test('candidate payload uses current documents without historical reports or Sch
 test('candidate packaging is independent of prose, headings and inline example code', () => {
   const revised = new Map([
     ['docs/COVERAGE.md', Buffer.from('# Coverage limits\n\nThe catalogue includes 98 families.\n')],
-    [integration, Buffer.from('# 离线接入示例\n\n[代码](integration-demo.mjs)\n\n```javascript\n// Illustration only.\n```\n')],
+    [integration, Buffer.from('# Offline integration example\n\n[Example script](integration-demo.mjs)\n\n```javascript\n// Illustration only.\n```\n')],
   ]);
   const files = consumerFiles(snapshot, {}, (path) => revised.get(path) ?? readWithoutHistory(path));
   for (const [path, bytes] of revised) assert.deepEqual(files.get(path), bytes);

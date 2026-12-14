@@ -46,6 +46,37 @@ function cli(path, ...args) {
     ['scripts/lookup.mjs', '--snapshot', path, '--view', 'risk', ...args]));
 }
 
+function referenceExample(name) {
+  const output = execFileSync(process.execPath,
+    ['examples/reference-lookup.mjs', name, '--snapshot', afterPath], { encoding: 'utf8' });
+  return output.trimEnd().split('\n').map(JSON.parse);
+}
+
+test('data contract example passes typed ML-DSA-44 inputs to the reference CLI', () => {
+  const rows = referenceExample('ml-dsa-44').map(first);
+  assert.deepEqual(rows.map((row) => row.decision_coverage), ['matched', 'excluded', 'conditional']);
+  const [matched, excluded, conditional] = rows;
+  assert.deepEqual(matched.decisions.map(({ status, applicability }) => [status, applicability]),
+    [['quantum-safe', 'matched']]);
+  assert.deepEqual(matched.definitions.find(({ fact }) => fact === 'ml-dsa-44-category-2'),
+    { fact: 'ml-dsa-44-category-2', applicability: 'matched' });
+  assert.deepEqual(excluded.decisions, []);
+  assert.deepEqual(conditional.decisions[0].applicability_details.requirements.map(({ parameter }) => parameter),
+    ['signature_interface', 'keygen_rbg_approved_and_compliant']);
+});
+
+test('integration guide example passes ML-KEM-768 observations to the reference CLI', () => {
+  const answers = referenceExample('ml-kem-768');
+  const rows = answers.map(first);
+  assert.deepEqual(rows.map((row) => row.id), Array(4).fill('ml-kem-768'));
+  assert.deepEqual(rows.map((row) => row.decision_coverage), ['matched', 'conditional', 'invalid-parameter', 'matched']);
+  assert.equal(rows[0].parameter_checks.find(({ parameter }) => parameter === 'k').result, 'consistent');
+  assert.equal(rows[2].parameter_checks.find(({ parameter }) => parameter === 'k').result, 'conflict');
+  assert.deepEqual(rows[2].decisions, []);
+  assert.deepEqual(answers[3].unchecked_parameters, ['asset_tag']);
+  assert.equal(answers[3].observation_checks.k, undefined);
+});
+
 test('A1 OpenSSL, IANA and canonical names cite one suite definition', () => {
   const id = 'tls-rsa-with-aes-256-cbc-sha';
   const definition = id + '-definition';

@@ -1,33 +1,33 @@
-# 条件建模与复核
+# Condition modeling and review
 
-按[当前契约](../../../../docs/DATA_CONTRACT.md)检查一次出现位置。相同原句在事实、直接裁决和协议绑定中可能承担不同职责。先记下对象、用途、属性、威胁、来源定位和一组调用方实际能提供的输入。迁移前先写出一个应当推翻错误改写的反例及预期。
+Check the occurrence under review against the [current contract](../../../../docs/DATA_CONTRACT.md). The same sentence can serve different purposes in a fact, a direct decision, or a protocol binding. First record the subject, use, security property, threat, source locator, and inputs a caller can actually provide. Before migration, write a counterexample and expected result that would expose an incorrect rewrite.
 
-## 谁能回答这个问题
+## Who can answer the question?
 
-固定已知信息，尝试构造两个合法场景，让待审命题一真一假。它能改变该分支的适用性吗？对复合句逐项判断。
+Hold the known facts constant and try to construct two valid scenarios in which the claim is true in one and false in the other. Can this change the branch's applicability? Check each part of a compound sentence.
 
-| 判断 | 操作 |
+| Finding | Action |
 |---|---|
-| 已由身份、参数或经核实的绑定推出 | 指明哪条事实或约束足以推出它。确认所有相关路径仍有该限制，再消除重复要求。 |
-| 只解释来源、推论或适用边界 | 留在相应事实、理由或备注里。先用范围外的样本证明不会扩大命中。 |
-| 有独立观测、分析假设或可核实的外部声明 | 优先用已有用途、协议、属性、威胁等维度。其余可判定的量、枚举和布尔命题用 `when`，注明谁能提供及如何取得。 |
-| 一句含多个要求 | 分开数值和合规性、配置和实际协商、组件和整个构造。保留合取、替代路径、时间顺序和 `except` 的含义。不能证明等价时保留剩余限制。 |
-| 仍依赖定性判断 | 保留必要的 `conditions` 和依据。若缺少的是能支持判级的文献，按[方法学](../../../../METHODOLOGY.md#3-final-statuses)处理，不能要求调用方确认研究结论。 |
+| Already implied by identity, parameters, or a verified binding | Identify the fact or constraint that implies it. Remove the redundant requirement only after confirming that every relevant path still enforces it. |
+| Explains a source, inference, or applicability boundary | Keep it in the relevant fact, reason, or note. First use an out-of-scope sample to show that the change does not broaden the match. |
+| Has an independent observation, analysis assumption, or verifiable external claim | Use existing dimensions such as use, protocol, security property, or threat first. Put remaining decidable quantities, enumerations, and boolean claims in `when`. Identify who can provide the input and how to obtain it. |
+| Combines multiple requirements | Separate numeric strength and compliance, configuration and actual negotiation, and components and the whole construction. Preserve conjunctions, alternative paths, temporal order, and the meaning of `except`. Keep any remaining constraint when equivalence cannot be established. |
+| Still depends on qualitative judgment | Retain necessary `conditions` and supporting evidence. If a decision lacks supporting literature, follow the [methodology](../../../../METHODOLOGY.md#3-final-statuses). Callers cannot be asked to confirm a research conclusion. |
 
-## 怎样选择参数
+## Choose parameters
 
-先在同类记录的 `scope.when`、`values` 和 `relation.fixed` 中查找已有概念。比较对象、操作阶段、测量口径、类型和单位。尤其要区分规范下限与实测值、有效长度与编码长度。遇到同名不同单位，保留源单位，明确换算或报告无法比较。
+Look for established concepts in `scope.when`, `values`, and `relation.fixed` in comparable records. Compare the subject, operational stage, measurement definition, type, and unit. In particular, distinguish a specification minimum from an observed value and an effective length from an encoded length. When the same name has different units, keep the source unit and give the conversion or report that the values cannot be compared.
 
-场景特有参数可在所属记录中解释，给出含义、值域或单位、来源、缺失时的处理和一个反例。只有独立场景需要同一语义、统一后确实能减少重复解释或转换时，才提出共享建议。不要因名称相同就合并，不为每句自然语言造一个布尔键。新键和字典提案须与现行公开字段区分。
+Document scenario-specific parameters on their owning record. Give the meaning, domain or unit, source, behavior when absent, and a counterexample. Propose a shared parameter only when independent scenarios need the same semantics and sharing would reduce repeated interpretation or conversions. A matching name alone is insufficient to merge parameters. Avoid adding a boolean key for every prose condition. Distinguish proposed keys and dictionaries from current public fields.
 
-## 如何证明改写安全
+## Verify the rewrite
 
-按主技能的查询对照执行。先用独立观测查询，再单独补足有证据的前提。明确违反、缺少信息和输入无效分开记录。缺失不能默认为 `false`，也不能从强度达标推断设备或随机源合规。
+Run the query comparisons in the main skill. Start with independent observations, then add supported premises separately. Record explicit contradictions, missing information, and invalid input separately. An absent value must not default to `false`. Strength alone cannot establish that a device or randomness source is compliant.
 
-1. 查事实。核对 `definitions` 的适用性及相关事实的范围。仅保留 `values` 里的数值可能不足以限制定义查询。
-2. 查直接裁决。对比 `applicability`、未满足条件、排除范围、等级和依据。匹配到 `to-confirm` 时仍要保留问题及解决条件。
-3. 查关联路径。沿 `bindings` 和 `projections` 检查固定值、来源、协议限制及继承的额外前提。旧输入在新快照上重放一次，再测新表达。对每个意外新增或消失的命中先查明原因。
+1. Check facts. Verify the applicability of `definitions` and the scopes of related facts. Keeping only the number in `values` may leave the definition query insufficiently constrained.
+2. Check direct decisions. Compare `applicability`, outstanding conditions, exclusions, rating, and supporting evidence. Preserve the question and resolution requirements when `to-confirm` applies.
+3. Check related paths. Follow `bindings` and `projections` to verify fixed values, provenance, protocol constraints, and additional inherited premises. Replay the old input against the new snapshot, then test the new representation. Investigate each unexpected match or disappearance before accepting the rewrite.
 
-例如，连续区间可能漏掉离散步长。历史 DSA 试验同时用范围内的非成员、缺失子群阶位长和错误位长检查定义、直接裁决及 SSH 投影。另一例是 HMAC-MD5，移走解释文字后仍须保留尚无定论的研究问题。需要复查试验时运行 `git show 725d644:docs/CONDITION_DESIGN.zh-CN.md`，其中候选键和结果仅适用于该固定版本的试验。
+For example, an interval can inadvertently admit values between discrete steps. The historical DSA trial checked definitions, direct decisions, and SSH projections with an in-range value outside the allowed set, a missing subgroup order bit length, and an incorrect bit length. The HMAC-MD5 trial illustrates a different constraint: removing explanatory prose must leave the unresolved research question intact. To revisit these trials, run `git show 725d644:docs/CONDITION_DESIGN.zh-CN.md`. The candidate keys and results apply only to that pinned trial.
 
-交回每项变更的位置、依据、原命题、表达去向、受影响路径、前后输入及输出差异。将表达等价、修正原有范围错误、仍需补证分开。若新范围无法得到依据支持，保留原限制并交回复核。
+For each change, report its location, evidence, original claim, where the claim is represented now, affected paths, before and after inputs, and differences in outputs. Distinguish an equivalent representation, a correction to a prior scope error, and a change that still needs evidence. If evidence cannot support the new scope, retain the original constraint and return it for review.

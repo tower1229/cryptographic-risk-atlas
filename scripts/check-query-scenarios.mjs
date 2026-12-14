@@ -137,7 +137,7 @@ function checkVariants(snapshot, maps, query, families, compare, current) {
     denominator: rows.length,
     uniquelyLocated: rows.filter(({ members }) => members.length === 1).length,
     familyNoDecision: rows.filter(({ familyLookup }) => familyLookup === 'no-decision').length,
-    familyLookupTarget: '通过已审核的专化关系定位唯一变体，再按该变体自身的适用前提评估。',
+    familyLookupTarget: 'Use the reviewed specialization to identify a unique variant, then evaluate it against its own applicability conditions.',
     rows,
   };
 }

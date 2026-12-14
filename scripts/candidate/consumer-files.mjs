@@ -15,12 +15,12 @@ export function consumerFiles(publicBytes, manifest, read) {
   const docs = [
     'LICENSE_POLICY.md', 'THIRD_PARTY.md', 'SOURCE_POLICY.md',
     'docs/COVERAGE.md', 'docs/DATA_CONTRACT.md', 'METHODOLOGY.md',
-    `${reader}/README.md`, `${reader}/INTEGRATION.zh-CN.md`,
+    `${reader}/README.md`, `${reader}/INTEGRATION.md`,
   ];
   for (const path of docs) files.set(path, renderPackageDoc(path, read(path)));
   const templates = [
-    ['README.zh-CN.md', 'README.zh-CN'],
-    ['docs/CITATION.zh-CN.md', 'CITATION.zh-CN'],
+    ['README.md', 'README'],
+    ['docs/CITATION.md', 'CITATION'],
   ];
   for (const [path, name] of templates) files.set(path, read(`docs/candidate/${name}.md.in`));
   files.set('verify.mjs', read('scripts/candidate/verify.mjs'));

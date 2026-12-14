@@ -1,50 +1,50 @@
 ---
 name: crypto-evidence-review
-description: 在 PQC Risk DB 收集一手资料、核验密码资产与工程绑定、编写或复核风险裁决、建模或迁移适用条件、验收批量研究稿及查询行为时使用。
+description: Use in PQC Risk DB to gather primary sources, verify cryptographic assets and engineering bindings, write or review risk decisions, model or migrate applicability conditions, and validate batches of research findings and query behavior.
 ---
 
-# 密码资产取证与裁决复核
+# Cryptographic evidence and decision review
 
-先确定交付的是目录覆盖、定义事实还是风险裁决。沿用任务指定的分母和版本。记录上游目录版本与本库提交或导出版本；按族、套件、标识或场景分别计数。目录族有一个已收录成员时可以计入族覆盖，同时标明成员、其余变体的覆盖范围和裸族名的查询结果。
+Identify the deliverable first: catalogue coverage, definitional facts, or risk decisions. Use the denominator and version specified by the task. Record the upstream catalogue version and the repository commit or export version. Count families, suites, identifiers, and scenarios separately. A single recorded member can count toward family coverage. Identify that member, the coverage of other variants, and the result of querying the bare family name.
 
-在项目根目录读取[来源政策](../../../SOURCE_POLICY.md)。涉及风险结论时核对[现行方法学](../../../METHODOLOGY.md)和[机器判据](../../../methodology/criteria.json)。写入或验收查询前读取[数据契约](../../../docs/DATA_CONTRACT.md)。分别记录原文、项目裁决、公开查询这三层实际核查的范围。只验收软件行为时，以给定的库内事实为基线，注明未核原文。
+From the project root, read the [source policy](../../../SOURCE_POLICY.md). For risk conclusions, check the [current methodology](../../../METHODOLOGY.md) and [machine-readable criteria](../../../methodology/criteria.json). Before writing or validating queries, read the [data contract](../../../docs/DATA_CONTRACT.md). Record what you checked at each level: the original source, the project decision, and the public query. When validating software behavior alone, use the supplied repository facts as the baseline and state that source passages were outside the review.
 
-## 收集可验证的命题
+## Collect verifiable claims
 
-1. 查找已有实体、别名、证据和裁决。把对象写到能识别的粒度，例如“OpenPGP 中用于旧消息解密的 CAST5”。分开算法族、变体、协议标识、组合、配置的默认值和实际协商值。
-2. 对每个候选事实写一句可独立判断真假的陈述。定义、参数与标识查正式规范和注册表；实现查版本化 API 或代码符号；产品使用查具体调用、配置或发布记录；攻击和强度查原始研究或适用的权威评估。记录 URL、发行者、版本、定位和该段直接支持的内容。记录来源的正式、草案、废止等地位，区分来源发布日期、成功访问时间和复核时间。
-3. 明确工程证据的上限。库提供接口、构建选项启用、产品默认、抓到某次实际调用，各自只支持对应命题。文献无法取得或只有二手转述时，记录缺少哪一段证据，保留已证实的较窄事实。
+1. Look up existing entities, aliases, evidence, and decisions. Identify the subject precisely enough to distinguish it, such as “CAST5 for decrypting legacy messages in OpenPGP.” Distinguish algorithm families, variants, protocol identifiers, compositions, configuration defaults, and actual negotiated values.
+2. Write each candidate fact as a claim that can be evaluated on its own. Use official specifications and registries for definitions, parameters, and identifiers. Check versioned APIs or code symbols for implementations. Verify product use through specific calls, configurations, or release records. Use original research or applicable authoritative assessments for attacks and strength. Record the URL, publisher, version, locator, and what the passage directly supports. Record the source's status, such as final, draft, or withdrawn, and distinguish publication, successful access, and review dates.
+3. State the limits of engineering evidence. A library API, an enabled build option, a product default, and an observed call each support a specific claim. When a document is unavailable or accessible only through secondary accounts, record which evidence is missing and retain the narrower fact already established.
 
-## 从事实到裁决
+## Move from facts to decisions
 
-新增裁决、修改事实或绑定的适用范围、拆解自然语言前提或排查意外命中时，先读[条件建模与复核](references/condition-modeling.md)。逐项判断哪些信息调用方可以独立提供，哪些结论由复核者负责。只做目录或文献定位时可跳过。
+Read [Condition modeling and review](references/condition-modeling.md) before adding a decision, changing the scope of a fact or binding, decomposing a natural-language premise, or investigating an unexpected match. Determine which inputs callers can establish independently and which conclusions require reviewer judgment. Catalogue work and source location alone can skip this step.
 
-为同一场景写清对象、用途、所需属性、参数与单位、协议角色、威胁和必要前提。分别回答两个问题：**所引原文能否证明事实？这些事实能否触发现行判据？** 每个跳步记成项目推论并给出依据。遇到资料冲突，列明版本和作用域，复核仍无法消解时保留争议。
+For the same scenario, specify the subject, use, required security property, parameters and units, protocol role, threat, and necessary premises. Answer two questions separately. **Does the source passage establish the facts? Do those facts satisfy the current criteria?** Record each inferential step as a project inference with its basis. For conflicting sources, record the versions and scopes. Preserve the dispute if review cannot resolve it.
 
-- 对经典强度，保留上界、下界、精确值和严格比较的区别。对设计缺陷，核对公开研究的攻击模型、可行性及影响属性。对“缺少保护”，先说明所评用途实际需要哪项保护。
-- 对量子风险，将攻击能力连到实际受损的安全属性。引用某组件的安全类别、通用加速或草案里的套件名时，核对能否证明整个构造以及所评用途；跨组件复用须有满足条件的绑定。
-- 仅能确认身份时，收录事实并保留空裁决。已存在有条件的裁决而扫描缺参时，让查询返回条件。经复核仍待定的具体问题可用 `to-confirm` 并说明补什么证据可解决。用途本身不适用时记录原因。研究稿的 `insufficient_evidence` 须按上述含义逐条处置。
+- For classical strength, preserve the distinction between upper bounds, lower bounds, exact values, and strict comparisons. For design flaws, check the attack model, feasibility, and affected security property against published research. For a claim of missing protection, first identify the protection required for the assessed use.
+- For quantum risk, connect the attack capability to the security property it actually compromises. When citing a component's security category, a generic speedup, or a draft suite name, check support for the whole construction and the use under review. Reuse across components requires a binding that satisfies the applicable conditions.
+- When only identity is established, record the facts with no decision. If a conditional decision already exists and scan inputs are missing, let the query return its conditions. Use `to-confirm` for a specific unresolved question after review and identify the evidence needed to resolve it. If the use itself does not apply, record why. Resolve each draft `insufficient_evidence` entry according to these distinctions.
 
-## 独立复核与验收
+## Review independently and validate findings
 
-复核者重开原文，检查同一版本的原段落，记录“支持、部分支持、无法支持”及理由。再对候选结论分别作保留、收窄或不采纳的决定。保留原稿 ID 和正式事实或裁决 ID 的对应。注明实际复核者；同一 agent 二次核验时如实披露。批量任务可在收稿前独立写几个预期正反例，再交叉比对；允许研究者发现基准答案的遗漏。派给外部助手须已有用户授权。
+Reopen the original source and check the passage in the same edition. Record whether the source supports, partially supports, or fails to support the claim, and explain why. Decide separately whether to retain, narrow, or decline each candidate conclusion. Preserve the mapping from draft IDs to formal fact or decision IDs. Name the actual reviewer. Disclose a second pass by the same agent. For batches, you can independently write a few expected positive and negative cases before receiving the research and compare them afterward. Allow researchers to identify omissions in the reference answers. Obtain user authorization before delegating to external assistants.
 
-按[交接与校准样例](references/calibration.md)记录会改变结论的差异。按同一对象、用途、属性和重叠条件寻找最强反证，核对定量界值、判据优先级和裁决依据。出现矛盾时交由复核者解释适用范围、修订或保留争议，不按单条判据自动改级。仅收集资料的任务交回研究结果即可。
+Use the [handoff and calibration examples](references/calibration.md) to record differences that could change a conclusion. Look for the strongest counterevidence for the same subject, use, security property, and overlapping conditions. Check quantitative bounds, criterion precedence, and the decision's basis. When findings conflict, have the reviewer explain the scope, revise the decision, or leave the dispute open. A single criterion never changes a rating automatically. Source-collection tasks can end with delivery of the research findings.
 
-给 Muse 或其他研究者派批量挑错时，填写[盲审任务单](references/blind-review.md)，把固定版本、样本和查询材料随单交付。验收者另持[既往误判样例](references/calibration.md#盲测中的误判)，与计分用的未见样本分开。
+For batch error-finding by Muse or another researcher, fill out the [blind review brief](references/blind-review.md) and provide the pinned version, samples, and query materials. Keep the [past blind review errors](references/calibration.md#past-blind-review-errors) with the acceptance reviewer and apart from the unseen examples used for scoring.
 
-## 验收消费结果
+## Validate consumer results
 
-对涉及查询的交付声明，先写下来自实际调用方的输入与预期，再运行同版本 `lookup`。按声明选用下面的对照。保留版本、输入和能复查结论的输出字段。分别报告身份、裁决适用性和依据，区分数据错误、查询实现缺陷和契约尚未支持的用法。
+For each deliverable claim about query behavior, write down the actual caller's input and expected result before running `lookup` for the same version. Use the comparisons below that apply to the claim. Preserve the version, input, and output fields needed to reproduce the finding. Report identity, decision applicability, and supporting evidence separately. Distinguish data errors, query implementation defects, and uses outside the current contract.
 
-| 核查对象 | 对照方法 |
+| What to check | How to check it |
 |---|---|
-| 参数与身份 | 测完整正例、应排除样本和逐项缺参样本。涉及阈值时检查等值及两侧紧邻的合法值。对变体的固定规格另测同单位的矛盾值。区分规范下限、实测值和无关字段。记录冲突是否被识别、忽略或排除。 |
-| 多种输入表达 | 用同一组观测分别查询具体变体、族名加参数、已有命名空间标识。检查能否从公开数据定位同一对象和依据。记录未解析的关系及歧义，遵守绑定的复用范围。另测改变用途或协议后是否仍适用。 |
-| 缺少的前提 | 先只给独立可得的观测，逐条检查 `applicability_details.requirements`。区分重复的数值条件、解释性文字和仍需证明的前提。不要把返回的条件原句全部回填后就认定扫描端能自动命中。 |
+| Parameters and identity | Test a fully specified positive case, a case that must be excluded, and cases omitting one input at a time. For thresholds, check equality and the nearest valid values on both sides. For a variant's fixed specification, also test a contradictory value in the same unit. Distinguish specification minima, measured values, and unrelated fields. Record whether a conflict was detected, ignored, or excluded. |
+| Different input forms | With the same observations, query the concrete variant, the family name plus parameters, and an existing namespaced identifier. Check whether the public data locates the same subject and supporting evidence. Record unresolved relationships and ambiguity. Respect the binding's reuse scope. Test separately whether changing the use or protocol affects applicability. |
+| Missing premises | Start with independently available observations and inspect each entry in `applicability_details.requirements`. Distinguish repeated numeric conditions, explanatory prose, and premises that still need evidence. Feeding all returned conditions back verbatim does not demonstrate that a scanner can match the decision automatically. |
 
-## 核对变更
+## Verify changes
 
-按来源政策完成候选、复核、提升。有数据变更时运行 `npm run validate`，整批完成后运行 `npm run check`。涉及来源、判据、裁决或绑定的发布变更，沿 `evidence_usage` 及绑定关系找出待复核对象，由人逐项决定保留、修订或撤回。按[发布对比](../../../docs/DATA_CONTRACT.md#release-comparison)核对实际基线和拟发布快照。用[发布审核命令](../../../releases/README.md)生成差异清单，提供回执后再校验处置。另跑 `npm run check:release` 验证迁移和演练。缺少实际基线或回执时单列未验范围。
+Follow the source policy for candidate submission, review, and promotion. Run `npm run validate` when data changes and `npm run check` after completing the batch. For releases that change sources, criteria, decisions, or bindings, follow `evidence_usage` and binding relationships to identify affected cases. Have a human decide individually whether to retain, revise, or withdraw each one. Check the actual baseline and proposed release snapshot using the [release comparison procedure](../../../docs/DATA_CONTRACT.md#release-comparison). Generate the change list with the [release review commands](../../../releases/README.md) and validate dispositions once receipts are available. Also run `npm run check:release` to verify migrations and rehearsals. List any scope left unverified because the actual baseline or receipts are missing.
 
-报告分母、已查范围、未决项及漏报误报的实际修正，结构校验、逐条语义复核和查询实测分别计数。
+Report the denominator, the scope checked, open items, and the corrections actually made for false positives and false negatives. Count structural validation, individual semantic reviews, and executed queries separately.

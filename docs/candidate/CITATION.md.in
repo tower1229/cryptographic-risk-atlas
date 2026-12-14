@@ -1,0 +1,11 @@
+# Citing this candidate and its sources
+
+Project-authored material requires no attribution. The guidance below supports reproducible research. Third-party material remains subject to the terms of its original source.
+
+When citing a project decision, identify **PQC Risk DB** and the **Phase 1 internal candidate**. Include the Git commit, schema and methodology versions, `release.data_revision`, `release.criteria_revision`, and the SHA-256 of `public.json` from the version manifest. Give the stable IDs and applicability scope used in your work. For a projection, cite both the original decision and the binding path. [Version manifest](../version.json)
+
+For example, follow the fixed RS256 output to `rsa-short-sig-r16-a` and record `origin.path`, criterion `R16-A`, supporting fact `rsa-short-sig-range-strength`, and the original locators in `sources`. Distinguish the specification requirement, the values supported by the sources, and the project's inference for a nonstandard modulus length. When citing an institutional policy, record the institution, original status, scope, and document version separately. [Fixed RS256 output](../examples/public-reader/fixtures/rs256.output.json)
+
+Cite each third-party source you actually use. Evidence records supply `publisher`, `title`, `document_id`, `document_version`, `url`, `locator`, and, where available, `license_note`. Primary sources include NIST FIPS, SP, and IR publications, IETF RFCs, IANA registries, research papers, and implementer documentation. Coverage statistics use a pinned CycloneDX cryptography catalogue as a separate denominator. The candidate retains URLs as locators for offline use. Retrieve source documents in the research environment under their applicable terms. [Source policy](../SOURCE_POLICY.md) · [Coverage](COVERAGE.md) · [CycloneDX cryptography catalogue](https://cyclonedx.org/registry/cryptography/)
+
+Before public release, the release owner checks the material included and the rights that apply to it, any excerpts and derivative content, source terms and attribution requirements, licenses for the code, documentation, and curated data, and the release version and channel. Each `license_note` records what is known about that source. Check the original publisher's terms when the field is absent. [License scope](../LICENSE_POLICY.md)

@@ -1,0 +1,26 @@
+# PQC Risk DB Phase 1 internal candidate for maintainers
+
+Keep this bundle alongside `consumer/` from the same candidate. The full export and audit material are for internal maintenance. See `consumer/LICENSE_POLICY.md` for the terms that apply to project-authored material. Review third-party excerpts in the full export separately.
+
+| File | Purpose |
+|---|---|
+| [full.json](full.json) | Full reviewed export for the same version as the consumer snapshot, including authoring fields and maintainer metadata |
+| [t1-public.json](t1-public.json) | Frozen T1 public baseline rebuilt from the T1 source records retained in Git |
+| [release-receipt.json](release-receipt.json) | Complete dispositions for the comparison of the two actual snapshots, including all changes, partitions of the old scope, and the criterion review queue |
+| [impact-index.json](impact-index.json) | Approved T5b index with stable IDs for changes, reverse source lookups, SSH impact paths, and counterexamples |
+| [version.json](version.json) · [SHA256SUMS](SHA256SUMS) | Version, checksums, consumer checksum manifest digest, and the evidence review skill path and Git tree object ID |
+
+Find the evidence review skill at `.agents/skills/crypto-evidence-review/SKILL.md` in the candidate commit. Use the commit and tree object in `version.json` to identify the exact revision. The source repository's `releases/` directory contains the approved per-item dispositions, impact index, aggregate receipt digest, and procedure for appending approvals. Apply the qualitative ML-DSA-44 decision within the narrow scope approved in T5b. The machine-readable receipt retains `individual-review`.
+
+Use Node.js 24, Git and the locked dependencies in a clean checkout of the commit in `version.json`. The commands below use the default candidate directory. Adjust the paths if the bundles are stored elsewhere.
+
+```sh
+npm run verify:candidate -- dist/release-candidate
+node scripts/review-release.mjs dist/release-candidate/maintainer/t1-public.json dist/release-candidate/consumer/public.json dist/release-candidate/maintainer/release-receipt.json
+npm run check:release:actual -- --snapshot dist/release-candidate/consumer/public.json
+npm run check:all
+```
+
+To keep a rebuilt copy, use `npm run build:candidate -- dist/release-candidate-repeat` from the same clean commit. The builder requires a new directory. `check:all` removes its own temporary outputs after verification.
+
+Native snapshot verification reads the delivered public JSON directly and checks the release digests, fields, references, scopes, and derived views. The release receipt compares T1 with the candidate. The release rehearsal writes outputs only to the verification directory. Verify source authenticity and research interpretations against the original documents and approved dispositions.

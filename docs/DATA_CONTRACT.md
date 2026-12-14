@@ -83,17 +83,13 @@ With all inputs established, strength below 128 bits excludes the current branch
 
 Consumers should check exact scalar types, enum spelling, a finite positive strength in `bits` with exactly `eq` and `unit`, and the provenance of each observation before querying. The CLI validates generic `--param` syntax and parses JSON scalars and exact quantities. It does not enforce this entity's enum, boolean type, units or provenance as a separate validation layer. On this branch, an unknown interface string, a quoted `"true"` string or an exact quantity in a different unit can parse successfully and exclude the verdict. A JSON object missing `eq` or `unit` fails CLI input validation. Use exit status for CLI errors and applicability for validly parsed queries.
 
-Run from the repository root against the locally reviewed data. The examples use PowerShell and constructed inputs.
+Run from the source repository root with Node.js 24 and the locked dependencies. The example invokes the reference CLI directly with the constructed inputs and prints one JSON response per query. It runs in macOS and Windows terminals. [Reference CLI inputs](../examples/reference-lookup.mjs)
 
-```powershell
-$scopeArgs = @('--view', 'risk', '--use', 'digital-signature', '--property', 'signature-unforgeability', '--threat', 'An adversary with quantum computing capabilities.')
-$strengthArgs = @('--param', 'rbg_strength={"eq":192,"unit":"bits"}')
-node scripts/lookup.mjs @scopeArgs @strengthArgs --param signature_interface=pure-direct --param keygen_rbg_approved_and_compliant=true ML-DSA-44
-node scripts/lookup.mjs @scopeArgs @strengthArgs --param signature_interface=pure-direct --param keygen_rbg_approved_and_compliant=false ML-DSA-44
-node scripts/lookup.mjs @scopeArgs @strengthArgs ML-DSA-44
+```sh
+node examples/reference-lookup.mjs ml-dsa-44
 ```
 
-These return a matched category 2 scope with the matched verdict, an excluded verdict, and a conditional verdict requesting both local keys, respectively. Earlier snapshots accepted prose conditions and strength for this verdict. With the structured premises, those inputs leave both keys unresolved. Supply structured values only after checking the underlying evidence. Old sentences cannot override an explicit contradiction.
+All three queries supply the same use, security property, threat, and exact RBG strength of 192 bits. The first supplies `pure-direct` and `keygen_rbg_approved_and_compliant=true`, matching the category 2 scope and verdict. The second supplies `pure-direct` and `keygen_rbg_approved_and_compliant=false`, excluding the verdict. The third omits both local keys and returns a conditional verdict requesting them. Earlier snapshots accepted prose conditions and strength for this verdict. With the structured premises, those inputs leave both keys unresolved. Supply structured values only after checking the underlying evidence. Old sentences cannot override an explicit contradiction.
 
 ## Release comparison
 
