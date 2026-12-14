@@ -54,7 +54,7 @@ facts:
     evidence:
       - nist-csor-hash-algorithm-oids
   - id: shake256-collision-resistance
-    kind: resistance
+    kind: strength
     scope:
       entity: shake256
       use: extendable-output-function
@@ -64,17 +64,15 @@ facts:
           ge: 512
           unit: bits
     statement: >-
-      NIST IR 8547 §4.1.3 Table 8 lists SHAKE256 "(assuming large enough output size)" with 256 bits of classical collision security strength and Category 5. FIPS 202 Appendix A.1 Table 4 gives SHAKE256 collision strength min(d/2, 256) bits for a d-bit output, which reaches 256 bits exactly when d is at least 512 bits. Table 8 states no numeric output length; the 512-bit bound is derived from the Table 4 formula.
+      Source facts: FIPS 202 Appendix A.1 Table 4 gives SHAKE256 collision strength min(d/2, 256) bits for a d-bit output. NIST IR 8547 §4.1.3 Table 8 lists SHAKE256 "(assuming large enough output size)" with 256 bits of classical collision strength and Category 5, without a numeric output length. Derived: min(d/2, 256) equals 256 bits exactly when d is at least 512 bits. No reviewed source states that the Table 8 category applies from 512 bits, so this fact records no category.
     evidence:
-      - nist-ir8547-symmetric-strengths
       - fips202-security-strengths-table4
+      - nist-ir8547-symmetric-strengths
     values:
       classical_strength:
         eq: 256
         unit: bits
-      nist_security_category:
-        eq: 5
-        unit: category
+    valuation: project-inference
   - id: shake256-short-output-collision-strength
     kind: strength
     scope:
@@ -87,7 +85,7 @@ facts:
           lt: 224
           unit: bits
     statement: >-
-      FIPS 202 Appendix A.1 Table 4 gives SHAKE256 collision strength min(d/2, 256) bits, and the following text states that a d-bit random function cannot provide more than d/2 bits against collision attacks. For positive output lengths below 224 bits, the collision strength d/2 is therefore below 112 bits. The interval is derived from the formula.
+      Source facts: FIPS 202 Appendix A.1 Table 4 gives SHAKE256 collision strength min(d/2, 256) bits, and the following text states that a d-bit random function cannot provide more than d/2 bits against collision attacks. Derived: for positive output lengths below 224 bits, the collision strength d/2 is below 112 bits.
     evidence:
       - fips202-security-strengths-table4
     values:
@@ -107,7 +105,7 @@ facts:
           lt: 512
           unit: bits
     statement: >-
-      For output lengths from 224 bits up to but excluding 512 bits, FIPS 202 Appendix A.1 Table 4 gives SHAKE256 collision strength d/2, from 112 bits up to but excluding 256 bits. NIST IR 8547 Table 8 rates SHAKE256 only for a large enough output size and gives no category for these lengths. The interval is derived from the formula.
+      Source facts: FIPS 202 Appendix A.1 Table 4 gives SHAKE256 collision strength min(d/2, 256) bits. NIST IR 8547 Table 8 rates SHAKE256 only for a large enough output size. Derived: for output lengths from 224 bits up to but excluding 512 bits, the collision strength d/2 is at least 112 bits and below 256 bits.
     evidence:
       - fips202-security-strengths-table4
       - nist-ir8547-symmetric-strengths
@@ -118,7 +116,7 @@ facts:
         unit: bits
     valuation: project-inference
   - id: shake256-preimage-resistance
-    kind: resistance
+    kind: strength
     scope:
       entity: shake256
       use: extendable-output-function
@@ -128,17 +126,15 @@ facts:
           ge: 256
           unit: bits
     statement: >-
-      NIST IR 8547 §4.1.3 Table 8 lists SHAKE256 "(assuming large enough output size)" with 256 bits of classical preimage security strength and Category 5; footnote 3 covers first and second preimages. FIPS 202 Appendix A.1 Table 4 gives a preimage strength of at least min(d, 256) bits, so it is at least 256 bits for d of 256 bits or more, and A.1 adds that it exceeds 256 bits when d > r + c/2. Table 8 states no output length; the 256-bit bound is derived from the Table 4 formula and matches the SHA3-256 row, whose 256-bit preimage is also Category 5.
+      Source facts: FIPS 202 Appendix A.1 Table 4 gives first-preimage strength as at least min(d, 256) bits and second-preimage strength as min(d, 256) bits. The text after Table 4 states that a d-bit random function cannot provide more than d bits against preimage and second-preimage attacks, and that first-preimage resistance exceeds 256 bits when d > r + c/2 (1344 bits for SHAKE256). NIST IR 8547 Table 8 footnote 3 measures preimage security strength by the work needed to find a first or second preimage, and Table 8 lists SHAKE256 "(assuming large enough output size)" with 256 bits and Category 5, without a numeric output length. Derived: for d of at least 256 bits, second-preimage strength is exactly 256 bits and first-preimage strength is at least 256 bits, so the combined footnote 3 measure, set by the weaker of the two, is 256 bits. No reviewed source states that the Table 8 category applies from 256 bits, so this fact records no category.
     evidence:
-      - nist-ir8547-symmetric-strengths
       - fips202-security-strengths-table4
+      - nist-ir8547-symmetric-strengths
     values:
       classical_strength:
-        ge: 256
+        eq: 256
         unit: bits
-      nist_security_category:
-        eq: 5
-        unit: category
+    valuation: project-inference
   - id: shake256-short-output-preimage-strength
     kind: strength
     scope:
@@ -151,7 +147,7 @@ facts:
           lt: 112
           unit: bits
     statement: >-
-      FIPS 202 Appendix A.1 states that a d-bit random function cannot provide more than d bits of security against preimage and second-preimage attacks, so SHAKE256 provides less than 256 bits when d is small. For positive output lengths below 112 bits, the preimage strength is therefore below 112 bits. The interval is derived from that statement.
+      Source facts: FIPS 202 Appendix A.1 states that a d-bit random function cannot provide more than d bits of security against preimage and second-preimage attacks, so SHAKE256 provides less than 256 bits when d is small. Derived: for positive output lengths below 112 bits, both first-preimage and second-preimage strength are below 112 bits.
     evidence:
       - fips202-security-strengths-table4
     values:
@@ -171,7 +167,7 @@ facts:
           lt: 256
           unit: bits
     statement: >-
-      For output lengths from 112 bits up to but excluding 256 bits, FIPS 202 Appendix A.1 gives SHAKE256 a preimage strength of d bits, from 112 bits up to but excluding 256 bits. NIST IR 8547 Table 8 rates SHAKE256 only for a large enough output size and gives no category for these lengths. The interval is derived from FIPS 202.
+      Source facts: FIPS 202 Appendix A.1 Table 4 gives first-preimage strength as at least min(d, 256) bits and second-preimage strength as min(d, 256) bits. The text after Table 4 states that a d-bit random function cannot provide more than d bits against preimage and second-preimage attacks, and that first-preimage resistance exceeds 256 bits when d > r + c/2 (1344 bits for SHAKE256). NIST IR 8547 Table 8 rates SHAKE256 only for a large enough output size. Derived: for output lengths from 112 bits up to but excluding 256 bits, the lower bound min(d, 256) and the upper bound d coincide, so first-preimage and second-preimage strength both equal d bits, at least 112 and below 256.
     evidence:
       - fips202-security-strengths-table4
       - nist-ir8547-symmetric-strengths
@@ -185,11 +181,13 @@ decisions:
   - id: shake256-collision-resistance-decision
     scope:
       from: shake256-collision-resistance
-    status: quantum-safe
-    criteria:
-      - M-QS-001
+    status: to-confirm
     reason: >-
-      The NIST rating for this XOF and property meets the project’s Category 1 baseline at the stated output length.
+      FIPS 202 gives a 256-bit classical strength for these output lengths, and NIST IR 8547 Table 8 assigns Category 5 to SHAKE256 only under its unquantified large-enough output assumption. Reaching the classical value does not by itself establish the quantum category, and no reviewed source states the output length at which the category applies.
+    question: >-
+      Does an authoritative quantum security assessment establish NIST security category 5, or any category of at least 1, for SHAKE256 collision resistance at output lengths of 512 bits or more?
+    resolution_needed: >-
+      A NIST or equally authoritative publication that assesses SHAKE256 itself for collision resistance against quantum adversaries at a stated numeric output length, for example a statement of the output size assumed by the NIST IR 8547 Table 8 SHAKE256 row. A rating of another hash function with the same output length, or a classical strength formula, does not resolve this question.
   - id: shake256-short-output-collision-decision
     scope:
       from: shake256-short-output-collision-strength
@@ -211,11 +209,13 @@ decisions:
   - id: shake256-preimage-resistance-decision
     scope:
       from: shake256-preimage-resistance
-    status: quantum-safe
-    criteria:
-      - M-QS-001
+    status: to-confirm
     reason: >-
-      The NIST rating for this XOF and property meets the project’s Category 1 baseline at the stated output length.
+      FIPS 202 gives a 256-bit classical strength for these output lengths, and NIST IR 8547 Table 8 assigns Category 5 to SHAKE256 only under its unquantified large-enough output assumption. Reaching the classical value does not by itself establish the quantum category, and no reviewed source states the output length at which the category applies.
+    question: >-
+      Does an authoritative quantum security assessment establish NIST security category 5, or any category of at least 1, for SHAKE256 preimage resistance at output lengths of 256 bits or more?
+    resolution_needed: >-
+      A NIST or equally authoritative publication that assesses SHAKE256 itself for preimage resistance against quantum adversaries at a stated numeric output length, for example a statement of the output size assumed by the NIST IR 8547 Table 8 SHAKE256 row. A rating of another hash function with the same output length, or a classical strength formula, does not resolve this question.
   - id: shake256-short-output-preimage-decision
     scope:
       from: shake256-short-output-preimage-strength
@@ -239,7 +239,7 @@ notes:
       entity: shake256
       use: extendable-output-function
     statement: >-
-      Every SHAKE256 security case depends on output_length in bits. With no output length the cases stay conditional. FIPS 202 §7 does not approve SHAKE256 as a hash function, so a query under the hashing use matches none of these cases. Collision and preimage resistance are recorded separately because their output-length requirements differ.
+      Every SHAKE256 security case depends on output_length in bits. With no output length the cases stay conditional. FIPS 202 §7 does not approve SHAKE256 as a hash function, so a query under the hashing use matches none of these cases. Collision and preimage resistance are recorded separately because their output-length requirements differ. Output-length intervals are derived from the FIPS 202 Table 4 formulas; NIST IR 8547 Table 8 states no numeric output length, so its SHAKE256 categories are kept in statements and not attached to an interval.
     facts:
       - shake256-definition
       - shake256-output-length-parameter
