@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { withTemporaryDirectory } from '../../scripts/cli-files.mjs';
+import { publicVersion, checksumText, verifyConsumer } from '../../scripts/candidate/verify.mjs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { consumerFiles } from '../../scripts/candidate/consumer-files.mjs';
 
@@ -56,4 +61,35 @@ test('candidate payload rejects unresolved relative files and headings', () => {
     };
     assert.throws(() => consumerFiles(snapshot, {}, read), error);
   }
+});
+
+test('offline verification rejects drift and modified version fields even with fresh checksums', () => {
+  const bytes = execFileSync(process.execPath, ['scripts/export-public.mjs'], { maxBuffer: 8000000 });
+  const version = publicVersion(bytes);
+  const manifest = {
+    candidate: 'phase1-t6-internal', git_commit: 'a'.repeat(64), public: version,
+    package_lock_sha256: 'b'.repeat(64), tools: { node: process.versions.node, npm: '11.0.0', git: 'git version 2.50.0' },
+  };
+  const files = consumerFiles(bytes, manifest, readWithoutHistory);
+  withTemporaryDirectory(join(tmpdir(), 'pqc-offline-'), (dir) => {
+    const save = () => {
+      for (const [name, contents] of files) {
+        mkdirSync(dirname(join(dir, name)), { recursive: true });
+        writeFileSync(join(dir, name), contents);
+      }
+      writeFileSync(join(dir, 'SHA256SUMS'), checksumText(files));
+    };
+    save();
+    const run = () => execFileSync(process.execPath, ['--permission', '--allow-fs-read=.', 'verify.mjs'],
+      { cwd: dir, encoding: 'utf8', stdio: 'pipe' });
+    assert.deepEqual(JSON.parse(run()).public, version);
+    const changed = structuredClone(manifest);
+    changed.public.release.data_revision = 'sha256:' + '0'.repeat(64);
+    files.set('version.json', Buffer.from(JSON.stringify(changed)));
+    save();
+    assert.throws(() => verifyConsumer(dir), /Manifest public version/);
+    files.set('public.json', Buffer.concat([bytes, Buffer.from(' ')]));
+    save();
+    assert.throws(run, /Unapproved public export/);
+  });
 });

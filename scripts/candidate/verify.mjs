@@ -4,16 +4,7 @@ import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const pinnedPublic = {
-  bytes: 1818037,
-  sha256: '03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f',
-  schema_version: '0.6.0',
-  release: {
-    data_revision: 'sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f',
-    methodology_revision: '0.3.0',
-    criteria_revision: 'sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27',
-  },
-};
+import { approvedDigest } from './approved.mjs';
 
 const sha256Pattern = /^[a-f0-9]{64}$/;
 const fileName = /^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$/;
@@ -21,11 +12,11 @@ export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex'
 export const fileInfo = (bytes) => ({ bytes: bytes.length, sha256: sha256(bytes) });
 export const requireNode24 = () => assert.equal(process.versions.node.split('.')[0], '24', 'Node.js 24 required');
 
-export function assertPinnedPublic(bytes, snapshot) {
-  const { schema_version, release } = snapshot;
-  assert.equal(schema_version, pinnedPublic.schema_version, 'public.json Schema version');
-  assert.deepEqual(release, pinnedPublic.release, 'public.json release revisions');
-  assert.deepEqual(fileInfo(bytes), { bytes: pinnedPublic.bytes, sha256: pinnedPublic.sha256 }, 'public.json bytes');
+export function publicVersion(bytes) {
+  const info = fileInfo(bytes);
+  assert.equal(info.sha256, approvedDigest, 'Unapproved public export');
+  const { schema_version, release } = JSON.parse(bytes);
+  return { ...info, schema_version, release };
 }
 
 export function checksumText(files) {
@@ -75,14 +66,13 @@ export function verifyConsumer(directory, expectedCommit) {
   assert.equal(manifest.candidate, 'phase1-t6-internal');
   assert.match(manifest.git_commit, sha256Pattern, 'Invalid SHA-256 Git commit');
   if (expectedCommit !== undefined) assert.equal(manifest.git_commit, expectedCommit, 'Candidate Git commit');
-  assert.deepEqual(manifest.public, pinnedPublic, 'Manifest public version');
   assert.match(manifest.package_lock_sha256, sha256Pattern, 'Invalid lock file digest');
   assert.match(manifest.tools.node, /^24\.\d+\.\d+$/, 'Builder must use Node.js 24');
   assert.match(manifest.tools.npm, /^\d+\.\d+\.\d+$/, 'Invalid npm version');
   assert.match(manifest.tools.git, /^git version \d+\.\d+\.\d+\S*(?: \([^\r\n]+\))?$/, 'Invalid Git version');
   const bytes = files.get('public.json');
   const snapshot = JSON.parse(bytes);
-  assertPinnedPublic(bytes, snapshot);
+  assert.deepEqual(manifest.public, publicVersion(bytes), 'Manifest public version');
   const rules = JSON.parse(files.get('methodology/criteria.json'));
   assert.equal(rules.version, snapshot.release.methodology_revision, 'Machine criteria version');
   assert.deepEqual(rules.criteria, snapshot.criteria, 'Machine criteria differ from public.json');

@@ -8,7 +8,7 @@ import { checkQueryScenarios } from '../../scripts/check-query-scenarios.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { withHistoricalTree } from '../../scripts/release/git-history.mjs';
-import { rebuildT1, serializeSnapshot } from '../../scripts/release/rebuild-snapshot.mjs';
+import { rebuildSnapshot, rebuildT1, serializeSnapshot, sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
 import { rebuildT3a } from '../../scripts/release/rebuild-dsa-snapshot.mjs';
 import { rebuildT3b } from '../../scripts/release/rebuild-hmac-snapshot.mjs';
 import catalog from './fixtures/cyclonedx.json' with { type: 'json' };
@@ -47,7 +47,9 @@ function assertHistoricalScenarios(directory) {
   const historical = join(directory, 't1.json');
   const t3aPath = join(directory, 't3a.json');
   const t3bPath = join(directory, 't3b.json');
-  writeFileSync(path, bytes);
+  const archived = serializeSnapshot(rebuildSnapshot(historicalCommit));
+  assert.equal(sha256(archived), '03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f');
+  writeFileSync(path, archived);
   writeFileSync(historical, serializeSnapshot(baseline));
   writeFileSync(t3aPath, serializeSnapshot(t3a));
   writeFileSync(t3bPath, serializeSnapshot(t3b));
@@ -58,7 +60,16 @@ function assertHistoricalScenarios(directory) {
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
   assert.equal(fromFile.status, 0, fromFile.stdout.toString());
   assert.deepEqual(fromFile.stdout, fromSource.stdout);
+  // Keep the historical byte comparison above. Compare current behavior separately.
+  const currentPath = join(directory, 'current.json');
+  writeFileSync(currentPath, bytes);
+  const current = run('--expect', 't3c', '--snapshot', currentPath);
+  assert.equal(current.status, 0, current.stdout.toString());
+  const live = JSON.parse(current.stdout);
+  assertPublicSnapshot(candidate);
+  assert.equal(live.version.data_revision, candidate.release.data_revision);
   const report = JSON.parse(fromFile.stdout);
+  assert.deepEqual(live, { ...report, version: { ...report.version, data_revision: candidate.release.data_revision } });
   assert.deepEqual(report.differences, []);
   const old = run('--snapshot', historical);
   assert.equal(old.status, 0, old.stdout.toString());

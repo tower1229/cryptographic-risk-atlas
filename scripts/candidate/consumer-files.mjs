@@ -1,3 +1,4 @@
+import { approvedDigest } from './approved.mjs';
 import { assertRelativeLinks, renderPackageDoc } from './package-docs.mjs';
 
 const reader = 'examples/public-reader';
@@ -23,6 +24,7 @@ export function consumerFiles(publicBytes, manifest, read) {
     ['docs/CITATION.md', 'CITATION'],
   ];
   for (const [path, name] of templates) files.set(path, read(`docs/candidate/${name}.md.in`));
+  files.set('approved.mjs', Buffer.from(`export const approvedDigest = ${JSON.stringify(approvedDigest)};\n`));
   files.set('verify.mjs', read('scripts/candidate/verify.mjs'));
   files.set('public.json', publicBytes);
   files.set('version.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
