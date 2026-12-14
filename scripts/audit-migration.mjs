@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
@@ -6,6 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { parseYaml } from './validate-data.mjs';
 import { assertPublicSnapshot, publicEvidence } from './export-public.mjs';
 import { indexes, canonical } from './release-model.mjs';
+import { readGitBlobs } from './release/git-history.mjs';
 import { coveredBy, covers, intersectScopes, overlaps } from './scope.mjs';
 
 const migration = JSON.parse(readFileSync(new URL('../releases/migration-0.5.0.json', import.meta.url)));
@@ -13,10 +13,8 @@ const same = (a, b) => isDeepStrictEqual(canonical(a), canonical(b));
 
 // Read only the reviewed YAML blobs, directly from the nominated Git revision.
 export function legacyRecords() {
-  const git = (...args) => execFileSync('git', args, { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
-  const paths = git('ls-tree', '-r', '--name-only', migration.baseline, 'data/reviewed')
-    .split('\n').filter((file) => file.endsWith('.yaml'));
-  const records = paths.map((file) => parseYaml(git('show', `${migration.baseline}:${file}`), file));
+  const records = readGitBlobs(migration.baseline, ['data/reviewed'], { select: (path) => path.endsWith('.yaml') })
+    .map(({ path, bytes }) => parseYaml(bytes.toString('utf8'), path));
   return { entities: records.filter((r) => r.record_type === 'entity'), evidence: records.filter((r) => r.record_type === 'evidence') };
 }
 

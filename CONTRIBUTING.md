@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node.js 24, locked dependencies and full Git history. Run `npm run check` before submitting a change. See the [release checks](releases/README.md#migration-and-rehearsal-checks) for the historical observation inputs.
+Use Node.js 24, npm and a Git checkout with full history. Install the locked dependencies with `npm ci --ignore-scripts`. Run `npm run check` during development. From a clean checkout, run `npm run check:all` to reproduce CI, including the [release and candidate checks](releases/README.md#migration-and-rehearsal-checks). The same commands work on macOS, Linux and native Windows.
 
 After changing reviewed data, run `npm run overview` to refresh the README charts and their alt text. Review the diff and commit any changes with the data. `npm run check:overview` checks both without writing files.
 

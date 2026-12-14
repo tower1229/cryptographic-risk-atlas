@@ -10,11 +10,12 @@
   },
   "scripts": {
     "validate": "node scripts/validate-data.mjs",
-    "test": "node --test tests/data-validation/*.test.mjs tests/query-contract/*.test.mjs",
+    "test": "node --test \"tests/data-validation/*.test.mjs\" \"tests/query-contract/*.test.mjs\"",
     "check:repo": "node scripts/check-repo.mjs",
     "overview": "node scripts/overview.mjs --write",
     "check:overview": "node scripts/overview.mjs",
-    "check": "npm run validate && npm test && npm run check:repo && npm run check:overview",
+    "check": "node scripts/check.mjs",
+    "check:all": "node scripts/check.mjs --all",
     "check:scenarios": "node scripts/check-query-scenarios.mjs",
     "check:phase1": "node scripts/check-query-scenarios.mjs",
     "export:public": "node scripts/export-public.mjs",
@@ -23,7 +24,8 @@
     "check:release": "node scripts/check-release.mjs",
     "check:release:actual": "node scripts/check-real-release.mjs",
     "diagnose:criteria": "node scripts/diagnose-criteria.mjs",
-    "build:candidate": "node scripts/candidate/build.mjs"
+    "build:candidate": "node scripts/candidate/build.mjs",
+    "verify:candidate": "node scripts/candidate/verify-maintainer.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",

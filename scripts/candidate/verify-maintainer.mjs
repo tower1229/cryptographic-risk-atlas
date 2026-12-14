@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
+import { isMain } from '../cli-files.mjs';
 import { assertPublicSnapshot, publicDataset } from '../export-public.mjs';
 import { revision } from '../release-model.mjs';
 import { assertReceipt } from '../review-release.mjs';
@@ -35,7 +36,7 @@ export function verifyMaintainer(kit, expectedCommit) {
     maintainer_files: files.size, real_changes: receipt.changes.length, criterion_reviews: receipt.criterion_review.length };
 }
 
-if (import.meta.main) {
+if (isMain(import.meta)) {
   try {
     const [kit, expectedCommit, ...extra] = process.argv.slice(2);
     assert.ok(kit && !extra.length, 'Usage: node scripts/candidate/verify-maintainer.mjs <candidate-directory> [expected-git-commit]');

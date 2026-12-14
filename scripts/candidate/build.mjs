@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jsonBytes, removeTemporaryDirectory } from '../cli-files.mjs';
 import { rebuildT1, serializeSnapshot } from '../release/rebuild-snapshot.mjs';
 import { buildDataset } from '../export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from '../export-public.mjs';
@@ -14,7 +15,6 @@ import { assertPinnedPublic, checksumText, fileInfo, pinnedPublic, requireNode24
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 const read = (path) => readFileSync(join(root, path));
-const json = (value) => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const template = (name) => read(`docs/candidate/${name}.md.in`);
 
 function writeFiles(directory, files) {
@@ -52,7 +52,7 @@ function build() {
   assertPublicSnapshot(snapshot);
   const t1 = rebuildT1();
   const t1Bytes = serializeSnapshot(t1);
-  const fullBytes = json(full);
+  const fullBytes = jsonBytes(full);
   const manifest = {
     candidate: 'phase1-t6-internal', git_commit: commit, public: pinnedPublic,
     package_lock_sha256: sha256(read('package-lock.json')),
@@ -70,6 +70,15 @@ function build() {
   assertClean();
   mkdirSync(dirname(destination), { recursive: true });
   mkdirSync(destination); // Exclusive even if another build created the path after the preflight.
+  try {
+    finishCandidate(destination, { commit, consumer, maintainer, full, fullBytes, t1, t1Bytes });
+  } catch (error) {
+    removeTemporaryDirectory(destination);
+    throw error;
+  }
+}
+
+function finishCandidate(destination, { commit, consumer, maintainer, full, fullBytes, t1, t1Bytes }) {
   const consumerDir = join(destination, 'consumer');
   const maintainerDir = join(destination, 'maintainer');
   writeFiles(consumerDir, consumer);
@@ -83,7 +92,7 @@ function build() {
   const receipt = readFileSync(receiptPath);
   assert.equal(sha256(receipt), initialApproval.receipt, 'T5b complete release receipt drift');
   maintainer.set('release-receipt.json', receipt);
-  const versions = json({
+  const versions = jsonBytes({
     git_commit: commit, consumer_checksums: consumerChecksums,
     full: { ...fileInfo(fullBytes), schema_version: full.schema_version, release: full.release },
     t1: { ...fileInfo(t1Bytes), schema_version: t1.schema_version, release: t1.release },

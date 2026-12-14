@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './cli-files.mjs';
 import { buildDataset } from './export-data.mjs';
 import { publicDataset } from './export-public.mjs';
 
@@ -116,7 +117,7 @@ export function syncOverview(root, dataset, write = false) {
   if (errors.length) throw new Error([...errors, 'Run npm run overview'].join('\n'));
 }
 
-if (import.meta.main) {
+if (isMain(import.meta)) {
   const root = fileURLToPath(new URL('../', import.meta.url));
   syncOverview(root, publicDataset(buildDataset()), process.argv[2] === '--write');
 }

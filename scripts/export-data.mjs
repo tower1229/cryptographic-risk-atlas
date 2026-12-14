@@ -1,5 +1,4 @@
-import { pathToFileURL } from 'node:url';
-import { resolve } from 'node:path';
+import { exportJson, isMain } from './cli-files.mjs';
 import { methodology, readRepository, schemaVersion, validateDocuments } from './validate-data.mjs';
 import { publish, revision } from './release-model.mjs';
 
@@ -30,7 +29,4 @@ export function buildDataset(root) {
   return assembleDataset(documents);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  try { process.stdout.write(JSON.stringify(buildDataset(), null, 2) + '\n'); }
-  catch (error) { console.error(error.message); process.exitCode = 1; }
-}
+if (isMain(import.meta)) exportJson(buildDataset);

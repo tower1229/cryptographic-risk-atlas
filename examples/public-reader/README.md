@@ -2,7 +2,7 @@
 
 使用 Node.js 24 和已校验的 Schema 0.6.0 公开快照。取得候选包时，先按包首页核对可信清单，再在 `consumer/` 根部运行。用源仓库时可提供本地导出的同版快照。 [公开数据契约](../../docs/DATA_CONTRACT.md#schema-compatibility)
 
-```powershell
+```sh
 node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/rs256.input.json
 node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/kem-conflict.input.json
 ```

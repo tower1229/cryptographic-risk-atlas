@@ -4,10 +4,10 @@
 
 ## 离线起步
 
-完整复制 `consumer/` 即可使用。在该目录打开终端，使用 Node.js 24。先通过可信交付渠道取得候选提交和 `SHA256SUMS` 的 SHA-256。用已有可信工具先核对清单摘要，再运行包内程序。在 PowerShell 中执行以下命令。若任一步失败，停止使用当前副本并核对交付来源。
+完整复制 `consumer/` 即可使用。在该目录打开终端，使用 Node.js 24。先通过可信交付渠道取得候选提交和 `SHA256SUMS` 的 SHA-256。用已有可信工具先核对清单摘要，再运行包内程序。若任一步失败，停止使用当前副本并核对交付来源。
 
-```powershell
-Get-FileHash SHA256SUMS -Algorithm SHA256
+```sh
+node --input-type=module -e "import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs'; console.log(createHash('sha256').update(readFileSync('SHA256SUMS')).digest('hex'));"
 node --permission --allow-fs-read=. verify.mjs
 node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/rs256.input.json
 node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/kem-conflict.input.json
