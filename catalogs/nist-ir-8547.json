@@ -2000,7 +2000,7 @@
       "locator": "§4.1.3, Table 8, printed pp. 18–19",
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
       "metric": "hash-strength-facts",
-      "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
+      "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output, and Table 8 gives no numeric length. Each SHAKE row needs a reviewed fact that carries the Table 8 category under that premise. Output-length strength facts and to-confirm decisions do not meet it. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
       "members": [
         {
           "id": "sha-1",
@@ -2292,15 +2292,15 @@
           "entity": "shake128",
           "locator": "Table 8, SHAKE128",
           "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
-          "premise": "FIPS 202, sufficiently long output",
+          "premise": "FIPS 202, sufficiently long output (no numeric length stated)",
           "facts": [
             {
-              "fact": "shake128-collision-resistance",
+              "fact": "shake128-table8-collision-category",
               "kind": "resistance",
               "scope": {
                 "use": "extendable-output-function",
                 "property": "collision-resistance",
-                "when": { "output_length": { "ge": 256, "unit": "bits" } }
+                "conditions": [ "The output length is large enough for the NIST IR 8547 Table 8 rating. Table 8 states no numeric output length." ]
               },
               "values": {
                 "classical_strength": { "eq": 128, "unit": "bits" },
@@ -2309,12 +2309,12 @@
               "evidence": [ "nist-ir8547-symmetric-strengths" ]
             },
             {
-              "fact": "shake128-preimage-resistance",
+              "fact": "shake128-table8-preimage-category",
               "kind": "resistance",
               "scope": {
                 "use": "extendable-output-function",
                 "property": "preimage-resistance",
-                "when": { "output_length": { "ge": 128, "unit": "bits" } }
+                "conditions": [ "The output length is large enough for the NIST IR 8547 Table 8 rating. Table 8 states no numeric output length." ]
               },
               "values": {
                 "classical_strength": { "eq": 128, "unit": "bits" },
@@ -2390,15 +2390,15 @@
           "entity": "shake256",
           "locator": "Table 8, SHAKE256",
           "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
-          "premise": "FIPS 202, sufficiently long output",
+          "premise": "FIPS 202, sufficiently long output (no numeric length stated)",
           "facts": [
             {
-              "fact": "shake256-collision-resistance",
+              "fact": "shake256-table8-collision-category",
               "kind": "resistance",
               "scope": {
                 "use": "extendable-output-function",
                 "property": "collision-resistance",
-                "when": { "output_length": { "ge": 512, "unit": "bits" } }
+                "conditions": [ "The output length is large enough for the NIST IR 8547 Table 8 rating. Table 8 states no numeric output length." ]
               },
               "values": {
                 "classical_strength": { "eq": 256, "unit": "bits" },
@@ -2407,12 +2407,12 @@
               "evidence": [ "nist-ir8547-symmetric-strengths" ]
             },
             {
-              "fact": "shake256-preimage-resistance",
+              "fact": "shake256-table8-preimage-category",
               "kind": "resistance",
               "scope": {
                 "use": "extendable-output-function",
                 "property": "preimage-resistance",
-                "when": { "output_length": { "ge": 256, "unit": "bits" } }
+                "conditions": [ "The output length is large enough for the NIST IR 8547 Table 8 rating. Table 8 states no numeric output length." ]
               },
               "values": {
                 "classical_strength": { "eq": 256, "unit": "bits" },

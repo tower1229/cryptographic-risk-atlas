@@ -228,3 +228,30 @@ test('generated JSON and all Markdown blocks update together for an isolated val
     syncStats(root, { snapshot: altered });
     assert.deepEqual([doc, stats].map((path) => [readFileSync(path), statSync(path, { bigint: true }).mtimeNs]), after);
   }));
+
+test('SHAKE rows keep presence, classical strength, quantum category and open questions distinct', () => {
+  for (const [id, threshold] of [['shake128', 256], ['shake256', 512]]) {
+    const row = member(report, ir, id);
+    assert.ok(entity(snapshot, id), id + ' is present');
+    assert.equal(row.status, 'missing');
+    assert.deepEqual(row.unmet.map(({ fact, reason }) => [fact, reason]), [
+      [id + '-table8-collision-category', 'missing-fact'], [id + '-table8-preimage-category', 'missing-fact']]);
+    const classical = fact(snapshot, id, id + '-collision-resistance');
+    assert.equal(classical.valuation, 'project-inference');
+    assert.equal(classical.values.nist_security_category, undefined);
+    assert.deepEqual(classical.scope.when.output_length, { ge: threshold, unit: 'bits' });
+    const open = snapshot.decisions.filter(({ scope, status }) => scope.entity === id && status === 'to-confirm')
+      .map(({ id: decision }) => decision).toSorted();
+    assert.equal(open.length, 4);
+    assert.deepEqual(row.unresolved, open);
+  }
+  // Table 8 states no numeric output length, so a category attached to a numeric threshold does not match the row.
+  const numeric = cloneReport((s) => {
+    const source = fact(s, 'shake128', 'shake128-collision-resistance');
+    entity(s, 'shake128').facts.push({ ...structuredClone(source), id: 'shake128-table8-collision-category', kind: 'resistance',
+      values: { ...source.values, nist_security_category: { eq: 2, unit: 'category' } } });
+  });
+  assert.deepEqual(member(numeric, ir, 'shake128').unmet.map(({ reason }) => reason), ['wrong-scope', 'missing-fact']);
+  const all = report[ir].groups.flatMap(({ members }) => members);
+  assert.ok(all.filter(({ status }) => status === 'covered').every((row) => row.unresolved === undefined));
+});

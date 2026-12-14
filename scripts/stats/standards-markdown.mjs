@@ -41,12 +41,14 @@ export function table8Markdown(group) {
   return [
     intro,
     '',
-    `${rows.length} Table 8 ${rows.length === 1 ? 'gap remains' : 'gaps remain'} for review. Each pair gives classical bits / NIST category.`,
+    `${rows.length} Table 8 ${rows.length === 1 ? 'gap remains' : 'gaps remain'} for review. Each pair gives classical bits / NIST category. ` +
+      'A status note counts reviewed to-confirm decisions for the row. They do not count as coverage.',
     '',
     '| Variant and source row | Status | Collision | Preimage | Source premise |',
     '| --- | --- | --- | --- | --- |',
-    ...rows.map(({ name, url, status, sourceStrengths, premise }) =>
-      `| ${locator(name, url)} | ${status} | ${strength(sourceStrengths['collision-resistance'])} | ` +
+    ...rows.map(({ name, url, status, unresolved = [], sourceStrengths, premise }) =>
+      `| ${locator(name, url)} | ${status}${unresolved.length ? `; ${unresolved.length} to-confirm` : ''} | ` +
+      `${strength(sourceStrengths['collision-resistance'])} | ` +
       `${strength(sourceStrengths['preimage-resistance'])} | ${premise} |`),
   ].join('\n');
 }

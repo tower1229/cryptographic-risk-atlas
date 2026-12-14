@@ -620,7 +620,7 @@
             "locator": "§4.1.3, Table 8, printed pp. 18–19",
             "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
             "metric": "hash-strength-facts",
-            "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
+            "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output, and Table 8 gives no numeric length. Each SHAKE row needs a reviewed fact that carries the Table 8 category under that premise. Output-length strength facts and to-confirm decisions do not meet it. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
             "denominator": 16,
             "counts": {
               "covered": 14,
@@ -941,17 +941,23 @@
                     }
                   }
                 },
-                "premise": "FIPS 202, sufficiently long output",
+                "premise": "FIPS 202, sufficiently long output (no numeric length stated)",
                 "status": "missing",
                 "unmet": [
                   {
-                    "fact": "shake128-collision-resistance",
-                    "reason": "wrong-fact"
+                    "fact": "shake128-table8-collision-category",
+                    "reason": "missing-fact"
                   },
                   {
-                    "fact": "shake128-preimage-resistance",
-                    "reason": "wrong-fact"
+                    "fact": "shake128-table8-preimage-category",
+                    "reason": "missing-fact"
                   }
+                ],
+                "unresolved": [
+                  "shake128-collision-resistance-decision",
+                  "shake128-intermediate-output-collision-decision",
+                  "shake128-intermediate-output-preimage-decision",
+                  "shake128-preimage-resistance-decision"
                 ]
               },
               {
@@ -1044,17 +1050,23 @@
                     }
                   }
                 },
-                "premise": "FIPS 202, sufficiently long output",
+                "premise": "FIPS 202, sufficiently long output (no numeric length stated)",
                 "status": "missing",
                 "unmet": [
                   {
-                    "fact": "shake256-collision-resistance",
-                    "reason": "wrong-fact"
+                    "fact": "shake256-table8-collision-category",
+                    "reason": "missing-fact"
                   },
                   {
-                    "fact": "shake256-preimage-resistance",
-                    "reason": "wrong-fact"
+                    "fact": "shake256-table8-preimage-category",
+                    "reason": "missing-fact"
                   }
+                ],
+                "unresolved": [
+                  "shake256-collision-resistance-decision",
+                  "shake256-intermediate-output-collision-decision",
+                  "shake256-intermediate-output-preimage-decision",
+                  "shake256-preimage-resistance-decision"
                 ]
               },
               {
