@@ -42,7 +42,47 @@ function reviewRsa(path, extra = []) {
   return { result, decision, check };
 }
 
-function exportTrial(script, edit) {
+// Rehearsal subprocesses evaluate hypothetical methodology against the reviewed release.
+// Candidate records are not part of that release, so the rehearsal hides data/candidates
+// unless a test explicitly opts out. Production validation is unchanged.
+const candidatesDirectory = resolve(root, 'data', 'candidates');
+
+function runPatched(script, replacements, { hideCandidates = false, extraCandidates = {} } = {}) {
+  const files = { ...replacements };
+  for (const [name, path] of Object.entries(extraCandidates)) files[resolve(candidatesDirectory, name)] = path;
+  const loader = `
+    import fs from 'node:fs';
+    import path from 'node:path';
+    import { syncBuiltinESMExports } from 'node:module';
+    const replacements = ${JSON.stringify(files)};
+    const hidden = ${JSON.stringify(hideCandidates ? candidatesDirectory : null)};
+    const extraDirectory = ${JSON.stringify(candidatesDirectory)};
+    const extraNames = ${JSON.stringify(Object.keys(extraCandidates))};
+    const read = fs.readFileSync;
+    const stat = fs.statSync;
+    const list = fs.readdirSync;
+    const isHidden = (target) => hidden !== null &&
+      (target === hidden || target.startsWith(hidden + path.sep));
+    fs.readFileSync = (file, ...options) => read(replacements[file] ?? file, ...options);
+    fs.statSync = (file, ...options) => stat(replacements[file] ?? file, ...options);
+    fs.readdirSync = (directory, ...options) => {
+      const target = typeof directory === 'string' ? path.resolve(directory) : directory;
+      if (typeof target === 'string' && isHidden(target)) return [];
+      // data/candidates always exists (it holds README.md); its subdirectories may not.
+      const entries = list(directory, ...options);
+      if (target !== extraDirectory || !options[0]?.withFileTypes) return entries;
+      return [...entries, ...extraNames.map((name) => ({
+        name, isSymbolicLink: () => false, isDirectory: () => false, isFile: () => true,
+      }))];
+    };
+    syncBuiltinESMExports();
+  `;
+  return spawnSync(process.execPath,
+    ['--import', 'data:text/javascript,' + encodeURIComponent(loader), `scripts/${script}.mjs`],
+    { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+}
+
+function exportTrial(script, edit, { isolateCandidates = true, extraCandidates = {} } = {}) {
   const rows = new Map(publicAuthorRecords(trial).filter(({ record }) => record.record_type === 'entity')
     .map(({ record }) => [record.id, record]));
   const methodologyPath = disk('trial-methodology.json', JSON.stringify({
@@ -60,17 +100,7 @@ function exportTrial(script, edit) {
   }
 
   // Supply changed rehearsal inputs to the regular CLI and reuse the rest of the repository.
-  const loader = `
-    import fs from 'node:fs';
-    import { syncBuiltinESMExports } from 'node:module';
-    const replacements = ${JSON.stringify(replacements)};
-    const read = fs.readFileSync;
-    fs.readFileSync = (path, ...options) => read(replacements[path] ?? path, ...options);
-    syncBuiltinESMExports();
-  `;
-  return spawnSync(process.execPath,
-    ['--import', 'data:text/javascript,' + encodeURIComponent(loader), `scripts/${script}.mjs`],
-    { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+  return runPatched(script, replacements, { hideCandidates: isolateCandidates, extraCandidates });
 }
 
 test('an actual 112-bit query explanation cannot be an authored reason in either 128-bit exporter', () => {
@@ -204,4 +234,65 @@ test('numeric reason tampering cannot turn the published reason into source text
   assert.throws(() => assertPublicSnapshot(changed), /published decisions differ from reviewed source records/);
   const legit = byId(publicAuthorRecords(formal).find(({ record }) => record.id === 'rsa-signatures').record.decisions, family);
   assert.match(legit.reason, /^{{comparison}} NIST IR 8547/);
+});
+
+const probeId = 'rehearsal-isolation-probe';
+function probeCandidate(classicalStrength, unit = 'bits') {
+  // Passing null for unit omits the unit from the strength bound.
+  const fact = probeId + '-collision';
+  return {
+    schema_version: '0.6.0', record_type: 'entity', id: probeId, name: 'Rehearsal isolation probe', kind: 'scheme',
+    review_status: 'candidate', identifiers: [],
+    facts: [{
+      id: fact, kind: 'strength', scope: { entity: probeId, use: 'hashing', property: 'collision-resistance' },
+      statement: 'Test-only candidate supplied to a subprocess; it is never written to data/.',
+      evidence: ['nist-ir8547-symmetric-strengths'],
+      values: { classical_strength: { eq: classicalStrength, ...(unit === null ? {} : { unit }) }, nist_security_category: { lt: 1, unit: 'category' } },
+    }],
+    decisions: [{ id: fact + '-decision', scope: { from: fact }, status: 'quantum-vulnerable', criteria: ['M-QV-002'] }],
+  };
+}
+const probeFile = (label, record) => ({ [probeId + '.yaml']: disk(label + '.yaml', JSON.stringify(record)) });
+const recordCount = (stdout) => Number(/Data validation passed: (\d+) records/.exec(stdout)?.[1]);
+
+test('the 128-bit rehearsal hides unrelated candidates while normal validation still evaluates them', () => {
+  const valid = probeFile('probe-112', probeCandidate(112));
+  const plain = runPatched('validate-data', {});
+  const production = runPatched('validate-data', {}, { extraCandidates: valid });
+  assert.equal(plain.status, 0, plain.stderr);
+  assert.equal(production.status, 0, production.stderr);
+  assert.equal(recordCount(production.stdout), recordCount(plain.stdout) + 1, 'normal validation reads the candidate');
+  const productionExport = runPatched('export-public', {}, { extraCandidates: valid });
+  assert.equal(productionExport.status, 0, productionExport.stderr);
+  assert.deepEqual(JSON.parse(productionExport.stdout), formal, 'candidates stay out of the production export');
+
+  // Without isolation the hypothetical 128-bit floor is applied to the candidate and rejects it.
+  const leaked = exportTrial('export-public', undefined, { isolateCandidates: false, extraCandidates: valid });
+  assert.equal(leaked.status, 1);
+  assert.match(leaked.stderr, /rehearsal-isolation-probe-collision-decision: reviewed matching weak criterion preempts the quantum decision/);
+
+  for (const script of ['export-data', 'export-public']) {
+    const isolated = exportTrial(script, undefined, { extraCandidates: valid });
+    assert.equal(isolated.status, 0, isolated.stderr);
+    const snapshot = JSON.parse(isolated.stdout);
+    assert.deepEqual(script === 'export-public' ? snapshot : publicDataset(snapshot), trial);
+  }
+});
+
+test('normal validation still rejects genuinely invalid candidates', () => {
+  const below = runPatched('validate-data', {}, { extraCandidates: probeFile('probe-80', probeCandidate(80)) });
+  assert.equal(below.status, 1);
+  assert.match(below.stderr, /rehearsal-isolation-probe\.yaml: rehearsal-isolation-probe-collision-decision: reviewed matching weak criterion preempts the quantum decision/);
+  const exported = runPatched('export-public', {}, { extraCandidates: probeFile('probe-80-export', probeCandidate(80)) });
+  assert.equal(exported.status, 1);
+  assert.equal(exported.stdout, '');
+  assert.match(exported.stderr, /preempts the quantum decision/);
+  const unitless = runPatched('validate-data', {}, { extraCandidates: probeFile('probe-unitless', probeCandidate(112, null)) });
+  assert.equal(unitless.status, 1);
+  assert.match(unitless.stderr, /rehearsal-isolation-probe\.yaml/);
+  const dangling = probeCandidate(112);
+  dangling.facts[0].evidence = ['rehearsal-isolation-missing-source'];
+  const unknown = runPatched('validate-data', {}, { extraCandidates: probeFile('probe-dangling', dangling) });
+  assert.equal(unknown.status, 1);
+  assert.match(unknown.stderr, /rehearsal-isolation-probe\.yaml.*rehearsal-isolation-missing-source/);
 });
