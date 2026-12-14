@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: fips202-xof-related-outputs
+publisher: National Institute of Standards and Technology
+title: "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"
+url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf#page=32
+document_id: FIPS 202
+document_version: August 2015
+locator: Appendix A.2 (pp. 24–25).
+source_published_at: 2015-08
+accessed_at: '2026-12-14T06:41:37Z'
+reviewed_at: null
+review_status: candidate
+specification_status: final
+excerpt: "given any positive integers d and e, and any message M, Truncd(SHAKE128(M, d+e)) is identical to SHAKE128(M, d). The same property holds for SHAKE256."
+content_sha256: 1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e
+license_note: U.S. Government work published by NIST. This record provides a factual summary, a short quotation and a source locator.

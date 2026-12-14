@@ -1,0 +1,102 @@
+schema_version: 0.6.0
+record_type: entity
+id: sha3-512
+name: SHA3-512
+kind: scheme
+review_status: candidate
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.2.10
+    facts:
+      - sha3-512-object-identifier
+synonyms:
+  - id-sha3-512
+facts:
+  - id: sha3-512-definition
+    kind: definition
+    scope:
+      entity: sha3-512
+    statement: >-
+      FIPS 202 §6.1 defines SHA3-512(M) = KECCAK[1024](M || 01, 512), an approved SHA-3 hash function with a fixed 512-bit digest. KECCAK[c] uses KECCAK-p[1600, 24] with pad10*1 and rate 1600 − c (§5.2), so the capacity is 1024 bits (c = 2d) and the rate is 576 bits. §7 Table 3 gives the matching HMAC input block size of 72 bytes.
+    evidence:
+      - fips202-sha3-function-definitions
+  - id: sha3-512-distinct-from-other-keccak-instances
+    kind: definition
+    scope:
+      entity: sha3-512
+    statement: >-
+      The two-bit suffix 01 separates SHA3-512 inputs from the SHA-3 XOFs, which append 1111, and from other KECCAK[c] domains (FIPS 202 §§6.1–6.3). SHA3-512 also differs from SHAKE128 or SHAKE256 truncated to 512 bits and from the other SHA3-d functions, which use other capacities or suffixes. FIPS 202 §1 presents SHA3-512 as an alternative to the SHA-2 function with the same digest length, SHA-512; the two are different algorithms, so the shared length supports no alias.
+    evidence:
+      - fips202-sha3-function-definitions
+      - fips202-xof-related-outputs
+  - id: sha3-512-object-identifier
+    kind: definition
+    scope:
+      entity: sha3-512
+    statement: >-
+      The NIST Computer Security Objects Register assigns id-sha3-512 ::= { hashAlgs 10 }, where hashAlgs ::= { nistAlgorithms 2 } and nistAlgorithms is 2.16.840.1.101.3.4. The resulting value is 2.16.840.1.101.3.4.2.10. The register states that this hash algorithm identifier carries no parameters.
+    evidence:
+      - nist-csor-hash-algorithm-oids
+  - id: sha3-512-collision-resistance
+    kind: resistance
+    scope:
+      entity: sha3-512
+      use: hashing
+      property: collision-resistance
+    statement: >-
+      NIST IR 8547 §4.1.3 Table 8 lists SHA3-512 with 256 bits of classical collision security strength and Category 5. FIPS 202 Appendix A.1 Table 4 lists the same 256-bit collision strength for SHA3-512.
+    evidence:
+      - nist-ir8547-symmetric-strengths
+      - fips202-security-strengths-table4
+    values:
+      classical_strength:
+        eq: 256
+        unit: bits
+      nist_security_category:
+        eq: 5
+        unit: category
+  - id: sha3-512-preimage-resistance
+    kind: resistance
+    scope:
+      entity: sha3-512
+      use: hashing
+      property: preimage-resistance
+    statement: >-
+      NIST IR 8547 §4.1.3 Table 8 lists SHA3-512 with 512 bits of classical preimage security strength and Category 5. Table 8 footnote 3 measures preimage strength by the work needed to find a first or second preimage with high probability. FIPS 202 Appendix A.1 Table 4 lists 512 bits for both preimage and second preimage of SHA3-512.
+    evidence:
+      - nist-ir8547-symmetric-strengths
+      - fips202-security-strengths-table4
+    values:
+      classical_strength:
+        eq: 512
+        unit: bits
+      nist_security_category:
+        eq: 5
+        unit: category
+decisions:
+  - id: sha3-512-collision-resistance-decision
+    scope:
+      from: sha3-512-collision-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: >-
+      The Table 8 category meets the project baseline for this hash property.
+  - id: sha3-512-preimage-resistance-decision
+    scope:
+      from: sha3-512-preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: >-
+      The Table 8 category meets the project baseline for this hash property.
+notes:
+  - scope:
+      entity: sha3-512
+      use: hashing
+    statement: >-
+      Collision and preimage resistance are separate Table 8 columns. Second-preimage work is folded into the preimage column by footnote 3, so no separate second-preimage case is recorded. These facts cite the SHA3-512 row directly and are not copied from SHA-512 or other SHA-3 functions.
+    facts:
+      - sha3-512-collision-resistance
+      - sha3-512-preimage-resistance

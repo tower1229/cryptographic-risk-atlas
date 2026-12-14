@@ -1,0 +1,247 @@
+schema_version: 0.6.0
+record_type: entity
+id: shake128
+name: SHAKE128
+kind: scheme
+review_status: candidate
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.2.11
+    facts:
+      - shake128-object-identifiers
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.2.17
+    facts:
+      - shake128-object-identifiers
+synonyms:
+  - id-shake128
+  - id-shake128-len
+facts:
+  - id: shake128-definition
+    kind: definition
+    scope:
+      entity: shake128
+    statement: >-
+      FIPS 202 §6.2 defines SHAKE128(M, d) = KECCAK[256](M || 1111, d), an approved SHA-3 extendable-output function (XOF) for any output length d in bits. The capacity is 256 bits and the rate is 1344 bits (§5.2). §7 approves SHAKE128 as an XOF whose approved uses are specified in NIST Special Publications and states that the XOFs are not approved as hash functions. §6.3 gives the equivalent definition through RawSHAKE128. The suffix 128 names the security strength the function can generally support, not an output length (§1).
+    evidence:
+      - fips202-sha3-function-definitions
+  - id: shake128-output-length-parameter
+    kind: definition
+    scope:
+      entity: shake128
+    statement: >-
+      The output length d is a caller-selected parameter measured in bits. A length given in bytes must be multiplied by 8 before comparison. FIPS 202 Appendix A.2 shows that for any d and e, Trunc_d(SHAKE128(M, d+e)) equals SHAKE128(M, d), so outputs of different lengths for the same message are related. The CSOR parameter ShakeOutputLen of id-shake128-len is an output length in bits.
+    evidence:
+      - fips202-sha3-function-definitions
+      - fips202-xof-related-outputs
+      - nist-csor-hash-algorithm-oids
+  - id: shake128-boundary-with-related-functions
+    kind: definition
+    scope:
+      entity: shake128
+    statement: >-
+      SHAKE128 differs from the fixed-length SHA3-d hash functions, which use suffix 01 and capacity 2d (FIPS 202 §§6.1–6.2). SP 800-185 §3.2 states that cSHAKE128(X, L, "", "") equals SHAKE128(X, L); cSHAKE128 with a nonempty function name or customization string is a separate function with unrelated outputs, which §8.2.1 says has the same security properties as SHAKE128(X, L). KMAC, TupleHash, ParallelHash and other algorithms that call SHAKE128 internally are separate constructions, and these facts do not transfer to them.
+    evidence:
+      - fips202-sha3-function-definitions
+      - nist-sp800-185-cshake-shake-boundary
+  - id: shake128-object-identifiers
+    kind: definition
+    scope:
+      entity: shake128
+    statement: >-
+      The NIST Computer Security Objects Register assigns id-shake128 ::= { hashAlgs 11 } (2.16.840.1.101.3.4.2.11), which carries no parameters, and id-shake128-len ::= { hashAlgs 17 } (2.16.840.1.101.3.4.2.17), which carries ShakeOutputLen, an INTEGER output length in bits. hashAlgs is { nistAlgorithms 2 } and nistAlgorithms is 2.16.840.1.101.3.4. The register does not fix an output length for id-shake128; a protocol profile using that identifier may do so.
+    evidence:
+      - nist-csor-hash-algorithm-oids
+  - id: shake128-collision-resistance
+    kind: resistance
+    scope:
+      entity: shake128
+      use: extendable-output-function
+      property: collision-resistance
+      when:
+        output_length:
+          ge: 256
+          unit: bits
+    statement: >-
+      NIST IR 8547 §4.1.3 Table 8 lists SHAKE128 "(assuming large enough output size)" with 128 bits of classical collision security strength and Category 2. FIPS 202 Appendix A.1 Table 4 gives SHAKE128 collision strength min(d/2, 128) bits for a d-bit output, which reaches 128 bits exactly when d is at least 256 bits. Table 8 states no numeric output length; the 256-bit bound is derived from the Table 4 formula.
+    evidence:
+      - nist-ir8547-symmetric-strengths
+      - fips202-security-strengths-table4
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 2
+        unit: category
+  - id: shake128-short-output-collision-strength
+    kind: strength
+    scope:
+      entity: shake128
+      use: extendable-output-function
+      property: collision-resistance
+      when:
+        output_length:
+          gt: 0
+          lt: 224
+          unit: bits
+    statement: >-
+      FIPS 202 Appendix A.1 Table 4 gives SHAKE128 collision strength min(d/2, 128) bits, and the following text states that a d-bit random function cannot provide more than d/2 bits against collision attacks. For positive output lengths below 224 bits, the collision strength d/2 is therefore below 112 bits. The interval is derived from the formula.
+    evidence:
+      - fips202-security-strengths-table4
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    valuation: project-inference
+  - id: shake128-intermediate-output-collision-strength
+    kind: strength
+    scope:
+      entity: shake128
+      use: extendable-output-function
+      property: collision-resistance
+      when:
+        output_length:
+          ge: 224
+          lt: 256
+          unit: bits
+    statement: >-
+      For output lengths from 224 bits up to but excluding 256 bits, FIPS 202 Appendix A.1 Table 4 gives SHAKE128 collision strength d/2, from 112 bits up to but excluding 128 bits. NIST IR 8547 Table 8 rates SHAKE128 only for a large enough output size and gives no category for these lengths. The interval is derived from the formula.
+    evidence:
+      - fips202-security-strengths-table4
+      - nist-ir8547-symmetric-strengths
+    values:
+      classical_strength:
+        ge: 112
+        lt: 128
+        unit: bits
+    valuation: project-inference
+  - id: shake128-preimage-resistance
+    kind: resistance
+    scope:
+      entity: shake128
+      use: extendable-output-function
+      property: preimage-resistance
+      when:
+        output_length:
+          ge: 256
+          unit: bits
+    statement: >-
+      NIST IR 8547 §4.1.3 Table 8 lists SHAKE128 "(assuming large enough output size)" with 128 bits of classical preimage security strength and Category 2; footnote 3 covers first and second preimages. FIPS 202 Appendix A.1 Table 4 gives a preimage strength of at least min(d, 128) bits, so it is at least 128 bits for d of 128 bits or more, and A.1 adds that it exceeds 128 bits when d > r + c/2. Table 8 states no output length for Category 2. In the same table, a 160-bit SHA-1 preimage is Category 1 and a 224-bit SHA-224 preimage is Category 3, so the category depends on output length. This candidate applies Category 2 only from 256 bits, where the collision rating also applies; that bound is a project inference.
+    evidence:
+      - nist-ir8547-symmetric-strengths
+      - fips202-security-strengths-table4
+    values:
+      classical_strength:
+        ge: 128
+        unit: bits
+      nist_security_category:
+        eq: 2
+        unit: category
+    valuation: project-inference
+  - id: shake128-short-output-preimage-strength
+    kind: strength
+    scope:
+      entity: shake128
+      use: extendable-output-function
+      property: preimage-resistance
+      when:
+        output_length:
+          gt: 0
+          lt: 112
+          unit: bits
+    statement: >-
+      FIPS 202 Appendix A.1 states that a d-bit random function cannot provide more than d bits of security against preimage and second-preimage attacks, so SHAKE128 provides less than 128 bits when d is small. For positive output lengths below 112 bits, the preimage strength is therefore below 112 bits. The interval is derived from that statement.
+    evidence:
+      - fips202-security-strengths-table4
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    valuation: project-inference
+  - id: shake128-intermediate-output-preimage-strength
+    kind: strength
+    scope:
+      entity: shake128
+      use: extendable-output-function
+      property: preimage-resistance
+      when:
+        output_length:
+          ge: 112
+          lt: 256
+          unit: bits
+    statement: >-
+      For output lengths from 112 bits up to but excluding 256 bits, FIPS 202 Appendix A.1 gives SHAKE128 a preimage strength of at least 112 bits: d bits below 128 and at least 128 bits from 128 onward. NIST IR 8547 Table 8 gives Category 2 only for a large enough output size and does not say whether these lengths qualify. The interval is derived from FIPS 202.
+    evidence:
+      - fips202-security-strengths-table4
+      - nist-ir8547-symmetric-strengths
+    values:
+      classical_strength:
+        ge: 112
+        unit: bits
+    valuation: project-inference
+decisions:
+  - id: shake128-collision-resistance-decision
+    scope:
+      from: shake128-collision-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: >-
+      The NIST rating for this XOF and property meets the project’s Category 1 baseline at the stated output length.
+  - id: shake128-short-output-collision-decision
+    scope:
+      from: shake128-short-output-collision-strength
+    status: weak
+    criteria:
+      - R16-A
+    reason: >-
+      FIPS 202 bounds SHAKE128 collision strength by half the output length. {{comparison}}
+  - id: shake128-intermediate-output-collision-decision
+    scope:
+      from: shake128-intermediate-output-collision-strength
+    status: to-confirm
+    reason: >-
+      FIPS 202 gives classical strength for these output lengths, and NIST IR 8547 Table 8 assigns its SHAKE128 category only for a large enough output size. Neither source settles the quantum category in this interval.
+    question: >-
+      Which NIST security category applies to SHAKE128 collision resistance for output lengths from 224 bits up to but excluding 256 bits?
+    resolution_needed: >-
+      An authoritative assessment that rates SHAKE128 collision resistance at these output lengths, or that states the output size NIST IR 8547 Table 8 assumes for the SHAKE128 rating.
+  - id: shake128-preimage-resistance-decision
+    scope:
+      from: shake128-preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: >-
+      The NIST rating for this XOF and property meets the project’s Category 1 baseline at the stated output length.
+  - id: shake128-short-output-preimage-decision
+    scope:
+      from: shake128-short-output-preimage-strength
+    status: weak
+    criteria:
+      - R16-A
+    reason: >-
+      FIPS 202 bounds SHAKE128 preimage strength by the output length. {{comparison}}
+  - id: shake128-intermediate-output-preimage-decision
+    scope:
+      from: shake128-intermediate-output-preimage-strength
+    status: to-confirm
+    reason: >-
+      FIPS 202 gives classical strength for these output lengths, and NIST IR 8547 Table 8 assigns its SHAKE128 category only for a large enough output size. Neither source settles the quantum category in this interval.
+    question: >-
+      Which NIST security category applies to SHAKE128 preimage resistance for output lengths from 112 bits up to but excluding 256 bits?
+    resolution_needed: >-
+      An authoritative assessment that rates SHAKE128 preimage resistance at these output lengths, or that states the output size NIST IR 8547 Table 8 assumes for the SHAKE128 rating.
+notes:
+  - scope:
+      entity: shake128
+      use: extendable-output-function
+    statement: >-
+      Every SHAKE128 security case depends on output_length in bits. With no output length the cases stay conditional. FIPS 202 §7 does not approve SHAKE128 as a hash function, so a query under the hashing use matches none of these cases. Collision and preimage resistance are recorded separately because their output-length requirements differ.
+    facts:
+      - shake128-definition
+      - shake128-output-length-parameter
+      - shake128-collision-resistance
+      - shake128-preimage-resistance

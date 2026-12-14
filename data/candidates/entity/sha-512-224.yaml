@@ -1,0 +1,99 @@
+schema_version: 0.6.0
+record_type: entity
+id: sha-512-224
+name: SHA-512/224
+kind: scheme
+review_status: candidate
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.2.5
+    facts:
+      - sha-512-224-object-identifier
+synonyms:
+  - id-sha512-224
+facts:
+  - id: sha-512-224-definition
+    kind: definition
+    scope:
+      entity: sha-512-224
+    statement: >-
+      FIPS 180-4 specifies SHA-512/224 as an approved SHA-2 hash algorithm. §6.6 defines it exactly as SHA-512 (§6.4) except that the initial hash value is the one given in §5.3.6.1, produced by the SHA-512/t IV Generation Function with t = 224, and the final hash value is truncated to its left-most 224 bits. Figure 1 gives a message size below 2^128 bits, 1024-bit blocks, 64-bit words and a 224-bit message digest. The digest length is fixed.
+    evidence:
+      - fips180-4-sha512t-definitions
+  - id: sha-512-224-distinct-from-sha-224-and-truncated-sha-512
+    kind: definition
+    scope:
+      entity: sha-512-224
+    statement: >-
+      SHA-512/224 is a different function from SHA-224: SHA-224 is specified from SHA-256 with 512-bit blocks, 32-bit words and its own initial hash value (FIPS 180-4 Figure 1 and §6). It is also different from truncating a SHA-512 digest to 224 bits, because §5.3.6 requires a distinct initial hash value for each SHA-512/t function, whereas SHA-512 uses the initial hash value of §5.3.5. FIPS 180-4 §7 treats truncation of a longer digest as a separate technique governed by SP 800-107. An equal digest length therefore supports no alias or output equivalence with either function.
+    evidence:
+      - fips180-4-sha512t-definitions
+  - id: sha-512-224-object-identifier
+    kind: definition
+    scope:
+      entity: sha-512-224
+    statement: >-
+      The NIST Computer Security Objects Register assigns id-sha512-224 ::= { hashAlgs 5 }, where hashAlgs ::= { nistAlgorithms 2 } and nistAlgorithms is 2.16.840.1.101.3.4. The resulting value is 2.16.840.1.101.3.4.2.5. The register states that this hash algorithm identifier carries no parameters.
+    evidence:
+      - nist-csor-hash-algorithm-oids
+  - id: sha-512-224-collision-resistance
+    kind: strength
+    scope:
+      entity: sha-512-224
+      use: hashing
+      property: collision-resistance
+    statement: >-
+      NIST IR 8547 §4.1.3 Table 8 lists SHA-512/224 with 112 bits of classical collision security strength and collision security category <1. FIPS 202 Appendix A.1 Table 4 lists the same 112-bit collision strength for SHA-512/224.
+    evidence:
+      - nist-ir8547-symmetric-strengths
+      - fips202-security-strengths-table4
+    values:
+      classical_strength:
+        eq: 112
+        unit: bits
+      nist_security_category:
+        lt: 1
+        unit: category
+  - id: sha-512-224-preimage-resistance
+    kind: resistance
+    scope:
+      entity: sha-512-224
+      use: hashing
+      property: preimage-resistance
+    statement: >-
+      NIST IR 8547 §4.1.3 Table 8 lists SHA-512/224 with 224 bits of classical preimage security strength and Category 3. Table 8 footnote 3 measures preimage strength by the work needed to find a first or second preimage with high probability. FIPS 202 Appendix A.1 Table 4 lists 224 bits for both preimage and second preimage of SHA-512/224, with no message-length term.
+    evidence:
+      - nist-ir8547-symmetric-strengths
+      - fips202-security-strengths-table4
+    values:
+      classical_strength:
+        eq: 224
+        unit: bits
+      nist_security_category:
+        eq: 3
+        unit: category
+decisions:
+  - id: sha-512-224-collision-resistance-decision
+    scope:
+      from: sha-512-224-collision-resistance
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-002
+  - id: sha-512-224-preimage-resistance-decision
+    scope:
+      from: sha-512-224-preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: >-
+      The Table 8 category meets the project baseline for this hash property.
+notes:
+  - scope:
+      entity: sha-512-224
+      use: hashing
+    statement: >-
+      Collision and preimage resistance are separate Table 8 columns. Second-preimage work is folded into the preimage column by footnote 3, so no separate second-preimage case is recorded. These facts cite the SHA-512/224 rows directly and are not copied from SHA-224 or SHA-512.
+    facts:
+      - sha-512-224-collision-resistance
+      - sha-512-224-preimage-resistance

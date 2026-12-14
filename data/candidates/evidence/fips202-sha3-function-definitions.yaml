@@ -1,0 +1,19 @@
+schema_version: 0.6.0
+record_type: evidence
+id: fips202-sha3-function-definitions
+publisher: National Institute of Standards and Technology
+title: "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"
+url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf#page=28
+document_id: FIPS 202
+document_version: August 2015
+locator: §1 (pp. 1–2); §5.2 KECCAK[c] definition (p. 20); §6.1, §6.2 and §6.3 (pp. 20–21); §7 including Table 3 (p. 22).
+source_published_at: 2015-08
+accessed_at: '2026-12-14T06:41:37Z'
+reviewed_at: null
+review_status: candidate
+specification_status: final
+excerpt: "SHAKE128 and SHAKE256 are approved XOFs, whose approved uses will be specified in NIST Special Publications. Although some of those uses may overlap with the uses of approved hash functions, the XOFs are not approved as hash functions"
+content_sha256: 1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e
+license_note: U.S. Government work published by NIST. This record provides a factual summary, a short quotation and a source locator.
+gaps:
+  - The CSRC publication page carries a planning note dated 2025-03-13 announcing an update of FIPS 202 and a typographical correction to non-normative Appendix B, Algorithm 10. The correction does not affect the cited sections. No revised edition was published on that page at access time.

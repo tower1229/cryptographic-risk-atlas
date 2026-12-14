@@ -1,0 +1,19 @@
+schema_version: 0.6.0
+record_type: evidence
+id: fips180-4-sha512t-definitions
+publisher: National Institute of Standards and Technology
+title: Secure Hash Standard (SHS)
+url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf#page=21
+document_id: FIPS 180-4
+document_version: August 2015
+locator: §1 Figure 1, SHA-224, SHA-256, SHA-512, SHA-512/224 and SHA-512/256 rows (p. 3); §5.3.6, §5.3.6.1 and §5.3.6.2 (pp. 16–17); §6 opening paragraph, §6.6 and §6.7 (pp. 18 and 26); §7 (p. 27).
+source_published_at: 2015-08
+accessed_at: '2026-12-14T06:41:37Z'
+reviewed_at: null
+review_status: candidate
+specification_status: final
+excerpt: "“SHA-512/t” is the general name for a t-bit hash function based on SHA-512 whose output is truncated to t bits. Each hash function requires a distinct initial hash value."
+content_sha256: 0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82
+license_note: U.S. Government work published by NIST. This record provides a factual summary, a short quotation and a source locator.
+gaps:
+  - The CSRC publication page carries a planning note dated 2023-03-07 stating that NIST decided to revise FIPS 180-4. No revised edition was published on that page at access time.
