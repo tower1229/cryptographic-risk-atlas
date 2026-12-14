@@ -1,0 +1,265 @@
+{
+  "catalogVersion": 1,
+  "id": "fips-204",
+  "source": { "name": "FIPS 204", "url": "https://doi.org/10.6028/NIST.FIPS.204", "version": "2024-08-13 Final" },
+  "scope": "ML-DSA named parameter sets and the scoped facts described for this sample.",
+  "denominatorRule": "Count each named parameter set once.",
+  "groups": [
+    {
+      "id": "parameter-sets",
+      "name": "ML-DSA parameter sets",
+      "locator": "§4 Tables 1–2, §3.6.1 and §§5.2, 5.4",
+      "metric": "reviewed-facts",
+      "notes": "Reviewed named sets, key and signature encodings, and distinct direct and pre-hash facts. FIPS 204 §3.6.1 and IR 8547 Table 3 footnote 2 distinguish the two ML-DSA-44 categories by approved key-generation RBG strength.",
+      "members": [
+        {
+          "id": "ml-dsa-44",
+          "name": "ML-DSA-44",
+          "entity": "ml-dsa-44",
+          "locator": "§4 Tables 1–2, ML-DSA-44",
+          "facts": [
+            {
+              "fact": "ml-dsa-44-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-DSA-44" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "ml-dsa-44-family-parameter" }
+              },
+              "statementRevision": "sha256:261ed178de3f71ecca2450614d5cc5593b4392ef839a58e4d38bb880a0b650c1",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-44-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 1312, "unit": "bytes" }, "signature_size": { "eq": 2420, "unit": "bytes" } },
+              "statementRevision": "sha256:ca32d32cfc79a86e48995b30e8746243c8c7e986c944aa1004be5e2189f50bb2",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-44-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 2560, "unit": "bytes" } },
+              "statementRevision": "sha256:bf6a38b278176f512557221a042aa51b831da53ee5eab54f0f7aeb2044e91d7b",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-44-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": {
+                  "signature_interface": "pure-direct",
+                  "keygen_rbg_approved_and_compliant": true,
+                  "rbg_strength": { "ge": 128, "unit": "bits" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:a7bf92ea3d7a3538ac5428ee8c16a23646bd6ce972ba3a5a45fcde0a5d7c45a2",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-44-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": {
+                  "signature_interface": "pure-direct",
+                  "keygen_rbg_approved_and_compliant": true,
+                  "rbg_strength": { "ge": 128, "lt": 192, "unit": "bits" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:15b16e82fe095c42f99808da27525bd79950430f5f2e9907077197298ff0c8a9",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "ml-dsa-44-category-2",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": {
+                  "signature_interface": "pure-direct",
+                  "keygen_rbg_approved_and_compliant": true,
+                  "rbg_strength": { "ge": 192, "unit": "bits" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 2, "unit": "category" } },
+              "statementRevision": "sha256:52a96e272dfacc6343a3286d1ca54e355dc7b05ddb1ccdd53bd3d85886811904",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "ml-dsa-44-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "ml-dsa-65",
+          "name": "ML-DSA-65",
+          "entity": "ml-dsa-65",
+          "locator": "§4 Tables 1–2, ML-DSA-65",
+          "facts": [
+            {
+              "fact": "ml-dsa-65-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-DSA-65" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "ml-dsa-65-family-parameter" }
+              },
+              "statementRevision": "sha256:c4024c5f3a25355ba51d572c89e0b16b8c68b89f26d9eb1d1ea0d9453345b837",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-65-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 1952, "unit": "bytes" }, "signature_size": { "eq": 3309, "unit": "bytes" } },
+              "statementRevision": "sha256:61ca0893b6247a240da419a79ddc8922fe47989f0ca8858c4f2d010ccae901a4",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-65-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 4032, "unit": "bytes" } },
+              "statementRevision": "sha256:bf6a38b278176f512557221a042aa51b831da53ee5eab54f0f7aeb2044e91d7b",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-65-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength."
+                ],
+                "when": { "rbg_strength": { "ge": 192, "unit": "bits" } }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:752621f0f08c0f3b4e5355c527a081089027932c0e31acdc6267ccb2cb0af3ef",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-65-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength."
+                ],
+                "when": { "rbg_strength": { "ge": 192, "unit": "bits" } }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:65516505c8ad07cb6ae42b8d9fcbf9378e094172a01290d60659873434f8e387",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "ml-dsa-65-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "ml-dsa-87",
+          "name": "ML-DSA-87",
+          "entity": "ml-dsa-87",
+          "locator": "§4 Tables 1–2, ML-DSA-87",
+          "facts": [
+            {
+              "fact": "ml-dsa-87-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-DSA-87" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "ml-dsa-87-family-parameter" }
+              },
+              "statementRevision": "sha256:ca107cda667fca592c0c02b2cb3a99dfcb879dc48160a46656c24caac708ba40",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-87-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 2592, "unit": "bytes" }, "signature_size": { "eq": 4627, "unit": "bytes" } },
+              "statementRevision": "sha256:3010b1032ea8831c964d342016f4f46e5bced6d2bd1adc86960cb7c272b92ef1",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-87-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 4896, "unit": "bytes" } },
+              "statementRevision": "sha256:bf6a38b278176f512557221a042aa51b831da53ee5eab54f0f7aeb2044e91d7b",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-87-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength."
+                ],
+                "when": { "rbg_strength": { "ge": 256, "unit": "bits" } }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:562672a5a3899eed6a55724a33920222a56f11550e4b54fa49484c00cc46252b",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-87-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength."
+                ],
+                "when": { "rbg_strength": { "ge": 256, "unit": "bits" } }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:0e44145b83c57a683a963fd01bfc95090df75fc557b1ce35e51d104982f9729e",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "ml-dsa-87-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

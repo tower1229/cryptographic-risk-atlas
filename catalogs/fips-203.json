@@ -1,0 +1,279 @@
+{
+  "catalogVersion": 1,
+  "id": "fips-203",
+  "source": { "name": "FIPS 203", "url": "https://doi.org/10.6028/NIST.FIPS.203", "version": "2024-08-13 Final" },
+  "scope": "ML-KEM named parameter sets and the scoped facts described for this sample.",
+  "denominatorRule": "Count each named parameter set once.",
+  "groups": [
+    {
+      "id": "parameter-sets",
+      "name": "ML-KEM parameter sets",
+      "locator": "§8 Tables 2–3; §3.3",
+      "metric": "facts-and-conditional-decision",
+      "notes": "Parameter values, encodings, minimum RBG strength and a reviewed quantum assessment with its recorded prerequisites.",
+      "members": [
+        {
+          "id": "ml-kem-512",
+          "name": "ML-KEM-512",
+          "entity": "ml-kem-512",
+          "locator": "§8 Tables 2–3, ML-KEM-512",
+          "facts": [
+            {
+              "fact": "ml-kem-512-parameter-set",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-KEM-512" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-kem",
+                "reuse": false,
+                "role": "FIPS 203 parameter-set variant",
+                "fixed": { "parameter_set": "ml-kem-512-parameter-set" }
+              },
+              "statementRevision": "sha256:d7a529c11f9d30396b6a1303928838e241e09005d07505ce027b1138a10b4c3a",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-512-parameters",
+              "scope": {},
+              "values": {
+                "n": { "eq": 256, "unit": "count" },
+                "q": { "eq": 3329, "unit": "count" },
+                "k": { "eq": 2, "unit": "count" },
+                "eta1": { "eq": 3, "unit": "count" },
+                "eta2": { "eq": 2, "unit": "count" },
+                "du": { "eq": 10, "unit": "count" },
+                "dv": { "eq": 4, "unit": "count" }
+              },
+              "statementRevision": "sha256:7224fdf382d43875dcc1d49bbbf4ebb6484ee9497dd5d93faf4fe2a24f69223a",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-512-rbg",
+              "scope": { "use": [ "randomness-generation", "key-establishment" ] },
+              "values": { "required_rbg_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:51e2840e4cce88812b31d2d4a0b684e030a6227e5910f1a61b81e1ad0e5368e0",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-512-assumption",
+              "scope": {
+                "use": "key-establishment",
+                "property": "shared-secret-confidentiality",
+                "threat": "An adversary with access to a quantum computer.",
+                "conditions": [
+                  "Uses the ML-KEM-512 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+                ]
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:41a3a20a434fcac66363005bc79d5036c562589ef6b92da197af29173a7ec09d",
+              "evidence": [ "fips203-csrc-abstract", "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-512-encoded-sizes",
+              "scope": {},
+              "kind": "definition",
+              "values": {
+                "encapsulation_key_size": { "eq": 800, "unit": "bytes" },
+                "decapsulation_key_size": { "eq": 1632, "unit": "bytes" },
+                "ciphertext_size": { "eq": 768, "unit": "bytes" },
+                "shared_key_size": { "eq": 32, "unit": "bytes" }
+              },
+              "statementRevision": "sha256:507686ce10492fd1499bfb64856ae8edc7dd5da8b5278e572061860cd1d64330",
+              "evidence": [ "fips203-table3-encodings" ]
+            }
+          ],
+          "decision": {
+            "id": "ml-kem-512-qs",
+            "scope": {
+              "use": "key-establishment",
+              "property": "shared-secret-confidentiality",
+              "threat": "An adversary with access to a quantum computer.",
+              "conditions": [
+                "Uses the ML-KEM-512 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+              ],
+              "when": { "rbg_strength": { "ge": 128, "unit": "bits" } }
+            },
+            "status": "quantum-safe",
+            "criteria": [ "M-QS-001" ],
+            "basis": [ "ml-kem-512-assumption", "ml-kem-512-rbg" ]
+          }
+        },
+        {
+          "id": "ml-kem-768",
+          "name": "ML-KEM-768",
+          "entity": "ml-kem-768",
+          "locator": "§8 Tables 2–3, ML-KEM-768",
+          "facts": [
+            {
+              "fact": "ml-kem-768-parameter-set",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-KEM-768" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-kem",
+                "reuse": false,
+                "role": "FIPS 203 parameter-set variant",
+                "fixed": { "parameter_set": "ml-kem-768-parameter-set" }
+              },
+              "statementRevision": "sha256:a834a889279c27c07db1670bbad4cf13e5cd18804a8d992231ac8ca7c1ba9dd5",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-768-parameters",
+              "scope": {},
+              "values": {
+                "n": { "eq": 256, "unit": "count" },
+                "q": { "eq": 3329, "unit": "count" },
+                "k": { "eq": 3, "unit": "count" },
+                "eta1": { "eq": 2, "unit": "count" },
+                "eta2": { "eq": 2, "unit": "count" },
+                "du": { "eq": 10, "unit": "count" },
+                "dv": { "eq": 4, "unit": "count" }
+              },
+              "statementRevision": "sha256:9a27db29cd5e3c7fef2da6019bab17faee2e92805ea37e711c1883805d79dd16",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-768-rbg",
+              "scope": { "use": [ "randomness-generation", "key-establishment" ] },
+              "values": { "required_rbg_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:743a74f9125ae996385b78401e3f301cb1ed8d22f295388746928422dbc5de16",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-768-assumption",
+              "scope": {
+                "use": "key-establishment",
+                "property": "shared-secret-confidentiality",
+                "threat": "An adversary with access to a quantum computer.",
+                "conditions": [
+                  "Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+                ]
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:072808832ee7ec518f86f17b6429703a9cf488afd2190d1f9f3a2e9376aa48aa",
+              "evidence": [ "fips203-csrc-abstract", "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-768-encoded-sizes",
+              "scope": {},
+              "kind": "definition",
+              "values": {
+                "encapsulation_key_size": { "eq": 1184, "unit": "bytes" },
+                "decapsulation_key_size": { "eq": 2400, "unit": "bytes" },
+                "ciphertext_size": { "eq": 1088, "unit": "bytes" },
+                "shared_key_size": { "eq": 32, "unit": "bytes" }
+              },
+              "statementRevision": "sha256:507686ce10492fd1499bfb64856ae8edc7dd5da8b5278e572061860cd1d64330",
+              "evidence": [ "fips203-table3-encodings" ]
+            }
+          ],
+          "decision": {
+            "id": "ml-kem-768-qs",
+            "scope": {
+              "use": "key-establishment",
+              "property": "shared-secret-confidentiality",
+              "threat": "An adversary with access to a quantum computer.",
+              "conditions": [
+                "Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+              ],
+              "when": { "rbg_strength": { "ge": 192, "unit": "bits" } }
+            },
+            "status": "quantum-safe",
+            "criteria": [ "M-QS-001" ],
+            "basis": [ "ml-kem-768-assumption", "ml-kem-768-rbg" ]
+          }
+        },
+        {
+          "id": "ml-kem-1024",
+          "name": "ML-KEM-1024",
+          "entity": "ml-kem-1024",
+          "locator": "§8 Tables 2–3, ML-KEM-1024",
+          "facts": [
+            {
+              "fact": "ml-kem-1024-parameter-set",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-KEM-1024" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-kem",
+                "reuse": false,
+                "role": "FIPS 203 parameter-set variant",
+                "fixed": { "parameter_set": "ml-kem-1024-parameter-set" }
+              },
+              "statementRevision": "sha256:f09f4a3d35d680a51d5f557f125b6763c4114f8a71d2cdcf295a7413f76671f2",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-1024-parameters",
+              "scope": {},
+              "values": {
+                "n": { "eq": 256, "unit": "count" },
+                "q": { "eq": 3329, "unit": "count" },
+                "k": { "eq": 4, "unit": "count" },
+                "eta1": { "eq": 2, "unit": "count" },
+                "eta2": { "eq": 2, "unit": "count" },
+                "du": { "eq": 11, "unit": "count" },
+                "dv": { "eq": 5, "unit": "count" }
+              },
+              "statementRevision": "sha256:af2c05df7225adc61695e49c2c89657fb52187111d515702c5da3f0405da83b4",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-1024-rbg",
+              "scope": { "use": [ "randomness-generation", "key-establishment" ] },
+              "values": { "required_rbg_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:541c44156dbbedb95f7450e19082006aae8763cffbf9bd4a8898a209879108f0",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-1024-assumption",
+              "scope": {
+                "use": "key-establishment",
+                "property": "shared-secret-confidentiality",
+                "threat": "An adversary with access to a quantum computer.",
+                "conditions": [
+                  "Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+                ]
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:b9fe42cee3645f9700f792970eca67828742bab6a92a2550dfd973ca52f6bd21",
+              "evidence": [ "fips203-csrc-abstract", "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-1024-encoded-sizes",
+              "scope": {},
+              "kind": "definition",
+              "values": {
+                "encapsulation_key_size": { "eq": 1568, "unit": "bytes" },
+                "decapsulation_key_size": { "eq": 3168, "unit": "bytes" },
+                "ciphertext_size": { "eq": 1568, "unit": "bytes" },
+                "shared_key_size": { "eq": 32, "unit": "bytes" }
+              },
+              "statementRevision": "sha256:507686ce10492fd1499bfb64856ae8edc7dd5da8b5278e572061860cd1d64330",
+              "evidence": [ "fips203-table3-encodings" ]
+            }
+          ],
+          "decision": {
+            "id": "ml-kem-1024-qs",
+            "scope": {
+              "use": "key-establishment",
+              "property": "shared-secret-confidentiality",
+              "threat": "An adversary with access to a quantum computer.",
+              "conditions": [
+                "Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE."
+              ],
+              "when": { "rbg_strength": { "ge": 256, "unit": "bits" } }
+            },
+            "status": "quantum-safe",
+            "criteria": [ "M-QS-001" ],
+            "basis": [ "ml-kem-1024-assumption", "ml-kem-1024-rbg" ]
+          }
+        }
+      ]
+    }
+  ]
+}

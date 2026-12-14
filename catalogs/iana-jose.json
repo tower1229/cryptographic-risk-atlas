@@ -1,0 +1,544 @@
+{
+  "catalogVersion": 1,
+  "id": "iana-jose",
+  "source": {
+    "name": "IANA JOSE",
+    "url": "https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms",
+    "version": "Selected rows from the 2026-11-16 registry snapshot"
+  },
+  "scope": "Selected JSON Web Signature alg registrations, normative settings and reviewed scheme bindings.",
+  "denominatorRule": "Count only the distinct identifiers in the four declared sample groups. The ratio uses the sample denominator.",
+  "groups": [
+    {
+      "id": "ps",
+      "name": "PS signature identifiers",
+      "locator": "RFC 7518 §3.5 and matching IANA rows",
+      "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.5",
+      "metric": "registration-and-definition",
+      "notes": "Each identifier links to RSASSA-PSS. The registered hash, MGF1 hash, salt length and minimum RSA modulus are normative settings. The actual modulus length requires an observation.",
+      "members": [
+        {
+          "id": "ps256",
+          "name": "PS256",
+          "entity": "jose-ps256",
+          "locator": "web-signature-encryption-algorithms / PS256",
+          "facts": [
+            {
+              "fact": "jose-ps256-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:b47834730854ae1c167b613078dfb5f444a42f99fcd90053a0b124ab88d2cc75",
+              "evidence": [ "iana-jose-ps-algorithms" ]
+            },
+            {
+              "fact": "jose-ps256-settings",
+              "scope": { "use": "digital-signature", "protocol": "JWS", "property": "signature-authenticity" },
+              "values": {
+                "signature_hash": "SHA-256",
+                "mask_generation_function": "MGF1",
+                "mask_generation_hash": "SHA-256",
+                "salt_length": { "eq": 32, "unit": "bytes" }
+              },
+              "relation": {
+                "kind": "binding",
+                "target": "rsassa-pss",
+                "reuse": true,
+                "role": "registered JWS algorithm",
+                "fixed": {
+                  "signature_hash": "jose-ps256-settings",
+                  "mask_generation_function": "jose-ps256-settings",
+                  "mask_generation_hash": "jose-ps256-settings",
+                  "salt_length": "jose-ps256-settings"
+                }
+              },
+              "statementRevision": "sha256:51640ede64130063f1924de5a551a3bc74ea800009fee93fc6de2b55f369fbe7",
+              "evidence": [ "rfc7518-jose-ps", "fips180-4-sha2-digest-sizes" ]
+            },
+            {
+              "fact": "jose-ps256-key-requirement",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "when": { "minimum_rsa_modulus_length": { "eq": 2048, "unit": "bits" } }
+              },
+              "values": { "required_modulus_length": { "ge": 2048, "unit": "bits" } },
+              "statementRevision": "sha256:635f937d23eabb077c36eec0ffb82e10123b7b914d0d8df885606c9919d2dcde",
+              "evidence": [ "rfc7518-jose-ps" ]
+            },
+            {
+              "fact": "jose-ps256-key-unknown",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:97997002730916481ba07faba1278415b214f0f7fb8b2680ac87096dd782bc5c",
+              "evidence": [ "rfc9864-rsa-signing", "rfc7518-jose-ps" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "PS256", "fact": "jose-ps256-registration" }
+        },
+        {
+          "id": "ps384",
+          "name": "PS384",
+          "entity": "jose-ps384",
+          "locator": "web-signature-encryption-algorithms / PS384",
+          "facts": [
+            {
+              "fact": "jose-ps384-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:75c1134a15c1aa2fcf5c44262df5122c96b5f88c2e5abed19f33237787d5e95e",
+              "evidence": [ "iana-jose-ps-algorithms" ]
+            },
+            {
+              "fact": "jose-ps384-settings",
+              "scope": { "use": "digital-signature", "protocol": "JWS", "property": "signature-authenticity" },
+              "values": {
+                "signature_hash": "SHA-384",
+                "mask_generation_function": "MGF1",
+                "mask_generation_hash": "SHA-384",
+                "salt_length": { "eq": 48, "unit": "bytes" }
+              },
+              "relation": {
+                "kind": "binding",
+                "target": "rsassa-pss",
+                "reuse": true,
+                "role": "registered JWS algorithm",
+                "fixed": {
+                  "signature_hash": "jose-ps384-settings",
+                  "mask_generation_function": "jose-ps384-settings",
+                  "mask_generation_hash": "jose-ps384-settings",
+                  "salt_length": "jose-ps384-settings"
+                }
+              },
+              "statementRevision": "sha256:550d3d331b12b1666c522533add483ec6bd289daec2396372a0586d3d656b688",
+              "evidence": [ "rfc7518-jose-ps", "fips180-4-sha2-digest-sizes" ]
+            },
+            {
+              "fact": "jose-ps384-key-requirement",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "when": { "minimum_rsa_modulus_length": { "eq": 2048, "unit": "bits" } }
+              },
+              "values": { "required_modulus_length": { "ge": 2048, "unit": "bits" } },
+              "statementRevision": "sha256:7f6b39c8ebb4607ecc981e6996d387982fecb87f926fe6c8cc1be5e8a4b3d9fa",
+              "evidence": [ "rfc7518-jose-ps" ]
+            },
+            {
+              "fact": "jose-ps384-key-unknown",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:6ff5e2a1537b0b4e00dc58c51a7d89a61378a07badedb33df4d4dbc89babdc97",
+              "evidence": [ "rfc9864-rsa-signing", "rfc7518-jose-ps" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "PS384", "fact": "jose-ps384-registration" }
+        },
+        {
+          "id": "ps512",
+          "name": "PS512",
+          "entity": "jose-ps512",
+          "locator": "web-signature-encryption-algorithms / PS512",
+          "facts": [
+            {
+              "fact": "jose-ps512-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:caf32fe54da8b9ecda52c6b46c23bcd3dc00767c651f437a2e0eafe249fb4264",
+              "evidence": [ "iana-jose-ps-algorithms" ]
+            },
+            {
+              "fact": "jose-ps512-settings",
+              "scope": { "use": "digital-signature", "protocol": "JWS", "property": "signature-authenticity" },
+              "values": {
+                "signature_hash": "SHA-512",
+                "mask_generation_function": "MGF1",
+                "mask_generation_hash": "SHA-512",
+                "salt_length": { "eq": 64, "unit": "bytes" }
+              },
+              "relation": {
+                "kind": "binding",
+                "target": "rsassa-pss",
+                "reuse": true,
+                "role": "registered JWS algorithm",
+                "fixed": {
+                  "signature_hash": "jose-ps512-settings",
+                  "mask_generation_function": "jose-ps512-settings",
+                  "mask_generation_hash": "jose-ps512-settings",
+                  "salt_length": "jose-ps512-settings"
+                }
+              },
+              "statementRevision": "sha256:24cdb62a0ab0356d9430e264481e47a224a4f7507618bf1c02a6f6579988d53f",
+              "evidence": [ "rfc7518-jose-ps", "fips180-4-sha2-digest-sizes" ]
+            },
+            {
+              "fact": "jose-ps512-key-requirement",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "when": { "minimum_rsa_modulus_length": { "eq": 2048, "unit": "bits" } }
+              },
+              "values": { "required_modulus_length": { "ge": 2048, "unit": "bits" } },
+              "statementRevision": "sha256:0982d76ff21709bea99569fcc88d99dbccd2f9d0ae5d9aa12f2474272dfdfe0e",
+              "evidence": [ "rfc7518-jose-ps" ]
+            },
+            {
+              "fact": "jose-ps512-key-unknown",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:a1eba53a773e808bd3bdc584a1f842185d98cbeafc51bc6ebbd9860fb4e709ae",
+              "evidence": [ "rfc9864-rsa-signing", "rfc7518-jose-ps" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "PS512", "fact": "jose-ps512-registration" }
+        }
+      ]
+    },
+    {
+      "id": "rs",
+      "name": "RS signature identifiers",
+      "locator": "RFC 7518 §3.3 and matching IANA rows",
+      "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+      "metric": "registration-and-definition",
+      "notes": "Each identifier links to RSASSA-PKCS1-v1_5. The dated rows, signature hashes and minimum RSA modulus do not measure the actual key.",
+      "members": [
+        {
+          "id": "rs256",
+          "name": "RS256",
+          "entity": "jose-rs256",
+          "locator": "web-signature-encryption-algorithms / RS256",
+          "facts": [
+            {
+              "fact": "jose-rs256-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:4de6893d6d0da7526fd5aee0abbd68e5f7cf2404f420ce9357c520d5551b273d",
+              "evidence": [ "iana-jose-rs256" ]
+            },
+            {
+              "fact": "jose-rs256-implementation-requirement",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:bc77cd2d1bf4a620a63ba0bb2434c9860ef110a3f2afb9ac2431f9c23cc9353d",
+              "evidence": [ "iana-jose-rs256" ]
+            },
+            {
+              "fact": "jose-rs256-settings",
+              "scope": { "use": "digital-signature", "protocol": "JWS", "property": "signature-authenticity" },
+              "values": { "signature_hash": "SHA-256" },
+              "relation": {
+                "kind": "binding",
+                "target": "rsassa-pkcs1-v1-5",
+                "reuse": true,
+                "role": "registered JWS algorithm",
+                "fixed": { "signature_hash": "jose-rs256-settings" }
+              },
+              "statementRevision": "sha256:2e70166e97150547792317d47d9f767389d4c9c4dceac0554417a3bd40819b5d",
+              "evidence": [ "rfc7518-jose-rs" ]
+            },
+            {
+              "fact": "jose-rs256-key-requirement",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "when": { "minimum_rsa_modulus_length": { "eq": 2048, "unit": "bits" } }
+              },
+              "values": { "required_modulus_length": { "ge": 2048, "unit": "bits" } },
+              "statementRevision": "sha256:e394aaa9280ebec99081abfc6c754f1226b3da92cca13fed2b77852a05a3b692",
+              "evidence": [ "rfc7518-jose-rs" ]
+            },
+            {
+              "fact": "jose-rs256-key-unknown",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:bc664d309505cd6bbd4233597839b243bbc2ed752e64094445b28b1171a492f2",
+              "evidence": [ "rfc7518-jose-ps", "rfc9864-rsa-signing" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "RS256", "fact": "jose-rs256-registration" }
+        },
+        {
+          "id": "rs384",
+          "name": "RS384",
+          "entity": "jose-rs384",
+          "locator": "web-signature-encryption-algorithms / RS384",
+          "facts": [
+            {
+              "fact": "jose-rs384-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:0ccf2ae62df256f200929d9e9685da451583bf3886185d963397af4d95447618",
+              "evidence": [ "iana-jose-rs384" ]
+            },
+            {
+              "fact": "jose-rs384-implementation-requirement",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:1f6be541de284ee2711c32cfac04f98f8d34d968ecf308d0985d60cfdb11ef0b",
+              "evidence": [ "iana-jose-rs384" ]
+            },
+            {
+              "fact": "jose-rs384-binding",
+              "scope": { "use": "digital-signature", "protocol": "JWS", "property": "signature-authenticity" },
+              "values": { "signature_hash": "SHA-384" },
+              "relation": {
+                "kind": "binding",
+                "target": "rsassa-pkcs1-v1-5",
+                "reuse": true,
+                "role": "registered JWS algorithm",
+                "fixed": { "signature_hash": "jose-rs384-binding" }
+              },
+              "statementRevision": "sha256:34bab96b16f8898dcb57b06491d7065cb93e1baae6b40ed9242b12538666dbc0",
+              "evidence": [ "rfc7518-jose-rs" ]
+            },
+            {
+              "fact": "jose-rs384-key-requirement",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "when": { "minimum_rsa_modulus_length": { "eq": 2048, "unit": "bits" } }
+              },
+              "values": { "required_modulus_length": { "ge": 2048, "unit": "bits" } },
+              "statementRevision": "sha256:c08275e149a0fb0a2a3f29bad98212f487aa482695209dfbfca007377d5e5b26",
+              "evidence": [ "rfc7518-jose-rs" ]
+            },
+            {
+              "fact": "jose-rs384-key-unknown",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:1a9c6120d81ae576e2b87f99cd5f4dcdd9136a0e552af57107aa711de2877e91",
+              "evidence": [ "rfc7518-jose-ps", "rfc9864-rsa-signing" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "RS384", "fact": "jose-rs384-registration" }
+        },
+        {
+          "id": "rs512",
+          "name": "RS512",
+          "entity": "jose-rs512",
+          "locator": "web-signature-encryption-algorithms / RS512",
+          "facts": [
+            {
+              "fact": "jose-rs512-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:3901252ea1c04deb5fb5dc8eacbd5a4de0a06811f2fff3ec066809a5d1f298a7",
+              "evidence": [ "iana-jose-rs512" ]
+            },
+            {
+              "fact": "jose-rs512-implementation-requirement",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:23779310254d241f20bb8fbd1c0d2d473bd285ea0b320fe5e8f1e3d964edb358",
+              "evidence": [ "iana-jose-rs512" ]
+            },
+            {
+              "fact": "jose-rs512-binding",
+              "scope": { "use": "digital-signature", "protocol": "JWS", "property": "signature-authenticity" },
+              "values": { "signature_hash": "SHA-512" },
+              "relation": {
+                "kind": "binding",
+                "target": "rsassa-pkcs1-v1-5",
+                "reuse": true,
+                "role": "registered JWS algorithm",
+                "fixed": { "signature_hash": "jose-rs512-binding" }
+              },
+              "statementRevision": "sha256:becc3af7f9c8d14b524c5821944148ad6c4bd5df19db9a8b4d41a6ec8d5183d7",
+              "evidence": [ "rfc7518-jose-rs" ]
+            },
+            {
+              "fact": "jose-rs512-key-minimum",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "when": { "minimum_rsa_modulus_length": { "eq": 2048, "unit": "bits" } }
+              },
+              "values": { "required_modulus_length": { "ge": 2048, "unit": "bits" } },
+              "statementRevision": "sha256:464578277b7c27570cc47ad7a59239c6484f4f7885f331394cf379944dbb201f",
+              "evidence": [ "rfc7518-jose-rs" ]
+            },
+            {
+              "fact": "jose-rs512-key-unknown",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:95905cd65f5496fbedd2458548c92ecd15ac4a410789dcfd07163b0799ba827c",
+              "evidence": [ "rfc7518-jose-ps", "rfc9864-rsa-signing" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "RS512", "fact": "jose-rs512-registration" }
+        }
+      ]
+    },
+    {
+      "id": "es384",
+      "name": "ES384 selected row",
+      "locator": "RFC 7518 §3.4 and the IANA ES384 row",
+      "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4",
+      "metric": "registration-and-definition",
+      "notes": "ES384 links to ECDSA with P-384 and SHA-384. Signature encoding has its own fact.",
+      "members": [
+        {
+          "id": "es384",
+          "name": "ES384",
+          "entity": "jose-es384",
+          "locator": "web-signature-encryption-algorithms / ES384",
+          "facts": [
+            {
+              "fact": "jose-es384-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:76d0857e167a3894980ebf071fcee2f44969ed4665a4548a74bcf79fd3edb929",
+              "evidence": [ "iana-jose-es384" ]
+            },
+            {
+              "fact": "jose-es384-implementation-requirement",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:2c61f27eff88a570d54854251cacfc7a92396ee4c345a17d9eeab2aaf9c929e4",
+              "evidence": [ "iana-jose-es384" ]
+            },
+            {
+              "fact": "jose-es384-binding",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "conditions": [
+                  "The curve name and hash come from the definition in §3.4 and its alg table row for ES384.",
+                  "The target is the reviewed FIPS 186 ECDSA family. Its quantum assessment and migration schedule are documented separately."
+                ],
+                "property": "signature-authenticity"
+              },
+              "values": { "signature_hash": "SHA-384", "named_curve": "P-384" },
+              "relation": {
+                "kind": "binding",
+                "target": "ecdsa-signature-fips186",
+                "reuse": false,
+                "role": "registered JWS algorithm"
+              },
+              "passage": "Section 3.4, algorithm row and signature definition",
+              "statementRevision": "sha256:01e5ff786fc157a9003f19e91dd6a5dc547efed7456e87bbb5f4ef9657f8fb04",
+              "evidence": [ "rfc7518-jose-es384" ]
+            },
+            {
+              "fact": "jose-es384-signature-encoding",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "values": {
+                "ecdsa_component_length": { "eq": 384, "unit": "bits" },
+                "jws_signature_length": { "eq": 96, "unit": "octets" }
+              },
+              "passage": "Section 3.4, signature validation and fixed-width R and S encoding",
+              "statementRevision": "sha256:cfc3f81a4ae75470710a85c7388d33db075ea4ea57f2efe01cd413caf35c681f",
+              "evidence": [ "rfc7518-jose-es384" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "ES384", "fact": "jose-es384-registration" }
+        }
+      ]
+    },
+    {
+      "id": "eddsa",
+      "name": "EdDSA and replacements",
+      "locator": "RFC 8037 §3.1 and §5; RFC 9864 §§2.2, 4.1; matching IANA rows",
+      "url": "https://www.rfc-editor.org/rfc/rfc9864.html#section-4.1",
+      "metric": "registration-and-definition",
+      "notes": "The EdDSA registration has historical and current requirements. Each replacement binds a specific EdDSA parameter set. Choosing a replacement for a polymorphic EdDSA identifier requires the actual key subtype.",
+      "members": [
+        {
+          "id": "eddsa",
+          "name": "EdDSA",
+          "entity": "jose-eddsa",
+          "locator": "web-signature-encryption-algorithms / EdDSA",
+          "facts": [
+            {
+              "fact": "jose-eddsa-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:78d425ea9027ae4550464beb854b7fdad90b1fddf07b1efd16fcc4c3ca5fb441",
+              "evidence": [ "iana-jose-eddsa", "rfc9864-jose-eddsa-deprecation" ]
+            },
+            {
+              "fact": "jose-eddsa-original-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:1e6b6d466e31b71e818c5d152271af6b86f2ec2bc231b008f0344a1e15150d6f",
+              "evidence": [ "rfc8037-jose-eddsa-registration" ]
+            },
+            {
+              "fact": "jose-eddsa-key-subtype",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:a54fff18449e254f58e4e3c5e023c4b76865f75ff01bb51383f8844a306b4502",
+              "evidence": [ "rfc8037-jose-eddsa-key-subtypes", "rfc9864-jose-eddsa-parameters" ]
+            },
+            {
+              "fact": "jose-eddsa-replacement-ed25519",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "conditions": [ "The original OKP key has crv Ed25519 and the same signature variant is needed." ]
+              },
+              "relation": { "kind": "replacement", "target": "jose-ed25519", "reuse": false, "role": "conditional successor" },
+              "statementRevision": "sha256:bd9dece7f5b9cb1f424cde1fe6dfe96d056676e821e9bca1751f573052f49c4a",
+              "evidence": [ "rfc8037-jose-eddsa-key-subtypes", "rfc9864-jose-eddsa-parameters" ]
+            },
+            {
+              "fact": "jose-eddsa-replacement-ed448",
+              "scope": {
+                "use": "digital-signature",
+                "protocol": "JWS",
+                "conditions": [ "The original OKP key has crv Ed448 and the same signature variant is needed." ]
+              },
+              "relation": { "kind": "replacement", "target": "jose-ed448", "reuse": false, "role": "conditional successor" },
+              "statementRevision": "sha256:9eeb38d1ad52e975ffae33199d26828ae2f704c3fb286d3a93417f8e98e42b31",
+              "evidence": [ "rfc8037-jose-eddsa-key-subtypes", "rfc9864-jose-eddsa-parameters" ]
+            },
+            {
+              "fact": "jose-eddsa-binds-eddsa-signature-fips186",
+              "scope": { "use": "digital-signature", "property": "signature-authenticity", "protocol": "JWS" },
+              "relation": { "kind": "binding", "target": "eddsa-signature-fips186", "reuse": false, "role": "binding" },
+              "evidence": [ "rfc8037-jose-eddsa-key-subtypes", "rfc9864-jose-eddsa-parameters" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "EdDSA", "fact": "jose-eddsa-registration" }
+        },
+        {
+          "id": "ed25519",
+          "name": "Ed25519",
+          "entity": "jose-ed25519",
+          "locator": "web-signature-encryption-algorithms / Ed25519",
+          "facts": [
+            {
+              "fact": "jose-ed25519-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:26bc6595a29a11226f3afdbbba1b663efcfb59f048b44afed15fdf864f4b6776",
+              "evidence": [ "iana-jose-eddsa-algorithms", "rfc9864-jose-eddsa-parameters" ]
+            },
+            {
+              "fact": "jose-ed25519-parameter-set",
+              "scope": { "use": "digital-signature", "protocol": "JWS", "property": "signature-authenticity" },
+              "values": { "edwards_parameter_set": "Ed25519" },
+              "relation": {
+                "kind": "binding",
+                "target": "eddsa-signature-fips186",
+                "reuse": true,
+                "role": "registered JWS algorithm",
+                "fixed": { "edwards_parameter_set": "jose-ed25519-parameter-set" }
+              },
+              "statementRevision": "sha256:46482d74c39ad9ee31b2e6aa4f98b1bcfa74e602d44badcc9521f55c01990f31",
+              "evidence": [ "rfc9864-jose-eddsa-parameters" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "Ed25519", "fact": "jose-ed25519-registration" }
+        },
+        {
+          "id": "ed448",
+          "name": "Ed448",
+          "entity": "jose-ed448",
+          "locator": "web-signature-encryption-algorithms / Ed448",
+          "facts": [
+            {
+              "fact": "jose-ed448-registration",
+              "scope": { "use": "digital-signature", "protocol": "JWS" },
+              "statementRevision": "sha256:112bae3c0278b2716904bac391bb3a4ec1f259ddbcd1d296f67e560c8c9e6114",
+              "evidence": [ "iana-jose-eddsa-algorithms", "rfc9864-jose-eddsa-parameters" ]
+            },
+            {
+              "fact": "jose-ed448-parameter-set",
+              "scope": { "use": "digital-signature", "protocol": "JWS", "property": "signature-authenticity" },
+              "values": { "edwards_parameter_set": "Ed448" },
+              "relation": {
+                "kind": "binding",
+                "target": "eddsa-signature-fips186",
+                "reuse": true,
+                "role": "registered JWS algorithm",
+                "fixed": { "edwards_parameter_set": "jose-ed448-parameter-set" }
+              },
+              "statementRevision": "sha256:daa303e6dd32ed0c9ba161b93eed18ba4eab663bdb5c56836a83f254b7af2c32",
+              "evidence": [ "rfc9864-jose-eddsa-parameters" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.jose.alg", "value": "Ed448", "fact": "jose-ed448-registration" }
+        }
+      ]
+    }
+  ]
+}

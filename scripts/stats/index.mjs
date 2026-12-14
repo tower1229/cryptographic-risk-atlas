@@ -5,7 +5,8 @@ import { buildDataset } from '../export-data.mjs';
 import { publicDataset } from '../export-public.mjs';
 import { overviewFiles } from '../overview.mjs';
 import { computeStats } from './compute.mjs';
-import { replaceBlock, syncGeneratedFiles } from './files.mjs';
+import { replaceBlock, replaceBlocks, syncGeneratedFiles } from './files.mjs';
+import { hqcMarkdown, ir8547Markdown, referenceSamplesMarkdown, table8Markdown } from './standards-markdown.mjs';
 
 function formatPercentage({ percentage }) {
   return percentage === null ? 'N/A' : `${percentage.toFixed(1)}%`;
@@ -38,10 +39,18 @@ function querySamplesMarkdown(stats) {
 }
 
 function renderFiles(root, snapshot, stats) {
+  const { cyclonedx, standards } = stats.coverage;
+  const ir8547 = standards['nist-ir-8547'];
   return new Map([
     ['stats.json', jsonBytes(stats)],
     ...overviewFiles(root, snapshot, stats.database),
-    ['docs/COVERAGE.md', replaceBlock(root, 'docs/COVERAGE.md', 'stats:cyclonedx', catalogueMarkdown(stats.coverage.cyclonedx))],
+    ['docs/COVERAGE.md', replaceBlocks(root, 'docs/COVERAGE.md', {
+      'stats:cyclonedx': catalogueMarkdown(cyclonedx),
+      'stats:ir8547': ir8547Markdown(ir8547),
+      'stats:ir8547-hash-gaps': table8Markdown(ir8547.groups.find(({ id }) => id === 'table-8')),
+      'stats:hqc': hqcMarkdown(snapshot),
+      'stats:reference-samples': referenceSamplesMarkdown(standards),
+    })],
     ['docs/DATA_CONTRACT.md', replaceBlock(root, 'docs/DATA_CONTRACT.md', 'stats:member-selection',
       `The current regression sample exercises member selection for ${stats.validation.queryScenarios.standardParameterSets.cases} published standard parameter sets.`)],
     ['tests/query-contract/README.md', replaceBlock(root, 'tests/query-contract/README.md', 'stats:query-samples', querySamplesMarkdown(stats))],

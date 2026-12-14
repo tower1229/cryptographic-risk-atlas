@@ -1,0 +1,2552 @@
+{
+  "catalogVersion": 1,
+  "id": "nist-ir-8547",
+  "source": {
+    "name": "NIST IR 8547",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "version": "October 2026 Final"
+  },
+  "scope": "Tables 2–8 in §§4.1.1–4.1.3 (printed pp. 15–19). Reviewed facts for each listed row and its stated properties and conditions. HQC falls outside these tables.",
+  "denominatorRule": "Count one member per named row or variant, expanding ML-DSA and SLH-DSA by named parameter set and counting LMS/HSS and XMSS/XMSSMT once each.",
+  "groups": [
+    {
+      "id": "table-2",
+      "name": "Table 2 and §2.1.1",
+      "locator": "§4.1.1, Table 2, printed p. 15; §2.1.1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22",
+      "metric": "reviewed-facts",
+      "notes": "Traditional signature families. The CRQC assessment and NIST transition facts have distinct scopes. Historical verification, deployment parameters and separate federal deadlines require their own evidence. [CRQC discussion](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10)",
+      "members": [
+        {
+          "id": "ecdsa",
+          "name": "ECDSA",
+          "entity": "ecdsa-signature-fips186",
+          "locator": "ECDSA [FIPS 186]",
+          "facts": [
+            {
+              "fact": "ecdsa-signature-crqc",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-authenticity",
+                "threat": "CRQC running Shor’s algorithm",
+                "conditions": [ "Applies to ECDSA as specified in FIPS 186 and discussed in NIST IR 8547 §2.1.1." ]
+              },
+              "kind": "quantum-attack",
+              "statementRevision": "sha256:ab883e2ad031dbb890972f574d2bcd58aea27639a0ef4bce193883828c3b91ab",
+              "evidence": [ "nist-ir8547-signatures" ]
+            },
+            {
+              "fact": "ecdsa-signature-nist-deprecated",
+              "scope": {
+                "use": "digital-signature",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.",
+                  "The ECDSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:0ab53b415d5965b26023fbe26dca016e6fdb53ae4bdfb89e8a488f271bedb89a",
+              "evidence": [ "nist-ir8547-signature-transition", "nist-ir8547-transition-status" ]
+            },
+            {
+              "fact": "ecdsa-signature-nist-disallowed",
+              "scope": {
+                "use": "digital-signature",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.",
+                  "The ECDSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:f4a0b8460cc58062d1b2d3d5812e393464a31c804409605b6b5a1670eefc8f4b",
+              "evidence": [ "nist-ir8547-signature-transition", "nist-ir8547-transition-status" ]
+            }
+          ]
+        },
+        {
+          "id": "eddsa",
+          "name": "EdDSA",
+          "entity": "eddsa-signature-fips186",
+          "locator": "EdDSA [FIPS 186]",
+          "facts": [
+            {
+              "fact": "eddsa-signature-crqc",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-authenticity",
+                "threat": "CRQC running Shor’s algorithm",
+                "conditions": [
+                  "Applies to RFC 8032 EdDSA as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1."
+                ]
+              },
+              "kind": "quantum-attack",
+              "statementRevision": "sha256:a46763f52d0ac9ebb868db25e80e9bf3c5795821b8bbe4b48ac87b08c03ab9bd",
+              "evidence": [ "nist-ir8547-signatures" ]
+            },
+            {
+              "fact": "eddsa-signature-nist-deprecated",
+              "scope": {
+                "use": "digital-signature",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.",
+                  "The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:645d9f46a1944e074774a78290069cde0c78e0e47f2379ea9c913b5b21b0755d",
+              "evidence": [ "nist-ir8547-signature-transition", "nist-ir8547-transition-status" ]
+            },
+            {
+              "fact": "eddsa-signature-nist-disallowed",
+              "scope": {
+                "use": "digital-signature",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.",
+                  "The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:f7cf2d061d82dc179b66ba68f3324629240943a003a782730681426255444fae",
+              "evidence": [ "nist-ir8547-signature-transition", "nist-ir8547-transition-status" ]
+            }
+          ]
+        },
+        {
+          "id": "rsa",
+          "name": "RSA",
+          "entity": "rsa-signature-fips186",
+          "locator": "RSA [FIPS 186]",
+          "facts": [
+            {
+              "fact": "rsa-signature-crqc",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-authenticity",
+                "threat": "CRQC running Shor’s algorithm",
+                "conditions": [
+                  "Applies to RSA signatures as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1."
+                ]
+              },
+              "kind": "quantum-attack",
+              "statementRevision": "sha256:b711788ae032848f1dc18e3e86b3c1b58f78dd4b1447cf90afbed722157a1e1e",
+              "evidence": [ "nist-ir8547-signatures" ]
+            },
+            {
+              "fact": "rsa-signature-nist-deprecated",
+              "scope": {
+                "use": "digital-signature",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.",
+                  "The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:56a4910410a24a3cdbde4e83c4bfb3b9d14115f0a1a784dd0ff1e85ed6281502",
+              "evidence": [ "nist-ir8547-signature-transition", "nist-ir8547-transition-status" ]
+            },
+            {
+              "fact": "rsa-signature-nist-disallowed",
+              "scope": {
+                "use": "digital-signature",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.",
+                  "The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:e4098b96e0ee335d7cf5763a876304e27ffde36f173cdcb493caa91e47e9e1ff",
+              "evidence": [ "nist-ir8547-signature-transition", "nist-ir8547-transition-status" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-3",
+      "name": "Table 3 and following pre-hash guidance",
+      "locator": "§4.1.1, Table 3 and following paragraph, printed p. 16",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23",
+      "metric": "reviewed-facts",
+      "notes": "ML-DSA and SLH-DSA sets carry distinct parameter evidence. ML-DSA-44 changes category with the approved key-generation RBG’s strength. LMS/HSS and XMSS/XMSSMT distinguish hash choices and require state handling under their narrow uses.",
+      "members": [
+        {
+          "id": "ml-dsa-44",
+          "name": "ML-DSA-44",
+          "entity": "ml-dsa-44",
+          "locator": "ML-DSA-44 (including footnote 2)",
+          "facts": [
+            {
+              "fact": "ml-dsa-44-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-DSA-44" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "ml-dsa-44-family-parameter" }
+              },
+              "statementRevision": "sha256:261ed178de3f71ecca2450614d5cc5593b4392ef839a58e4d38bb880a0b650c1",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-44-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": {
+                  "signature_interface": "pure-direct",
+                  "keygen_rbg_approved_and_compliant": true,
+                  "rbg_strength": { "ge": 128, "unit": "bits" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:a7bf92ea3d7a3538ac5428ee8c16a23646bd6ce972ba3a5a45fcde0a5d7c45a2",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-44-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": {
+                  "signature_interface": "pure-direct",
+                  "keygen_rbg_approved_and_compliant": true,
+                  "rbg_strength": { "ge": 128, "lt": 192, "unit": "bits" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:15b16e82fe095c42f99808da27525bd79950430f5f2e9907077197298ff0c8a9",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "ml-dsa-44-category-2",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": {
+                  "signature_interface": "pure-direct",
+                  "keygen_rbg_approved_and_compliant": true,
+                  "rbg_strength": { "ge": 192, "unit": "bits" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 2, "unit": "category" } },
+              "statementRevision": "sha256:52a96e272dfacc6343a3286d1ca54e355dc7b05ddb1ccdd53bd3d85886811904",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "ml-dsa-44-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "ml-dsa-65",
+          "name": "ML-DSA-65",
+          "entity": "ml-dsa-65",
+          "locator": "ML-DSA-65",
+          "facts": [
+            {
+              "fact": "ml-dsa-65-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-DSA-65" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "ml-dsa-65-family-parameter" }
+              },
+              "statementRevision": "sha256:c4024c5f3a25355ba51d572c89e0b16b8c68b89f26d9eb1d1ea0d9453345b837",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-65-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength."
+                ],
+                "when": { "rbg_strength": { "ge": 192, "unit": "bits" } }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:752621f0f08c0f3b4e5355c527a081089027932c0e31acdc6267ccb2cb0af3ef",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-65-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength."
+                ],
+                "when": { "rbg_strength": { "ge": 192, "unit": "bits" } }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:65516505c8ad07cb6ae42b8d9fcbf9378e094172a01290d60659873434f8e387",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "ml-dsa-65-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "ml-dsa-87",
+          "name": "ML-DSA-87",
+          "entity": "ml-dsa-87",
+          "locator": "ML-DSA-87",
+          "facts": [
+            {
+              "fact": "ml-dsa-87-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-DSA-87" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "ml-dsa-87-family-parameter" }
+              },
+              "statementRevision": "sha256:ca107cda667fca592c0c02b2cb3a99dfcb879dc48160a46656c24caac708ba40",
+              "evidence": [ "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-87-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength."
+                ],
+                "when": { "rbg_strength": { "ge": 256, "unit": "bits" } }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:562672a5a3899eed6a55724a33920222a56f11550e4b54fa49484c00cc46252b",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips204-signature-parameter-sets" ]
+            },
+            {
+              "fact": "ml-dsa-87-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength."
+                ],
+                "when": { "rbg_strength": { "ge": 256, "unit": "bits" } }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:0e44145b83c57a683a963fd01bfc95090df75fc557b1ce35e51d104982f9729e",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "ml-dsa-87-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips204-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-128s",
+          "name": "SLH-DSA-SHA2-128s",
+          "entity": "slh-dsa-sha2-128s",
+          "locator": "SLH-DSA-SHA2-128s",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-128s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-128s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-128s-family-parameter" }
+              },
+              "statementRevision": "sha256:153e791d8e5b56670003660f43276601beb50a98342d482ba6d56fc08e7f90de",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:03c65c2fe86a0efce8531be428607ba2dcaf8fbfd9787a8a3445ef19da10bc71",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128s-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:c2010787b481a3e048b5496a1dc6842fe215d8d350bebb45ea56e7030ef0b05e",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-128f",
+          "name": "SLH-DSA-SHA2-128f",
+          "entity": "slh-dsa-sha2-128f",
+          "locator": "SLH-DSA-SHA2-128f",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-128f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-128f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-128f-family-parameter" }
+              },
+              "statementRevision": "sha256:51b8bd505e3c61bac5067fc94f30f65e202b2cef0e134d1529a3e5af77c3c249",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:a3d587b58bb9dd7b477607fca5683dd9e839c1dd36310e930b7a106930c789fd",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128f-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:519da57f55a2c589f24fb1c80bdd056ec5e75419fe0180a00377f36b849f7ac1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-192s",
+          "name": "SLH-DSA-SHA2-192s",
+          "entity": "slh-dsa-sha2-192s",
+          "locator": "SLH-DSA-SHA2-192s",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-192s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-192s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-192s-family-parameter" }
+              },
+              "statementRevision": "sha256:c74b7028eb42562c7da10ae1de8ce93dc87c2e5adb801402234275b595057b17",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:8bfdbb68296d49e7ed0f6d36f0d5eb076f4d91dd183d0c1d021d2f8a23e1f889",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192s-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:f5e8d6e6dbbc47cb98df764a9a56021988be3b44af57937b1fefad4f56a9625e",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-192f",
+          "name": "SLH-DSA-SHA2-192f",
+          "entity": "slh-dsa-sha2-192f",
+          "locator": "SLH-DSA-SHA2-192f",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-192f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-192f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-192f-family-parameter" }
+              },
+              "statementRevision": "sha256:a61193c1868f900c4fe7bedd479cef48c36d6a409c4168b536c693baea9b9295",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:dc3bde453b2c5f910773fa495ef8c730b8fccd98f5299dd4c99608827bfdf069",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192f-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:23ef0b7922db07bc651a067938c1b09e6248a9553de1398bc1827b6ab64de734",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-256s",
+          "name": "SLH-DSA-SHA2-256s",
+          "entity": "slh-dsa-sha2-256s",
+          "locator": "SLH-DSA-SHA2-256s",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-256s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-256s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-256s-family-parameter" }
+              },
+              "statementRevision": "sha256:9000a96bfcbfa929bd0d41e84cc5f244d64c2ead2ce3f416382a78673c8da0d0",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:b272d1b018783bb58378152208464c2e305a12043bc77b2bc658f09522c98c21",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256s-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:799bd80be52747ae704afc0170d67afb89828bb00903863694a5e00126ec0d06",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-256f",
+          "name": "SLH-DSA-SHA2-256f",
+          "entity": "slh-dsa-sha2-256f",
+          "locator": "SLH-DSA-SHA2-256f",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-256f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-256f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-256f-family-parameter" }
+              },
+              "statementRevision": "sha256:799b0627d59b37bb4772a1ce3fd1d791f3172c1bf4d879dde4e6824c177a21b2",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:5805eac3d85c7dc5781ae837c78c617c6c30a70c906bde15933636c9fdbc5c2f",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256f-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:fafec378d5ec8347ea29dc3cd1005ff0fcf8a3d696144bb80f54e0a9bc2fdee7",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-128s",
+          "name": "SLH-DSA-SHAKE-128s",
+          "entity": "slh-dsa-shake-128s",
+          "locator": "SLH-DSA-SHAKE-128s",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-128s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-128s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-128s-family-parameter" }
+              },
+              "statementRevision": "sha256:df9f36e087c489409ab4cf2e8629350b82673905290e7a8e197dc164b3410e9e",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:d3539606f794d66ac2375aae54a2e553d96a4b75c59d39aac9b8c53c84bb1fed",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128s-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:8f8fa9e0378aec4f0021245e88401bd9c87f920aacc2300109e427ea39f2d4c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-128f",
+          "name": "SLH-DSA-SHAKE-128f",
+          "entity": "slh-dsa-shake-128f",
+          "locator": "SLH-DSA-SHAKE-128f",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-128f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-128f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-128f-family-parameter" }
+              },
+              "statementRevision": "sha256:af40428be26f82a9b996d3f5a3a8038b0142ed42089ad8a2e4b719201724ce0f",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:c9c464308cd1a3273c76c1af3a5a0cfd39cfd22c8df449079b202e1e992a42f4",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128f-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:c19054ec4ddd3a6de312ed6d1b6fbb504c4370ed185eb8cceee2f0990d427395",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-192s",
+          "name": "SLH-DSA-SHAKE-192s",
+          "entity": "slh-dsa-shake-192s",
+          "locator": "SLH-DSA-SHAKE-192s",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-192s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-192s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-192s-family-parameter" }
+              },
+              "statementRevision": "sha256:38d78fb98b21d8af59245b761153d192bdf731edd7bfc2ad5093f60e3bd15a99",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:ff32d2e830e3a4bdb6c34c8f0e65047be15877099a8b014635aa9f2cb756ac7c",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192s-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:158c14886e1a8622c74bdeb519d783adaf4769d191c8f27b6c96ab849c38dcd6",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-192f",
+          "name": "SLH-DSA-SHAKE-192f",
+          "entity": "slh-dsa-shake-192f",
+          "locator": "SLH-DSA-SHAKE-192f",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-192f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-192f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-192f-family-parameter" }
+              },
+              "statementRevision": "sha256:fc4fd4c4ea7bb26f658bad0c3979aed55b1da851011a59a7848b531bd188edea",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:14e28c399294b1e4dfc94ac90dc6b39a89ce46a76123435a9fa148d4a2e706a0",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192f-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:b5921150ce15d4edff13221e6f10277391aa7e292898ba08163623cfb47ad9aa",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-256s",
+          "name": "SLH-DSA-SHAKE-256s",
+          "entity": "slh-dsa-shake-256s",
+          "locator": "SLH-DSA-SHAKE-256s",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-256s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-256s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-256s-family-parameter" }
+              },
+              "statementRevision": "sha256:549d5e646f679cfd4a6dd7bb364cd92aab8792eb2dca6e51d33be6faa1681f86",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:278f3d9605d83a7bc9b1cbf7790df5abb69372ebacd0690e44c976443a1cabb1",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256s-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:b9f6248e6e4d9239025944589a7e1dc130c8335ed6d67002d3c5a92b944bca7d",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-256f",
+          "name": "SLH-DSA-SHAKE-256f",
+          "entity": "slh-dsa-shake-256f",
+          "locator": "SLH-DSA-SHAKE-256f",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-256f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-256f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-256f-family-parameter" }
+              },
+              "statementRevision": "sha256:68acf1f1b9c37298141d75f5406d7b179412c5f5fa783c9a7cabcd4368121085",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:3883fdc11cecb1888412710b42ef192af3798b116fd381226a5757618619fa79",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256f-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:4f6cbc0b515c099e879c6ecc86d1bf6b1fcc0efe9ad3b3f0d87f05e7cb89d00c",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "lms-hss",
+          "name": "LMS/HSS",
+          "entity": "lms-hss-sp800208",
+          "locator": "LMS/HSS [SP 800-208], four hash choices",
+          "facts": [
+            {
+              "fact": "lms-hss-family",
+              "scope": {
+                "use": "digital-signature",
+                "conditions": [
+                  "LMS is the single-tree base scheme; HSS is the multi-tree hierarchical variant built from LMS trees."
+                ]
+              },
+              "statementRevision": "sha256:dbe87cd1989ac0160ab3549b3ecefcf3798220de41971b99fc9b1ba667e5ad8d",
+              "evidence": [ "nist-ir8547-stateful-hbs-section-2-1-1", "nist-sp800-208-scope-and-applications" ]
+            },
+            {
+              "fact": "lms-hss-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": { "hash_variant": [ "SHA-256/192", "SHAKE256/192" ] },
+                "conditions": [
+                  "Limited to the LMS/HSS [SP800208] Table 3 rows labeled With SHA-256/192 and With SHAKE256/192.",
+                  "The concrete LMS or HSS parameter set must be one approved by SP 800-208 for that hash function."
+                ]
+              },
+              "kind": "strength",
+              "values": {
+                "classical_strength": { "eq": 192, "unit": "bits" },
+                "nist_security_category": { "eq": 3, "unit": "category" }
+              },
+              "statementRevision": "sha256:676d6c2ea71b5bb731ac42b90e8d5ed88c50e9ac46d1e9b29b4b0a8323815c67",
+              "evidence": [ "nist-ir8547-pq-signatures-table3-stateful-hbs", "nist-sp800-208-scope-and-applications" ]
+            },
+            {
+              "fact": "lms-hss-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": { "hash_variant": [ "SHA-256", "SHAKE256" ] },
+                "conditions": [
+                  "Limited to the LMS/HSS [SP800208] Table 3 rows labeled With SHA-256 and With SHAKE256.",
+                  "SP 800-208 §4.3 (Tables 5 and 6) names the corresponding 256-bit SHAKE parameter sets SHAKE256/256; IR 8547 Table 3 wording \"With SHAKE256\" is preserved as printed.",
+                  "The concrete LMS or HSS parameter set must be one approved by SP 800-208 for that hash function."
+                ]
+              },
+              "kind": "strength",
+              "values": {
+                "classical_strength": { "eq": 256, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "statementRevision": "sha256:1a0640ccfbeffe61276e8f3e6fff79098a30548908029a4bbe6da33e28ae645e",
+              "evidence": [
+                "nist-ir8547-pq-signatures-table3-stateful-hbs",
+                "nist-sp800-208-scope-and-applications",
+                "nist-sp800-208-shake256-256-parameter-sets"
+              ]
+            },
+            {
+              "fact": "lms-hss-quantum-resistant",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "Applies to LMS and HSS as specified under SP 800-208 and listed among post-quantum signatures in IR 8547 Table 3.",
+                  "Security depends on preventing reuse of any individual OTS private key, storing incremented leaf indices in nonvolatile storage, and signing each HSS subtree root only once.",
+                  "Key and signature generation follow SP 800-208 hardware-module requirements."
+                ]
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:d899d967a81c6618c7f48ffc50f27d66bcc118100e4e415b4255cf652937ddea",
+              "evidence": [
+                "nist-ir8547-stateful-hbs-section-2-1-1",
+                "nist-ir8547-pq-signatures-table3-stateful-hbs",
+                "nist-sp800-208-scope-and-applications",
+                "nist-sp800-208-conformance-key-sig-gen"
+              ]
+            },
+            {
+              "fact": "lms-hss-state-prerequisite",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "conditions": [
+                  "Applies whenever LMS or HSS private keys are used to generate signatures.",
+                  "If an attacker obtains digital signatures for two different messages created with the same OTS key, forging signatures on arbitrary messages becomes computationally feasible (SP 800-208 §1.2).",
+                  "Leaf index updates must be persisted in nonvolatile storage before exporting a signature or accepting another request, and HSS subtree roots must be signed only once (SP 800-208 §8.1 and footnote 9)."
+                ]
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:21b52d3312cb43cdfea2b83bf395115b33cbed44cb699ecc6277f8b687f3f876",
+              "evidence": [
+                "nist-ir8547-stateful-hbs-section-2-1-1",
+                "nist-sp800-208-scope-and-applications",
+                "nist-sp800-208-conformance-key-sig-gen"
+              ]
+            },
+            {
+              "fact": "lms-hss-hardware-key-sig-gen",
+              "scope": {
+                "use": "digital-signature",
+                "stage": [ "key-generation", "applying-protection" ],
+                "conditions": [
+                  "Applies to key generation and signature generation for LMS and HSS under SP 800-208.",
+                  "Signature verification is outside the hardware-only validation rule stated for key and signature generation in §8.1."
+                ]
+              },
+              "statementRevision": "sha256:7b694e3bb37652cf3060116fcae7532ad3f0f4e0930dbbcbab429168face5866",
+              "evidence": [ "nist-sp800-208-scope-and-applications", "nist-sp800-208-conformance-key-sig-gen" ]
+            }
+          ]
+        },
+        {
+          "id": "xmss-xmssmt",
+          "name": "XMSS/XMSSMT",
+          "entity": "xmss-xmssmt-sp800208",
+          "locator": "XMSS/XMSSMT [SP 800-208], four hash choices",
+          "facts": [
+            {
+              "fact": "xmss-xmssmt-family",
+              "scope": {
+                "use": "digital-signature",
+                "conditions": [ "XMSS is the single-tree base scheme; XMSSMT is the multi-tree variant." ]
+              },
+              "statementRevision": "sha256:d4d490ee6ce7e5cf21dfefa959b3339848143aba669c9b354311eaf62e79c32e",
+              "evidence": [ "nist-ir8547-stateful-hbs-section-2-1-1", "nist-sp800-208-scope-and-applications" ]
+            },
+            {
+              "fact": "xmss-xmssmt-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": { "hash_variant": [ "SHA-256/192", "SHAKE256/192" ] },
+                "conditions": [
+                  "Limited to the XMSS/XMSSMT [SP800208] Table 3 rows labeled With SHA-256/192 and With SHAKE256/192.",
+                  "The concrete XMSS or XMSSMT parameter set must be one approved by SP 800-208 for that hash function."
+                ]
+              },
+              "kind": "strength",
+              "values": {
+                "classical_strength": { "eq": 192, "unit": "bits" },
+                "nist_security_category": { "eq": 3, "unit": "category" }
+              },
+              "statementRevision": "sha256:c9ba8ad8217fd9a4a0f4fb06f30d9c881862a5e428598cc2e3edb7c02c053d7b",
+              "evidence": [ "nist-ir8547-pq-signatures-table3-stateful-hbs", "nist-sp800-208-scope-and-applications" ]
+            },
+            {
+              "fact": "xmss-xmssmt-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "when": { "hash_variant": [ "SHA-256", "SHAKE256" ] },
+                "conditions": [
+                  "Limited to the XMSS/XMSSMT [SP800208] Table 3 rows labeled With SHA-256 and With SHAKE256.",
+                  "SP 800-208 §5.3 (Tables 14 and 15) names the corresponding 256-bit SHAKE parameter sets SHAKE256/256; IR 8547 Table 3 wording \"With SHAKE256\" is preserved as printed.",
+                  "The concrete XMSS or XMSSMT parameter set must be one approved by SP 800-208 for that hash function."
+                ]
+              },
+              "kind": "strength",
+              "values": {
+                "classical_strength": { "eq": 256, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "statementRevision": "sha256:606b2794bddd06c7073c9ed29f64c76984e67e7f1737668e5a2243223d8fb39d",
+              "evidence": [
+                "nist-ir8547-pq-signatures-table3-stateful-hbs",
+                "nist-sp800-208-scope-and-applications",
+                "nist-sp800-208-shake256-256-parameter-sets"
+              ]
+            },
+            {
+              "fact": "xmss-xmssmt-quantum-resistant",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "Applies to XMSS and XMSSMT as specified under SP 800-208 and listed among post-quantum signatures in IR 8547 Table 3.",
+                  "Security depends on preventing reuse of any individual OTS private key, storing incremented leaf indices in nonvolatile storage, and signing each XMSSMT subtree root only once.",
+                  "Key and signature generation follow SP 800-208 hardware-module requirements."
+                ]
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:dc3be680012dcb4c646bf55cf1838464192f13eaf424643e7091254e25ae3d40",
+              "evidence": [
+                "nist-ir8547-stateful-hbs-section-2-1-1",
+                "nist-ir8547-pq-signatures-table3-stateful-hbs",
+                "nist-sp800-208-scope-and-applications",
+                "nist-sp800-208-conformance-key-sig-gen"
+              ]
+            },
+            {
+              "fact": "xmss-xmssmt-state-prerequisite",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "conditions": [
+                  "Applies whenever XMSS or XMSSMT private keys are used to generate signatures.",
+                  "If an attacker obtains digital signatures for two different messages created with the same OTS key, forging signatures on arbitrary messages becomes computationally feasible (SP 800-208 §1.2).",
+                  "Leaf index updates must be persisted in nonvolatile storage before exporting a signature or accepting another request, and XMSSMT subtree roots must be signed only once (SP 800-208 §8.1 and footnote 9)."
+                ]
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:68667d94afb565b82f986eefc8a3efeec471637335db2fea603731283acd72d6",
+              "evidence": [
+                "nist-ir8547-stateful-hbs-section-2-1-1",
+                "nist-sp800-208-scope-and-applications",
+                "nist-sp800-208-conformance-key-sig-gen"
+              ]
+            },
+            {
+              "fact": "xmss-xmssmt-hardware-key-sig-gen",
+              "scope": {
+                "use": "digital-signature",
+                "stage": [ "key-generation", "applying-protection" ],
+                "conditions": [
+                  "Applies to key generation and signature generation for XMSS and XMSSMT under SP 800-208.",
+                  "Signature verification is outside the hardware-only validation rule stated for key and signature generation in §8.1."
+                ]
+              },
+              "statementRevision": "sha256:44f29a6de2f8996a67bb28e388a0ee7347882b73dd34501b4fbab4fa7a7cfc80",
+              "evidence": [ "nist-sp800-208-scope-and-applications", "nist-sp800-208-conformance-key-sig-gen" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-4",
+      "name": "Table 4",
+      "locator": "§4.1.2, Table 4, printed pp. 16–17",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23",
+      "metric": "reviewed-facts",
+      "notes": "Approved legacy key establishment, with separate NIST and federal guidance and early migration context for long-lived secrets. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24)",
+      "members": [
+        {
+          "id": "ffc-dh-mqv",
+          "name": "Finite Field DH and MQV",
+          "entity": "ffc-dh-mqv-sp80056a",
+          "locator": "Finite Field DH and MQV [SP 800-56A]",
+          "facts": [
+            {
+              "fact": "ffc-dh-mqv-definition",
+              "scope": {
+                "use": "key-agreement",
+                "conditions": [
+                  "Finite-field (FFC) Diffie-Hellman and MQV schemes as specified in SP 800-56A Rev. 3.",
+                  "Elliptic-curve DH and MQV schemes in SP 800-56A are a separate NIST IR 8547 Table 4 row and a separate entity."
+                ]
+              },
+              "statementRevision": "sha256:eff2896e03d897f4387a16bb82cf32488f496c2a0c88457c22add6eac3e847d3",
+              "evidence": [ "nist-sp80056ar3-dh-mqv-scope", "nist-ir8547-key-establishment" ]
+            },
+            {
+              "fact": "ffc-dh-mqv-federal-deadline-ir8547",
+              "scope": {
+                "use": "key-establishment",
+                "conditions": [
+                  "Restatement in NIST IR 8547 of an OMB M-26-15 federal migration requirement. An institutional stance attributed to OMB requires separate review of the OMB memorandum for the key-establishment phase."
+                ]
+              },
+              "statementRevision": "sha256:3a05bc4d10ef4a3b444626c85c195725ac47cdc640889f77428241c32d1d4e7e",
+              "evidence": [ "nist-ir8547-key-establishment-transition" ]
+            },
+            {
+              "fact": "ffc-dh-mqv-crqc",
+              "scope": {
+                "use": "key-establishment",
+                "property": "key-establishment-secrecy",
+                "threat": "CRQC running Shor’s algorithm",
+                "conditions": [
+                  "Applies to Finite Field DH and MQV as specified in SP 800-56A and discussed in NIST IR 8547 §2.1.2."
+                ]
+              },
+              "kind": "quantum-attack",
+              "statementRevision": "sha256:cda9c3b701b5616b870cda5328bdb5352745a64cb20fa55feae0bdfc87db8dde",
+              "evidence": [ "nist-ir8547-key-establishment" ]
+            },
+            {
+              "fact": "ffc-dh-mqv-nist-deprecated",
+              "scope": {
+                "use": "key-establishment",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and guidelines.",
+                  "The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:05c61a11047b9ced445d0b6223407c8b00d54e5bedfe9373bb0eb7e6bdd4b755",
+              "evidence": [ "nist-ir8547-key-establishment-transition", "nist-ir8547-transition-status" ]
+            },
+            {
+              "fact": "ffc-dh-mqv-nist-disallowed",
+              "scope": {
+                "use": "key-establishment",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and guidelines.",
+                  "The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:4b2de70ad643e2cdef4c3134d7ff932f502765f233e0273982cf185dcca05fd8",
+              "evidence": [ "nist-ir8547-key-establishment-transition", "nist-ir8547-transition-status" ]
+            }
+          ]
+        },
+        {
+          "id": "ecc-dh-mqv",
+          "name": "Elliptic Curve DH and MQV",
+          "entity": "ecc-dh-mqv-sp80056a",
+          "locator": "Elliptic Curve DH and MQV [SP 800-56A]",
+          "facts": [
+            {
+              "fact": "ecc-dh-mqv-definition",
+              "scope": {
+                "use": "key-agreement",
+                "conditions": [
+                  "Elliptic-curve (ECC) Diffie-Hellman and MQV schemes as specified in SP 800-56A Rev. 3.",
+                  "Finite-field DH and MQV schemes in SP 800-56A are a separate NIST IR 8547 Table 4 row and a separate entity."
+                ]
+              },
+              "statementRevision": "sha256:6d78832da411f6ec86dddce1489648daa8dbb2275b3ef859e0c24d28133566d6",
+              "evidence": [ "nist-sp80056ar3-dh-mqv-scope", "nist-ir8547-key-establishment" ]
+            },
+            {
+              "fact": "ecc-dh-mqv-federal-deadline-ir8547",
+              "scope": {
+                "use": "key-establishment",
+                "conditions": [
+                  "Restatement in NIST IR 8547 of an OMB M-26-15 federal migration requirement. An institutional stance attributed to OMB requires separate review of the OMB memorandum for the key-establishment phase."
+                ]
+              },
+              "statementRevision": "sha256:3a05bc4d10ef4a3b444626c85c195725ac47cdc640889f77428241c32d1d4e7e",
+              "evidence": [ "nist-ir8547-key-establishment-transition" ]
+            },
+            {
+              "fact": "ecc-dh-mqv-crqc",
+              "scope": {
+                "use": "key-establishment",
+                "property": "key-establishment-secrecy",
+                "threat": "CRQC running Shor’s algorithm",
+                "conditions": [
+                  "Applies to Elliptic Curve DH and MQV as specified in SP 800-56A and discussed in NIST IR 8547 §2.1.2."
+                ]
+              },
+              "kind": "quantum-attack",
+              "statementRevision": "sha256:f07c5e68e4437bee7331f32ffa7a81c57ea56a025d69d72bf9e9209a4f44f675",
+              "evidence": [ "nist-ir8547-key-establishment" ]
+            },
+            {
+              "fact": "ecc-dh-mqv-nist-deprecated",
+              "scope": {
+                "use": "key-establishment",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Use of SP 800-56A Elliptic Curve DH and MQV schemes to establish keys under NIST standards and guidelines.",
+                  "The Elliptic Curve DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:70aa7c54cb70e4991198d96f23ec662c3ecd44d84ab17a36c4216a96daa50d86",
+              "evidence": [ "nist-ir8547-key-establishment-transition", "nist-ir8547-transition-status" ]
+            },
+            {
+              "fact": "ecc-dh-mqv-nist-disallowed",
+              "scope": {
+                "use": "key-establishment",
+                "stage": "applying-protection",
+                "conditions": [
+                  "Use of SP 800-56A Elliptic Curve DH and MQV schemes to establish keys under NIST standards and guidelines.",
+                  "The Elliptic Curve DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline."
+                ]
+              },
+              "statementRevision": "sha256:b4f40ef464b7a86378f065d2f129ec938e82a8f1c2f707cf5c6ecd67b784427d",
+              "evidence": [ "nist-ir8547-key-establishment-transition", "nist-ir8547-transition-status" ]
+            }
+          ]
+        },
+        {
+          "id": "rsa-ke",
+          "name": "RSA",
+          "entity": "rsa-key-establishment-sp80056b",
+          "locator": "RSA [SP 800-56B], continuation",
+          "facts": [
+            {
+              "fact": "rsa-ke-definition-agreement",
+              "scope": {
+                "use": "key-agreement",
+                "conditions": [
+                  "RSA key-agreement schemes as specified in SP 800-56B Rev. 2 §4.2 and Section 8.",
+                  "Does not cover RSA signatures recorded under rsa-signature-fips186."
+                ]
+              },
+              "statementRevision": "sha256:76f51b22cac7a2bef2750288e519f50a948e7eea5e43ea47981c20d6d4c86d71",
+              "evidence": [ "nist-sp80056br2-rsa-key-establishment-scope", "nist-ir8547-key-establishment" ]
+            },
+            {
+              "fact": "rsa-ke-definition-transport",
+              "scope": {
+                "use": "key-transport",
+                "conditions": [
+                  "RSA key-transport schemes as specified in SP 800-56B Rev. 2 §4.3 and Section 9.",
+                  "Does not cover RSA signatures recorded under rsa-signature-fips186."
+                ]
+              },
+              "statementRevision": "sha256:7096585331ad50b26fb8f3cae3d36495ae5ba8d6de699ae6af2f9821f5ed37ec",
+              "evidence": [ "nist-sp80056br2-rsa-key-establishment-scope", "nist-ir8547-key-establishment" ]
+            },
+            {
+              "fact": "rsa-ke-federal-deadline-ir8547",
+              "scope": {
+                "use": "key-establishment",
+                "conditions": [
+                  "Restatement in NIST IR 8547 of an OMB M-26-15 federal migration requirement. An institutional stance attributed to OMB requires separate review of the OMB memorandum for the key-establishment phase."
+                ]
+              },
+              "statementRevision": "sha256:3a05bc4d10ef4a3b444626c85c195725ac47cdc640889f77428241c32d1d4e7e",
+              "evidence": [ "nist-ir8547-key-establishment-transition" ]
+            },
+            {
+              "fact": "rsa-ke-crqc",
+              "scope": {
+                "use": [ "key-establishment", "key-agreement", "key-transport" ],
+                "property": "key-establishment-secrecy",
+                "threat": "CRQC running Shor’s algorithm",
+                "conditions": [
+                  "Applies to RSA key-establishment schemes as specified in SP 800-56B and discussed in NIST IR 8547 §2.1.2.",
+                  "Does not transfer to RSA digital signatures under FIPS 186 or rsa-signature-fips186."
+                ],
+                "when": { "observed_modulus_length": { "ge": 2048, "unit": "bits" } }
+              },
+              "kind": "quantum-attack",
+              "statementRevision": "sha256:a8bc5cd86cecac2a4ce33bc34df77a669182601f7cb30e8c5062c3e336a738ac",
+              "evidence": [ "nist-ir8547-key-establishment" ]
+            },
+            {
+              "fact": "rsa-ke-nist-deprecated",
+              "scope": {
+                "use": [ "key-establishment", "key-agreement", "key-transport" ],
+                "stage": "applying-protection",
+                "conditions": [
+                  "Use of SP 800-56B RSA key-establishment schemes under NIST standards and guidelines.",
+                  "The RSA row in Table 4 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.",
+                  "Table 2 RSA signature policy under FIPS 186 is a separate institutional stance on rsa-signature-fips186."
+                ]
+              },
+              "statementRevision": "sha256:75a2cf50e6cbe99360a0b542a2fb0a5b0071aba7ee1dcaa0febfaefa3b4fecee",
+              "evidence": [ "nist-ir8547-key-establishment-transition", "nist-ir8547-transition-status" ]
+            },
+            {
+              "fact": "rsa-ke-nist-disallowed",
+              "scope": {
+                "use": [ "key-establishment", "key-agreement", "key-transport" ],
+                "stage": "applying-protection",
+                "conditions": [
+                  "Use of SP 800-56B RSA key-establishment schemes under NIST standards and guidelines.",
+                  "The RSA row in Table 4 requires parameters providing at least 112 bits of classical security strength.",
+                  "Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.",
+                  "Table 2 RSA signature policy under FIPS 186 is a separate institutional stance on rsa-signature-fips186."
+                ]
+              },
+              "statementRevision": "sha256:95aef1eb19042b1e8a93882f27c1f34f2a49628934ae448dd8dac5d6393c654e",
+              "evidence": [ "nist-ir8547-key-establishment-transition", "nist-ir8547-transition-status" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-5",
+      "name": "Table 5 and following selection guidance",
+      "locator": "§4.1.2, Table 5 and following paragraph, printed p. 17",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24",
+      "metric": "reviewed-facts",
+      "notes": "Separate facts cite each category row and the default recommendation for ML-KEM-768 with alternatives where appropriate. The named parameter-set facts cite FIPS 203.",
+      "members": [
+        {
+          "id": "ml-kem-512",
+          "name": "ML-KEM-512",
+          "entity": "ml-kem-512",
+          "locator": "ML-KEM-512",
+          "facts": [
+            {
+              "fact": "ml-kem-512-parameter-set",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-KEM-512" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-kem",
+                "reuse": false,
+                "role": "FIPS 203 parameter-set variant",
+                "fixed": { "parameter_set": "ml-kem-512-parameter-set" }
+              },
+              "statementRevision": "sha256:d7a529c11f9d30396b6a1303928838e241e09005d07505ce027b1138a10b4c3a",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-512-ir8547-table5",
+              "scope": {
+                "use": "key-establishment",
+                "property": "shared-secret-confidentiality",
+                "conditions": [
+                  "Uses the ML-KEM-512 parameter set and operating requirements in FIPS 203.",
+                  "Table 5 reports classical security strength (128 bits) and NIST PQC Security Category 1 separately from RBG requirements and quantum attack work estimates."
+                ]
+              },
+              "kind": "strength",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 1, "unit": "category" }
+              },
+              "statementRevision": "sha256:3fad8def2006104232051c0b361bce83f44051f63268c9aa0bf279ccd45443c6",
+              "evidence": [ "nist-ir8547-pq-key-establishment-table5" ]
+            },
+            {
+              "fact": "ml-kem-512-ir8547-parameter-selection",
+              "scope": {
+                "use": "key-establishment",
+                "conditions": [
+                  "Applies when the default ML-KEM-768 is impractical and Category 1 meets the required security level.",
+                  "ML-KEM-512 provides the Category 1 strength listed in Table 5."
+                ]
+              },
+              "statementRevision": "sha256:fff71be31eea4169277906fc9e45ac7e55e4f62ba7d3ba193b297951a79d2f10",
+              "evidence": [ "nist-ir8547-ml-kem-guidance", "nist-ir8547-pq-key-establishment-table5" ]
+            }
+          ]
+        },
+        {
+          "id": "ml-kem-768",
+          "name": "ML-KEM-768",
+          "entity": "ml-kem-768",
+          "locator": "ML-KEM-768",
+          "facts": [
+            {
+              "fact": "ml-kem-768-parameter-set",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-KEM-768" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-kem",
+                "reuse": false,
+                "role": "FIPS 203 parameter-set variant",
+                "fixed": { "parameter_set": "ml-kem-768-parameter-set" }
+              },
+              "statementRevision": "sha256:a834a889279c27c07db1670bbad4cf13e5cd18804a8d992231ac8ca7c1ba9dd5",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-768-ir8547-table5",
+              "scope": {
+                "use": "key-establishment",
+                "property": "shared-secret-confidentiality",
+                "conditions": [
+                  "Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203.",
+                  "Table 5 reports classical security strength (192 bits) and NIST PQC Security Category 3 separately from RBG requirements and quantum attack work estimates."
+                ]
+              },
+              "kind": "strength",
+              "values": {
+                "classical_strength": { "eq": 192, "unit": "bits" },
+                "nist_security_category": { "eq": 3, "unit": "category" }
+              },
+              "statementRevision": "sha256:df0c452188ca23024345bdb00028ca9b73600fb09e773c78d1ba57c5629b6c0b",
+              "evidence": [ "nist-ir8547-pq-key-establishment-table5" ]
+            },
+            {
+              "fact": "ml-kem-768-ir8547-default-recommendation",
+              "scope": {
+                "use": "key-establishment",
+                "conditions": [
+                  "Default parameter-set recommendation in NIST IR 8547 §4.1.2 based on large security margin at reasonable performance cost.",
+                  "In cases where ML-KEM-768 is impractical or when higher security is required, other ML-KEM parameter sets may be used."
+                ]
+              },
+              "statementRevision": "sha256:df9d251ece353b3e4693b299b31a4481d6880cf0e887f45f8a5fd7448e580d26",
+              "evidence": [ "nist-ir8547-ml-kem-guidance" ]
+            }
+          ]
+        },
+        {
+          "id": "ml-kem-1024",
+          "name": "ML-KEM-1024",
+          "entity": "ml-kem-1024",
+          "locator": "ML-KEM-1024",
+          "facts": [
+            {
+              "fact": "ml-kem-1024-parameter-set",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "ML-KEM-1024" },
+              "relation": {
+                "kind": "specialization",
+                "target": "ml-kem",
+                "reuse": false,
+                "role": "FIPS 203 parameter-set variant",
+                "fixed": { "parameter_set": "ml-kem-1024-parameter-set" }
+              },
+              "statementRevision": "sha256:f09f4a3d35d680a51d5f557f125b6763c4114f8a71d2cdcf295a7413f76671f2",
+              "evidence": [ "fips203-parameter-sets" ]
+            },
+            {
+              "fact": "ml-kem-1024-ir8547-table5",
+              "scope": {
+                "use": "key-establishment",
+                "property": "shared-secret-confidentiality",
+                "conditions": [
+                  "Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203.",
+                  "Table 5 reports classical security strength (256 bits) and NIST PQC Security Category 5 separately from RBG requirements and quantum attack work estimates."
+                ]
+              },
+              "kind": "strength",
+              "values": {
+                "classical_strength": { "eq": 256, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "statementRevision": "sha256:f6d8c072e38ec8d8f47a11728916edc1d89cc1a693ccf889611aca63ed52998a",
+              "evidence": [ "nist-ir8547-pq-key-establishment-table5" ]
+            },
+            {
+              "fact": "ml-kem-1024-ir8547-parameter-selection",
+              "scope": {
+                "use": "key-establishment",
+                "conditions": [
+                  "Applies when ML-KEM-768 is impractical or when higher security is required, as stated in NIST IR 8547 §4.1.2.",
+                  "ML-KEM-768 is NIST's default recommended parameter set; ML-KEM-1024 is a permitted alternative under the stated conditions."
+                ]
+              },
+              "statementRevision": "sha256:ad776863d18c306bdd45022c7d4c7dea393680c079ce945de6933123d129c79c",
+              "evidence": [ "nist-ir8547-ml-kem-guidance" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-6",
+      "name": "Table 6",
+      "locator": "§4.1.3, Table 6, printed p. 18",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+      "metric": "reviewed-facts",
+      "notes": "AES key-search resistance. AES primitive and protocol suite assessments have separate scopes.",
+      "members": [
+        {
+          "id": "aes-128",
+          "name": "AES-128",
+          "entity": "aes-128",
+          "locator": "AES-128 [FIPS 197]",
+          "facts": [
+            {
+              "fact": "aes-128-key-search-resistance",
+              "scope": { "use": "block-encryption", "property": "key-search-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 1, "unit": "category" },
+                "classical_strength": { "eq": 128, "unit": "bits" }
+              },
+              "statementRevision": "sha256:bc4681d3f7d105920fb44b912b79897af71f17578b9392298abf6dac4e6c3c0c",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "aes-192",
+          "name": "AES-192",
+          "entity": "aes-192",
+          "locator": "AES-192 [FIPS 197]",
+          "facts": [
+            {
+              "fact": "aes-192-key-search-resistance",
+              "scope": { "use": "block-encryption", "property": "key-search-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 3, "unit": "category" },
+                "classical_strength": { "eq": 192, "unit": "bits" }
+              },
+              "statementRevision": "sha256:5e4db2246c9b5739babf8c84bbeeaea001a9c60d8d9a197eb4acfc6e38e429b4",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "aes-256",
+          "name": "AES-256",
+          "entity": "aes-256",
+          "locator": "AES-256 [FIPS 197]",
+          "facts": [
+            {
+              "fact": "aes-256-key-search-resistance",
+              "scope": { "use": "block-encryption", "property": "key-search-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 5, "unit": "category" },
+                "classical_strength": { "eq": 256, "unit": "bits" }
+              },
+              "statementRevision": "sha256:ae59981fdbd61577466a1f2060327654a45e06f515150889b83c32665caf214e",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-7",
+      "name": "Table 7",
+      "locator": "§4.1.3, Table 7, printed p. 18",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+      "metric": "reviewed-facts",
+      "notes": "Ascon-AEAD128 confidentiality and integrity have separate facts under the applicable mode and operating conditions.",
+      "members": [
+        {
+          "id": "ascon-aead128",
+          "name": "Ascon-AEAD128",
+          "entity": "ascon",
+          "locator": "Ascon-AEAD128 [SP 800-232]",
+          "facts": [
+            {
+              "fact": "ascon-ascon-aead128-confidentiality",
+              "scope": {
+                "use": "authenticated-encryption",
+                "property": "confidentiality",
+                "when": {
+                  "variant": "Ascon-AEAD128",
+                  "single_key": true,
+                  "nonce_unique_per_key": true,
+                  "tag_length": { "eq": 128, "unit": "bits" },
+                  "sp800_232_operating_limits_met": true,
+                  "secret_key_generated_per_sp800_232": true
+                }
+              },
+              "kind": "resistance",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 1, "unit": "category" }
+              },
+              "statementRevision": "sha256:6b2d7ee0efd62d20ae2e7a3fdc8c92b0406067eee08d82312b9d47a323779dd1",
+              "evidence": [ "nist-ir8547-ascon-strengths", "nist-sp800232-aead128-security" ]
+            },
+            {
+              "fact": "ascon-ascon-aead128-integrity",
+              "scope": {
+                "use": "authenticated-encryption",
+                "property": "integrity",
+                "when": {
+                  "variant": "Ascon-AEAD128",
+                  "single_key": true,
+                  "nonce_unique_per_key": true,
+                  "tag_length": { "eq": 128, "unit": "bits" },
+                  "sp800_232_operating_limits_met": true,
+                  "secret_key_generated_per_sp800_232": true
+                }
+              },
+              "kind": "resistance",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 1, "unit": "category" }
+              },
+              "statementRevision": "sha256:6b2d7ee0efd62d20ae2e7a3fdc8c92b0406067eee08d82312b9d47a323779dd1",
+              "evidence": [ "nist-ir8547-ascon-strengths", "nist-sp800232-aead128-security" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-8",
+      "name": "Table 8",
+      "locator": "§4.1.3, Table 8, printed pp. 18–19",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+      "metric": "hash-strength-facts",
+      "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
+      "members": [
+        {
+          "id": "sha-1",
+          "name": "SHA-1",
+          "entity": "sha-1",
+          "locator": "Table 8, SHA-1",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+          "premise": "FIPS 180",
+          "facts": [
+            {
+              "fact": "sha-1-collision-resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "kind": "strength",
+              "values": {
+                "nist_security_category": { "lt": 1, "unit": "category" },
+                "classical_strength": { "lt": 80, "unit": "bits" }
+              },
+              "statementRevision": "sha256:848aff7aed8d21cd3c11c8418756c1901f2c4a5a8a63ebdce457a076eff50961",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha-1-preimage-resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 1, "unit": "category" },
+                "classical_strength": { "eq": 160, "unit": "bits" }
+              },
+              "statementRevision": "sha256:b7e7ca3abdd05a4470c4bea66797833678a28effeebc33e34c0c13f923e339fb",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha-224",
+          "name": "SHA-224",
+          "entity": "sha-224",
+          "locator": "Table 8, SHA-224",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+          "premise": "FIPS 180",
+          "facts": [
+            {
+              "fact": "sha-224-collision-resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "kind": "strength",
+              "values": {
+                "nist_security_category": { "lt": 1, "unit": "category" },
+                "classical_strength": { "eq": 112, "unit": "bits" }
+              },
+              "statementRevision": "sha256:0b288cea072303e1599b1dd1ccc2b03ffc533f07432008b3bfa6cb4e9a94501e",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha-224-preimage-resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 3, "unit": "category" },
+                "classical_strength": { "eq": 224, "unit": "bits" }
+              },
+              "statementRevision": "sha256:c16a667c60bd7a24132a15964a3896fa8456dfe97872af936d35f1a6d451cd59",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha-512-224",
+          "name": "SHA-512/224",
+          "entity": "sha-512-224",
+          "locator": "Table 8, SHA-512/224",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+          "premise": "FIPS 180",
+          "facts": [
+            {
+              "fact": "sha-512-224-collision-resistance",
+              "kind": "strength",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "values": {
+                "classical_strength": { "eq": 112, "unit": "bits" },
+                "nist_security_category": { "lt": 1, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha-512-224-preimage-resistance",
+              "kind": "resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "values": {
+                "classical_strength": { "eq": 224, "unit": "bits" },
+                "nist_security_category": { "eq": 3, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha-256",
+          "name": "SHA-256",
+          "entity": "sha-256",
+          "locator": "Table 8, SHA-256",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 180",
+          "facts": [
+            {
+              "fact": "sha-256-collision-resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 2, "unit": "category" },
+                "classical_strength": { "eq": 128, "unit": "bits" }
+              },
+              "statementRevision": "sha256:3eb31f46b01eeb05343241817e94e862df71e1d58ead4cc5bcc43771c8e2a641",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha-256-preimage-resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 5, "unit": "category" },
+                "classical_strength": { "eq": 256, "unit": "bits" }
+              },
+              "statementRevision": "sha256:78084b422a4a6704352e39dff05ec29bba9cd5c3dcebe0d6a31e89ea1acc1c20",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha-512-256",
+          "name": "SHA-512/256",
+          "entity": "sha-512-256",
+          "locator": "Table 8, SHA-512/256",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 180",
+          "facts": [
+            {
+              "fact": "sha-512-256-collision-resistance",
+              "kind": "resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha-512-256-preimage-resistance",
+              "kind": "resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "values": {
+                "classical_strength": { "eq": 256, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha-384",
+          "name": "SHA-384",
+          "entity": "sha-384",
+          "locator": "Table 8, SHA-384",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 180",
+          "facts": [
+            {
+              "fact": "sha-384-collision-resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 4, "unit": "category" },
+                "classical_strength": { "eq": 192, "unit": "bits" }
+              },
+              "statementRevision": "sha256:01f34ef3d40e56c23427cd46fec8bb99ed3e1c9cfe37becee4809a90e8063112",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha-384-preimage-resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 5, "unit": "category" },
+                "classical_strength": { "eq": 384, "unit": "bits" }
+              },
+              "statementRevision": "sha256:473b6bd9a37c59ee8fa61ef1774f175dfee3c83e7b4f8458da8d489d1b72cc6f",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha-512",
+          "name": "SHA-512",
+          "entity": "sha-512",
+          "locator": "Table 8, SHA-512",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 180",
+          "facts": [
+            {
+              "fact": "sha-512-collision-resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 5, "unit": "category" },
+                "classical_strength": { "eq": 256, "unit": "bits" }
+              },
+              "statementRevision": "sha256:01e018b9e5100382e8b0cbeaf26a3530b86e48c774456ab07fe3e8cee297b8ca",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha-512-preimage-resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 5, "unit": "category" },
+                "classical_strength": { "eq": 512, "unit": "bits" }
+              },
+              "statementRevision": "sha256:036e7b384953f86923408bb15099852eb50ed00e82eea0dda5891373e3e6e3d0",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha3-224",
+          "name": "SHA3-224",
+          "entity": "sha3-224",
+          "locator": "Table 8, SHA3-224",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 202",
+          "facts": [
+            {
+              "fact": "sha3-224-collision-resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "kind": "strength",
+              "values": {
+                "nist_security_category": { "lt": 1, "unit": "category" },
+                "classical_strength": { "eq": 112, "unit": "bits" }
+              },
+              "statementRevision": "sha256:47011216a0cc38f1dffb29429607c396e7d946a74143d4efb4e296b14ffbfc84",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha3-224-preimage-resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 3, "unit": "category" },
+                "classical_strength": { "eq": 224, "unit": "bits" }
+              },
+              "statementRevision": "sha256:d10655d2e01fb52b1c581fce39566b5b4d6b8296426228a088bef83c44fdfaad",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha3-256",
+          "name": "SHA3-256",
+          "entity": "sha3-256",
+          "locator": "Table 8, SHA3-256",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 202",
+          "facts": [
+            {
+              "fact": "sha3-256-collision-resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 2, "unit": "category" },
+                "classical_strength": { "eq": 128, "unit": "bits" }
+              },
+              "statementRevision": "sha256:5cc33d005431fee0542d62fa218a9a5a99d8911d4e789ec9b101e658cacd9368",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha3-256-preimage-resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "kind": "resistance",
+              "values": {
+                "nist_security_category": { "eq": 5, "unit": "category" },
+                "classical_strength": { "eq": 256, "unit": "bits" }
+              },
+              "statementRevision": "sha256:d8b1c578c6c780bee746f083666f0d2da41bc1815f143834ac35a5005df6fb47",
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "shake128",
+          "name": "SHAKE128",
+          "entity": "shake128",
+          "locator": "Table 8, SHAKE128",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 202, sufficiently long output",
+          "facts": [
+            {
+              "fact": "shake128-collision-resistance",
+              "kind": "resistance",
+              "scope": {
+                "use": "extendable-output-function",
+                "property": "collision-resistance",
+                "when": { "output_length": { "ge": 256, "unit": "bits" } }
+              },
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "shake128-preimage-resistance",
+              "kind": "resistance",
+              "scope": {
+                "use": "extendable-output-function",
+                "property": "preimage-resistance",
+                "when": { "output_length": { "ge": 128, "unit": "bits" } }
+              },
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha3-384",
+          "name": "SHA3-384",
+          "entity": "sha3-384",
+          "locator": "Table 8, SHA3-384",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 202",
+          "facts": [
+            {
+              "fact": "sha3-384-collision-resistance",
+              "kind": "resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "values": {
+                "classical_strength": { "eq": 192, "unit": "bits" },
+                "nist_security_category": { "eq": 4, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha3-384-preimage-resistance",
+              "kind": "resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "values": {
+                "classical_strength": { "eq": 384, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "sha3-512",
+          "name": "SHA3-512",
+          "entity": "sha3-512",
+          "locator": "Table 8, SHA3-512",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 202",
+          "facts": [
+            {
+              "fact": "sha3-512-collision-resistance",
+              "kind": "resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance" },
+              "values": {
+                "classical_strength": { "eq": 256, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "sha3-512-preimage-resistance",
+              "kind": "resistance",
+              "scope": { "use": "hashing", "property": "preimage-resistance" },
+              "values": {
+                "classical_strength": { "eq": 512, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "shake256",
+          "name": "SHAKE256",
+          "entity": "shake256",
+          "locator": "Table 8, SHAKE256",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "FIPS 202, sufficiently long output",
+          "facts": [
+            {
+              "fact": "shake256-collision-resistance",
+              "kind": "resistance",
+              "scope": {
+                "use": "extendable-output-function",
+                "property": "collision-resistance",
+                "when": { "output_length": { "ge": 512, "unit": "bits" } }
+              },
+              "values": {
+                "classical_strength": { "eq": 256, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            },
+            {
+              "fact": "shake256-preimage-resistance",
+              "kind": "resistance",
+              "scope": {
+                "use": "extendable-output-function",
+                "property": "preimage-resistance",
+                "when": { "output_length": { "ge": 256, "unit": "bits" } }
+              },
+              "values": {
+                "classical_strength": { "eq": 256, "unit": "bits" },
+                "nist_security_category": { "eq": 5, "unit": "category" }
+              },
+              "evidence": [ "nist-ir8547-symmetric-strengths" ]
+            }
+          ]
+        },
+        {
+          "id": "ascon-hash256",
+          "name": "Ascon-Hash256",
+          "entity": "ascon",
+          "locator": "Table 8, Ascon-Hash256",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "SP 800-232",
+          "facts": [
+            {
+              "fact": "ascon-ascon-hash256-collision-resistance",
+              "scope": { "use": "hashing", "property": "collision-resistance", "when": { "variant": "Ascon-Hash256" } },
+              "kind": "resistance",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "statementRevision": "sha256:830d228331011be5db8f5161d667c7133973d1fb700b6422c50d5ce7badbbe23",
+              "evidence": [ "nist-ir8547-ascon-strengths" ]
+            },
+            {
+              "fact": "ascon-ascon-hash256-preimage-resistance",
+              "scope": {
+                "use": "hashing",
+                "property": "preimage-resistance",
+                "when": { "variant": "Ascon-Hash256", "preimage_domain_not_restricted": true }
+              },
+              "kind": "resistance",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "statementRevision": "sha256:338533b773f9c25134ac86fb1c0cd3ebee46c5730f8e6edbe932868ade4e93d8",
+              "evidence": [ "nist-ir8547-ascon-strengths", "nist-sp800232-aead128-security" ]
+            }
+          ]
+        },
+        {
+          "id": "ascon-xof128",
+          "name": "Ascon-XOF128",
+          "entity": "ascon",
+          "locator": "Table 8, Ascon-XOF128",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "SP 800-232, sufficiently long output",
+          "facts": [
+            {
+              "fact": "ascon-ascon-xof128-collision-resistance",
+              "scope": {
+                "use": "extendable-output-function",
+                "property": "collision-resistance",
+                "when": { "variant": "Ascon-XOF128", "output_length": { "ge": 256, "unit": "bits" } }
+              },
+              "kind": "resistance",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "statementRevision": "sha256:716eed6a73d23c55e3c3ae32cc3374818f8f94793b683ff52662dafd710cb305",
+              "evidence": [ "nist-ir8547-ascon-strengths", "nist-sp800232-aead128-security" ]
+            },
+            {
+              "fact": "ascon-ascon-xof128-preimage-resistance",
+              "scope": {
+                "use": "extendable-output-function",
+                "property": "preimage-resistance",
+                "when": {
+                  "variant": "Ascon-XOF128",
+                  "output_length": { "ge": 256, "unit": "bits" },
+                  "preimage_domain_not_restricted": true
+                }
+              },
+              "kind": "resistance",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "statementRevision": "sha256:4169afd2b0777768c790ce21f2d560d26dd025f152f1d25e957533a1c0e260a5",
+              "evidence": [ "nist-ir8547-ascon-strengths", "nist-sp800232-aead128-security" ]
+            }
+          ]
+        },
+        {
+          "id": "ascon-cxof128",
+          "name": "Ascon-CXOF128",
+          "entity": "ascon",
+          "locator": "Table 8, Ascon-CXOF128",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+          "premise": "SP 800-232, sufficiently long output",
+          "facts": [
+            {
+              "fact": "ascon-ascon-cxof128-collision-resistance",
+              "scope": {
+                "use": "extendable-output-function",
+                "property": "collision-resistance",
+                "when": { "variant": "Ascon-CXOF128", "output_length": { "ge": 256, "unit": "bits" } }
+              },
+              "kind": "resistance",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "statementRevision": "sha256:6e9ff022cc96090b0366e47ab4b7b40592411d251351ce3d9a522516c835a086",
+              "evidence": [ "nist-ir8547-ascon-strengths", "nist-sp800232-aead128-security" ]
+            },
+            {
+              "fact": "ascon-ascon-cxof128-preimage-resistance",
+              "scope": {
+                "use": "extendable-output-function",
+                "property": "preimage-resistance",
+                "when": {
+                  "variant": "Ascon-CXOF128",
+                  "output_length": { "ge": 256, "unit": "bits" },
+                  "preimage_domain_not_restricted": true
+                }
+              },
+              "kind": "resistance",
+              "values": {
+                "classical_strength": { "eq": 128, "unit": "bits" },
+                "nist_security_category": { "eq": 2, "unit": "category" }
+              },
+              "statementRevision": "sha256:18032a14ac94de76cc0684e97827a8b967208e7635a9288a7e4e41f74132d40d",
+              "evidence": [ "nist-ir8547-ascon-strengths", "nist-sp800232-aead128-security" ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

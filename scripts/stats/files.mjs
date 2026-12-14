@@ -5,6 +5,10 @@ const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 const generatedMarker = /<!--[ \t]*\/?[ \t]*(overview|stats:[\w-]+?)(?=[\s>]|--|$)/g;
 
 export function replaceBlock(root, path, name, contents) {
+  return replaceBlocks(root, path, { [name]: contents });
+}
+
+export function replaceBlocks(root, path, replacements) {
   let lines;
   try {
     lines = utf8.decode(readFileSync(join(root, path))).split('\n');
@@ -22,9 +26,13 @@ export function replaceBlock(root, path, name, contents) {
     }
     blocks.set(start.name, [start.index, end.index]);
   }
-  if (!blocks.has(name)) throw new Error(`${path}: missing ${name} block`);
-  const [first, last] = blocks.get(name);
-  return [...lines.slice(0, first + 1), contents, ...lines.slice(last)].join('\n');
+  for (const name of Object.keys(replacements)) {
+    if (!blocks.has(name)) throw new Error(`${path}: missing ${name} block`);
+  }
+  for (const [name, [first, last]] of [...blocks].reverse()) {
+    if (Object.hasOwn(replacements, name)) lines.splice(first + 1, last - first - 1, replacements[name]);
+  }
+  return lines.join('\n');
 }
 
 export function syncGeneratedFiles(root, files, { write, label, command }) {
