@@ -25,13 +25,15 @@ This scanner observation implies neither JOSE compliance nor a recommendation to
 
 ## Use the data
 
-Run the reference CLI and export the database from the repository root with **Node.js 24**. Use Bash or PowerShell 7.4+ to preserve the exact JSON bytes.
+Run the reference CLI and export the database from the repository root with **Node.js 24** and npm. These commands work in native Windows terminals, macOS and Linux.
 
 ```sh
 npm ci --ignore-scripts
 npm run --silent lookup -- --view risk --modulus 1024 RS256 iana.jose.alg
-node scripts/export-public.mjs > public.json
+npm run export:public -- --output public.json
 ```
+
+Use `npm run export:data -- --output full.json` for the full maintainer export. Each file export writes UTF-8 JSON with LF and no BOM, and requires a new file path in an existing directory. Use `npm run --silent export:public` or `npm run --silent export:data` to write the same JSON bytes to stdout.
 
 Omit `--modulus 1024` to see the conditional result. Add `--snapshot public.json` to query the saved export.
 

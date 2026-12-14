@@ -2,7 +2,8 @@ import { deepStrictEqual } from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
+import { withTemporaryDirectory } from './cli-files.mjs';
 import { auditMigration } from './audit-migration.mjs';
 import { assertPublicSnapshot, publicDataset } from './export-public.mjs';
 import { rehearseEvidence } from './rehearse-evidence.mjs';
@@ -15,9 +16,11 @@ mkdirSync(output, { recursive: true });
 function exportFile(command, name) {
   const payload = execFileSync(process.execPath, [command], { maxBuffer: 20 * 1024 * 1024 });
   const destination = resolve(output, name);
-  const pending = destination + '.tmp';
-  writeFileSync(pending, payload);
-  renameSync(pending, destination);
+  withTemporaryDirectory(resolve(output, '.pqc-export-'), (directory) => {
+    const pending = resolve(directory, name);
+    writeFileSync(pending, payload);
+    renameSync(pending, destination);
+  });
   return destination;
 }
 
@@ -48,7 +51,7 @@ for (const row of results) {
   files.add(resolve(output, 'rehearsals', `${row.name}.review.json`));
 }
 const checksums = [...files].map((file) =>
-  `${createHash('sha256').update(readFileSync(file)).digest('hex')}  ${relative(output, file)}`);
+  `${createHash('sha256').update(readFileSync(file)).digest('hex')}  ${relative(output, file).split(sep).join('/')}`);
 writeFileSync(resolve(output, 'SHA256SUMS'), checksums.join('\n') + '\n');
 
 console.log(`Audited ${audit.entities.length} old entities, ${audit.facts.length} old facts and ${audit.decisions.length} old decisions.`);

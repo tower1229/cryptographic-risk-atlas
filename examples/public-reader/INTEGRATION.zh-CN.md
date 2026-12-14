@@ -39,7 +39,7 @@ node scripts/lookup.mjs @complete --param 'asset_tag=demo' @member
 
 从使用者目录根部运行随包的 [integration-demo.mjs](integration-demo.mjs)。在源仓库中可把最后一个实参换为验证后的快照路径，并授予该路径读取权限。示例以 1536 位 RS256 展示查询与来源，以 ML-KEM-768 展示旁路尺寸核对。预期包括 `weak`、四条独立政策、尺寸一致／缺项／本地冲突，以及独立的向量冲突。
 
-```powershell
+```sh
 node --permission --allow-fs-read=. examples/public-reader/integration-demo.mjs public.json
 ```
 

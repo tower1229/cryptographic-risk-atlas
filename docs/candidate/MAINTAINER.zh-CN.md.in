@@ -12,27 +12,15 @@
 
 审核技能定位在候选提交的 `.agents/skills/crypto-evidence-review/SKILL.md`。以 `version.json` 中的提交和树对象确定实际版本。已批准的逐项处置、影响索引、总回执摘要及追加流程见源仓库的 `releases/`。ML-DSA-44 的定性决定按 T5b 已签窄范围执行，机器回执保留 `individual-review`。
 
-在源仓库根部，对照 `version.json` 切换到干净候选提交。使用已锁定依赖、Git 和 Node.js 24。以下 PowerShell 命令以独立交付目录为例。另存时替换 `$kit`，并保留两类目录并列。
+Use Node.js 24, Git and the locked dependencies in a clean checkout of the commit in `version.json`. The commands below use the default candidate directory. Adjust the paths if the bundles are stored elsewhere.
 
-```powershell
-$kit = 'dist/release-candidate'
-node scripts/candidate/verify-maintainer.mjs $kit
-node scripts/review-release.mjs "$kit/maintainer/t1-public.json" "$kit/consumer/public.json" "$kit/maintainer/release-receipt.json"
-npm run check:release:actual -- --snapshot "$kit/consumer/public.json"
-node scripts/release/rebuild-observation-baseline.mjs dist/a8-for-candidate.json
-$previousBefore = $env:PQC_OBSERVATION_BEFORE
-$previousAfter = $env:PQC_OBSERVATION_AFTER
-try {
-    $env:PQC_OBSERVATION_BEFORE = 'dist/a8-for-candidate.json'
-    $env:PQC_OBSERVATION_AFTER = "$kit/consumer/public.json"
-    npm run check
-} finally {
-    $env:PQC_OBSERVATION_BEFORE = $previousBefore
-    $env:PQC_OBSERVATION_AFTER = $previousAfter
-}
-npm run check:release -- dist/candidate-release-rehearsals
+```sh
+npm run verify:candidate -- dist/release-candidate
+node scripts/review-release.mjs dist/release-candidate/maintainer/t1-public.json dist/release-candidate/consumer/public.json dist/release-candidate/maintainer/release-receipt.json
+npm run check:release:actual -- --snapshot dist/release-candidate/consumer/public.json
+npm run check:all
 ```
 
-从干净同版检出用 `npm run build:candidate -- dist/release-candidate-repeat` 重建。构建将保护已存在的输出目录。复验输出用于 A8、发布演练和重复构建。进程都退出且回执证据已记录后可清理该目录；复验过程中的原始文件可按同一命令重建。
+To keep a rebuilt copy, use `npm run build:candidate -- dist/release-candidate-repeat` from the same clean commit. The builder requires a new directory. `check:all` removes its own temporary outputs after verification.
 
 原生快照验证直接读取交付的公开 JSON，检查发布摘要、字段、引用、范围和派生视图。真实回执比对 T1 和候选，发布演练仅在复验目录生成。来源真实性及研究解释以原文和已签处置核对。

@@ -191,7 +191,7 @@ export function readRepository(root = projectRoot) {
   for (const collection of ['reviewed', 'candidates']) {
     const directory = resolve(root, 'data', collection);
     function visit(current) {
-      for (const entry of readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      for (const entry of readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
         const file = resolve(current, entry.name);
         if (entry.isSymbolicLink()) throw new Error(`${relative(root, file)}: symlinks are not supported in data/`);
         if (entry.isDirectory()) visit(file);

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { isMain, jsonBytes, writeOutput } from './cli-files.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import { assertPublicSnapshot } from './export-public.mjs';
 import { canonical, criterionApplies, criterionScope, effectiveFactScope, indexes } from './release-model.mjs';
@@ -8,7 +8,7 @@ import { compareBound, coveredBy, covers, equivalentScope, intersectScopes, over
 
 const same = (a, b) => isDeepStrictEqual(canonical(a), canonical(b));
 const decisionKinds = ['decisions', 'projections'];
-const stableOrder = (rows) => rows.toSorted((a, b) => a.id.localeCompare(b.id));
+const stableOrder = (rows) => rows.toSorted((a, b) => a.id.localeCompare(b.id, 'en'));
 
 function publishedRows(release) {
   const maps = indexes(release);
@@ -254,10 +254,14 @@ export function assertReceipt(before, after, receipt) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isMain(import.meta)) {
   try {
-    const [, , oldFile, newFile, receiptFile, extra] = process.argv;
-    if (!oldFile || !newFile || extra) throw new Error('Usage: node scripts/review-release.mjs <old-public.json> <new-public.json> [review.json]');
+    const { values, positionals: [oldFile, newFile, receiptFile, ...extra] } = parseArgs({
+      allowPositionals: true, options: { output: { type: 'string' } },
+    });
+    if (!oldFile || !newFile || extra.length || (receiptFile && values.output !== undefined)) {
+      throw new Error('Usage: node scripts/review-release.mjs <old-public.json> <new-public.json> [review.json | --output <change-queue.json>]');
+    }
     const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
     const previous = read(oldFile), next = read(newFile);
     assertPublicSnapshot(previous);
@@ -265,6 +269,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     if (receiptFile) {
       assertReceipt(previous, next, read(receiptFile));
       console.log('Release review reconciled.');
-    } else process.stdout.write(JSON.stringify(compareReleases(previous, next), null, 2) + '\n');
+    } else writeOutput(jsonBytes(compareReleases(previous, next)), values.output);
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { withTemporaryDirectory } from './cli-files.mjs';
 import { rebuildSnapshot, rebuildT1, serializeSnapshot, sha256 } from './release/rebuild-snapshot.mjs';
 import { buildDataset } from './export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from './export-public.mjs';
@@ -34,8 +35,7 @@ function verifyT5b(afterBytes) {
 
   // The historical generator applies the preserved T3a/b/c dispositions.
   // Both its index and complete receipt must match the independent sign-off.
-  const directory = mkdtempSync(join(tmpdir(), 'pqc-release-review-'));
-  try {
+  return withTemporaryDirectory(join(tmpdir(), 'pqc-release-review-'), (directory) => {
     const from = join(directory, 't1.json');
     const to = join(directory, 't5b.json');
     const receiptPath = join(directory, 'receipt.json');
@@ -51,9 +51,7 @@ function verifyT5b(afterBytes) {
     assert.deepEqual(total, { changes: 41, criterion_review: 7, decisions: 237, projections: 41 });
     return { before_sha256: sha256(beforeBytes), after_sha256: t5bApproval.snapshot,
       index_sha256: t5bApproval.index, receipt_sha256: t5bApproval.receipt, counts: total };
-  } finally {
-    rmSync(directory, { recursive: true });
-  }
+  });
 }
 
 function readApprovals(file) {

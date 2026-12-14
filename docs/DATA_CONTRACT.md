@@ -37,7 +37,7 @@ The authoring Schemas apply to individual [entities](../schemas/entity.schema.js
 
 ## Exports and lookup
 
-From the source checkout, `npm run --silent export:public` prints the complete reviewed public JSON. To preserve the original bytes in a file, use `node scripts/export-public.mjs > public.json` in Bash or PowerShell 7.4+. The export includes:
+From the source checkout, `npm run export:public -- --output public.json` writes the complete reviewed public JSON to a new file. `npm run --silent export:public` writes the same bytes to stdout. The export includes:
 
 - `release` with the data digest, methodology revision and criteria digest.
 - `criteria`, `entities` with their reviewed facts, and `evidence` with source/version, URL, locator and review provenance.

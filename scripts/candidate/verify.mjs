@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const pinnedPublic = {
   bytes: 1818037,
@@ -79,7 +79,7 @@ export function verifyConsumer(directory, expectedCommit) {
   assert.match(manifest.package_lock_sha256, sha256Pattern, 'Invalid lock file digest');
   assert.match(manifest.tools.node, /^24\.\d+\.\d+$/, 'Builder must use Node.js 24');
   assert.match(manifest.tools.npm, /^\d+\.\d+\.\d+$/, 'Invalid npm version');
-  assert.match(manifest.tools.git, /^git version \S+$/, 'Invalid Git version');
+  assert.match(manifest.tools.git, /^git version \d+\.\d+\.\d+\S*(?: \([^\r\n]+\))?$/, 'Invalid Git version');
   const bytes = files.get('public.json');
   const snapshot = JSON.parse(bytes);
   assertPinnedPublic(bytes, snapshot);
@@ -89,7 +89,7 @@ export function verifyConsumer(directory, expectedCommit) {
   return { manifest, snapshot, payloadFiles: files.size, checksums };
 }
 
-if (import.meta.main) {
+if (import.meta.main ?? (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)) {
   try {
     const [expectedCommit, ...extra] = process.argv.slice(2);
     assert.equal(extra.length, 0, 'Usage: node verify.mjs [expected-git-commit]');

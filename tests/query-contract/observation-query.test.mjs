@@ -8,6 +8,7 @@ import { after, test } from 'node:test';
 import { assembleDataset, buildDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
 import { casesFor, lookup } from '../../scripts/lookup.mjs';
+import { rebuildObservationBaseline } from '../../scripts/release/rebuild-observation-baseline.mjs';
 import { rebuildT1 } from '../../scripts/release/rebuild-snapshot.mjs';
 
 const full = buildDataset();
@@ -28,7 +29,6 @@ function load(path) {
 }
 
 const afterPath = process.env.PQC_OBSERVATION_AFTER ?? saveFixture('public-from-source', built);
-const beforePath = process.env.PQC_OBSERVATION_BEFORE;
 const snapshot = load(afterPath);
 const query = (name, namespace, observations) => lookup(snapshot, name, namespace, 'risk', observations);
 const byId = (rows, id) => rows.find((row) => row.id === id);
@@ -429,23 +429,25 @@ test('A8 the standard CLI and public snapshot match the in-memory source build',
   assert.deepEqual(cli(afterPath, 'ML-KEM-999'), lookup(built, 'ML-KEM-999', undefined, 'risk'));
 });
 
-test('A8 validates and queries the unmodified 0.5.0 baseline',
-  { skip: beforePath ? false : 'set PQC_OBSERVATION_BEFORE to the preserved original public JSON' }, () => {
-    const old = load(beforePath);
-    assert.equal(old.schema_version, '0.5.0');
-    assert.equal(createHash('sha256').update(readFileSync(beforePath)).digest('hex'),
-      'c89b29c731c01abb68ee6d28b60c5749783c103db690ffa56e3e4d3e1e85994e');
-    for (const name of ['ML-KEM-999', 'ML-KEM']) {
-      const unknown = cli(beforePath, name);
-      assert.equal(unknown.identification, 'unrecognized');
-      assert.deepEqual(unknown.entities, []);
-      assert.deepEqual(unknown.facts, []);
-    }
-    assert.deepEqual(cli(beforePath, '--param', 'parameter_set=ML-KEM-999', 'ML-KEM').facts, []);
-    assert.equal(cli(beforePath, 'AES256-SHA', 'openssl.cipher').identification, 'unrecognized');
-    const args = ['--use', 'digital-signature', '--property', 'signature-authenticity', '--modulus', '1024', 'RS256', jose];
-    assert.deepEqual(first(cli(beforePath, ...args)).decisions, first(cli(afterPath, ...args)).decisions);
-  });
+test('A8 validates and queries the unmodified 0.5.0 baseline', () => {
+  const suppliedPath = process.env.PQC_OBSERVATION_BEFORE;
+  const beforePath = suppliedPath ?? join(temp, 'historical-public.json');
+  if (suppliedPath === undefined) writeFileSync(beforePath, rebuildObservationBaseline());
+  const old = load(beforePath);
+  assert.equal(old.schema_version, '0.5.0');
+  assert.equal(createHash('sha256').update(readFileSync(beforePath)).digest('hex'),
+    'c89b29c731c01abb68ee6d28b60c5749783c103db690ffa56e3e4d3e1e85994e');
+  for (const name of ['ML-KEM-999', 'ML-KEM']) {
+    const unknown = cli(beforePath, name);
+    assert.equal(unknown.identification, 'unrecognized');
+    assert.deepEqual(unknown.entities, []);
+    assert.deepEqual(unknown.facts, []);
+  }
+  assert.deepEqual(cli(beforePath, '--param', 'parameter_set=ML-KEM-999', 'ML-KEM').facts, []);
+  assert.equal(cli(beforePath, 'AES256-SHA', 'openssl.cipher').identification, 'unrecognized');
+  const args = ['--use', 'digital-signature', '--property', 'signature-authenticity', '--modulus', '1024', 'RS256', jose];
+  assert.deepEqual(first(cli(beforePath, ...args)).decisions, first(cli(afterPath, ...args)).decisions);
+});
 
 test('PKCS #12 short-key guidance keeps the RFC rejection boundary and the open strength question', () => {
   for (const name of ['PBMAC1', 'PBKDF2', 'scrypt']) {

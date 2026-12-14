@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { checkQueryScenarios } from '../../scripts/check-query-scenarios.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
+import { withHistoricalTree } from '../../scripts/release/git-history.mjs';
 import { rebuildT1, serializeSnapshot } from '../../scripts/release/rebuild-snapshot.mjs';
 import { rebuildT3a } from '../../scripts/release/rebuild-dsa-snapshot.mjs';
 import { rebuildT3b } from '../../scripts/release/rebuild-hmac-snapshot.mjs';
@@ -38,16 +39,10 @@ function detects(report, set, id, field) {
   return difference;
 }
 
-test('Scenario matrix replays T1, T3a, T3b and T3c using the historical query engine', (t) => {
-  mkdirSync('dist', { recursive: true });
-  const directory = mkdtempSync('dist/pqc-history-scenarios-');
-  t.after(() => rmSync(directory, { recursive: true }));
-  const commit = '4e44598fc5e8e2484a2879bae02a969ba8f531128b91143d49a44c7b59211653';
-  const archive = join(directory, 'query.tar');
-  // Use the fixture and CLI paths that exist in the pinned historical tree.
-  execFileSync('git', ['archive', '--format=tar', '--output=' + archive, commit,
-    'data', 'methodology', 'schemas', 'scripts', 'tests/query-contract/phase1']);
-  execFileSync('tar', ['-xf', archive, '-C', directory]);
+const historicalCommit = '4e44598fc5e8e2484a2879bae02a969ba8f531128b91143d49a44c7b59211653';
+const historicalPaths = ['data', 'methodology', 'schemas', 'scripts', 'tests/query-contract/phase1'];
+
+function assertHistoricalScenarios(directory) {
   const path = join(directory, 'public.json');
   const historical = join(directory, 't1.json');
   const t3aPath = join(directory, 't3a.json');
@@ -56,7 +51,8 @@ test('Scenario matrix replays T1, T3a, T3b and T3c using the historical query en
   writeFileSync(historical, serializeSnapshot(baseline));
   writeFileSync(t3aPath, serializeSnapshot(t3a));
   writeFileSync(t3bPath, serializeSnapshot(t3b));
-  const run = (...args) => spawnSync(process.execPath, [join(directory, 'scripts/check-phase1.mjs'), ...args], { maxBuffer });
+  const run = (...args) => spawnSync(process.execPath, [join(directory, 'scripts/check-phase1.mjs'), ...args],
+    { cwd: directory, maxBuffer });
   const fromSource = run('--expect', 't3c');
   const fromFile = run('--expect', 't3c', '--snapshot', path);
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
@@ -105,6 +101,10 @@ test('Scenario matrix replays T1, T3a, T3b and T3c using the historical query en
   assert.equal(corrupt.status, 1);
   assert.equal(JSON.parse(corrupt.stdout).baselineMatches, false);
   assert.match(JSON.parse(corrupt.stdout).error, /public release header|Invalid/);
+}
+
+test('Scenario matrix replays T1, T3a, T3b and T3c using the historical query engine', () => {
+  withHistoricalTree(historicalCommit, historicalPaths, assertHistoricalScenarios);
 });
 
 test('Scenario matrix checks current query behavior from both source and a public file', (t) => {

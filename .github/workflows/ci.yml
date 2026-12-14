@@ -15,8 +15,13 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    name: Core checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - name: Check out repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -30,16 +35,38 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
-      - name: Check that the public snapshot is reproducible
-        run: |
-          npm run --silent export:public > "$RUNNER_TEMP/pqc-first.json"
-          npm run --silent export:public > "$RUNNER_TEMP/pqc-second.json"
-          cmp "$RUNNER_TEMP/pqc-first.json" "$RUNNER_TEMP/pqc-second.json"
-      - name: Verify actual version dispositions against approved receipts
-        run: npm run check:release:actual -- --snapshot "$RUNNER_TEMP/pqc-first.json"
-      - name: Validate data, queries, and documentation links
-        run: |
-          node scripts/release/rebuild-observation-baseline.mjs "$RUNNER_TEMP/pqc-a8.json"
-          PQC_OBSERVATION_BEFORE="$RUNNER_TEMP/pqc-a8.json" PQC_OBSERVATION_AFTER="$RUNNER_TEMP/pqc-first.json" npm run check
-      - name: Audit the 0.5.0 migration and complete comparison rehearsals
-        run: npm run check:release -- "$RUNNER_TEMP/pqc-release"
+      - name: Run complete repository checks
+        run: npm run check:all -- --digest-file dist/platform-digests.json
+      - name: Upload artifact digests
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: digests-${{ matrix.os }}
+          path: dist/platform-digests.json
+          if-no-files-found: error
+
+  compare-digests:
+    name: Compare cross-platform SHA-256 digests
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+      - name: Download artifact digests
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: digests-*
+          path: dist/platform-digests
+      - name: Compare digests
+        run: >-
+          node scripts/check-platform-digests.mjs
+          dist/platform-digests/digests-ubuntu-latest/platform-digests.json
+          dist/platform-digests/digests-macos-latest/platform-digests.json
+          dist/platform-digests/digests-windows-latest/platform-digests.json
