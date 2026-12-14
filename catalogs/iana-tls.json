@@ -1,0 +1,229 @@
+{
+  "catalogVersion": 1,
+  "id": "iana-tls",
+  "source": {
+    "name": "IANA TLS Cipher Suites",
+    "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4",
+    "version": "Selected rows from the 2026-11-05 registry snapshot"
+  },
+  "scope": "Selected cipher-suite registrations, their reviewed protocol definitions and the bindings named in the sample.",
+  "denominatorRule": "Count only the fixed code points selected for this sample. The ratio uses the sample denominator.",
+  "groups": [
+    {
+      "id": "selected-cipher-suites",
+      "name": "Selected cipher-suite rows",
+      "locator": "TLS Cipher Suites (tls-parameters-4)",
+      "metric": "registration-and-definition",
+      "notes": "The TLS 1.3 suite 0x13,0x01 leaves handshake context unresolved. The earlier code points identify export suites, static RSA, anonymous DH, NULL encryption and the initial connection state. Negotiated values and deployment context require separate observations.",
+      "members": [
+        {
+          "id": "tls-0000",
+          "name": "TLS_NULL_WITH_NULL_NULL",
+          "entity": "tls-null-with-null-null",
+          "locator": "tls-parameters-4 / 0x00,0x00",
+          "facts": [
+            {
+              "fact": "tls-0000-registration",
+              "scope": {},
+              "statementRevision": "sha256:b18d7aa7eb2a47a97f2a11fb102bbed38118cf14c759a437015cfd258f329a98",
+              "evidence": [ "iana-tls-cipher-suites-0000" ]
+            },
+            {
+              "fact": "tls-0000-initial-state",
+              "scope": {
+                "use": "tls-initial-connection-state",
+                "conditions": [
+                  "Initial unnegotiated cipher suite state during the first TLS handshake before ChangeCipherSpec (RFC 5246 Appendix A.5)."
+                ]
+              },
+              "statementRevision": "sha256:ba5f18bc5064a6c795a2e98b132bda5632d07be2db6f7524e9405c6431700cf0",
+              "evidence": [ "rfc5246-tls12-rsa-null-anon" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.tls-cipher-suites", "value": "0x00,0x00", "fact": "tls-0000-registration" }
+        },
+        {
+          "id": "tls-0008",
+          "name": "TLS_RSA_EXPORT_WITH_DES40_CBC_SHA",
+          "entity": "tls-rsa-export-with-des40-cbc-sha",
+          "locator": "tls-parameters-4 / 0x00,0x08",
+          "facts": [
+            {
+              "fact": "tls-0008-registration",
+              "scope": {},
+              "statementRevision": "sha256:60b188cceed82d9b9dc04bbe47b7320110d7ded393f8472ebd54b53fe85bcd03",
+              "evidence": [ "iana-tls-cipher-suites-0008" ]
+            },
+            {
+              "fact": "tls-0008-definition",
+              "scope": { "use": "tls-rsa-export-key-exchange" },
+              "values": {
+                "maximum_rsa_key_length": { "eq": 512, "unit": "bits" },
+                "effective_cipher_key_length": { "eq": 40, "unit": "bits" }
+              },
+              "statementRevision": "sha256:bbe99261c482f17ca4fc756db624631cfb9076ade72a5fff86eae7353394c007",
+              "evidence": [ "rfc2246-tls10-export-ciphers" ]
+            },
+            {
+              "fact": "tls-rsa-export-with-des40-cbc-sha-binds-tls-rsa-export-key-exchange",
+              "scope": {},
+              "relation": { "kind": "binding", "target": "tls-rsa-export-key-exchange", "reuse": false, "role": "binding" },
+              "evidence": [ "rfc2246-tls10-export-ciphers" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.tls-cipher-suites", "value": "0x00,0x08", "fact": "tls-0008-registration" }
+        },
+        {
+          "id": "tls-0014",
+          "name": "TLS_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA",
+          "entity": "tls-dhe-rsa-export-with-des40-cbc-sha",
+          "locator": "tls-parameters-4 / 0x00,0x14",
+          "facts": [
+            {
+              "fact": "tls-0014-registration",
+              "scope": {},
+              "statementRevision": "sha256:b91c6d95b91c4e79375f52ae162a6b75d8dbcbcf94502a549da634e517d82945",
+              "evidence": [ "iana-tls-cipher-suites-0014" ]
+            },
+            {
+              "fact": "tls-0014-definition",
+              "scope": { "use": "tls-dhe-export-key-exchange" },
+              "values": {
+                "maximum_dh_group_length": { "eq": 512, "unit": "bits" },
+                "effective_cipher_key_length": { "eq": 40, "unit": "bits" }
+              },
+              "statementRevision": "sha256:5ea8a8fa5a5e147582b54b676440c5c0428000eb98e9b81ce8200972f9b4a433",
+              "evidence": [ "rfc2246-tls10-export-ciphers" ]
+            },
+            {
+              "fact": "tls-dhe-rsa-export-with-des40-cbc-sha-binds-tls-dhe-export-key-exchange",
+              "scope": {},
+              "relation": { "kind": "binding", "target": "tls-dhe-export-key-exchange", "reuse": false, "role": "binding" },
+              "evidence": [ "rfc2246-tls10-export-ciphers" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.tls-cipher-suites", "value": "0x00,0x14", "fact": "tls-0014-registration" }
+        },
+        {
+          "id": "tls-002f",
+          "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+          "entity": "tls-rsa-with-aes-128-cbc-sha",
+          "locator": "tls-parameters-4 / 0x00,0x2F",
+          "facts": [
+            {
+              "fact": "tls-002f-registration",
+              "scope": {},
+              "statementRevision": "sha256:d3b1272d640073794f67d0eff5e8f1ef119db041f1c3c09a77423dfea61d26ac",
+              "evidence": [ "iana-tls-cipher-suites-002f" ]
+            },
+            {
+              "fact": "tls-002f-definition",
+              "scope": { "use": "tls-rsa-key-transport" },
+              "statementRevision": "sha256:ba2eeac416f9998ce5f19cd46f74e22027054079cc1d7ddb6554dc5c88051b12",
+              "evidence": [ "rfc5246-tls12-rsa-null-anon" ]
+            },
+            {
+              "fact": "tls-rsa-with-aes-128-cbc-sha-binds-tls-rsa-key-transport",
+              "scope": {},
+              "relation": { "kind": "binding", "target": "tls-rsa-key-transport", "reuse": false, "role": "binding" },
+              "evidence": [ "rfc5246-tls12-rsa-null-anon" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.tls-cipher-suites", "value": "0x00,0x2F", "fact": "tls-002f-registration" }
+        },
+        {
+          "id": "tls-003b",
+          "name": "TLS_RSA_WITH_NULL_SHA256",
+          "entity": "tls-rsa-with-null-sha256",
+          "locator": "tls-parameters-4 / 0x00,0x3B",
+          "facts": [
+            {
+              "fact": "tls-003b-registration",
+              "scope": {},
+              "statementRevision": "sha256:cf1ace9b3c42d6f478df1b771c2107e7c1de524291d31691408219ab981bd4a2",
+              "evidence": [ "iana-tls-cipher-suites-003b" ]
+            },
+            {
+              "fact": "tls-003b-definition",
+              "scope": { "use": [ "tls-null-record-protection", "tls-rsa-key-transport" ] },
+              "statementRevision": "sha256:ddfbf554b081e10f83193367a32523ec63ca189714c8b26e6d69dfd02de45313",
+              "evidence": [ "rfc5246-tls12-rsa-null-anon" ]
+            },
+            {
+              "fact": "tls-rsa-with-null-sha256-binds-tls-null-encryption-record-protection",
+              "scope": {},
+              "relation": {
+                "kind": "binding",
+                "target": "tls-null-encryption-record-protection",
+                "reuse": false,
+                "role": "binding"
+              },
+              "evidence": [ "rfc5246-tls12-rsa-null-anon" ]
+            },
+            {
+              "fact": "tls-rsa-with-null-sha256-binds-tls-rsa-key-transport",
+              "scope": {},
+              "relation": { "kind": "binding", "target": "tls-rsa-key-transport", "reuse": false, "role": "binding" },
+              "evidence": [ "rfc5246-tls12-rsa-null-anon" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.tls-cipher-suites", "value": "0x00,0x3B", "fact": "tls-003b-registration" }
+        },
+        {
+          "id": "tls-006c",
+          "name": "TLS_DH_anon_WITH_AES_128_CBC_SHA256",
+          "entity": "tls-dh-anon-with-aes-128-cbc-sha256",
+          "locator": "tls-parameters-4 / 0x00,0x6C",
+          "facts": [
+            {
+              "fact": "tls-006c-registration",
+              "scope": {},
+              "statementRevision": "sha256:22e32dd0e58ba95c034bc36114a4297f427ce78683c166bf7a31da512e33d3f4",
+              "evidence": [ "iana-tls-cipher-suites-006c" ]
+            },
+            {
+              "fact": "tls-006c-definition",
+              "scope": { "use": "tls-anonymous-handshake" },
+              "statementRevision": "sha256:ca10aba83ecaae3a4bd1be410e7370b74d2097b3d8f00abe1b02fffe18bc325c",
+              "evidence": [ "rfc5246-tls12-rsa-null-anon" ]
+            },
+            {
+              "fact": "tls-dh-anon-with-aes-128-cbc-sha256-binds-tls-dh-anon-key-exchange",
+              "scope": {},
+              "relation": { "kind": "binding", "target": "tls-dh-anon-key-exchange", "reuse": false, "role": "binding" },
+              "evidence": [ "rfc5246-tls12-rsa-null-anon" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.tls-cipher-suites", "value": "0x00,0x6C", "fact": "tls-006c-registration" }
+        },
+        {
+          "id": "tls-1301",
+          "name": "TLS_AES_128_GCM_SHA256",
+          "entity": "tls-aes-128-gcm-sha256",
+          "locator": "tls-parameters-4 / 0x13,0x01",
+          "facts": [
+            {
+              "fact": "tls-1301-registration",
+              "scope": {},
+              "statementRevision": "sha256:3f9f0d92e614352664adeb3eea5e0e9fe63d8dfa06a9c84fb9517db12aba3b69",
+              "evidence": [ "iana-tls-cipher-suites-1301" ]
+            },
+            {
+              "fact": "tls-1301-algorithms",
+              "scope": { "use": [ "tls13-record-protection", "tls13-key-derivation" ] },
+              "statementRevision": "sha256:81af5128dd42e5fb34ccc76a0eac02a2eafd51636b9b5e434fb1993b96e7365a",
+              "evidence": [ "rfc9846-cipher-suite" ]
+            },
+            {
+              "fact": "tls-1301-kex-boundary",
+              "scope": { "use": "tls13-handshake" },
+              "statementRevision": "sha256:539c52914b3c2cc04f9f0b3a1214e98d93fa3f667686c65fa5efd4f5905e4ba0",
+              "evidence": [ "rfc9846-cipher-suite" ]
+            }
+          ],
+          "identifier": { "namespace": "iana.tls-cipher-suites", "value": "0x13,0x01", "fact": "tls-1301-registration" }
+        }
+      ]
+    }
+  ]
+}

@@ -185,11 +185,13 @@ test('Markdown updates preserve adjacent prose and reject malformed markers befo
   const end = '<!-- /stats:cyclonedx -->';
   const before = 'Before · manual text  \n\n';
   const after = '\n\nAfter · manual text  ';
-  writeFileSync(path, `${before}${start}\nStale coverage\n${end}${after}`);
+  const originalCoverage = readFileSync(path, 'utf8');
+  const externalBlocks = originalCoverage.slice(originalCoverage.indexOf('<!-- stats:ir8547 -->'));
+  writeFileSync(path, `${before}${start}\nStale coverage\n${end}${after}\n\n${externalBlocks}`);
   syncStats(root, { snapshot, write: true });
   const rendered = readFileSync(path, 'utf8');
   assert.ok(rendered.startsWith(before + start + '\n'));
-  assert.ok(rendered.endsWith('\n' + end + after));
+  assert.ok(rendered.includes('\n' + end + after));
   const { cataloguePresence, definiteAssessmentCoverage } = stats.coverage.cyclonedx;
   for (const [ratio, title] of [[cataloguePresence, 'Catalogue presence'], [definiteAssessmentCoverage, 'Definite assessment coverage']]) {
     assert.ok(rendered.includes(`${title} is ${ratio.numerator}/${ratio.denominator} (${ratio.percentage.toFixed(1)}%)`));

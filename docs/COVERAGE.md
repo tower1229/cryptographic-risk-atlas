@@ -21,30 +21,40 @@ One reviewed member or applicable projection counts toward family coverage. A fa
 
 ## NIST IR 8547 Tables 2–8
 
-The [October 2026 final report](https://csrc.nist.gov/pubs/ir/8547/final) locates these tables in §4.1.1–§4.1.3, printed pp. 15–19. The 46-item denominator expands ML-DSA and SLH-DSA by named parameter set, counts each of LMS/HSS and XMSS/XMSSMT once, and counts each named hash/XOF variant separately. The coverage column refers to reviewed facts for the cited rows. Policy notes and assessment scope can differ from the source's general text.
+The [final report](https://csrc.nist.gov/pubs/ir/8547/final) locates these tables in §§4.1.1–4.1.3, printed pp. 15–19. The denominator expands ML-DSA and SLH-DSA by named parameter set, counts each of LMS/HSS and XMSS/XMSSMT once, and counts each named hash/XOF variant separately. A covered row meets all mapped checks. A partial row meets some checks, and a missing row meets none. In these tables, the checks cover reviewed facts for each row's stated properties and conditions. Policy notes and assessment scope can differ from the source's general text.
 
-| Source locator | Reviewed coverage and gaps |
-| --- | --- |
-| [Table 2 and §2.1.1](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22) | 3/3 traditional signature families (`ecdsa-signature-fips186`, `eddsa-signature-fips186`, `rsa-signature-fips186`). CRQC, NIST transition and separate federal priority guidance are scoped in the records. Specific historical verification and deployment parameters require separate facts. [CRQC discussion](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10) |
-| [Table 3 and following pre-hash guidance](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23) | 17/17. Three ML-DSA and twelve SLH-DSA sets carry distinct scope and parameter evidence. ML-DSA-44 changes category with the approved key-generation RBG's strength. `lms-hss-sp800208` and `xmss-xmssmt-sp800208` distinguish hash choices and require state handling under their narrow uses. |
-| [Table 4](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23) | 3/3. `ffc-dh-mqv-sp80056a`, `ecc-dh-mqv-sp80056a` and `rsa-key-establishment-sp80056b` cover key establishment, with separate NIST and federal guidance and early migration context for long-lived secrets. The RSA row continues on the next page. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24) |
-| [Table 5 and following selection guidance](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24) | 3/3 (`ml-kem-512`, `ml-kem-768`, `ml-kem-1024`). Separate facts cite the category rows and the default recommendation for 768 with alternatives where appropriate. Conditional use and parameter facts also cite FIPS 203. |
-| [Table 6](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) | 3/3 for AES-128, AES-192 and AES-256 key-search resistance. An AES primitive assessment and a protocol suite assessment have separate scopes. |
-| [Table 7](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) | 1/1 for Ascon-AEAD128. `ascon` records confidentiality and integrity separately under the applicable mode and operating conditions. |
-| [Table 8](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) and [continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26) | 10/16 with reviewed collision and preimage facts. Covered entries are SHA-1, SHA-224/256/384/512, SHA3-224/256, Ascon-Hash256, Ascon-XOF128 and Ascon-CXOF128. SHA-1 hashing uses `sha-1`; the separate `sha1-signature-hash` record covers signature collision resistance. Table 8's SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output. |
+<!-- stats:ir8547 -->
+The catalogue counts 46 members in the [October 2026 Final PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf). Reviewed fact coverage is 40/46 (87.0%), with 0 partial, 6 missing.
 
-The six Table 8 gaps below are source rows to review. Each pair is classical bits / NIST category, given for source navigation.
+| Source locator | Reviewed coverage | Gaps | Scope |
+| --- | ---: | --- | --- |
+| [Table 2 and §2.1.1](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22) | 3/3 (100.0%) | 0 partial, 0 missing | Traditional signature families. The CRQC assessment and NIST transition facts have distinct scopes. Historical verification, deployment parameters and separate federal deadlines require their own evidence. [CRQC discussion](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10) |
+| [Table 3 and following pre-hash guidance](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23) | 17/17 (100.0%) | 0 partial, 0 missing | ML-DSA and SLH-DSA sets carry distinct parameter evidence. ML-DSA-44 changes category with the approved key-generation RBG’s strength. LMS/HSS and XMSS/XMSSMT distinguish hash choices and require state handling under their narrow uses. |
+| [Table 4](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23) | 3/3 (100.0%) | 0 partial, 0 missing | Approved legacy key establishment, with separate NIST and federal guidance and early migration context for long-lived secrets. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24) |
+| [Table 5 and following selection guidance](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24) | 3/3 (100.0%) | 0 partial, 0 missing | Separate facts cite each category row and the default recommendation for ML-KEM-768 with alternatives where appropriate. The named parameter-set facts cite FIPS 203. |
+| [Table 6](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) | 3/3 (100.0%) | 0 partial, 0 missing | AES key-search resistance. AES primitive and protocol suite assessments have separate scopes. |
+| [Table 7](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) | 1/1 (100.0%) | 0 partial, 0 missing | Ascon-AEAD128 confidentiality and integrity have separate facts under the applicable mode and operating conditions. |
+| [Table 8](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) | 10/16 (62.5%) | 0 partial, 6 missing | Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26) |
+<!-- /stats:ir8547 -->
 
-| Unreviewed variant | Collision | Preimage | Source premise |
-| --- | --- | --- | --- |
-| SHA-512/224 | 112 / <1 | 224 / 3 | FIPS 180 |
-| SHA-512/256 | 128 / 2 | 256 / 5 | FIPS 180 |
-| SHA3-384 | 192 / 4 | 384 / 5 | FIPS 202 |
-| SHA3-512 | 256 / 5 | 512 / 5 | FIPS 202 |
-| SHAKE128 | 128 / 2 | 128 / 2 | FIPS 202, sufficiently long output |
-| SHAKE256 | 256 / 5 | 256 / 5 | FIPS 202, sufficiently long output |
+<!-- stats:ir8547-hash-gaps -->
+Covered variants are SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-224, SHA3-256, Ascon-Hash256, Ascon-XOF128, Ascon-CXOF128.
 
-HQC falls outside the 46-item denominator. The reviewed `hqc` record covers selection as an alternate KEM and submitted parameters, with zero risk decisions. [IR 8547 §2.1.2](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11) · [NIST IR 8545 selection report](https://csrc.nist.gov/pubs/ir/8545/final)
+6 Table 8 gaps remain for review. Each pair gives classical bits / NIST category.
+
+| Variant and source row | Status | Collision | Preimage | Source premise |
+| --- | --- | --- | --- | --- |
+| [SHA-512/224](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) | missing | 112 / <1 | 224 / 3 | FIPS 180 |
+| [SHA-512/256](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26) | missing | 128 / 2 | 256 / 5 | FIPS 180 |
+| [SHAKE128](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26) | missing | 128 / 2 | 128 / 2 | FIPS 202, sufficiently long output |
+| [SHA3-384](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26) | missing | 192 / 4 | 384 / 5 | FIPS 202 |
+| [SHA3-512](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26) | missing | 256 / 5 | 512 / 5 | FIPS 202 |
+| [SHAKE256](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26) | missing | 256 / 5 | 256 / 5 | FIPS 202, sufficiently long output |
+<!-- /stats:ir8547-hash-gaps -->
+
+<!-- stats:hqc -->
+HQC falls outside the Tables 2–8 denominator. The reviewed `hqc` record covers selection as an alternate KEM and submitted parameters. The public dataset contains 0 direct risk decisions for HQC. [IR 8547 §2.1.2](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11) · [NIST IR 8545 selection report](https://csrc.nist.gov/pubs/ir/8545/final)
+<!-- /stats:hqc -->
 
 ### External policy leads
 
@@ -60,19 +70,22 @@ These edition-specific sources can guide further review. The NIST default parame
 
 ## Additional reference samples
 
-The denominators below apply to the stated source or sample. Queries may resolve additional linked objects, and the surrounding protocols or registries may contain additional entries.
+The denominators apply to the stated source or sample. Both IANA ratios describe selected registry rows only. Registered settings and reviewed bindings describe the identifier. Actual deployment and negotiation require separate observations. The FIPS 203 sample also requires recorded risk decisions within the stated conditions.
 
-| Source and scope | Coverage and known gaps |
-| --- | --- |
-| [NIST SP 800-57 Part 1 Rev. 5](https://doi.org/10.6028/NIST.SP.800-57pt1r5), Table 3 | SHA-1 collision resistance for digital signatures is covered under R16-A. Other usages, including HMAC, require separate evidence. |
-| [FIPS 203](https://doi.org/10.6028/NIST.FIPS.203) §8 Table 2 | 3/3 ML-KEM parameter sets, with parameter values, minimum RBG strength, and conditional quantum assessments. |
-| [FIPS 204](https://doi.org/10.6028/NIST.FIPS.204) | 3/3 ML-DSA parameter sets. ML-DSA-44 has two categories depending on the key generation RBG strength. |
-| [FIPS 205](https://doi.org/10.6028/NIST.FIPS.205) | 12/12 SLH-DSA parameter sets. Direct signing and use with pre-hashing have separate conditions. |
-| [IANA TLS Cipher Suites](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4) | 7 selected rows. The TLS 1.3 suite 0x13,0x01 leaves handshake context unresolved. Six earlier code points cover export suites, static RSA, anonymous DH, NULL encryption, and the initial connection state. |
-| IANA JOSE and [RFC 7518 §3.5](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.5) | 3/3 PS signature identifiers. Each links to RSASSA-PSS and leaves the actual modulus length open. |
-| IANA JOSE and [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) | 3/3 RS signature identifiers with source-backed hashes, key length requirements, and row dates. Each links to RSASSA-PKCS1-v1_5. |
-| IANA JOSE and [RFC 7518 §3.4](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4) | 1/1 selected row, ES384. Links to ECDSA with P-384 and SHA-384. Signature encoding is recorded separately from the scheme binding. |
-| IANA JOSE and [RFC 9864 §4.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-4.1) | 3/3 alg identifiers, including the former and current EdDSA requirements and two parameter-specific replacements. |
+<!-- stats:reference-samples -->
+| Source and scope | Reviewed coverage | Gaps | Definition and limits |
+| --- | ---: | --- | --- |
+| [FIPS 203](https://doi.org/10.6028/NIST.FIPS.203) · ML-KEM parameter sets | 3/3 (100.0%) | 0 partial, 0 missing | Parameter values, encodings, minimum RBG strength and a reviewed quantum assessment with its recorded prerequisites. |
+| [FIPS 204](https://doi.org/10.6028/NIST.FIPS.204) · ML-DSA parameter sets | 3/3 (100.0%) | 0 partial, 0 missing | Reviewed named sets, key and signature encodings, and distinct direct and pre-hash facts. FIPS 204 §3.6.1 and IR 8547 Table 3 footnote 2 distinguish the two ML-DSA-44 categories by approved key-generation RBG strength. |
+| [FIPS 205](https://doi.org/10.6028/NIST.FIPS.205) · SLH-DSA parameter sets | 12/12 (100.0%) | 0 partial, 0 missing | Reviewed named sets, key and signature encodings, and separate direct-signing and pre-hash facts. The direct-signing evidence includes the RBG and per-key message assumptions. |
+| [IANA TLS Cipher Suites](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4) · Selected cipher-suite rows | 7/7 (100.0%) | 0 partial, 0 missing | The TLS 1.3 suite 0x13,0x01 leaves handshake context unresolved. The earlier code points identify export suites, static RSA, anonymous DH, NULL encryption and the initial connection state. Negotiated values and deployment context require separate observations. |
+| [IANA JOSE](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [PS signature identifiers](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.5) | 3/3 (100.0%) | 0 partial, 0 missing | Each identifier links to RSASSA-PSS. The registered hash, MGF1 hash, salt length and minimum RSA modulus are normative settings. The actual modulus length requires an observation. |
+| [IANA JOSE](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [RS signature identifiers](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) | 3/3 (100.0%) | 0 partial, 0 missing | Each identifier links to RSASSA-PKCS1-v1_5. The dated rows, signature hashes and minimum RSA modulus do not measure the actual key. |
+| [IANA JOSE](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [ES384 selected row](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4) | 1/1 (100.0%) | 0 partial, 0 missing | ES384 links to ECDSA with P-384 and SHA-384. Signature encoding has its own fact. |
+| [IANA JOSE](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [EdDSA and replacements](https://www.rfc-editor.org/rfc/rfc9864.html#section-4.1) | 3/3 (100.0%) | 0 partial, 0 missing | The EdDSA registration has historical and current requirements. Each replacement binds a specific EdDSA parameter set. Choosing a replacement for a polymorphic EdDSA identifier requires the actual key subtype. |
+<!-- /stats:reference-samples -->
+
+[NIST SP 800-57 Part 1 Rev. 5, Table 3](https://doi.org/10.6028/NIST.SP.800-57pt1r5) supports the scoped R16-A assessment of SHA-1 collision resistance for digital signatures. Other uses, including HMAC, require separate evidence.
 
 ## Classical weakness assessments
 

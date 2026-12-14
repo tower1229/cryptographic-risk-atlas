@@ -2,11 +2,8 @@ import { checkQueryScenarios, currentScenarioExpectation } from '../check-query-
 import catalog from '../../tests/query-contract/fixtures/cyclonedx.json' with { type: 'json' };
 import { compareReader } from '../../tests/query-contract/fixtures/reader-comparison.mjs';
 import { databaseStats } from './database.mjs';
-
-function ratio(numerator, denominator) {
-  const fraction = denominator === 0 ? null : numerator / denominator;
-  return { numerator, denominator, fraction, percentage: fraction === null ? null : Math.round(1000 * fraction) / 10 };
-}
+import { ratio } from './ratio.mjs';
+import { standardsCoverage } from './standards.mjs';
 
 export function catalogueStats({ denominator, lastUpdated, upstreamSha256, counts, recorded, gaps }) {
   const { explicit, pending, facts, missing } = counts;
@@ -40,7 +37,7 @@ export function computeStats(snapshot) {
     snapshot: { schemaVersion: snapshot.schema_version, dataRevision: data_revision,
       methodologyRevision: methodology_revision, criteriaRevision: criteria_revision },
     database: databaseStats(snapshot),
-    coverage: { cyclonedx: catalogueStats(cyclonedx) },
+    coverage: { cyclonedx: catalogueStats(cyclonedx), standards: standardsCoverage(snapshot) },
     validation: {
       queryScenarios: {
         expectation: currentScenarioExpectation,

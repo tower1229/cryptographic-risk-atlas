@@ -248,6 +248,1506 @@
           "coverage": "pending"
         }
       ]
+    },
+    "standards": {
+      "nist-ir-8547": {
+        "catalogVersion": 1,
+        "source": {
+          "name": "NIST IR 8547",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "version": "October 2026 Final"
+        },
+        "scope": "Tables 2–8 in §§4.1.1–4.1.3 (printed pp. 15–19). Reviewed facts for each listed row and its stated properties and conditions. HQC falls outside these tables.",
+        "denominatorRule": "Count one member per named row or variant, expanding ML-DSA and SLH-DSA by named parameter set and counting LMS/HSS and XMSS/XMSSMT once each.",
+        "denominator": 46,
+        "counts": {
+          "covered": 40,
+          "partial": 0,
+          "missing": 6
+        },
+        "coverage": {
+          "numerator": 40,
+          "denominator": 46,
+          "fraction": 0.8695652173913043,
+          "percentage": 87
+        },
+        "groups": [
+          {
+            "id": "table-2",
+            "name": "Table 2 and §2.1.1",
+            "locator": "§4.1.1, Table 2, printed p. 15; §2.1.1",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22",
+            "metric": "reviewed-facts",
+            "notes": "Traditional signature families. The CRQC assessment and NIST transition facts have distinct scopes. Historical verification, deployment parameters and separate federal deadlines require their own evidence. [CRQC discussion](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10)",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "ecdsa",
+                "name": "ECDSA",
+                "entity": "ecdsa-signature-fips186",
+                "locator": "ECDSA [FIPS 186]",
+                "status": "covered"
+              },
+              {
+                "id": "eddsa",
+                "name": "EdDSA",
+                "entity": "eddsa-signature-fips186",
+                "locator": "EdDSA [FIPS 186]",
+                "status": "covered"
+              },
+              {
+                "id": "rsa",
+                "name": "RSA",
+                "entity": "rsa-signature-fips186",
+                "locator": "RSA [FIPS 186]",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "table-3",
+            "name": "Table 3 and following pre-hash guidance",
+            "locator": "§4.1.1, Table 3 and following paragraph, printed p. 16",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23",
+            "metric": "reviewed-facts",
+            "notes": "ML-DSA and SLH-DSA sets carry distinct parameter evidence. ML-DSA-44 changes category with the approved key-generation RBG’s strength. LMS/HSS and XMSS/XMSSMT distinguish hash choices and require state handling under their narrow uses.",
+            "denominator": 17,
+            "counts": {
+              "covered": 17,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 17,
+              "denominator": 17,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "ml-dsa-44",
+                "name": "ML-DSA-44",
+                "entity": "ml-dsa-44",
+                "locator": "ML-DSA-44 (including footnote 2)",
+                "status": "covered"
+              },
+              {
+                "id": "ml-dsa-65",
+                "name": "ML-DSA-65",
+                "entity": "ml-dsa-65",
+                "locator": "ML-DSA-65",
+                "status": "covered"
+              },
+              {
+                "id": "ml-dsa-87",
+                "name": "ML-DSA-87",
+                "entity": "ml-dsa-87",
+                "locator": "ML-DSA-87",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-128s",
+                "name": "SLH-DSA-SHA2-128s",
+                "entity": "slh-dsa-sha2-128s",
+                "locator": "SLH-DSA-SHA2-128s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-128f",
+                "name": "SLH-DSA-SHA2-128f",
+                "entity": "slh-dsa-sha2-128f",
+                "locator": "SLH-DSA-SHA2-128f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-192s",
+                "name": "SLH-DSA-SHA2-192s",
+                "entity": "slh-dsa-sha2-192s",
+                "locator": "SLH-DSA-SHA2-192s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-192f",
+                "name": "SLH-DSA-SHA2-192f",
+                "entity": "slh-dsa-sha2-192f",
+                "locator": "SLH-DSA-SHA2-192f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-256s",
+                "name": "SLH-DSA-SHA2-256s",
+                "entity": "slh-dsa-sha2-256s",
+                "locator": "SLH-DSA-SHA2-256s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-256f",
+                "name": "SLH-DSA-SHA2-256f",
+                "entity": "slh-dsa-sha2-256f",
+                "locator": "SLH-DSA-SHA2-256f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-128s",
+                "name": "SLH-DSA-SHAKE-128s",
+                "entity": "slh-dsa-shake-128s",
+                "locator": "SLH-DSA-SHAKE-128s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-128f",
+                "name": "SLH-DSA-SHAKE-128f",
+                "entity": "slh-dsa-shake-128f",
+                "locator": "SLH-DSA-SHAKE-128f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-192s",
+                "name": "SLH-DSA-SHAKE-192s",
+                "entity": "slh-dsa-shake-192s",
+                "locator": "SLH-DSA-SHAKE-192s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-192f",
+                "name": "SLH-DSA-SHAKE-192f",
+                "entity": "slh-dsa-shake-192f",
+                "locator": "SLH-DSA-SHAKE-192f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-256s",
+                "name": "SLH-DSA-SHAKE-256s",
+                "entity": "slh-dsa-shake-256s",
+                "locator": "SLH-DSA-SHAKE-256s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-256f",
+                "name": "SLH-DSA-SHAKE-256f",
+                "entity": "slh-dsa-shake-256f",
+                "locator": "SLH-DSA-SHAKE-256f",
+                "status": "covered"
+              },
+              {
+                "id": "lms-hss",
+                "name": "LMS/HSS",
+                "entity": "lms-hss-sp800208",
+                "locator": "LMS/HSS [SP 800-208], four hash choices",
+                "status": "covered"
+              },
+              {
+                "id": "xmss-xmssmt",
+                "name": "XMSS/XMSSMT",
+                "entity": "xmss-xmssmt-sp800208",
+                "locator": "XMSS/XMSSMT [SP 800-208], four hash choices",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "table-4",
+            "name": "Table 4",
+            "locator": "§4.1.2, Table 4, printed pp. 16–17",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23",
+            "metric": "reviewed-facts",
+            "notes": "Approved legacy key establishment, with separate NIST and federal guidance and early migration context for long-lived secrets. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24)",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "ffc-dh-mqv",
+                "name": "Finite Field DH and MQV",
+                "entity": "ffc-dh-mqv-sp80056a",
+                "locator": "Finite Field DH and MQV [SP 800-56A]",
+                "status": "covered"
+              },
+              {
+                "id": "ecc-dh-mqv",
+                "name": "Elliptic Curve DH and MQV",
+                "entity": "ecc-dh-mqv-sp80056a",
+                "locator": "Elliptic Curve DH and MQV [SP 800-56A]",
+                "status": "covered"
+              },
+              {
+                "id": "rsa-ke",
+                "name": "RSA",
+                "entity": "rsa-key-establishment-sp80056b",
+                "locator": "RSA [SP 800-56B], continuation",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "table-5",
+            "name": "Table 5 and following selection guidance",
+            "locator": "§4.1.2, Table 5 and following paragraph, printed p. 17",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24",
+            "metric": "reviewed-facts",
+            "notes": "Separate facts cite each category row and the default recommendation for ML-KEM-768 with alternatives where appropriate. The named parameter-set facts cite FIPS 203.",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "ml-kem-512",
+                "name": "ML-KEM-512",
+                "entity": "ml-kem-512",
+                "locator": "ML-KEM-512",
+                "status": "covered"
+              },
+              {
+                "id": "ml-kem-768",
+                "name": "ML-KEM-768",
+                "entity": "ml-kem-768",
+                "locator": "ML-KEM-768",
+                "status": "covered"
+              },
+              {
+                "id": "ml-kem-1024",
+                "name": "ML-KEM-1024",
+                "entity": "ml-kem-1024",
+                "locator": "ML-KEM-1024",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "table-6",
+            "name": "Table 6",
+            "locator": "§4.1.3, Table 6, printed p. 18",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+            "metric": "reviewed-facts",
+            "notes": "AES key-search resistance. AES primitive and protocol suite assessments have separate scopes.",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "aes-128",
+                "name": "AES-128",
+                "entity": "aes-128",
+                "locator": "AES-128 [FIPS 197]",
+                "status": "covered"
+              },
+              {
+                "id": "aes-192",
+                "name": "AES-192",
+                "entity": "aes-192",
+                "locator": "AES-192 [FIPS 197]",
+                "status": "covered"
+              },
+              {
+                "id": "aes-256",
+                "name": "AES-256",
+                "entity": "aes-256",
+                "locator": "AES-256 [FIPS 197]",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "table-7",
+            "name": "Table 7",
+            "locator": "§4.1.3, Table 7, printed p. 18",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+            "metric": "reviewed-facts",
+            "notes": "Ascon-AEAD128 confidentiality and integrity have separate facts under the applicable mode and operating conditions.",
+            "denominator": 1,
+            "counts": {
+              "covered": 1,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 1,
+              "denominator": 1,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "ascon-aead128",
+                "name": "Ascon-AEAD128",
+                "entity": "ascon",
+                "locator": "Ascon-AEAD128 [SP 800-232]",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "table-8",
+            "name": "Table 8",
+            "locator": "§4.1.3, Table 8, printed pp. 18–19",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+            "metric": "hash-strength-facts",
+            "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
+            "denominator": 16,
+            "counts": {
+              "covered": 10,
+              "partial": 0,
+              "missing": 6
+            },
+            "coverage": {
+              "numerator": 10,
+              "denominator": 16,
+              "fraction": 0.625,
+              "percentage": 62.5
+            },
+            "members": [
+              {
+                "id": "sha-1",
+                "name": "SHA-1",
+                "entity": "sha-1",
+                "locator": "Table 8, SHA-1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "nist_security_category": {
+                      "lt": 1,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "lt": 80,
+                      "unit": "bits"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "nist_security_category": {
+                      "eq": 1,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 160,
+                      "unit": "bits"
+                    }
+                  }
+                },
+                "premise": "FIPS 180",
+                "status": "covered"
+              },
+              {
+                "id": "sha-224",
+                "name": "SHA-224",
+                "entity": "sha-224",
+                "locator": "Table 8, SHA-224",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "nist_security_category": {
+                      "lt": 1,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 112,
+                      "unit": "bits"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "nist_security_category": {
+                      "eq": 3,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 224,
+                      "unit": "bits"
+                    }
+                  }
+                },
+                "premise": "FIPS 180",
+                "status": "covered"
+              },
+              {
+                "id": "sha-512-224",
+                "name": "SHA-512/224",
+                "entity": "sha-512-224",
+                "locator": "Table 8, SHA-512/224",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 112,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "lt": 1,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 224,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 3,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "FIPS 180",
+                "status": "missing",
+                "unmet": [
+                  {
+                    "fact": "sha-512-224-collision-resistance",
+                    "reason": "missing-entity"
+                  },
+                  {
+                    "fact": "sha-512-224-preimage-resistance",
+                    "reason": "missing-entity"
+                  }
+                ]
+              },
+              {
+                "id": "sha-256",
+                "name": "SHA-256",
+                "entity": "sha-256",
+                "locator": "Table 8, SHA-256",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 256,
+                      "unit": "bits"
+                    }
+                  }
+                },
+                "premise": "FIPS 180",
+                "status": "covered"
+              },
+              {
+                "id": "sha-512-256",
+                "name": "SHA-512/256",
+                "entity": "sha-512-256",
+                "locator": "Table 8, SHA-512/256",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 256,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "FIPS 180",
+                "status": "missing",
+                "unmet": [
+                  {
+                    "fact": "sha-512-256-collision-resistance",
+                    "reason": "missing-entity"
+                  },
+                  {
+                    "fact": "sha-512-256-preimage-resistance",
+                    "reason": "missing-entity"
+                  }
+                ]
+              },
+              {
+                "id": "sha-384",
+                "name": "SHA-384",
+                "entity": "sha-384",
+                "locator": "Table 8, SHA-384",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "nist_security_category": {
+                      "eq": 4,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 192,
+                      "unit": "bits"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 384,
+                      "unit": "bits"
+                    }
+                  }
+                },
+                "premise": "FIPS 180",
+                "status": "covered"
+              },
+              {
+                "id": "sha-512",
+                "name": "SHA-512",
+                "entity": "sha-512",
+                "locator": "Table 8, SHA-512",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 256,
+                      "unit": "bits"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 512,
+                      "unit": "bits"
+                    }
+                  }
+                },
+                "premise": "FIPS 180",
+                "status": "covered"
+              },
+              {
+                "id": "sha3-224",
+                "name": "SHA3-224",
+                "entity": "sha3-224",
+                "locator": "Table 8, SHA3-224",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "nist_security_category": {
+                      "lt": 1,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 112,
+                      "unit": "bits"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "nist_security_category": {
+                      "eq": 3,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 224,
+                      "unit": "bits"
+                    }
+                  }
+                },
+                "premise": "FIPS 202",
+                "status": "covered"
+              },
+              {
+                "id": "sha3-256",
+                "name": "SHA3-256",
+                "entity": "sha3-256",
+                "locator": "Table 8, SHA3-256",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    },
+                    "classical_strength": {
+                      "eq": 256,
+                      "unit": "bits"
+                    }
+                  }
+                },
+                "premise": "FIPS 202",
+                "status": "covered"
+              },
+              {
+                "id": "shake128",
+                "name": "SHAKE128",
+                "entity": "shake128",
+                "locator": "Table 8, SHAKE128",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "FIPS 202, sufficiently long output",
+                "status": "missing",
+                "unmet": [
+                  {
+                    "fact": "shake128-collision-resistance",
+                    "reason": "missing-entity"
+                  },
+                  {
+                    "fact": "shake128-preimage-resistance",
+                    "reason": "missing-entity"
+                  }
+                ]
+              },
+              {
+                "id": "sha3-384",
+                "name": "SHA3-384",
+                "entity": "sha3-384",
+                "locator": "Table 8, SHA3-384",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 192,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 4,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 384,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "FIPS 202",
+                "status": "missing",
+                "unmet": [
+                  {
+                    "fact": "sha3-384-collision-resistance",
+                    "reason": "missing-entity"
+                  },
+                  {
+                    "fact": "sha3-384-preimage-resistance",
+                    "reason": "missing-entity"
+                  }
+                ]
+              },
+              {
+                "id": "sha3-512",
+                "name": "SHA3-512",
+                "entity": "sha3-512",
+                "locator": "Table 8, SHA3-512",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 256,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 512,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "FIPS 202",
+                "status": "missing",
+                "unmet": [
+                  {
+                    "fact": "sha3-512-collision-resistance",
+                    "reason": "missing-entity"
+                  },
+                  {
+                    "fact": "sha3-512-preimage-resistance",
+                    "reason": "missing-entity"
+                  }
+                ]
+              },
+              {
+                "id": "shake256",
+                "name": "SHAKE256",
+                "entity": "shake256",
+                "locator": "Table 8, SHAKE256",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 256,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 256,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 5,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "FIPS 202, sufficiently long output",
+                "status": "missing",
+                "unmet": [
+                  {
+                    "fact": "shake256-collision-resistance",
+                    "reason": "missing-entity"
+                  },
+                  {
+                    "fact": "shake256-preimage-resistance",
+                    "reason": "missing-entity"
+                  }
+                ]
+              },
+              {
+                "id": "ascon-hash256",
+                "name": "Ascon-Hash256",
+                "entity": "ascon",
+                "locator": "Table 8, Ascon-Hash256",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "SP 800-232",
+                "status": "covered"
+              },
+              {
+                "id": "ascon-xof128",
+                "name": "Ascon-XOF128",
+                "entity": "ascon",
+                "locator": "Table 8, Ascon-XOF128",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "SP 800-232, sufficiently long output",
+                "status": "covered"
+              },
+              {
+                "id": "ascon-cxof128",
+                "name": "Ascon-CXOF128",
+                "entity": "ascon",
+                "locator": "Table 8, Ascon-CXOF128",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26",
+                "sourceStrengths": {
+                  "collision-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  },
+                  "preimage-resistance": {
+                    "classical_strength": {
+                      "eq": 128,
+                      "unit": "bits"
+                    },
+                    "nist_security_category": {
+                      "eq": 2,
+                      "unit": "category"
+                    }
+                  }
+                },
+                "premise": "SP 800-232, sufficiently long output",
+                "status": "covered"
+              }
+            ]
+          }
+        ]
+      },
+      "fips-203": {
+        "catalogVersion": 1,
+        "source": {
+          "name": "FIPS 203",
+          "url": "https://doi.org/10.6028/NIST.FIPS.203",
+          "version": "2024-08-13 Final"
+        },
+        "scope": "ML-KEM named parameter sets and the scoped facts described for this sample.",
+        "denominatorRule": "Count each named parameter set once.",
+        "denominator": 3,
+        "counts": {
+          "covered": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "fraction": 1,
+          "percentage": 100
+        },
+        "groups": [
+          {
+            "id": "parameter-sets",
+            "name": "ML-KEM parameter sets",
+            "locator": "§8 Tables 2–3; §3.3",
+            "metric": "facts-and-conditional-decision",
+            "notes": "Parameter values, encodings, minimum RBG strength and a reviewed quantum assessment with its recorded prerequisites.",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "ml-kem-512",
+                "name": "ML-KEM-512",
+                "entity": "ml-kem-512",
+                "locator": "§8 Tables 2–3, ML-KEM-512",
+                "status": "covered"
+              },
+              {
+                "id": "ml-kem-768",
+                "name": "ML-KEM-768",
+                "entity": "ml-kem-768",
+                "locator": "§8 Tables 2–3, ML-KEM-768",
+                "status": "covered"
+              },
+              {
+                "id": "ml-kem-1024",
+                "name": "ML-KEM-1024",
+                "entity": "ml-kem-1024",
+                "locator": "§8 Tables 2–3, ML-KEM-1024",
+                "status": "covered"
+              }
+            ]
+          }
+        ]
+      },
+      "fips-204": {
+        "catalogVersion": 1,
+        "source": {
+          "name": "FIPS 204",
+          "url": "https://doi.org/10.6028/NIST.FIPS.204",
+          "version": "2024-08-13 Final"
+        },
+        "scope": "ML-DSA named parameter sets and the scoped facts described for this sample.",
+        "denominatorRule": "Count each named parameter set once.",
+        "denominator": 3,
+        "counts": {
+          "covered": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "fraction": 1,
+          "percentage": 100
+        },
+        "groups": [
+          {
+            "id": "parameter-sets",
+            "name": "ML-DSA parameter sets",
+            "locator": "§4 Tables 1–2, §3.6.1 and §§5.2, 5.4",
+            "metric": "reviewed-facts",
+            "notes": "Reviewed named sets, key and signature encodings, and distinct direct and pre-hash facts. FIPS 204 §3.6.1 and IR 8547 Table 3 footnote 2 distinguish the two ML-DSA-44 categories by approved key-generation RBG strength.",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "ml-dsa-44",
+                "name": "ML-DSA-44",
+                "entity": "ml-dsa-44",
+                "locator": "§4 Tables 1–2, ML-DSA-44",
+                "status": "covered"
+              },
+              {
+                "id": "ml-dsa-65",
+                "name": "ML-DSA-65",
+                "entity": "ml-dsa-65",
+                "locator": "§4 Tables 1–2, ML-DSA-65",
+                "status": "covered"
+              },
+              {
+                "id": "ml-dsa-87",
+                "name": "ML-DSA-87",
+                "entity": "ml-dsa-87",
+                "locator": "§4 Tables 1–2, ML-DSA-87",
+                "status": "covered"
+              }
+            ]
+          }
+        ]
+      },
+      "fips-205": {
+        "catalogVersion": 1,
+        "source": {
+          "name": "FIPS 205",
+          "url": "https://doi.org/10.6028/NIST.FIPS.205",
+          "version": "2024-08-13 Final"
+        },
+        "scope": "SLH-DSA named parameter sets and the scoped facts described for this sample.",
+        "denominatorRule": "Count each named parameter set once.",
+        "denominator": 12,
+        "counts": {
+          "covered": 12,
+          "partial": 0,
+          "missing": 0
+        },
+        "coverage": {
+          "numerator": 12,
+          "denominator": 12,
+          "fraction": 1,
+          "percentage": 100
+        },
+        "groups": [
+          {
+            "id": "parameter-sets",
+            "name": "SLH-DSA parameter sets",
+            "locator": "§11 Table 2, §§3.1, 9.1 and 10.2",
+            "metric": "reviewed-facts",
+            "notes": "Reviewed named sets, key and signature encodings, and separate direct-signing and pre-hash facts. The direct-signing evidence includes the RBG and per-key message assumptions.",
+            "denominator": 12,
+            "counts": {
+              "covered": 12,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 12,
+              "denominator": 12,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "slh-dsa-sha2-128s",
+                "name": "SLH-DSA-SHA2-128s",
+                "entity": "slh-dsa-sha2-128s",
+                "locator": "§11 Table 2, SLH-DSA-SHA2-128s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-128f",
+                "name": "SLH-DSA-SHA2-128f",
+                "entity": "slh-dsa-sha2-128f",
+                "locator": "§11 Table 2, SLH-DSA-SHA2-128f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-192s",
+                "name": "SLH-DSA-SHA2-192s",
+                "entity": "slh-dsa-sha2-192s",
+                "locator": "§11 Table 2, SLH-DSA-SHA2-192s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-192f",
+                "name": "SLH-DSA-SHA2-192f",
+                "entity": "slh-dsa-sha2-192f",
+                "locator": "§11 Table 2, SLH-DSA-SHA2-192f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-256s",
+                "name": "SLH-DSA-SHA2-256s",
+                "entity": "slh-dsa-sha2-256s",
+                "locator": "§11 Table 2, SLH-DSA-SHA2-256s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-sha2-256f",
+                "name": "SLH-DSA-SHA2-256f",
+                "entity": "slh-dsa-sha2-256f",
+                "locator": "§11 Table 2, SLH-DSA-SHA2-256f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-128s",
+                "name": "SLH-DSA-SHAKE-128s",
+                "entity": "slh-dsa-shake-128s",
+                "locator": "§11 Table 2, SLH-DSA-SHAKE-128s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-128f",
+                "name": "SLH-DSA-SHAKE-128f",
+                "entity": "slh-dsa-shake-128f",
+                "locator": "§11 Table 2, SLH-DSA-SHAKE-128f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-192s",
+                "name": "SLH-DSA-SHAKE-192s",
+                "entity": "slh-dsa-shake-192s",
+                "locator": "§11 Table 2, SLH-DSA-SHAKE-192s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-192f",
+                "name": "SLH-DSA-SHAKE-192f",
+                "entity": "slh-dsa-shake-192f",
+                "locator": "§11 Table 2, SLH-DSA-SHAKE-192f",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-256s",
+                "name": "SLH-DSA-SHAKE-256s",
+                "entity": "slh-dsa-shake-256s",
+                "locator": "§11 Table 2, SLH-DSA-SHAKE-256s",
+                "status": "covered"
+              },
+              {
+                "id": "slh-dsa-shake-256f",
+                "name": "SLH-DSA-SHAKE-256f",
+                "entity": "slh-dsa-shake-256f",
+                "locator": "§11 Table 2, SLH-DSA-SHAKE-256f",
+                "status": "covered"
+              }
+            ]
+          }
+        ]
+      },
+      "iana-tls": {
+        "catalogVersion": 1,
+        "source": {
+          "name": "IANA TLS Cipher Suites",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4",
+          "version": "Selected rows from the 2026-11-05 registry snapshot"
+        },
+        "scope": "Selected cipher-suite registrations, their reviewed protocol definitions and the bindings named in the sample.",
+        "denominatorRule": "Count only the fixed code points selected for this sample. The ratio uses the sample denominator.",
+        "denominator": 7,
+        "counts": {
+          "covered": 7,
+          "partial": 0,
+          "missing": 0
+        },
+        "coverage": {
+          "numerator": 7,
+          "denominator": 7,
+          "fraction": 1,
+          "percentage": 100
+        },
+        "groups": [
+          {
+            "id": "selected-cipher-suites",
+            "name": "Selected cipher-suite rows",
+            "locator": "TLS Cipher Suites (tls-parameters-4)",
+            "metric": "registration-and-definition",
+            "notes": "The TLS 1.3 suite 0x13,0x01 leaves handshake context unresolved. The earlier code points identify export suites, static RSA, anonymous DH, NULL encryption and the initial connection state. Negotiated values and deployment context require separate observations.",
+            "denominator": 7,
+            "counts": {
+              "covered": 7,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 7,
+              "denominator": 7,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "tls-0000",
+                "name": "TLS_NULL_WITH_NULL_NULL",
+                "entity": "tls-null-with-null-null",
+                "locator": "tls-parameters-4 / 0x00,0x00",
+                "identifier": "0x00,0x00",
+                "status": "covered"
+              },
+              {
+                "id": "tls-0008",
+                "name": "TLS_RSA_EXPORT_WITH_DES40_CBC_SHA",
+                "entity": "tls-rsa-export-with-des40-cbc-sha",
+                "locator": "tls-parameters-4 / 0x00,0x08",
+                "identifier": "0x00,0x08",
+                "status": "covered"
+              },
+              {
+                "id": "tls-0014",
+                "name": "TLS_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA",
+                "entity": "tls-dhe-rsa-export-with-des40-cbc-sha",
+                "locator": "tls-parameters-4 / 0x00,0x14",
+                "identifier": "0x00,0x14",
+                "status": "covered"
+              },
+              {
+                "id": "tls-002f",
+                "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+                "entity": "tls-rsa-with-aes-128-cbc-sha",
+                "locator": "tls-parameters-4 / 0x00,0x2F",
+                "identifier": "0x00,0x2F",
+                "status": "covered"
+              },
+              {
+                "id": "tls-003b",
+                "name": "TLS_RSA_WITH_NULL_SHA256",
+                "entity": "tls-rsa-with-null-sha256",
+                "locator": "tls-parameters-4 / 0x00,0x3B",
+                "identifier": "0x00,0x3B",
+                "status": "covered"
+              },
+              {
+                "id": "tls-006c",
+                "name": "TLS_DH_anon_WITH_AES_128_CBC_SHA256",
+                "entity": "tls-dh-anon-with-aes-128-cbc-sha256",
+                "locator": "tls-parameters-4 / 0x00,0x6C",
+                "identifier": "0x00,0x6C",
+                "status": "covered"
+              },
+              {
+                "id": "tls-1301",
+                "name": "TLS_AES_128_GCM_SHA256",
+                "entity": "tls-aes-128-gcm-sha256",
+                "locator": "tls-parameters-4 / 0x13,0x01",
+                "identifier": "0x13,0x01",
+                "status": "covered"
+              }
+            ]
+          }
+        ]
+      },
+      "iana-jose": {
+        "catalogVersion": 1,
+        "source": {
+          "name": "IANA JOSE",
+          "url": "https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms",
+          "version": "Selected rows from the 2026-11-16 registry snapshot"
+        },
+        "scope": "Selected JSON Web Signature alg registrations, normative settings and reviewed scheme bindings.",
+        "denominatorRule": "Count only the distinct identifiers in the four declared sample groups. The ratio uses the sample denominator.",
+        "denominator": 10,
+        "counts": {
+          "covered": 10,
+          "partial": 0,
+          "missing": 0
+        },
+        "coverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "fraction": 1,
+          "percentage": 100
+        },
+        "groups": [
+          {
+            "id": "ps",
+            "name": "PS signature identifiers",
+            "locator": "RFC 7518 §3.5 and matching IANA rows",
+            "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.5",
+            "metric": "registration-and-definition",
+            "notes": "Each identifier links to RSASSA-PSS. The registered hash, MGF1 hash, salt length and minimum RSA modulus are normative settings. The actual modulus length requires an observation.",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "ps256",
+                "name": "PS256",
+                "entity": "jose-ps256",
+                "locator": "web-signature-encryption-algorithms / PS256",
+                "identifier": "PS256",
+                "status": "covered"
+              },
+              {
+                "id": "ps384",
+                "name": "PS384",
+                "entity": "jose-ps384",
+                "locator": "web-signature-encryption-algorithms / PS384",
+                "identifier": "PS384",
+                "status": "covered"
+              },
+              {
+                "id": "ps512",
+                "name": "PS512",
+                "entity": "jose-ps512",
+                "locator": "web-signature-encryption-algorithms / PS512",
+                "identifier": "PS512",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "rs",
+            "name": "RS signature identifiers",
+            "locator": "RFC 7518 §3.3 and matching IANA rows",
+            "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3",
+            "metric": "registration-and-definition",
+            "notes": "Each identifier links to RSASSA-PKCS1-v1_5. The dated rows, signature hashes and minimum RSA modulus do not measure the actual key.",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "rs256",
+                "name": "RS256",
+                "entity": "jose-rs256",
+                "locator": "web-signature-encryption-algorithms / RS256",
+                "identifier": "RS256",
+                "status": "covered"
+              },
+              {
+                "id": "rs384",
+                "name": "RS384",
+                "entity": "jose-rs384",
+                "locator": "web-signature-encryption-algorithms / RS384",
+                "identifier": "RS384",
+                "status": "covered"
+              },
+              {
+                "id": "rs512",
+                "name": "RS512",
+                "entity": "jose-rs512",
+                "locator": "web-signature-encryption-algorithms / RS512",
+                "identifier": "RS512",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "es384",
+            "name": "ES384 selected row",
+            "locator": "RFC 7518 §3.4 and the IANA ES384 row",
+            "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4",
+            "metric": "registration-and-definition",
+            "notes": "ES384 links to ECDSA with P-384 and SHA-384. Signature encoding has its own fact.",
+            "denominator": 1,
+            "counts": {
+              "covered": 1,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 1,
+              "denominator": 1,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "es384",
+                "name": "ES384",
+                "entity": "jose-es384",
+                "locator": "web-signature-encryption-algorithms / ES384",
+                "identifier": "ES384",
+                "status": "covered"
+              }
+            ]
+          },
+          {
+            "id": "eddsa",
+            "name": "EdDSA and replacements",
+            "locator": "RFC 8037 §3.1 and §5; RFC 9864 §§2.2, 4.1; matching IANA rows",
+            "url": "https://www.rfc-editor.org/rfc/rfc9864.html#section-4.1",
+            "metric": "registration-and-definition",
+            "notes": "The EdDSA registration has historical and current requirements. Each replacement binds a specific EdDSA parameter set. Choosing a replacement for a polymorphic EdDSA identifier requires the actual key subtype.",
+            "denominator": 3,
+            "counts": {
+              "covered": 3,
+              "partial": 0,
+              "missing": 0
+            },
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "fraction": 1,
+              "percentage": 100
+            },
+            "members": [
+              {
+                "id": "eddsa",
+                "name": "EdDSA",
+                "entity": "jose-eddsa",
+                "locator": "web-signature-encryption-algorithms / EdDSA",
+                "identifier": "EdDSA",
+                "status": "covered"
+              },
+              {
+                "id": "ed25519",
+                "name": "Ed25519",
+                "entity": "jose-ed25519",
+                "locator": "web-signature-encryption-algorithms / Ed25519",
+                "identifier": "Ed25519",
+                "status": "covered"
+              },
+              {
+                "id": "ed448",
+                "name": "Ed448",
+                "entity": "jose-ed448",
+                "locator": "web-signature-encryption-algorithms / Ed448",
+                "identifier": "Ed448",
+                "status": "covered"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "validation": {

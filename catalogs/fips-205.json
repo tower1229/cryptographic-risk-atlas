@@ -1,0 +1,1038 @@
+{
+  "catalogVersion": 1,
+  "id": "fips-205",
+  "source": { "name": "FIPS 205", "url": "https://doi.org/10.6028/NIST.FIPS.205", "version": "2024-08-13 Final" },
+  "scope": "SLH-DSA named parameter sets and the scoped facts described for this sample.",
+  "denominatorRule": "Count each named parameter set once.",
+  "groups": [
+    {
+      "id": "parameter-sets",
+      "name": "SLH-DSA parameter sets",
+      "locator": "§11 Table 2, §§3.1, 9.1 and 10.2",
+      "metric": "reviewed-facts",
+      "notes": "Reviewed named sets, key and signature encodings, and separate direct-signing and pre-hash facts. The direct-signing evidence includes the RBG and per-key message assumptions.",
+      "members": [
+        {
+          "id": "slh-dsa-sha2-128s",
+          "name": "SLH-DSA-SHA2-128s",
+          "entity": "slh-dsa-sha2-128s",
+          "locator": "§11 Table 2, SLH-DSA-SHA2-128s",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-128s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-128s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-128s-family-parameter" }
+              },
+              "statementRevision": "sha256:153e791d8e5b56670003660f43276601beb50a98342d482ba6d56fc08e7f90de",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128s-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 32, "unit": "bytes" }, "signature_size": { "eq": 7856, "unit": "bytes" } },
+              "statementRevision": "sha256:e8716472ab47a331fa118d5637e1af5b1a5c8fe1315993a70c64beac1495acac",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128s-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 64, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:03c65c2fe86a0efce8531be428607ba2dcaf8fbfd9787a8a3445ef19da10bc71",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128s-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:c2010787b481a3e048b5496a1dc6842fe215d8d350bebb45ea56e7030ef0b05e",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-128f",
+          "name": "SLH-DSA-SHA2-128f",
+          "entity": "slh-dsa-sha2-128f",
+          "locator": "§11 Table 2, SLH-DSA-SHA2-128f",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-128f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-128f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-128f-family-parameter" }
+              },
+              "statementRevision": "sha256:51b8bd505e3c61bac5067fc94f30f65e202b2cef0e134d1529a3e5af77c3c249",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128f-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 32, "unit": "bytes" }, "signature_size": { "eq": 17088, "unit": "bytes" } },
+              "statementRevision": "sha256:5816577c5cfaa7dd138e3fb7187d5f95111e00c0fa35f3c6b5bd45957b3b3c73",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128f-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 64, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:a3d587b58bb9dd7b477607fca5683dd9e839c1dd36310e930b7a106930c789fd",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128f-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:519da57f55a2c589f24fb1c80bdd056ec5e75419fe0180a00377f36b849f7ac1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-128f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-192s",
+          "name": "SLH-DSA-SHA2-192s",
+          "entity": "slh-dsa-sha2-192s",
+          "locator": "§11 Table 2, SLH-DSA-SHA2-192s",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-192s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-192s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-192s-family-parameter" }
+              },
+              "statementRevision": "sha256:c74b7028eb42562c7da10ae1de8ce93dc87c2e5adb801402234275b595057b17",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192s-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 48, "unit": "bytes" }, "signature_size": { "eq": 16224, "unit": "bytes" } },
+              "statementRevision": "sha256:44c23ee148cd6d585cea55ef7b8b90beb3db77eeb878604e506fd4c23da804f3",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192s-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 96, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:8bfdbb68296d49e7ed0f6d36f0d5eb076f4d91dd183d0c1d021d2f8a23e1f889",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192s-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:f5e8d6e6dbbc47cb98df764a9a56021988be3b44af57937b1fefad4f56a9625e",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-192f",
+          "name": "SLH-DSA-SHA2-192f",
+          "entity": "slh-dsa-sha2-192f",
+          "locator": "§11 Table 2, SLH-DSA-SHA2-192f",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-192f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-192f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-192f-family-parameter" }
+              },
+              "statementRevision": "sha256:a61193c1868f900c4fe7bedd479cef48c36d6a409c4168b536c693baea9b9295",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192f-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 48, "unit": "bytes" }, "signature_size": { "eq": 35664, "unit": "bytes" } },
+              "statementRevision": "sha256:25a26795f32129aabf922161c3a69c083a2ae88d198d4c9190c5ce605bf999f7",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192f-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 96, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:dc3bde453b2c5f910773fa495ef8c730b8fccd98f5299dd4c99608827bfdf069",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192f-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:23ef0b7922db07bc651a067938c1b09e6248a9553de1398bc1827b6ab64de734",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-192f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-256s",
+          "name": "SLH-DSA-SHA2-256s",
+          "entity": "slh-dsa-sha2-256s",
+          "locator": "§11 Table 2, SLH-DSA-SHA2-256s",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-256s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-256s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-256s-family-parameter" }
+              },
+              "statementRevision": "sha256:9000a96bfcbfa929bd0d41e84cc5f244d64c2ead2ce3f416382a78673c8da0d0",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256s-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 64, "unit": "bytes" }, "signature_size": { "eq": 29792, "unit": "bytes" } },
+              "statementRevision": "sha256:e85c2d016d5ee2d32fea92dfc1aa6b06803d4cc5d713b601fe64b8386001c64d",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256s-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 128, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:b272d1b018783bb58378152208464c2e305a12043bc77b2bc658f09522c98c21",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256s-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:799bd80be52747ae704afc0170d67afb89828bb00903863694a5e00126ec0d06",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-sha2-256f",
+          "name": "SLH-DSA-SHA2-256f",
+          "entity": "slh-dsa-sha2-256f",
+          "locator": "§11 Table 2, SLH-DSA-SHA2-256f",
+          "facts": [
+            {
+              "fact": "slh-dsa-sha2-256f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHA2-256f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-sha2-256f-family-parameter" }
+              },
+              "statementRevision": "sha256:799b0627d59b37bb4772a1ce3fd1d791f3172c1bf4d879dde4e6824c177a21b2",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256f-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 64, "unit": "bytes" }, "signature_size": { "eq": 49856, "unit": "bytes" } },
+              "statementRevision": "sha256:3cc5234a2803a904b83978177670cf732109c48405c98d37ac94dff13373d746",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256f-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 128, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:5805eac3d85c7dc5781ae837c78c617c6c30a70c906bde15933636c9fdbc5c2f",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256f-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:fafec378d5ec8347ea29dc3cd1005ff0fcf8a3d696144bb80f54e0a9bc2fdee7",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-sha2-256f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-128s",
+          "name": "SLH-DSA-SHAKE-128s",
+          "entity": "slh-dsa-shake-128s",
+          "locator": "§11 Table 2, SLH-DSA-SHAKE-128s",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-128s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-128s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-128s-family-parameter" }
+              },
+              "statementRevision": "sha256:df9f36e087c489409ab4cf2e8629350b82673905290e7a8e197dc164b3410e9e",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128s-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 32, "unit": "bytes" }, "signature_size": { "eq": 7856, "unit": "bytes" } },
+              "statementRevision": "sha256:6c5a5fbbeade915c6575cbb4c10f4bc7eb0cc8cb4d73449f782e62fb913b6979",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128s-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 64, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:d3539606f794d66ac2375aae54a2e553d96a4b75c59d39aac9b8c53c84bb1fed",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128s-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:8f8fa9e0378aec4f0021245e88401bd9c87f920aacc2300109e427ea39f2d4c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-128f",
+          "name": "SLH-DSA-SHAKE-128f",
+          "entity": "slh-dsa-shake-128f",
+          "locator": "§11 Table 2, SLH-DSA-SHAKE-128f",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-128f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-128f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-128f-family-parameter" }
+              },
+              "statementRevision": "sha256:af40428be26f82a9b996d3f5a3a8038b0142ed42089ad8a2e4b719201724ce0f",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128f-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 32, "unit": "bytes" }, "signature_size": { "eq": 17088, "unit": "bytes" } },
+              "statementRevision": "sha256:9a38be4c41effad1ec5412a6cd55dd74db28fe0fdaeb03d4e9f1afd039d300fa",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128f-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 64, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:c9c464308cd1a3273c76c1af3a5a0cfd39cfd22c8df449079b202e1e992a42f4",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128f-category-1",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 128, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 1, "unit": "category" } },
+              "statementRevision": "sha256:c19054ec4ddd3a6de312ed6d1b6fbb504c4370ed185eb8cceee2f0990d427395",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-128f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 128, "unit": "bits" } },
+              "statementRevision": "sha256:08ddc3d6dd66675915da13a1f01c995b2273aa29d98301558dc25aee94f7e136",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-192s",
+          "name": "SLH-DSA-SHAKE-192s",
+          "entity": "slh-dsa-shake-192s",
+          "locator": "§11 Table 2, SLH-DSA-SHAKE-192s",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-192s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-192s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-192s-family-parameter" }
+              },
+              "statementRevision": "sha256:38d78fb98b21d8af59245b761153d192bdf731edd7bfc2ad5093f60e3bd15a99",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192s-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 48, "unit": "bytes" }, "signature_size": { "eq": 16224, "unit": "bytes" } },
+              "statementRevision": "sha256:33e53513f33751a21d17f7928dc9d5432fa040f021b10803f6a3d2fc3e25e3bd",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192s-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 96, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:ff32d2e830e3a4bdb6c34c8f0e65047be15877099a8b014635aa9f2cb756ac7c",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192s-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:158c14886e1a8622c74bdeb519d783adaf4769d191c8f27b6c96ab849c38dcd6",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-192f",
+          "name": "SLH-DSA-SHAKE-192f",
+          "entity": "slh-dsa-shake-192f",
+          "locator": "§11 Table 2, SLH-DSA-SHAKE-192f",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-192f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-192f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-192f-family-parameter" }
+              },
+              "statementRevision": "sha256:fc4fd4c4ea7bb26f658bad0c3979aed55b1da851011a59a7848b531bd188edea",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192f-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 48, "unit": "bytes" }, "signature_size": { "eq": 35664, "unit": "bytes" } },
+              "statementRevision": "sha256:757337f4a263cd7b47dd1415b8b5928760f71ddf606946f7c4f69e9bf460718b",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192f-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 96, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:14e28c399294b1e4dfc94ac90dc6b39a89ce46a76123435a9fa148d4a2e706a0",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192f-category-3",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 192, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 3, "unit": "category" } },
+              "statementRevision": "sha256:b5921150ce15d4edff13221e6f10277391aa7e292898ba08163623cfb47ad9aa",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-192f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 192, "unit": "bits" } },
+              "statementRevision": "sha256:bd47c508db5123e8c982b54254a4b22b4ca113c572d0fba65a5d2b4318a3a1c1",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-256s",
+          "name": "SLH-DSA-SHAKE-256s",
+          "entity": "slh-dsa-shake-256s",
+          "locator": "§11 Table 2, SLH-DSA-SHAKE-256s",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-256s-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-256s" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-256s-family-parameter" }
+              },
+              "statementRevision": "sha256:549d5e646f679cfd4a6dd7bb364cd92aab8792eb2dca6e51d33be6faa1681f86",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256s-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 64, "unit": "bytes" }, "signature_size": { "eq": 29792, "unit": "bytes" } },
+              "statementRevision": "sha256:d9571bb2cd6bd28e92a5605ccbe91478a24f39a8f3136818eb9dc9e043b5bb77",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256s-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 128, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256s-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:278f3d9605d83a7bc9b1cbf7790df5abb69372ebacd0690e44c976443a1cabb1",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256s-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:b9f6248e6e4d9239025944589a7e1dc130c8335ed6d67002d3c5a92b944bca7d",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256s-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        },
+        {
+          "id": "slh-dsa-shake-256f",
+          "name": "SLH-DSA-SHAKE-256f",
+          "entity": "slh-dsa-shake-256f",
+          "locator": "§11 Table 2, SLH-DSA-SHAKE-256f",
+          "facts": [
+            {
+              "fact": "slh-dsa-shake-256f-family-parameter",
+              "scope": {},
+              "kind": "definition",
+              "values": { "parameter_set": "SLH-DSA-SHAKE-256f" },
+              "relation": {
+                "kind": "specialization",
+                "target": "slh-dsa",
+                "reuse": false,
+                "role": "standard parameter set",
+                "fixed": { "parameter_set": "slh-dsa-shake-256f-family-parameter" }
+              },
+              "statementRevision": "sha256:68acf1f1b9c37298141d75f5406d7b179412c5f5fa783c9a7cabcd4368121085",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256f-sizes",
+              "scope": {},
+              "values": { "public_key_size": { "eq": 64, "unit": "bytes" }, "signature_size": { "eq": 49856, "unit": "bytes" } },
+              "statementRevision": "sha256:6a5e6732ca04a6a77cde49e857c7cab7f0d88dd3f902ae46f78e84740a3fefd0",
+              "evidence": [ "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256f-secret-key-size",
+              "scope": {},
+              "kind": "definition",
+              "values": { "private_key_size": { "eq": 128, "unit": "bytes" } },
+              "statementRevision": "sha256:01a36d1437239b9d9ff7f6fe1ffe2779aef54d642b86926d36e8cb6ff37e4705",
+              "evidence": [ "fips205-private-key-encoding" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256f-assessment",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "kind": "resistance",
+              "statementRevision": "sha256:3883fdc11cecb1888412710b42ef192af3798b116fd381226a5757618619fa79",
+              "evidence": [ "nist-ir8547-pq-signatures-table3", "fips205-signature-parameter-sets" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256f-category-5",
+              "scope": {
+                "use": "digital-signature",
+                "property": "signature-unforgeability",
+                "threat": "An adversary with quantum computing capabilities.",
+                "conditions": [
+                  "The original message is signed directly using the standard's pure signature interface.",
+                  "Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.",
+                  "At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA)."
+                ],
+                "when": {
+                  "rbg_strength": { "ge": 256, "unit": "bits" },
+                  "log2_messages_per_key": { "le": 64, "unit": "log2-count" }
+                }
+              },
+              "values": { "nist_security_category": { "eq": 5, "unit": "category" } },
+              "statementRevision": "sha256:4f6cbc0b515c099e879c6ecc86d1bf6b1fcc0efe9ad3b3f0d87f05e7cb89d00c",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            },
+            {
+              "fact": "slh-dsa-shake-256f-prehash",
+              "scope": { "use": [ "pre-hash-signature", "application-level-hashing" ] },
+              "values": { "required_hash_classical_strength": { "ge": 256, "unit": "bits" } },
+              "statementRevision": "sha256:2b4362c9fafa2abfd633043070394921809370915ba24b60bf00f9ba4aabd55a",
+              "evidence": [ "fips205-signature-parameter-sets", "nist-ir8547-pq-signatures-table3" ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
