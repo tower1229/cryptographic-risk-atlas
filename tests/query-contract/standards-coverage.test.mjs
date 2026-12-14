@@ -21,7 +21,7 @@ const expectedGroups = {
   'iana-tls': { 'selected-cipher-suites': 7 },
   'iana-jose': { ps: 3, rs: 3, es384: 1, eddsa: 3 },
 };
-const hashGaps = ['sha-512-224', 'sha-512-256', 'shake128', 'sha3-384', 'sha3-512', 'shake256'];
+const hashGaps = ['shake128', 'shake256'];
 
 const entity = (snapshot, target) => snapshot.entities.find(({ id }) => id === target);
 const fact = (snapshot, owner, target) => entity(snapshot, owner).facts.find(({ id }) => id === target);
@@ -169,16 +169,18 @@ function futureHash(id, properties) {
 }
 
 const properties = ['collision-resistance', 'preimage-resistance'];
+// A future reviewed record replaces the existing entity with the same ID.
+const withHash = (s, record) => { s.entities = [...s.entities.filter(({ id }) => id !== record.id), record]; };
 
 test('new hash facts close only the mapped gaps and each property is necessary', () => {
   for (const id of hashGaps) {
     for (const property of properties) {
-      const partial = cloneReport((s) => s.entities.push(futureHash(id, [property])));
+      const partial = cloneReport((s) => withHash(s, futureHash(id, [property])));
       assert.equal(member(partial, ir, id).status, 'partial');
-      assert.equal(group(partial, ir, 'table-8').coverage.numerator, 10);
+      assert.equal(group(partial, ir, 'table-8').coverage.numerator, 14);
     }
   }
-  const closed = cloneReport((s) => s.entities.push(...hashGaps.map((id) => futureHash(id, properties))));
+  const closed = cloneReport((s) => hashGaps.forEach((id) => withHash(s, futureHash(id, properties))));
   assert.deepEqual(group(closed, ir, 'table-8').counts, { covered: 16, partial: 0, missing: 0 });
   assert.equal(closed[ir].coverage.numerator, 46);
   assert.equal(closed[ir].denominator, 46);
@@ -200,10 +202,10 @@ test('generated JSON and all Markdown blocks update together for an isolated val
     writeFileSync(doc, old.replace('## External policy leads', manual + '\n\n## External policy leads'));
     syncStats(root, { snapshot, write: true });
     assert.match(readFileSync(doc, 'utf8'), /Catalogue presence is 88\/98/);
-    assert.match(readFileSync(doc, 'utf8'), /Reviewed fact coverage is 40\/46/);
+    assert.match(readFileSync(doc, 'utf8'), /Reviewed fact coverage is 44\/46/);
 
-    const record = futureHash('sha-512-224', properties);
-    const altered = publicDataset(assembleDataset([...publicAuthorRecords(snapshot),
+    const record = futureHash('shake128', properties);
+    const altered = publicDataset(assembleDataset([...publicAuthorRecords(snapshot).filter(({ record: { id } }) => id !== record.id),
       { path: record.id, collection: 'reviewed', record }]));
     assertPublicSnapshot(altered);
     const before = [doc, stats].map((path) => [readFileSync(path), statSync(path, { bigint: true }).mtimeNs]);
@@ -214,13 +216,13 @@ test('generated JSON and all Markdown blocks update together for an isolated val
     const result = JSON.parse(readFileSync(stats)).coverage.standards;
     assert.ok(generated.includes(manual + '\n\n## External policy leads'));
     assert.match(generated, /Catalogue presence is 88\/98/);
-    assert.match(generated, /Reviewed fact coverage is 41\/46 \(89\.1%\)/);
-    assert.match(generated, /\| 11\/16 \(68\.8%\) \|/);
-    assert.match(generated, /5 Table 8 gaps remain/);
-    assert.doesNotMatch(generated, /\| \[SHA-512\/224\]/);
-    assert.match(generated, /\| \[SHA-512\/256\]/);
+    assert.match(generated, /Reviewed fact coverage is 45\/46 \(97\.8%\)/);
+    assert.match(generated, /\| 15\/16 \(93\.8%\) \|/);
+    assert.match(generated, /1 Table 8 gap remains/);
+    assert.doesNotMatch(generated, /\| \[SHAKE128\]/);
+    assert.match(generated, /\| \[SHAKE256\]/);
     assert.match(generated, /IANA TLS Cipher Suites[\s\S]*7\/7/);
-    assert.equal(member(result, ir, 'sha-512-224').status, 'covered');
+    assert.equal(member(result, ir, 'shake128').status, 'covered');
     const after = [doc, stats].map((path) => [readFileSync(path), statSync(path, { bigint: true }).mtimeNs]);
     syncStats(root, { snapshot: altered, write: true });
     syncStats(root, { snapshot: altered });

@@ -8,8 +8,8 @@ document_id: null
 document_version: null
 locator: Opening nistAlgorithms registration branch and “Secure Hash Algorithms Registered Objects”, SHA-2 family and SHA-3 family entries (hashAlgs 5, 6, 9, 10, 11, 12, 17 and 18).
 accessed_at: '2026-12-14T06:47:07Z'
-reviewed_at: null
-review_status: candidate
+reviewed_at: 2026-12-14T07:29:00Z
+review_status: reviewed
 specification_status: not_applicable
 excerpt: "id-shake128-len OBJECT IDENTIFIER ::= { hashAlgs 17 } ... ShakeOutputLen ::= INTEGER -- Output length in bits ... The other hash algorithm identifiers do not carry any parameters."
 license_note: U.S. Government web page published by NIST. This record provides a factual summary, a short quotation and a source locator.

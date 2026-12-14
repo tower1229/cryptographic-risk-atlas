@@ -3,7 +3,10 @@ record_type: entity
 id: sha-512-224
 name: SHA-512/224
 kind: scheme
-review_status: candidate
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-14T07:29:00Z
+  reviewer: Codex independent candidate-level review of Muse IR 8547 Table 8 research (abd93d2, corrected in 0633bf7)
 specification_status: final
 identifiers:
   - namespace: asn1.oid

@@ -9,8 +9,8 @@ document_version: August 2015
 locator: Appendix A.1, Table 4 rows SHA-512/224, SHA-512/256, SHA3-384, SHA3-512, SHAKE128 and SHAKE256, and the two paragraphs following Table 4 (pp. 23–24).
 source_published_at: 2015-08
 accessed_at: '2026-12-14T07:20:48Z'
-reviewed_at: null
-review_status: candidate
+reviewed_at: 2026-12-14T07:29:00Z
+review_status: reviewed
 specification_status: final
 excerpt: "A random function whose output length is d bits cannot provide more than d/2 bits of security against collision attacks and d bits of security against preimage and second preimage attacks"
 content_sha256: 1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e

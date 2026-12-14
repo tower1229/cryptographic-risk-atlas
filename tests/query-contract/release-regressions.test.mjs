@@ -57,7 +57,8 @@ test('P1-1 disk query explains every published exact 112-bit estimate against th
   assertPublicSnapshot(official);
   assertPublicSnapshot(trial);
   const boundary = official.criterion_checks.filter((row) => row.criterion === 'R16-A' && row.strength?.eq === 112);
-  assert.equal(boundary.length, 11);
+  assert.equal(boundary.length, 12);
+  assert.ok(boundary.some((row) => row.fact === 'sha-512-224-collision-resistance'));
   assert.ok(boundary.some((row) => row.fact === 'rsaes-oaep-rsa2048-classical'));
   assert.ok(boundary.some((row) => row.scope.entity === 'ecdsa-p224'));
   assert.ok(boundary.some((row) => row.scope.entity === dsa));

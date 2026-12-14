@@ -28,6 +28,8 @@ const alreadyWeak = [
   'rsa-short-sig-r16-a', 'sha1-signature-r16-a', 'ssh-kex-gex-sha1-method-r16-a',
   'ssh-kex-group14-sha1-method-r16-a', 'tdea-2key-r16-a', 'tdea-3des-2tdea-r16-a',
   'tls10-handshake-integrity-r16-a', 'tls11-handshake-integrity-r16-a', 'tls-dhe-export-r16-a', 'tls-rsa-export-r16-a',
+  'shake128-short-output-collision-decision', 'shake128-short-output-preimage-decision',
+  'shake256-short-output-collision-decision', 'shake256-short-output-preimage-decision',
 ];
 const alreadyWeakPaths = [
   'rc2-short-effective-key-decision@rc2-40-cbc-effective-length',
@@ -39,17 +41,26 @@ const alreadyWeakPaths = [
 ];
 const newlyWeak = [
   'rsaes-oaep-rsa2048-decision',
-  'sha-224-collision-resistance-decision', 'sha3-224-collision-resistance-decision',
+  'sha-224-collision-resistance-decision', 'sha-512-224-collision-resistance-decision', 'sha3-224-collision-resistance-decision',
   'dsa-2048-224-signature-quantum-discrete-log-decision', 'ecdh-p224-qv', 'ecdsa-p224-qv', 'ffc-dh-2048-224-qv',
   'ffc-dh-modp-2048-qv', rsaDecision, 'tdea-3des-3tdea-strength-112-weak', 'tdea-3key-strength-112-weak',
 ];
 const individual = ['dsa-2048-256-strength-floor', 'dsa-3072-256-strength-floor'];
 
-const threshold = {
-  direct: [...alreadyWeak, ...newlyWeak],
+// SHAKE intermediate output-length strength intervals: SHAKE128 covers [112, 128) bits and
+// SHAKE256 covers [112, 256) bits. A 120-bit floor splits both. A 128-bit floor settles all of
+// SHAKE128's interval and still splits SHAKE256's. The interval rehearsals pass through both floors.
+const shakeIntermediate = (variant, kind) => ['collision', 'preimage'].map((property) =>
+  'shake' + variant + '-intermediate-output-' + property + '-' + kind);
+const threshold = ({ direct = [], individual: split = [] } = {}) => ({
+  direct: [...alreadyWeak, ...newlyWeak, ...direct],
   projected: [...alreadyWeakPaths, ...rsa2048Projections],
-  individual,
-};
+  individual: [...individual, ...split],
+});
+const floor120 = threshold({ individual: [...shakeIntermediate(128, 'strength'), ...shakeIntermediate(256, 'strength')] });
+const floor128 = threshold({ direct: shakeIntermediate(128, 'decision'), individual: shakeIntermediate(256, 'strength') });
+const interval = threshold({ direct: shakeIntermediate(128, 'decision'),
+  individual: [...shakeIntermediate(128, 'strength'), ...shakeIntermediate(256, 'strength')] });
 const evidence = { direct: [rsaDecision], projected: rsa2048Projections, individual: [] };
 export const expectedReviews = {
   '01-scope': {
@@ -59,12 +70,12 @@ export const expectedReviews = {
     projected: [],
     individual: [],
   },
-  '02-from-official-to-120': threshold,
-  '02-from-official-to-128': threshold,
-  '02-interval-forward': threshold,
-  '02-interval-reverse': threshold,
-  '03-bindings': threshold,
-  '04-winner': threshold,
+  '02-from-official-to-120': floor120,
+  '02-from-official-to-128': floor128,
+  '02-interval-forward': interval,
+  '02-interval-reverse': interval,
+  '03-bindings': floor128,
+  '04-winner': floor128,
   '05-evidence-correction': evidence,
   '06-evidence-source-revision': evidence,
   '07-evidence-choice-reason': evidence,
