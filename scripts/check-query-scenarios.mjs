@@ -16,6 +16,8 @@ import { t3bScenarios } from '../tests/query-contract/fixtures/hmac-md5-expectat
 import { t3cScenarios } from '../tests/query-contract/fixtures/ml-dsa-44-expectations.mjs';
 import { t9Scenarios, t9Variants } from '../tests/query-contract/fixtures/parameter-query-expectations.mjs';
 
+export const currentScenarioExpectation = 't9';
+
 const expectations = {
   t1: {},
   t3a: { cyclonedx: candidateCatalog, scenarios: candidateScenarios },
@@ -305,7 +307,7 @@ export function checkQueryScenarios(snapshot, { catalogFamilies = catalog.famili
 }
 
 function run() {
-  const { values: { snapshot, expect = 't9' } } = parseArgs({ options: {
+  const { values: { snapshot, expect = currentScenarioExpectation } } = parseArgs({ options: {
     snapshot: { type: 'string' }, expect: { type: 'string' },
   } });
   const input = snapshot === undefined ? publicDataset(buildDataset()) : JSON.parse(readFileSync(snapshot, 'utf8'));

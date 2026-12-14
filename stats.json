@@ -1,0 +1,316 @@
+{
+  "statsVersion": 1,
+  "snapshot": {
+    "schemaVersion": "0.6.0",
+    "dataRevision": "sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f",
+    "methodologyRevision": "0.3.0",
+    "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
+  },
+  "database": {
+    "entities": {
+      "total": 216,
+      "byKind": {
+        "scheme": 139,
+        "configuration": 27,
+        "registry_mapping": 27,
+        "composite": 23
+      }
+    },
+    "evidenceRecords": 350,
+    "facts": 838,
+    "directAssessments": {
+      "total": 236,
+      "byStatus": {
+        "weak": 71,
+        "quantum-vulnerable": 57,
+        "quantum-safe": 49,
+        "to-confirm": 59
+      }
+    },
+    "projections": 41,
+    "criteria": 6,
+    "bindings": 83
+  },
+  "coverage": {
+    "cyclonedx": {
+      "source": {
+        "registryUrl": "https://cyclonedx.org/registry/cryptography/",
+        "referenceSpecificationCommit": "fe085d1a4e4c11193576bab6da4d2dff5af08718",
+        "lastUpdated": "2026-02-24T00:00:00Z",
+        "upstreamSha256": "86cad42c3efb18caac241025696d5a7d08adffa472fbc35934f7b105d1b11550"
+      },
+      "denominator": 98,
+      "counts": {
+        "explicit": 59,
+        "pending": 29,
+        "facts": 0,
+        "missing": 10
+      },
+      "recorded": 88,
+      "cataloguePresence": {
+        "numerator": 88,
+        "denominator": 98,
+        "fraction": 0.8979591836734694,
+        "percentage": 89.8
+      },
+      "definiteAssessmentCoverage": {
+        "numerator": 59,
+        "denominator": 98,
+        "fraction": 0.6020408163265306,
+        "percentage": 60.2
+      },
+      "missingFamilies": [
+        {
+          "number": 53,
+          "name": "Skipjack"
+        },
+        {
+          "number": 67,
+          "name": "3GPP-XOR"
+        },
+        {
+          "number": 75,
+          "name": "CAST6"
+        },
+        {
+          "number": 76,
+          "name": "RC5"
+        },
+        {
+          "number": 77,
+          "name": "RC6"
+        },
+        {
+          "number": 78,
+          "name": "HC"
+        },
+        {
+          "number": 79,
+          "name": "RABBIT"
+        },
+        {
+          "number": 92,
+          "name": "A5/2"
+        },
+        {
+          "number": 93,
+          "name": "CMEA"
+        },
+        {
+          "number": 95,
+          "name": "Yarrow"
+        }
+      ],
+      "unresolvedFamilies": [
+        {
+          "number": 16,
+          "name": "J-PAKE",
+          "coverage": "pending"
+        },
+        {
+          "number": 21,
+          "name": "HKDF",
+          "coverage": "pending"
+        },
+        {
+          "number": 22,
+          "name": "HMAC",
+          "coverage": "pending"
+        },
+        {
+          "number": 25,
+          "name": "ChaCha",
+          "coverage": "pending"
+        },
+        {
+          "number": 26,
+          "name": "Poly1305",
+          "coverage": "pending"
+        },
+        {
+          "number": 27,
+          "name": "ChaCha20",
+          "coverage": "pending"
+        },
+        {
+          "number": 28,
+          "name": "Salsa20",
+          "coverage": "pending"
+        },
+        {
+          "number": 39,
+          "name": "IKE-PRF",
+          "coverage": "pending"
+        },
+        {
+          "number": 40,
+          "name": "ANSI-KDF",
+          "coverage": "pending"
+        },
+        {
+          "number": 41,
+          "name": "SSH-KDF",
+          "coverage": "pending"
+        },
+        {
+          "number": 42,
+          "name": "TLS-PRF",
+          "coverage": "pending"
+        },
+        {
+          "number": 45,
+          "name": "SM3",
+          "coverage": "pending"
+        },
+        {
+          "number": 46,
+          "name": "SM4",
+          "coverage": "pending"
+        },
+        {
+          "number": 47,
+          "name": "SM9",
+          "coverage": "pending"
+        },
+        {
+          "number": 48,
+          "name": "SEED",
+          "coverage": "pending"
+        },
+        {
+          "number": 49,
+          "name": "ARIA",
+          "coverage": "pending"
+        },
+        {
+          "number": 57,
+          "name": "BLAKE3",
+          "coverage": "pending"
+        },
+        {
+          "number": 62,
+          "name": "SPAKE2",
+          "coverage": "pending"
+        },
+        {
+          "number": 64,
+          "name": "TUAK",
+          "coverage": "pending"
+        },
+        {
+          "number": 66,
+          "name": "SNOW3G",
+          "coverage": "pending"
+        },
+        {
+          "number": 72,
+          "name": "Whirlpool",
+          "coverage": "pending"
+        },
+        {
+          "number": 82,
+          "name": "Argon2",
+          "coverage": "pending"
+        },
+        {
+          "number": 83,
+          "name": "PBKDF1",
+          "coverage": "pending"
+        },
+        {
+          "number": 84,
+          "name": "PBKDF2",
+          "coverage": "pending"
+        },
+        {
+          "number": 87,
+          "name": "PBMAC1",
+          "coverage": "pending"
+        },
+        {
+          "number": 88,
+          "name": "bcrypt",
+          "coverage": "pending"
+        },
+        {
+          "number": 89,
+          "name": "scrypt",
+          "coverage": "pending"
+        },
+        {
+          "number": 90,
+          "name": "yescrypt",
+          "coverage": "pending"
+        },
+        {
+          "number": 94,
+          "name": "Fortuna",
+          "coverage": "pending"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "queryScenarios": {
+      "expectation": "t9",
+      "baselineMatches": true,
+      "identityLookups": {
+        "cases": 56,
+        "outcomes": {
+          "matched": 45,
+          "restricted": 8,
+          "ambiguous": 3
+        }
+      },
+      "standardParameterSets": {
+        "cases": 18,
+        "uniquelyLocated": 18,
+        "familyNoDecision": 0
+      },
+      "consumerScenarios": {
+        "cases": 41,
+        "groups": {
+          "RSA": {
+            "denominator": 9,
+            "baselineMatches": 9,
+            "targetMatches": 9,
+            "controlsMatched": 0,
+            "knownGaps": 0
+          },
+          "PQC": {
+            "denominator": 6,
+            "baselineMatches": 6,
+            "targetMatches": 3,
+            "controlsMatched": 3,
+            "knownGaps": 0
+          },
+          "COND": {
+            "denominator": 4,
+            "baselineMatches": 4,
+            "targetMatches": 2,
+            "controlsMatched": 2,
+            "knownGaps": 0
+          },
+          "DSA": {
+            "denominator": 15,
+            "baselineMatches": 15,
+            "targetMatches": 7,
+            "controlsMatched": 8,
+            "knownGaps": 0
+          },
+          "TLS-MAC": {
+            "denominator": 7,
+            "baselineMatches": 7,
+            "targetMatches": 5,
+            "controlsMatched": 2,
+            "knownGaps": 0
+          }
+        },
+        "knownGapIds": []
+      }
+    },
+    "readerComparison": {
+      "cases": 77
+    }
+  }
+}

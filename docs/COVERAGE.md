@@ -2,9 +2,22 @@
 
 ## CycloneDX catalogue
 
-The [CycloneDX cryptography catalogue](https://cyclonedx.org/registry/cryptography/) snapshot dated 2026-02-24 contains 98 families. Of these, 59 have at least one definite case, 29 have only `to-confirm` cases, and 10 are absent. The absent families are Skipjack, 3GPP-XOR, CAST6, RC5, RC6, HC, RABBIT, A5/2, CMEA and Yarrow.
+<!-- stats:cyclonedx -->
+The [CycloneDX cryptography catalogue](https://cyclonedx.org/registry/cryptography/) snapshot dated 2026-02-24 contains 98 families.
 
-One reviewed member or applicable projection counts toward family coverage. A family may still have unreviewed variants or an unresolved bare-name query. Definition-only records would count as present without a decision; this sample has none. The catalogue regression checks representative IDs and known name/alias probes. New members outside those probes require review. The source checkout's `cyclonedx.json` test fixture retains source order, digest, mappings and scope notes. [Third-party notice](../THIRD_PARTY.md)
+| Classification | Families |
+| --- | ---: |
+| At least one definite assessment | 59 |
+| Only `to-confirm` assessments | 29 |
+| Facts only | 0 |
+| Missing | 10 |
+
+Catalogue presence is 88/98 (89.8%). Definite assessment coverage is 59/98 (60.2%).
+
+The missing families are Skipjack, 3GPP-XOR, CAST6, RC5, RC6, HC, RABBIT, A5/2, CMEA, Yarrow.
+<!-- /stats:cyclonedx -->
+
+One reviewed member or applicable projection counts toward family coverage. A family may still have unreviewed variants or an unresolved bare-name query. Definition-only records count as present without a decision. The catalogue regression checks representative IDs and known name/alias probes. New members outside those probes require review. The source checkout's `cyclonedx.json` test fixture retains source order, digest, mappings and scope notes. [Third-party notice](../THIRD_PARTY.md)
 
 ## NIST IR 8547 Tables 2–8
 

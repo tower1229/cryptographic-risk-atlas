@@ -97,9 +97,11 @@ test('Release snapshot and change queue can be written without shell redirection
 }));
 
 test('Platform digest comparison fails for a different commit or changed artifact', () => inTemp((cwd) => {
-  const file = (name, commit, publicDigest) => {
+  const file = (name, commit, publicDigest, statsDigest = 'e'.repeat(64)) => {
     const path = join(cwd, name + '.json');
-    writeFileSync(path, JSON.stringify({ git_commit: commit, files: { 'public.json': publicDigest, 'full.json': 'f'.repeat(64) } }));
+    const files = { 'public.json': publicDigest, 'full.json': 'f'.repeat(64) };
+    if (statsDigest !== null) files['stats.json'] = statsDigest;
+    writeFileSync(path, JSON.stringify({ git_commit: commit, files }));
     return path;
   };
   const commit = 'a'.repeat(64);
@@ -111,6 +113,12 @@ test('Platform digest comparison fails for a different commit or changed artifac
   const changed = run(file('changed', commit, 'c'.repeat(64)));
   assert.equal(changed.status, 1);
   assert.match(changed.stderr.toString(), /public\.json SHA-256 differs/);
+  const changedStats = run(file('changed-stats', commit, digest, 'c'.repeat(64)));
+  assert.equal(changedStats.status, 1);
+  assert.match(changedStats.stderr.toString(), /stats\.json SHA-256 differs/);
+  const missingStats = run(file('missing-stats', commit, digest, null));
+  assert.equal(missingStats.status, 1);
+  assert.match(missingStats.stderr.toString(), /Missing core artifact digests/);
   const other = run(file('other', 'd'.repeat(64), digest));
   assert.equal(other.status, 1);
   assert.match(other.stderr.toString(), /Git commits differ/);

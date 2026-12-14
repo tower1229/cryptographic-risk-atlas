@@ -18,6 +18,8 @@ function fixture() {
     decisions: ['weak', 'quantum-safe', 'weak', 'to-confirm'].map((status) => ({ status })),
     projections: [{ status: 'quantum-vulnerable' }],
     evidence: [{}, {}],
+    criteria: [],
+    bindings: [],
   };
 }
 
