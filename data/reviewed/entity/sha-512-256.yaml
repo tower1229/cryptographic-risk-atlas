@@ -5,8 +5,8 @@ name: SHA-512/256
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-14T07:29:00Z
-  reviewer: Codex independent candidate-level review of Muse IR 8547 Table 8 research (abd93d2, corrected in 0633bf7)
+  reviewed_at: 2026-12-14T08:07:35.080Z
+  reviewer: Codex independent review of Grok IR 8547 Table 8 research (abd93d2, corrected in 0633bf7)
 specification_status: final
 identifiers:
   - namespace: asn1.oid

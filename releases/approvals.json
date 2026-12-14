@@ -1,3 +1,10 @@
 {
-  "updates": []
+  "updates": [
+    {
+      "before_commit": "c3d68a3073c3301e084957b1a940216896e9c1dd9760b9042cc0402a98388176",
+      "after_sha256": "05dc90e432d5451efc3a2684d91ea5bc8de4fbbc9b6843c4cc639674079e62b5",
+      "receipt": "ir8547-table8.review.json",
+      "receipt_sha256": "252e1c80de86ae4ee4f599681d8369222a0d30cf5ce963b2c6c101a4e999a31a"
+    }
+  ]
 }

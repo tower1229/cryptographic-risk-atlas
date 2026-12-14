@@ -9,7 +9,7 @@ document_version: August 2015
 locator: §1 (pp. 1–2); §5.2 KECCAK[c] definition (p. 20); §6.1, §6.2 and §6.3 (pp. 20–21); §7 including Table 3 (p. 22).
 source_published_at: 2015-08
 accessed_at: '2026-12-14T07:20:48Z'
-reviewed_at: 2026-12-14T07:29:00Z
+reviewed_at: 2026-12-14T08:07:35.080Z
 review_status: reviewed
 specification_status: final
 excerpt: "SHAKE128 and SHAKE256 are approved XOFs, whose approved uses will be specified in NIST Special Publications. Although some of those uses may overlap with the uses of approved hash functions, the XOFs are not approved as hash functions"

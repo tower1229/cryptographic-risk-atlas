@@ -9,7 +9,7 @@ document_version: August 2015
 locator: §1 Figure 1, SHA-224, SHA-256, SHA-512, SHA-512/224 and SHA-512/256 rows (p. 3); §5.3.6, §5.3.6.1 and §5.3.6.2 (pp. 16–17); §6 opening paragraph, §6.6 and §6.7 (pp. 18 and 26); §7 (p. 27).
 source_published_at: 2015-08
 accessed_at: '2026-12-14T07:20:45Z'
-reviewed_at: 2026-12-14T07:29:00Z
+reviewed_at: 2026-12-14T08:07:35.080Z
 review_status: reviewed
 specification_status: final
 excerpt: "“SHA-512/t” is the general name for a t-bit hash function based on SHA-512 whose output is truncated to t bits. Each hash function requires a distinct initial hash value."

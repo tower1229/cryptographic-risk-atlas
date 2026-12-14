@@ -9,7 +9,7 @@ document_version: December 2016
 locator: §3.2 last paragraph and §3.3 (pp. 7–8); §8.2.1 (p. 19).
 source_published_at: 2016-12
 accessed_at: '2026-12-14T06:46:49Z'
-reviewed_at: 2026-12-14T07:29:00Z
+reviewed_at: 2026-12-14T08:07:35.080Z
 review_status: reviewed
 specification_status: final
 excerpt: "When N and S are both empty strings, cSHAKE(X, L, N, S) is equivalent to SHAKE as defined in FIPS 202."

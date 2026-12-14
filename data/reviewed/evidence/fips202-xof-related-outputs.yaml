@@ -9,7 +9,7 @@ document_version: August 2015
 locator: Appendix A.2 (pp. 24–25).
 source_published_at: 2015-08
 accessed_at: '2026-12-14T07:20:48Z'
-reviewed_at: 2026-12-14T07:29:00Z
+reviewed_at: 2026-12-14T08:07:35.080Z
 review_status: reviewed
 specification_status: final
 excerpt: "given any positive integers d and e, and any message M, Truncd(SHAKE128(M, d+e)) is identical to SHAKE128(M, d). The same property holds for SHAKE256."
