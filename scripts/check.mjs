@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { sha256, verifyChecksums } from './candidate/verify.mjs';
 import { jsonBytes, withTemporaryDirectory, writeNewFile } from './cli-files.mjs';
+import { syncStats } from './stats/index.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const maxBuffer = 32 * 1024 * 1024;
@@ -23,8 +24,9 @@ function npmRun(name, args = [], options) {
   run([npm, 'run', name, ...(args.length ? ['--', ...args] : [])], options);
 }
 
-function check(env) {
-  for (const name of ['validate', 'test', 'check:repo', 'check:overview']) npmRun(name, [], { env });
+function check(env, snapshot) {
+  for (const name of ['validate', 'test', 'check:repo']) npmRun(name, [], { env });
+  return syncStats(root, { snapshot });
 }
 
 function exportData(name, path) {
@@ -44,7 +46,8 @@ function checkAll(directory, digestFile) {
   const fullBytes = exportData('export:data', join(directory, 'full.json'));
   run(['scripts/release/rebuild-observation-baseline.mjs', baselinePath]);
   npmRun('check:release:actual', ['--snapshot', publicPath]);
-  check({ ...process.env, PQC_OBSERVATION_BEFORE: baselinePath, PQC_OBSERVATION_AFTER: publicPath });
+  const statsFiles = check({ ...process.env, PQC_OBSERVATION_BEFORE: baselinePath, PQC_OBSERVATION_AFTER: publicPath },
+    JSON.parse(publicBytes));
   const release = join(directory, 'release');
   npmRun('check:release', [release]);
   assert.deepEqual(readFileSync(join(release, 'public.json')), publicBytes);
@@ -62,6 +65,7 @@ function checkAll(directory, digestFile) {
   const files = { 'public.json': sha256(publicBytes), 'full.json': sha256(fullBytes),
     'observation.json': sha256(readFileSync(baselinePath)),
     'release/migration-review.json': sha256(readFileSync(join(release, 'migration-review.json'))) };
+  for (const [path, contents] of statsFiles) files[path] = sha256(contents);
   for (const name of readdirSync(join(release, 'rehearsals')).sort()) {
     // The rehearsal index includes paths to local inputs and outputs.
     if (name !== 'index.json') files[`release/rehearsals/${name}`] = sha256(readFileSync(join(release, 'rehearsals', name)));

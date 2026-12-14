@@ -14,6 +14,8 @@
     "check:repo": "node scripts/check-repo.mjs",
     "overview": "node scripts/overview.mjs --write",
     "check:overview": "node scripts/overview.mjs",
+    "stats": "node scripts/stats/index.mjs --write",
+    "stats:check": "node scripts/stats/index.mjs",
     "check": "node scripts/check.mjs",
     "check:all": "node scripts/check.mjs --all",
     "check:scenarios": "node scripts/check-query-scenarios.mjs",

@@ -10,6 +10,8 @@ PQC Risk DB is a machine-readable database of classical and quantum risks in cry
 
 One entity can have several assessments for different uses or parameters. One publication can support multiple evidence records. Bars compare counts within each panel. They measure neither coverage nor how common a risk is in deployed systems.
 
+[Machine-readable statistics](stats.json)
+
 ## What does RS256 tell you?
 
 In the JOSE namespace (`iana.jose.alg`), `RS256` identifies the signature scheme. The RSA modulus length is a separate observation.

@@ -1,9 +1,9 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMain } from './cli-files.mjs';
 import { buildDataset } from './export-data.mjs';
 import { publicDataset } from './export-public.mjs';
+import { databaseStats } from './stats/database.mjs';
+import { replaceBlock, syncGeneratedFiles } from './stats/files.mjs';
 
 const kinds = [
   ['scheme', 'Schemes', 'ml-kem-768'],
@@ -18,36 +18,25 @@ const statuses = [
   ['to-confirm', '#68778d'],
 ];
 
-function counts(records, field, groups) {
-  const totals = new Map(groups.map(([key]) => [key, 0]));
-  for (const record of records) {
-    const key = record[field];
-    if (!totals.has(key)) throw new Error(`Unknown overview ${field}: ${key}`);
-    totals.set(key, totals.get(key) + 1);
-  }
-  return totals;
-}
-
-export function overview({ entities, decisions, projections, evidence }) {
-  const byKind = counts(entities, 'kind', kinds);
-  const byStatus = counts(decisions, 'status', statuses);
-  const facts = entities.reduce((sum, entity) => sum + entity.facts.length, 0);
+export function overview(dataset, stats = databaseStats(dataset)) {
+  const { entities } = dataset;
+  const { entities: entityCounts, evidenceRecords, facts, directAssessments, projections } = stats;
   return [
     {
       file: 'entities.svg',
-      title: `${entities.length} entities`,
+      title: `${entityCounts.total} entities`,
       rows: kinds.map(([kind, label, id]) => {
         const example = entities.find((entity) => entity.id === id && entity.kind === kind);
         if (!example) throw new Error(`Update overview example for ${kind}: ${id}`);
-        return { label, example: example.name, count: byKind.get(kind), color: '#2972c7' };
+        return { label, example: example.name, count: entityCounts.byKind[kind], color: '#2972c7' };
       }),
-      footer: `${evidence.length} evidence records · ${facts} facts`,
+      footer: `${evidenceRecords} evidence records · ${facts} facts`,
     },
     {
       file: 'assessments.svg',
-      title: `${decisions.length} direct assessments`,
-      rows: statuses.map(([label, color]) => ({ label, count: byStatus.get(label), color })),
-      footer: `${projections.length} projection${projections.length === 1 ? '' : 's'} excluded`,
+      title: `${directAssessments.total} direct assessments`,
+      rows: statuses.map(([label, color]) => ({ label, count: directAssessments.byStatus[label], color })),
+      footer: `${projections} projection${projections === 1 ? '' : 's'} excluded`,
     },
   ];
 }
@@ -91,33 +80,30 @@ function chart({ title, rows, footer }, description) {
   return lines.join('\n') + '\n';
 }
 
-export function syncOverview(root, dataset, write = false) {
+export function overviewFiles(root, dataset, stats) {
   const files = new Map();
-  const images = overview(dataset).map((panel) => {
+  const images = overview(dataset, stats).map((panel) => {
     const groups = panel.rows.map(({ label, count }) => `${label} ${count}`).join(', ');
     const description = `${groups}. ${panel.footer}.`;
     const path = `docs/assets/${panel.file}`;
     files.set(path, chart(panel, description));
     return `![${panel.title}. ${description}](${path})`;
   });
-  const readme = readFileSync(join(root, 'README.md'), 'utf8');
-  const block = /<!-- overview -->[\s\S]*?<!-- \/overview -->/g;
-  if (readme.match(block)?.length !== 1) throw new Error('README.md: expected one overview block');
-  files.set('README.md', readme.replace(block, `<!-- overview -->\n${images.join(' ')}\n<!-- /overview -->`));
+  files.set('README.md', replaceBlock(root, 'README.md', 'overview', images.join(' ')));
+  return files;
+}
 
-  if (write) mkdirSync(join(root, 'docs/assets'), { recursive: true });
-  const errors = [];
-  for (const [file, contents] of files) {
-    const path = join(root, file);
-    const exists = existsSync(path);
-    if (exists && readFileSync(path, 'utf8') === contents) continue;
-    if (write) writeFileSync(path, contents);
-    else errors.push(`${file}: ${exists ? 'stale' : 'missing'} overview`);
-  }
-  if (errors.length) throw new Error([...errors, 'Run npm run overview'].join('\n'));
+export function syncOverview(root, dataset, write = false) {
+  const files = overviewFiles(root, dataset, databaseStats(dataset));
+  syncGeneratedFiles(root, files, { write, label: 'overview', command: 'npm run overview' });
 }
 
 if (isMain(import.meta)) {
   const root = fileURLToPath(new URL('../', import.meta.url));
-  syncOverview(root, publicDataset(buildDataset()), process.argv[2] === '--write');
+  try {
+    syncOverview(root, publicDataset(buildDataset(root)), process.argv[2] === '--write');
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }

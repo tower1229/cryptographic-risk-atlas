@@ -113,7 +113,7 @@ test('Scenario matrix checks current query behavior from both source and a publi
   const path = join(directory, 'public.json');
   writeFileSync(path, bytes);
   const run = (...args) => spawnSync(process.execPath, ['scripts/check-query-scenarios.mjs', ...args], { maxBuffer });
-  const fromSource = run('--expect', 't9');
+  const fromSource = run();
   const fromFile = run('--expect', 't9', '--snapshot', path);
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
   assert.equal(fromFile.status, 0, fromFile.stdout.toString());

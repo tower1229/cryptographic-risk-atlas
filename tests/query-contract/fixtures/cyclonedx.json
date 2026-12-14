@@ -1,4 +1,6 @@
 {
+  "registryUrl": "https://cyclonedx.org/registry/cryptography/",
+  "referenceSpecificationCommit": "fe085d1a4e4c11193576bab6da4d2dff5af08718",
   "lastUpdated": "2026-02-24T00:00:00Z",
   "sha256": "86cad42c3efb18caac241025696d5a7d08adffa472fbc35934f7b105d1b11550",
   "families": [
