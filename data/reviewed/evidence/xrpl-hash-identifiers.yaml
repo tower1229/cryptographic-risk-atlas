@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: xrpl-hash-identifiers
+publisher: XRP Ledger
+title: Basic Data Types
+url: https://xrpl.org/docs/references/protocol/data-types/basic-data-types
+document_id: Basic Data Types
+document_version: Developer documentation
+locator: Hashes, SHA-512Half construction, transaction and ledger identifiers,
+  and distinction from SHA-512/256.
+accessed_at: 2026-12-15T03:45:54.107Z
+specification_status: not_applicable
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed
+reviewed_at: 2026-12-15T03:46:12.243Z

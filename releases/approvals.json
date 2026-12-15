@@ -5,6 +5,12 @@
       "after_sha256": "05dc90e432d5451efc3a2684d91ea5bc8de4fbbc9b6843c4cc639674079e62b5",
       "receipt": "ir8547-table8.review.json",
       "receipt_sha256": "252e1c80de86ae4ee4f599681d8369222a0d30cf5ce963b2c6c101a4e999a31a"
+    },
+    {
+      "before_commit": "b67da8d40c54d8c2f895e13e56869e1d4801457d7e6e31a98dc35ce1d665b7f9",
+      "after_sha256": "42fb03ccf1c57ccae753f93f47b9e9f8541cdba0ec0f47d7a246ab3fa3685bda",
+      "receipt": "composite-components.review.json",
+      "receipt_sha256": "5754652411eea9737c2f7ac358d9c3857a69eba8d375a403242d74f98b4cc674"
     }
   ]
 }

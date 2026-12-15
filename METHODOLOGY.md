@@ -1,12 +1,34 @@
 # Classification methodology
 
-Version 0.3.0 · 2026-12-10
+Version 0.3.1 · 2026-12-15
 
 The [data contract](docs/DATA_CONTRACT.md) defines the encoding of facts and decisions. The [machine criteria](methodology/criteria.json) encode the versioned predicates.
 
 ## 1. Assessment scope and layers
 
 Assess a defined object for one use and security property within the parameters, protocol, threat and other conditions supported by the cited sources. Facts express what sources establish. A project decision cites the precise facts supporting its case and explains which criterion wins. Institutional stances retain the original policy scope and wording. Evidence for a component or a different use can be read separately. Only reviewed bindings with matching use and property can project a result.
+
+### 1.1 Assessing a composite
+
+An overall decision describes one guarantee of the named composite. The same object can have different answers for transaction authorization, consensus, confidentiality and recovery after compromise. A summary may group identical labels for display, but must retain each case and its prerequisites. Never select a verdict by voting, by counting affected components or by taking the worst component label.
+
+1. **Define the guarantee.** Name the protected operation, property, adversary, version and stage. State what would constitute failure. For example, a forged authorization and a confirmed transfer are different outcomes.
+2. **Identify the actual construction.** Trace the protocol rules from inputs to the check or secret that protects the guarantee. Distinguish a required operation, an alternative path, a threshold share, an independent secret and an optional capability. Separate a standardized option from its selection in a particular session. Record the evidence for each decisive step.
+3. **Test sufficiency.** Ask whether the property still holds after the alleged failure, with all other defenses functioning as specified. Check counterexamples such as a disabled key, a different negotiated suite, an unexposed public key or an uncompromised independent input. Apply the relevant row below to each step of a nested construction.
+4. **Apply sections 2 and 3 to this case.** Follow the [source policy](SOURCE_POLICY.md#select-a-source-for-each-claim). Cite a published conclusion or work factor for the composite, or for the same mechanism, property and threat together with protocol rules establishing its exact role. If the grade requires a new security argument, keep the facts and document the unresolved question and evidence needed under section 3. Record the decisive facts, limitations and counterevidence. Match independently observable inputs using the [data contract](docs/DATA_CONTRACT.md#modeling-applicability).
+5. **Verify the boundary.** Test a positive observation, a missing prerequisite, a conflicting observation and a different property. At a numeric boundary, test equality and its neighbors. Revisit dependent cases when a component, binding, protocol version or authorization policy changes.
+
+| Construction | Required reasoning |
+| --- | --- |
+| Alternative paths | One enabled path that independently satisfies the entire check suffices to defeat that guarantee. In [BIP 341](https://bips.dev/341/#script-validation-rules), the key path can authorize a spend without the script path. |
+| Joint checks and thresholds | Establish all required approvals or sufficient distinct eligible weight in the same state. Consider independent bypass paths separately. An individual validator signature cannot establish failure of consensus. [XRPL multi-signing](https://xrpl.org/docs/concepts/accounts/multi-signing) |
+| Layered or selected mechanisms | Show that the attacker can bypass the protected step despite the other layers. For PBES2, direct search of a selected short cipher key can bypass password derivation when candidate plaintext is recognizable. This does not cover other cipher choices. [RFC 8018 §6.2](https://www.rfc-editor.org/rfc/rfc8018.html#section-6.2) |
+| Hybrid secret derivation | Check independence, randomness, encoding, transcript binding, combiner and attack model. A surviving secret can preserve confidentiality. A relative security claim or a component category alone does not establish the quantitative floor of the complete exchange. Evaluate authentication separately. [RFC 9954](https://www.rfc-editor.org/rfc/rfc9954.html) · [RFC 10042 §5](https://www.rfc-editor.org/rfc/rfc10042.html#section-5) |
+| Stateful protocols | Identify the compromise interval, recorded material, fresh inputs, mixing step and erasure assumptions. Separate initial authentication, past secrecy and subsequent recovery. [Signal Double Ratchet §8](https://signal.org/docs/specifications/doubleratchet/#security-considerations) |
+
+Use a direct decision on the composite for a newly established consequence. Keep descriptive component links non-transferring. A separately reviewed binding may project a decision only within its matching use, property and constraints. Positive assurance must cover the complete evaluated construction and all relevant alternatives within scope. When the evidence leaves a specific question unresolved, record what would resolve it. Missing observations alone do not create a new `to-confirm` decision.
+
+Revision 0.3.1 clarifies composite review and leaves the six machine predicates and their precedence unchanged. The methodology version changes in the release header while the criteria digest stays the same. Reassess the effective scope and basis of changed records separately.
 
 ## 2. Classification rules
 

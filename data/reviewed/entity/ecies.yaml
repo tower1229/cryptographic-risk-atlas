@@ -56,6 +56,66 @@ facts:
       - 3gpp-ts33501-v1890-suci
       - sec1-v2-ecies
       - proos-zalka-ecdlp
+  - id: ecies-component-x25519
+    scope:
+      entity: ecies
+    evidence:
+      - 3gpp-ts33501-v1890-suci
+    relation:
+      kind: component
+      target: x25519
+      reuse: false
+      role: SUCI Profile A agreement
+  - id: ecies-component-secp256r1
+    scope:
+      entity: ecies
+    evidence:
+      - 3gpp-ts33501-v1890-suci
+    relation:
+      kind: component
+      target: secp256r1
+      reuse: false
+      role: SUCI Profile B cofactor ECDH group
+  - id: ecies-component-ansi-kdf
+    scope:
+      entity: ecies
+    evidence:
+      - 3gpp-ts33501-v1890-suci
+    relation:
+      kind: component
+      target: ansi-kdf
+      reuse: false
+      role: ANSI X9.63 KDF in both SUCI profiles
+  - id: ecies-component-sha-256
+    scope:
+      entity: ecies
+    evidence:
+      - 3gpp-ts33501-v1890-suci
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: KDF and HMAC digest in both SUCI profiles
+  - id: ecies-component-hmac
+    scope:
+      entity: ecies
+    evidence:
+      - 3gpp-ts33501-v1890-suci
+    relation:
+      kind: component
+      target: hmac
+      reuse: false
+      role: HMAC-SHA-256 truncated to eight octets in both SUCI profiles
+  - id: ecies-component-aes-128
+    scope:
+      entity: ecies
+    evidence:
+      - 3gpp-ts33501-v1890-suci
+    relation:
+      kind: component
+      target: aes-128
+      reuse: false
+      role: CTR mode in both SUCI profiles
 decisions:
   - id: ecies-prime-curve-decision
     scope:

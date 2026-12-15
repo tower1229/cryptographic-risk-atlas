@@ -51,7 +51,15 @@ test('formal export reconciles every c16ee07 entity, fact, judgment, parameter a
 
 test('trial 1 covers all three outgoing RSA case ranges and independent withdrawals', () => {
   const { before, after, receipt } = trial('01-scope');
-  const outgoing = receipt.partitions.decisions.filter((entry) => entry.parts.some((part) => part.action === 'withdrawn'));
+  const withdrawn = receipt.partitions.decisions.filter((entry) => entry.parts.some((part) => part.action === 'withdrawn'));
+  const fieldCases = withdrawn.filter(({ id }) => id.startsWith('srp-field-'));
+  assert.deepEqual(fieldCases.map(({ id }) => id), ['srp-field-1024-estimate-decision', 'srp-field-1536-estimate-decision']);
+  for (const { id, parts } of fieldCases) {
+    assert.equal(parts.length, 1);
+    assert.deepEqual(parts[0].scope, before.decisions.find((d) => d.id === id).scope);
+    assert.ok(!after.decisions.some((d) => d.id === id));
+  }
+  const outgoing = withdrawn.filter((entry) => !fieldCases.includes(entry));
   assert.deepEqual(outgoing.map(({ id }) => id).sort(), [
     'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength', 'rsaes-oaep-rsa1024-decision',
   ]);

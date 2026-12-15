@@ -1,0 +1,101 @@
+schema_version: 0.6.0
+record_type: entity
+id: signal-spqr
+name: Signal Sparse Post-Quantum Ratchet
+kind: composite
+identifiers: []
+facts:
+  - id: signal-spqr-definition
+    scope:
+      entity: signal-spqr
+    kind: definition
+    statement: The sparse ratchet updates its root and message chains using new epochs provided by a sparse
+      continuous key agreement protocol. ML-KEM Braid is recommended, not fixed.
+    evidence:
+      - signal-double-ratchet-rev4
+      - signal-ratchet-recommendations
+  - id: signal-spqr-component-signal-ml-kem-braid
+    scope:
+      entity: signal-spqr
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: signal-ml-kem-braid
+      reuse: false
+      role: Recommended sparse continuous key agreement protocol
+  - id: signal-spqr-component-hkdf
+    scope:
+      entity: signal-spqr
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: hkdf
+      reuse: false
+      role: Recommended epoch key derivation
+  - id: signal-spqr-component-sha-256
+    scope:
+      entity: signal-spqr
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Recommended HKDF digest option
+  - id: signal-spqr-component-sha-512
+    scope:
+      entity: signal-spqr
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Alternative recommended HKDF digest option
+  - id: signal-spqr-component-aes-256
+    scope:
+      entity: signal-spqr
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: aes-256
+      reuse: false
+      role: CBC encryption in the optional ENCRYPT example with HMAC. SIV is an alternative.
+  - id: signal-spqr-component-hmac
+    scope:
+      entity: signal-spqr
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: hmac
+      reuse: false
+      role: Authentication in the optional CBC and HMAC example for ENCRYPT
+decisions:
+  - id: signal-spqr-floor-review
+    scope:
+      entity: signal-spqr
+      use: key-agreement
+      property: post-compromise-security
+      protocol: Signal SPQR Revision 4
+      threat: One-time state compromise and passive recording followed by a CRQC
+      conditions:
+        - A fresh ML-KEM Braid output after compromise has been incorporated and superseded chain state
+          has been deleted.
+    status: to-confirm
+    basis:
+      - signal-spqr-definition
+    question: Does a message key in this recovered sparse ratchet meet the minimum post-quantum category?
+    resolution_needed: A concrete bound for message-key recovery after epoch advancement and deletion,
+      including the sparse exchange and key derivation.
+    reason: The design describes epoch and deletion dependencies without assigning the recovered chain a
+      quantitative category.
+synonyms:
+  - SPQR
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

@@ -29,6 +29,106 @@ facts:
     evidence:
       - signal-spqr-rollout
       - signal-double-ratchet-rev4
-decisions: []
+  - id: signal-triple-ratchet-component-signal-double-ratchet
+    scope:
+      entity: signal-triple-ratchet
+    evidence:
+      - signal-double-ratchet-rev4
+    relation:
+      kind: component
+      target: signal-double-ratchet
+      reuse: false
+      role: Classical message-key contribution
+  - id: signal-triple-ratchet-component-signal-spqr
+    scope:
+      entity: signal-triple-ratchet
+    evidence:
+      - signal-double-ratchet-rev4
+    relation:
+      kind: component
+      target: signal-spqr
+      reuse: false
+      role: Sparse post-quantum message-key contribution
+  - id: signal-triple-ratchet-component-hkdf
+    scope:
+      entity: signal-triple-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: hkdf
+      reuse: false
+      role: Recommended KDF_HYBRID combiner with SHA-256 or SHA-512
+  - id: signal-triple-ratchet-component-pqxdh
+    scope:
+      entity: signal-triple-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: pqxdh
+      reuse: false
+      role: Optional initial handshake in the Section 7.1 integration
+  - id: signal-triple-ratchet-component-sha-256
+    scope:
+      entity: signal-triple-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Recommended HKDF digest option
+  - id: signal-triple-ratchet-component-sha-512
+    scope:
+      entity: signal-triple-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Alternative recommended HKDF digest option
+  - id: signal-triple-ratchet-component-aes-256
+    scope:
+      entity: signal-triple-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: aes-256
+      reuse: false
+      role: CBC encryption in the optional ENCRYPT example with HMAC. SIV is an alternative.
+  - id: signal-triple-ratchet-component-hmac
+    scope:
+      entity: signal-triple-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: hmac
+      reuse: false
+      role: Authentication in the optional CBC and HMAC example for ENCRYPT
+decisions:
+  - id: signal-triple-ratchet-recovery-review
+    scope:
+      entity: signal-triple-ratchet
+      protocol: Signal Triple Ratchet Revision 4
+      use: key-agreement
+      property: post-compromise-security
+      threat: One-time state compromise and passive recording followed by a CRQC
+      conditions:
+        - Endpoint compromise has ended. A fresh secret from an uncompromised ML-KEM Braid epoch has been
+          mixed into the ratchet and superseded key material erased.
+    status: to-confirm
+    basis:
+      - signal-triple-ratchet-recovery
+      - signal-triple-ratchet-construction
+    question: Does the combined message key after this recovery event meet the minimum post-quantum security
+      category?
+    resolution_needed: A bound for the complete recovery construction under the observed epoch progression,
+      erasures and combiner assumptions.
+    reason: The specification explains recovery and its dependencies. Neither the standalone classical failure
+      nor the security of a KEM alone quantifies the post-recovery message key.
 synonyms:
   - Triple Ratchet

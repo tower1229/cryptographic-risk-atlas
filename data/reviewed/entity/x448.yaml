@@ -1,0 +1,41 @@
+schema_version: 0.6.0
+record_type: entity
+id: x448
+name: X448
+kind: scheme
+identifiers: []
+facts:
+  - id: x448-definition
+    scope:
+      entity: x448
+    kind: definition
+    statement: RFC 7748 specifies X448 Diffie-Hellman with Curve448 and 56-byte public values.
+    evidence:
+      - rfc7748-x448-dh
+  - id: x448-crqc
+    scope:
+      entity: x448
+      use: key-agreement
+      property: key-establishment-secrecy
+      conditions:
+        - Both public shares of a valid RFC 7748 Curve448 exchange are available to the adversary.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: A quantum discrete-log solver on Curve448 can recover an equivalent scalar for a public share.
+      The sign ambiguity of a Montgomery u-coordinate does not change the shared u-coordinate.
+    evidence:
+      - rfc7748-x448-dh
+      - proos-zalka-ecdlp
+decisions:
+  - id: x448-crqc-decision
+    scope:
+      from: x448-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: This compromises the X448 contribution under the stated public-share assumption. A combined secret
+      with independent inputs requires separate analysis.
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

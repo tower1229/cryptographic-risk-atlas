@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: signal-ratchet-recommendations
+publisher: Signal
+title: The Double Ratchet Algorithm
+url: https://signal.org/docs/specifications/doubleratchet/
+document_id: The Double Ratchet Algorithm
+document_version: Revision 4, November 4, 2025
+locator: §§2.3, 3, 7.1–7.2 and 8.11, DH ratchet, external functions, integration, recommended DH/KDF and
+  sparse exchange choices, CBC and HMAC example, recording after compromise.
+accessed_at: 2026-12-15T03:32:45.080Z
+reviewed_at: 2026-12-15T03:35:18.373Z
+specification_status: final
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

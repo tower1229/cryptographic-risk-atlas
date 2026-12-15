@@ -5,8 +5,8 @@ name: PBES2
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:27:59.214Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-15T04:01:00.815Z
+  reviewer: Codex, composite review and same-agent second pass, Methodology 0.3.1
 specification_status: final
 identifiers:
   - namespace: asn1.oid
@@ -67,6 +67,122 @@ facts:
       classical_strength:
         le: 56
         unit: bits
+  - id: pbes2-component-pbkdf2
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-pbes2-definition
+    relation:
+      kind: component
+      target: pbkdf2
+      reuse: false
+      role: "Required KDF in PKCS #5 v2.1"
+  - id: pbes2-component-des-single
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: des-single
+      reuse: false
+      role: DES-CBC-Pad option
+  - id: pbes2-component-tdea-3key
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: tdea-3key
+      reuse: false
+      role: DES-EDE3-CBC-Pad option
+  - id: pbes2-component-rc2
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: rc2
+      reuse: false
+      role: RC2-CBC-Pad option
+  - id: pbes2-component-rc5
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: rc5
+      reuse: false
+      role: RC5-CBC-Pad option
+  - id: pbes2-component-aes-128
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: aes-128
+      reuse: false
+      role: AES-CBC-Pad 128-bit option
+  - id: pbes2-component-aes-192
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: aes-192
+      reuse: false
+      role: AES-CBC-Pad 192-bit option
+  - id: pbes2-component-aes-256
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: aes-256
+      reuse: false
+      role: AES-CBC-Pad 256-bit option
+  - id: pbes2-component-hmac
+    scope:
+      entity: pbes2
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: hmac
+      reuse: false
+      role: PBKDF2 PRF family in Appendix B.1
+  - id: pbes2-rc5-cbc-pad-short-key
+    scope:
+      entity: pbes2
+      protocol: "PKCS #5 v2.1"
+      use: password-based-encryption
+      property: key-search-resistance
+      when:
+        encryption_scheme: RC5-CBC-Pad
+        cipher_key_length:
+          ge: 1
+          le: 13
+          unit: bytes
+        known_plaintext_available: true
+    kind: strength
+    statement: PBES2 passes the derived key to the selected cipher. For RC5-CBC-Pad with one through thirteen
+      observed key octets, at most 104 key bits must be searched directly when sufficient plaintext is
+      recognizable. The search does not require recovering the password.
+    evidence:
+      - rfc8018-pbes2-definition
+      - rfc8018-component-options
+      - nist-sp800-57pt1r5-symmetric-strength
+    valuation: project-inference
+    values:
+      classical_strength:
+        le: 104
+        unit: bits
 decisions:
   - id: pbes2-des-cbc-pad-weak
     scope:
@@ -80,3 +196,11 @@ decisions:
     criteria: [R16-A]
     basis: [pbes2-des-cbc-pad-strength]
     reason: "The selected configuration bounds exhaustive key search. {{comparison}}"
+  - id: pbes2-rc5-cbc-pad-short-key-weak
+    scope:
+      from: pbes2-rc5-cbc-pad-short-key
+    status: weak
+    criteria:
+      - R16-A
+    reason: Direct search bypasses password derivation for this measured cipher-key range. Other PBES2 cipher
+      choices require their own evidence. {{comparison}}

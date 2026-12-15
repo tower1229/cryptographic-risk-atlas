@@ -79,6 +79,66 @@ facts:
       for conversations between supporting devices.
     evidence:
       - apple-imessage-pq3-design
+  - id: apple-imessage-pq3-component-crystals-kyber
+    scope:
+      entity: apple-imessage-pq3
+    evidence:
+      - apple-imessage-pq3-design
+    relation:
+      kind: component
+      target: crystals-kyber
+      reuse: false
+      role: Announced Kyber-1024 initial KEM and Kyber-768 ratchet, distinct from final ML-KEM
+  - id: apple-imessage-pq3-component-ecdh
+    scope:
+      entity: apple-imessage-pq3
+    evidence:
+      - apple-imessage-pq3-design
+    relation:
+      kind: component
+      target: ecdh
+      reuse: false
+      role: Classical initial agreement and ratchet
+  - id: apple-imessage-pq3-component-secp256r1
+    scope:
+      entity: apple-imessage-pq3
+    evidence:
+      - apple-imessage-pq3-design
+    relation:
+      kind: component
+      target: secp256r1
+      reuse: false
+      role: P-256 for ECDH and device ECDSA authentication
+  - id: apple-imessage-pq3-component-hkdf
+    scope:
+      entity: apple-imessage-pq3
+    evidence:
+      - apple-imessage-pq3-design
+    relation:
+      kind: component
+      target: hkdf
+      reuse: false
+      role: HKDF-SHA384 combines independent key inputs
+  - id: apple-imessage-pq3-component-sha-384
+    scope:
+      entity: apple-imessage-pq3
+    evidence:
+      - apple-imessage-pq3-design
+    relation:
+      kind: component
+      target: sha-384
+      reuse: false
+      role: Digest underlying HKDF-SHA384
+  - id: apple-imessage-pq3-component-aes-256
+    scope:
+      entity: apple-imessage-pq3
+    evidence:
+      - apple-imessage-pq3-design
+    relation:
+      kind: component
+      target: aes-256
+      reuse: false
+      role: AES-CTR payload encryption primitive
 decisions:
   - id: apple-imessage-pq3-public-key-crqc-decision
     scope:

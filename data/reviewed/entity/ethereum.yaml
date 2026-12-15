@@ -5,8 +5,8 @@ name: Ethereum
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:47:44.150Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-15T04:01:00.815Z
+  reviewer: Codex, composite review and same-agent second pass, Methodology 0.3.1
 synonyms:
   - ETH
 identifiers: []
@@ -44,4 +44,64 @@ facts:
       target: ethereum-blob-kzg
       reuse: false
       role: blob commitment binding
-decisions: []
+  - id: ethereum-component-keccak-256
+    scope:
+      entity: ethereum
+    evidence:
+      - ethereum-accounts-eoa
+    relation:
+      kind: component
+      target: keccak-256
+      reuse: false
+      role: EOA address derivation before truncation
+  - id: ethereum-component-ethereum-bls12381-precompile
+    scope:
+      entity: ethereum
+    evidence:
+      - eip2537-spec
+    relation:
+      kind: component
+      target: ethereum-bls12381-precompile
+      reuse: false
+      role: EVM arithmetic interface, separate from consensus signing
+  - id: ethereum-component-sha-256
+    scope:
+      entity: ethereum
+    evidence:
+      - eip4844-spec
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Versioned hash of the KZG commitment in blob transactions
+  - id: ethereum-eoa-sender-crqc
+    scope:
+      entity: ethereum
+      protocol: Ethereum execution layer
+      use: transaction-authorization
+      property: transaction-authorization-unforgeability
+      threat: CRQC running Shor’s algorithm
+      when:
+        account_type: EOA
+        signature_scheme: ECDSA-secp256k1
+        signer_public_key_known: true
+    kind: quantum-attack
+    statement: An externally owned account authorizes an ordinary Ethereum transaction by signing it. A
+      signature can disclose the EOA verification key even when the address alone does not. The Ethereum
+      assessment identifies forgery of EOA transactions under quantum discrete-log recovery.
+    evidence:
+      - ethereum-transaction-authorization
+      - ethereum-accounts-eoa
+      - ethereum-pqai-dec2026
+      - google-quantumai-account-exposure
+      - proos-zalka-ecdlp
+decisions:
+  - id: ethereum-eoa-sender-qv
+    scope:
+      from: ethereum-eoa-sender-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The EOA sender signature alone supplies the sender authorization for this transaction. Under the
+      modeled attack it can be forged. The finding stops at that check and does not establish control of a
+      smart contract, successful execution, inclusion or validator consensus.

@@ -67,6 +67,36 @@ facts:
     statement: RFC 9879 section 9 warns that very small derived HMAC keys facilitate brute force and
       recommends rejecting KDF parameters specifying fewer than 20 octets.
     evidence: [rfc9879-pbmac1-short-derived-key]
+  - id: pbmac1-component-pbkdf2
+    scope:
+      entity: pbmac1
+    evidence:
+      - rfc8018-pbmac1-definition
+    relation:
+      kind: component
+      target: pbkdf2
+      reuse: false
+      role: "Required KDF in PKCS #5 v2.1"
+  - id: pbmac1-component-hmac
+    scope:
+      entity: pbmac1
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: hmac
+      reuse: false
+      role: HMAC-SHA-2 options for message authentication
+  - id: pbmac1-component-hmac-sha1
+    scope:
+      entity: pbmac1
+    evidence:
+      - rfc8018-component-options
+    relation:
+      kind: component
+      target: hmac-sha1
+      reuse: false
+      role: HMAC-SHA-1 message authentication option
 decisions:
   - id: pbmac1-pkcs12-short-key-review
     scope:

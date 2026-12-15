@@ -1,0 +1,18 @@
+schema_version: 0.6.0
+record_type: evidence
+id: google-quantumai-account-exposure
+publisher: Google Quantum AI and coauthors
+title: "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and
+  Mitigations"
+url: https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf
+document_id: "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource
+  Estimates and Mitigations"
+document_version: March 30, 2026
+locator: Account Vulnerability (p. 23), and the third category of persistent account protocols (p. 34).
+  EOA exposure, standard Solana keypairs and XRP Ledger rotation.
+source_published_at: 2026-03-30
+accessed_at: 2026-12-15T03:59:30.412Z
+reviewed_at: 2026-12-15T04:01:00.815Z
+specification_status: not_applicable
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

@@ -5,8 +5,8 @@ name: Solana
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:47:44.150Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-15T04:01:00.815Z
+  reviewer: Codex, composite review and same-agent second pass, Methodology 0.3.1
 synonyms:
   - SOL
 identifiers: []
@@ -33,4 +33,57 @@ facts:
       target: solana-alpenglow
       reuse: false
       role: validator consensus signatures
-decisions: []
+  - id: solana-component-secp256k1
+    scope:
+      entity: solana
+    evidence:
+      - solana-signature-precompiles
+    relation:
+      kind: component
+      target: secp256k1
+      reuse: false
+      role: Optional program for signature recovery, separate from transaction signing
+  - id: solana-component-secp256r1
+    scope:
+      entity: solana
+    evidence:
+      - solana-signature-precompiles
+    relation:
+      kind: component
+      target: secp256r1
+      reuse: false
+      role: Optional program for signature verification, separate from transaction signing
+  - id: solana-single-signer-crqc
+    scope:
+      entity: solana
+      protocol: Solana transaction
+      use: transaction-authorization
+      property: transaction-authorization-unforgeability
+      threat: CRQC running Shor’s algorithm
+      when:
+        signature_scheme: Ed25519
+        num_required_signatures:
+          eq: 1
+          unit: count
+        signer_public_key_known: true
+    kind: quantum-attack
+    statement: The message header specifies the required signature count. For one required signer, the sole
+      Ed25519 signature over the serialized message supplies the complete transaction signature set.
+      Standard keypair addresses expose public keys. The quantum discrete-log attack permits a forgery for
+      the corresponding key.
+    evidence:
+      - solana-required-signers
+      - solana-pq-roadmap-dec2026
+      - rfc8032-edwards-instances
+      - google-quantumai-account-exposure
+      - proos-zalka-ecdlp
+decisions:
+  - id: solana-single-signer-qv
+    scope:
+      from: solana-single-signer-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: A forged signature fills the only required signer position. This defeats message authorization,
+      independently of blockhash freshness or program execution. No claim is made for multiple signers,
+      program-derived authority, on-chain policy checks or consensus.

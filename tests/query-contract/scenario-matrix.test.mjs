@@ -64,12 +64,20 @@ function assertHistoricalScenarios(directory) {
   const currentPath = join(directory, 'current.json');
   writeFileSync(currentPath, bytes);
   const current = run('--expect', 't3c', '--snapshot', currentPath);
-  assert.equal(current.status, 0, current.stdout.toString());
+  // Pin RC5 recognition and the new PBES2 case without editing the archive.
+  assert.equal(current.status, 1, current.stderr.toString());
   const live = JSON.parse(current.stdout);
   assertPublicSnapshot(candidate);
   assert.equal(live.version.data_revision, candidate.release.data_revision);
   const report = JSON.parse(fromFile.stdout);
-  assert.deepEqual(live, { ...report, version: { ...report.version, data_revision: candidate.release.data_revision } });
+  const rc5 = { set: 'cyclonedx', id: 'CDX-76', field: 'absence.RC5',
+    expected: { identification: 'unrecognized', entities: [] },
+    actual: { identification: 'matched', entities: ['rc5'] } };
+  const pbes2 = { set: 'cyclonedx', id: 'CDX-86', field: 'explicit',
+    expected: ['pbes2-des-cbc-pad-weak'], actual: ['pbes2-des-cbc-pad-weak', 'pbes2-rc5-cbc-pad-short-key-weak'] };
+  assert.deepEqual(live, { ...report, baselineMatches: false, differences: [rc5, pbes2],
+    rawDifferences: report.rawDifferences.toSpliced(1, 0, rc5, pbes2),
+    version: { ...report.version, methodology_revision: '0.3.1', data_revision: candidate.release.data_revision } });
   assert.deepEqual(report.differences, []);
   const old = run('--snapshot', historical);
   assert.equal(old.status, 0, old.stdout.toString());

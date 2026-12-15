@@ -30,8 +30,8 @@ const snapshot = JSON.parse(readFileSync(publicPath, 'utf8'));
 assertPublicSnapshot(snapshot);
 deepStrictEqual(publicDataset(JSON.parse(readFileSync(fullPath, 'utf8'))), snapshot);
 const r16 = snapshot.criteria.find((rule) => rule.id === 'R16-A');
-if (snapshot.release.methodology_revision !== '0.3.0' || r16.test.predicate.lt !== 112) {
-  throw new Error('official release must use Methodology 0.3.0 and the 112-bit floor');
+if (snapshot.release.methodology_revision !== '0.3.1' || r16.test.predicate.lt !== 112) {
+  throw new Error('official release must use Methodology 0.3.1 and the 112-bit floor');
 }
 const audit = auditMigration(snapshot);
 const auditPath = resolve(output, 'migration-review.json');

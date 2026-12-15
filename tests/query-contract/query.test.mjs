@@ -12,7 +12,7 @@ test('public projection is deterministic, reference-complete and allowlisted', (
   assertPublicSnapshot(release);
   assert.deepEqual(release, publicDataset(buildDataset()));
   assert.equal(release.schema_version, '0.6.0');
-  assert.equal(release.release.methodology_revision, '0.3.0');
+  assert.equal(release.release.methodology_revision, '0.3.1');
   assert.deepEqual(byId(release.criteria, 'R16-A').test.predicate, bits('lt', 112));
   assert.ok(release.evidence.every((source) => !Object.hasOwn(source, 'accessed_at') && !Object.hasOwn(source, 'excerpt')));
   assert.ok(release.entities.every((entity) => !Object.hasOwn(entity, 'claims') && !Object.hasOwn(entity, 'assessments')));

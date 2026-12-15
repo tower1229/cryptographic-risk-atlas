@@ -33,6 +33,16 @@ facts:
     evidence:
       - bip340-spec
       - proos-zalka-ecdlp
+  - id: bitcoin-bip340-component-secp256k1
+    scope:
+      entity: bitcoin-bip340
+    evidence:
+      - bip340-spec
+    relation:
+      kind: component
+      target: secp256k1
+      reuse: false
+      role: Schnorr signature group
 decisions:
   - id: bitcoin-bip340-public-key-crqc-decision
     scope:

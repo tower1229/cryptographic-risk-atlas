@@ -76,6 +76,66 @@ facts:
       classical_strength:
         le: 64
         unit: bits
+  - id: pbes1-component-pbkdf1
+    scope:
+      entity: pbes1
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+    relation:
+      kind: component
+      target: pbkdf1
+      reuse: false
+      role: Password-based key and IV derivation
+  - id: pbes1-component-md2
+    scope:
+      entity: pbes1
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+    relation:
+      kind: component
+      target: md2
+      reuse: false
+      role: PBKDF1 digest option
+  - id: pbes1-component-md5
+    scope:
+      entity: pbes1
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+    relation:
+      kind: component
+      target: md5
+      reuse: false
+      role: PBKDF1 digest option
+  - id: pbes1-component-sha-1
+    scope:
+      entity: pbes1
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+    relation:
+      kind: component
+      target: sha-1
+      reuse: false
+      role: PBKDF1 digest option
+  - id: pbes1-component-des-single
+    scope:
+      entity: pbes1
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+    relation:
+      kind: component
+      target: des-single
+      reuse: false
+      role: DES-CBC option
+  - id: pbes1-component-rc2
+    scope:
+      entity: pbes1
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+    relation:
+      kind: component
+      target: rc2
+      reuse: false
+      role: RC2-CBC option with 64 effective key bits
 decisions:
   - id: pbes1-cipher-key-bound-decision
     scope:

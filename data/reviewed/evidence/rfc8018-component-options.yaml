@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8018-component-options
+publisher: RFC Editor
+title: "PKCS #5: Password-Based Cryptography Specification Version 2.1"
+url: https://www.rfc-editor.org/rfc/rfc8018.html
+document_id: RFC 8018
+document_version: Published RFC
+locator: Appendices B.1–B.3 and A.4–A.5, optional PBES2 ciphers including RC5-CBC-Pad (§B.2.4), HMAC PRFs
+  and PBMAC1 MAC schemes.
+source_published_at: 2017-01
+accessed_at: 2026-12-15T03:32:45.080Z
+reviewed_at: 2026-12-15T03:35:18.373Z
+specification_status: final
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

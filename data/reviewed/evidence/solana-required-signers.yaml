@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: solana-required-signers
+publisher: Solana
+title: Transaction Structure
+url: https://solana.com/developers/docs/core/transactions/transaction-structure
+document_id: Transaction Structure
+document_version: Developer documentation
+locator: Signatures and Message → Header. Ed25519 over the serialized message, fee payer and
+  num_required_signatures.
+accessed_at: 2026-12-15T03:59:30.412Z
+reviewed_at: 2026-12-15T04:01:00.815Z
+specification_status: not_applicable
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

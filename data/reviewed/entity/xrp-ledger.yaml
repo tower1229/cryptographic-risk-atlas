@@ -5,8 +5,8 @@ name: XRP Ledger
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:47:44.150Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-15T04:01:00.815Z
+  reviewer: Codex, composite review and same-agent second pass, Methodology 0.3.1
 synonyms:
   - XRP
   - XRPL
@@ -17,10 +17,125 @@ facts:
       entity: xrp-ledger
     evidence:
       - xrpl-cryptographic-keys
-    statement: XRP Ledger uses the referenced construction for account and validator signing roles.
+    statement: XRP Ledger uses the referenced construction for account signing roles.
     relation:
       kind: component
       target: xrpl-account-signing
       reuse: false
-      role: account and validator signing roles
-decisions: []
+      role: account signing roles
+  - id: xrp-ledger-component-xrpl-validator-signing
+    scope:
+      entity: xrp-ledger
+    evidence:
+      - xrpl-validation-message
+    relation:
+      kind: component
+      target: xrpl-validator-signing
+      reuse: false
+      role: Individual signed ledger validation
+  - id: xrp-ledger-component-sha-256
+    scope:
+      entity: xrp-ledger
+    evidence:
+      - xrpl-address-derivation
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: First digest for an account ID and digest primitive for the address checksum
+  - id: xrp-ledger-component-ripemd-160
+    scope:
+      entity: xrp-ledger
+    evidence:
+      - xrpl-address-derivation
+    relation:
+      kind: component
+      target: ripemd-160
+      reuse: false
+      role: Account ID outer digest
+  - id: xrp-ledger-component-sha-512
+    scope:
+      entity: xrp-ledger
+    evidence:
+      - xrpl-hash-identifiers
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Underlying digest for SHA-512Half transaction and ledger identifiers. Only the first 256 bits are
+        retained. This is distinct from SHA-512/256.
+  - id: xrpl-master-authorization-crqc
+    scope:
+      entity: xrp-ledger
+      protocol: XRPL account authorization
+      use: transaction-authorization
+      property: transaction-authorization-unforgeability
+      threat: CRQC running Shor’s algorithm
+      when:
+        authorization_mode: single-signature
+        signature_scheme:
+          - ECDSA-secp256k1
+          - Ed25519
+        key_role: master
+        master_key_disabled: false
+        signer_public_key_known: true
+    kind: quantum-attack
+    statement: For an XRPL account whose master key is enabled, a single signature with the master key is
+      sufficient for account authorization. A published signing key permits quantum discrete-log recovery
+      for the listed schemes. The account address alone does not establish key exposure.
+    evidence:
+      - xrpl-single-key-authority
+      - xrpl-authorization-methods
+      - xrpl-cryptographic-keys
+      - rfc8032-edwards-instances
+      - xrpl-master-disable
+      - google-quantumai-account-exposure
+      - proos-zalka-ecdlp
+  - id: xrpl-regular-authorization-crqc
+    scope:
+      entity: xrp-ledger
+      protocol: XRPL account authorization
+      use: transaction-authorization
+      property: transaction-authorization-unforgeability
+      threat: CRQC running Shor’s algorithm
+      when:
+        authorization_mode: single-signature
+        signature_scheme:
+          - ECDSA-secp256k1
+          - Ed25519
+        key_role: regular
+        current_regular_key_matches: true
+        transaction_type: Payment
+        signer_public_key_known: true
+    kind: quantum-attack
+    statement: The ledger RegularKey field identifies the current secondary authority. Its single signature
+      can authorize an ordinary Payment. With its exposed verification key, a quantum adversary can forge
+      this authorization for the listed signature schemes. Replacement or removal ends the old key’s
+      authority.
+    evidence:
+      - xrpl-single-key-authority
+      - xrpl-authorization-methods
+      - xrpl-cryptographic-keys
+      - rfc8032-edwards-instances
+      - xrpl-setregularkey
+      - google-quantumai-account-exposure
+      - proos-zalka-ecdlp
+decisions:
+  - id: xrpl-master-authorization-qv
+    scope:
+      from: xrpl-master-authorization-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The exposed master signing key permits a forged single-signature authorization while enabled.
+      Configuring a parallel signer list does not disable this path. No signer-list quorum or validator
+      result follows.
+  - id: xrpl-regular-authorization-qv
+    scope:
+      from: xrpl-regular-authorization-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The matching regular key alone authorizes this Payment. Historical disclosure of a superseded key
+      does not satisfy the current assignment. The decision excludes master-only operations, weighted
+      multisigning and transaction execution.

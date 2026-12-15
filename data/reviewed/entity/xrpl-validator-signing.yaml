@@ -1,0 +1,60 @@
+schema_version: 0.6.0
+record_type: entity
+id: xrpl-validator-signing
+name: XRPL validation signatures
+kind: configuration
+identifiers: []
+facts:
+  - id: xrpl-validator-signing-definition
+    scope:
+      entity: xrpl-validator-signing
+    kind: definition
+    statement: A validation signs a ledger hash. The rippled 2.5.0 validation check expects a secp256k1
+      signing key. Individual validations and the network decision have different requirements.
+    evidence:
+      - xrpl-validation-message
+      - xrpl-validation-key-250
+      - xrpl-cryptographic-keys
+  - id: xrpl-validator-signing-crqc
+    scope:
+      entity: xrpl-validator-signing
+      protocol: XRPL validation
+      use: consensus-signature
+      property: signature-authenticity
+      when:
+        named_curve: secp256k1
+        signer_public_key_known: true
+      conditions:
+        - The public key is the authorized validation signing key for the ledger interval under review.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: The public secp256k1 verification point of an individual validator is an instance of the
+      prime-field elliptic-curve discrete logarithm problem. Its logarithm supplies a signing scalar.
+    evidence:
+      - xrpl-validation-key-250
+      - xrpl-validation-message
+      - xrpl-cryptographic-keys
+      - proos-zalka-ecdlp
+  - id: xrpl-validator-signing-component-secp256k1
+    scope:
+      entity: xrpl-validator-signing
+    evidence:
+      - xrpl-validation-key-250
+    relation:
+      kind: component
+      target: secp256k1
+      reuse: false
+      role: Validator verification key curve in rippled 2.5.0
+decisions:
+  - id: xrpl-validator-signing-crqc-decision
+    scope:
+      from: xrpl-validator-signing-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The model defeats authenticity for this validation key. A single signature does not establish a
+      trusted supermajority or authorize an account transaction.
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

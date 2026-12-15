@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: edwards448
+name: edwards448
+kind: configuration
+identifiers: []
+facts:
+  - id: edwards448-definition
+    scope:
+      entity: edwards448
+    kind: definition
+    statement: RFC 9383 Table 1 selects the edwards448 group for a SPAKE2+ suite. This denotes the group
+      rather than a signature algorithm.
+    evidence:
+      - rfc9383-spake2plus
+decisions: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

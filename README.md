@@ -5,10 +5,12 @@ PQC Risk DB is a machine-readable database of classical and quantum risks in cry
 [Browse entities](data/reviewed/entity/) · [Browse evidence](data/reviewed/evidence/) · [Coverage and gaps](docs/COVERAGE.md) · [Methodology](METHODOLOGY.md)
 
 <!-- overview -->
-![222 entities. Schemes 145, Configurations 27, Registry mappings 27, Composites 23. 356 evidence records · 878 facts.](docs/assets/entities.svg) ![256 direct assessments. weak 75, quantum-vulnerable 58, quantum-safe 56, to-confirm 67. 41 projections excluded.](docs/assets/assessments.svg)
+![236 entities. Schemes 150, Configurations 33, Registry mappings 27, Composites 26. 378 evidence records · 1041 facts.](docs/assets/entities.svg) ![276 direct assessments. weak 79, quantum-vulnerable 69, quantum-safe 56, to-confirm 72. 41 projections excluded.](docs/assets/assessments.svg)
 <!-- /overview -->
 
 One entity can have several assessments for different uses or parameters. One publication can support multiple evidence records. Bars compare counts within each panel. They measure neither coverage nor how common a risk is in deployed systems.
+
+For a composite such as Bitcoin, start with the [guarantee under review](METHODOLOGY.md#11-assessing-a-composite). A component link describes a cryptographic role. The composite's own decision states which operation can fail and under what conditions. See the [authorization example](docs/DATA_CONTRACT.md#composite-authorization-observations) and the [review of 26 composites (中文)](docs/reviews/composite-components.zh-CN.md).
 
 [Machine-readable statistics](stats.json)
 

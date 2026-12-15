@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: keccak-256
+name: Keccak-256
+kind: scheme
+identifiers: []
+facts:
+  - id: keccak-256-definition
+    scope:
+      entity: keccak-256
+    kind: definition
+    statement: Ethereum hashes the externally owned account public key using Keccak-256 before taking the
+      final 20 bytes. This record refers to the Ethereum hash function.
+    evidence:
+      - ethereum-accounts-eoa
+      - eip7702-spec
+decisions: []
+synonyms:
+  - Keccak256
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

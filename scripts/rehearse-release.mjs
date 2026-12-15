@@ -18,7 +18,7 @@ const outgoing = [
 function republish(publication, criteria, label, revise) {
   const docs = publicAuthorRecords(structuredClone(publication));
   revise?.(docs.filter(({ record }) => record.record_type === 'entity').map(({ record }) => record));
-  return publicDataset(assembleDataset(docs, { criteria, methodologyRevision: `0.3.0-rehearsal-${label}` }));
+  return publicDataset(assembleDataset(docs, { criteria, methodologyRevision: `${publication.release.methodology_revision}-rehearsal-${label}` }));
 }
 
 export function removeKeyEstablishment(base) {
@@ -27,6 +27,10 @@ export function removeKeyEstablishment(base) {
   r16.applies_to.excluded_uses = ['key-establishment'];
   const replacements = Object.fromEntries(outgoing.map(({ decision, replacement }) => [decision, [replacement]]));
   const result = republish(base, criteria, 'scope', (entities) => {
+    // In this trial the field estimates remain facts, without a replacement verdict.
+    const groups = entities.find((e) => e.id === 'srp-finite-field-groups');
+    if (groups) groups.decisions = groups.decisions.filter(({ id }) =>
+      !['srp-field-1024-estimate-decision', 'srp-field-1536-estimate-decision'].includes(id));
     for (const row of outgoing) {
       const entity = entities.find((e) => e.decisions.some((d) => d.id === row.decision));
       const index = entity.decisions.findIndex((d) => d.id === row.decision);

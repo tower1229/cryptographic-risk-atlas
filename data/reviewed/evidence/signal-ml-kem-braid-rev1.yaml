@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: signal-ml-kem-braid-rev1
+publisher: Signal
+title: The ML-KEM Braid Protocol
+url: https://signal.org/docs/specifications/mlkembraid/
+document_id: ML-KEM Braid
+document_version: Revision 1, updated 2025-09-26
+locator: KEM parameter table and incremental KEM interface for Braid.
+source_published_at: 2025-02-21
+source_updated_at: 2025-09-26
+accessed_at: 2026-12-15T03:32:45.080Z
+reviewed_at: 2026-12-15T03:35:18.373Z
+specification_status: final
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

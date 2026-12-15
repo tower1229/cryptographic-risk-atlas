@@ -97,6 +97,26 @@ facts:
     evidence:
       - rfc5054-tls-srp
       - shor-quantum-discrete-logarithms
+  - id: srp-component-sha-1
+    scope:
+      entity: srp
+    evidence:
+      - rfc5054-tls-srp
+    relation:
+      kind: component
+      target: sha-1
+      reuse: false
+      role: TLS-SRP verifier and scrambling parameter hash, distinct from signature collision resistance
+  - id: srp-component-srp-finite-field-groups
+    scope:
+      entity: srp
+    evidence:
+      - rfc5054-tls-srp
+    relation:
+      kind: component
+      target: srp-finite-field-groups
+      reuse: false
+      role: Appendix A finite-field options, distinct from ordinary DH groups
 decisions:
   - id: srp-tls-verifier-compromise-decision
     scope:

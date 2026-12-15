@@ -14,6 +14,8 @@ export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-c
 export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
 
 const alreadyWeak = [
+  'pbes2-rc5-cbc-pad-short-key-weak',
+  'rc5-cbc-pad-short-key-decision', 'srp-field-1024-estimate-decision', 'srp-field-1536-estimate-decision',
   'blake2-id-blake2s128-decision', 'blake2-id-blake2s160-decision', 'blake2-id-blake2b160-decision',
   'cmac-ipsec-cmac-96-decision', 'md2-full-checksum-collision-decision', 'md2-preimage-decision',
   'milenage-aka-f1-mac-a-decision', 'pbes2-des-cbc-pad-weak', 'ripemd-128-collision-estimate-decision',
@@ -66,7 +68,8 @@ export const expectedReviews = {
   '01-scope': {
     direct: ['rsaes-oaep-rsa1024-decision', 'rsaes-oaep-rsa1024-crqc-verdict',
       'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
-      'rsa-1024-key-establishment-crqc-verdict', 'rsa-sub2048-key-establishment-crqc-verdict'],
+      'rsa-1024-key-establishment-crqc-verdict', 'rsa-sub2048-key-establishment-crqc-verdict',
+      'srp-field-1024-estimate-decision', 'srp-field-1536-estimate-decision'],
     projected: [],
     individual: [],
   },

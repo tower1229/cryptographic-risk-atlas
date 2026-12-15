@@ -1,5 +1,7 @@
 # Coverage
 
+For composite entities, count decisions whose scope names the composite separately from decisions about its components. A component relation can describe an optional configuration. It does not by itself establish that the configuration was used.
+
 ## CycloneDX catalogue
 
 <!-- stats:cyclonedx -->
@@ -7,14 +9,14 @@ The [CycloneDX cryptography catalogue](https://cyclonedx.org/registry/cryptograp
 
 | Classification | Families |
 | --- | ---: |
-| At least one definite assessment | 59 |
+| At least one definite assessment | 60 |
 | Only `to-confirm` assessments | 29 |
 | Facts only | 0 |
-| Missing | 10 |
+| Missing | 9 |
 
-Catalogue presence is 88/98 (89.8%). Definite assessment coverage is 59/98 (60.2%).
+Catalogue presence is 89/98 (90.8%). Definite assessment coverage is 60/98 (61.2%).
 
-The missing families are Skipjack, 3GPP-XOR, CAST6, RC5, RC6, HC, RABBIT, A5/2, CMEA, Yarrow.
+The missing families are Skipjack, 3GPP-XOR, CAST6, RC6, HC, RABBIT, A5/2, CMEA, Yarrow.
 <!-- /stats:cyclonedx -->
 
 One reviewed member or applicable projection counts toward family coverage. A family may still have unreviewed variants or an unresolved bare-name query. Definition-only records count as present without a decision. The catalogue regression checks representative IDs and known name/alias probes. New members outside those probes require review. The source checkout's `cyclonedx.json` test fixture retains source order, digest, mappings and scope notes. [Third-party notice](../THIRD_PARTY.md)

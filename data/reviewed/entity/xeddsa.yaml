@@ -1,0 +1,50 @@
+schema_version: 0.6.0
+record_type: entity
+id: xeddsa
+name: XEdDSA
+kind: scheme
+identifiers: []
+facts:
+  - id: xeddsa-definition
+    scope:
+      entity: xeddsa
+    kind: definition
+    statement: XEdDSA converts a Montgomery public key into an Edwards verification key with a designated sign
+      bit. X3DH and PQXDH use this signature interface.
+    evidence:
+      - signal-xeddsa-rev1
+      - signal-x3dh-primitives
+      - signal-pqxdh-primitives
+  - id: xeddsa-crqc
+    scope:
+      entity: xeddsa
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve:
+          - curve25519
+          - curve448
+        signer_public_key_known: true
+      conditions:
+        - The verification point is a valid prime-order public key for XEdDSA Revision 1.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: The public conversion specifies the Edwards verification point. A discrete logarithm with
+      respect to its prime-order base yields the scalar used by XEdDSA signing.
+    evidence:
+      - signal-xeddsa-rev1
+      - signal-pqxdh-primitives
+      - proos-zalka-ecdlp
+decisions:
+  - id: xeddsa-crqc-decision
+    scope:
+      from: xeddsa-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The recovered signing scalar is sufficient for the signature equation. This conclusion concerns
+      the signature alone, independently of the KEM or any session key.
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

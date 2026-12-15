@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: xrpl-master-disable
+publisher: XRP Ledger
+title: AccountSet
+url: https://xrpl.org/docs/references/protocol/transactions/types/accountset
+document_id: AccountSet
+document_version: Developer documentation
+locator: AccountSet Flags, asfDisableMaster and its corresponding ledger flag lsfDisableMaster.
+accessed_at: 2026-12-15T03:59:30.412Z
+reviewed_at: 2026-12-15T04:01:00.815Z
+specification_status: not_applicable
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

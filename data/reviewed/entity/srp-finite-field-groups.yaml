@@ -1,0 +1,74 @@
+schema_version: 0.6.0
+record_type: entity
+id: srp-finite-field-groups
+name: TLS-SRP finite-field groups
+kind: configuration
+identifiers: []
+facts:
+  - id: srp-finite-field-groups-definition
+    scope:
+      entity: srp-finite-field-groups
+    kind: definition
+    statement: RFC 5054 Appendix A defines safe-prime groups and generators for TLS-SRP. Support for the first
+      two groups is required by this specification, whereas selection is a separate observation.
+    evidence:
+      - rfc5054-tls-srp
+  - id: srp-field-1024-estimate
+    scope:
+      entity: srp-finite-field-groups
+      protocol: TLS-SRP (RFC 5054)
+      use: key-establishment
+      property: finite-field-discrete-logarithm-resistance
+      when:
+        srp_group: RFC 5054 Appendix A 1024-bit group
+    kind: strength
+    statement: ECRYPT II Table 7.3 estimates 73 equivalent symmetric bits for the discrete logarithm problem
+      at the 1024-bit field size in the selected group. The estimate uses the 2012 ECRYPT model.
+    evidence:
+      - rfc5054-tls-srp
+      - ecrypt-ii-2012-prime-field-dlog-estimates
+    valuation: source-estimate
+    values:
+      classical_strength:
+        eq: 73
+        unit: bits
+  - id: srp-field-1536-estimate
+    scope:
+      entity: srp-finite-field-groups
+      protocol: TLS-SRP (RFC 5054)
+      use: key-establishment
+      property: finite-field-discrete-logarithm-resistance
+      when:
+        srp_group: RFC 5054 Appendix A 1536-bit group
+    kind: strength
+    statement: ECRYPT II Table 7.3 estimates 89 equivalent symmetric bits for the discrete logarithm problem
+      at the 1536-bit field size in the selected group. The estimate uses the 2012 ECRYPT model.
+    evidence:
+      - rfc5054-tls-srp
+      - ecrypt-ii-2012-prime-field-dlog-estimates
+    valuation: source-estimate
+    values:
+      classical_strength:
+        eq: 89
+        unit: bits
+decisions:
+  - id: srp-field-1024-estimate-decision
+    scope:
+      from: srp-field-1024-estimate
+    status: weak
+    criteria:
+      - R16-A
+    reason: The model estimates only the field discrete-logarithm cost for the identified group. It gives no
+      estimate for password or session-key recovery. {{comparison}}
+  - id: srp-field-1536-estimate-decision
+    scope:
+      from: srp-field-1536-estimate
+    status: weak
+    criteria:
+      - R16-A
+    reason: The model estimates only the field discrete-logarithm cost for the identified group. It gives no
+      estimate for password or session-key recovery. {{comparison}}
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

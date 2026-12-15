@@ -1,0 +1,34 @@
+schema_version: 0.6.0
+record_type: entity
+id: sntrup761
+name: sntrup761
+kind: scheme
+identifiers: []
+facts:
+  - id: sntrup761-definition
+    scope:
+      entity: sntrup761
+    kind: definition
+    statement: Streamlined NTRU Prime sntrup761 supplies the KEM contribution in RFC 9941. Section 4 describes
+      its IND-CCA2 design goal.
+    evidence:
+      - rfc9941-sntrup761
+      - rfc9941-sntrup-goal
+decisions:
+  - id: sntrup761-floor-review
+    scope:
+      entity: sntrup761
+      use: key-establishment
+      property: key-establishment-secrecy
+      threat: Quantum adversary against the standalone sntrup761 KEM
+    status: to-confirm
+    basis:
+      - sntrup761-definition
+    question: Does sntrup761 itself meet the minimum post-quantum security category under the stated attack model?
+    resolution_needed: A reviewed quantitative comparison or authoritative category assignment for this
+      parameter set and KEM security property.
+    reason: The IND-CCA2 security goal in RFC 9941 does not quantify the post-quantum work factor of the KEM.
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)
