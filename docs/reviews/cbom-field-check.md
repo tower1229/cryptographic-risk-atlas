@@ -88,3 +88,37 @@ done
 
 For per-row results, pass a verified local copy as the second argument to
 `node examples/cyclonedx/run.mjs public.json keycloak-cbom.json --summary`.
+
+## Fresh scan with an independent producer
+
+On 2026-12-15 the [scanner check](../../scripts/check-scanner.py) ran the
+[AST discovery engine](https://github.com/PQBlocks/cbom-scanner/blob/38c9ff7868fd19657bd3ae27eaf3c9850e5b87a4/src/pqblocks_scan/discovery.py#L126)
+and [CycloneDX 1.6 generator](https://github.com/PQBlocks/cbom-scanner/blob/38c9ff7868fd19657bd3ae27eaf3c9850e5b87a4/src/pqblocks_scan/cbom.py#L64)
+from PQBlocks/cbom-scanner against the synthetic Python snippet embedded in
+the check. Python parsed the snippet without executing it. The generated
+document went straight to the adapter via stdin. No network target, live
+application, third-party risk rating or private inventory was used.
+
+| Input from the scanner | Result | Interpretation |
+| --- | --- | --- |
+| ML-KEM-768, ML-DSA-65 | 2 exact identities | Imports alone leave the operational premises missing. |
+| AES-256 | 1 primitive | The scanner fills in 256 for a call that supplies no key size. The declared primitive has no measured key size. |
+| SHA-256, SHA-1 | 2 partial | The producer supplies numeric profile strings including `1` for SHA-1. The adapter does not treat these as measured output lengths. |
+| MD5, RSA-2048, ECDSA-P256 | 3 unrecognized | These declarations remain unresolved in this adapter. The source contains a SECP256K1 key-generation call, which this scanner version also labels ECDSA-P256. |
+
+All three evaluated scopes stayed conditional. The checker requires citations
+and missing premises, and rejects a risk label on any branch. The eight
+synthetic entries are separate from the 31 algorithms in the CBOMkit samples.
+This verifies an actual producer-to-consumer path for two Python modules.
+It does not establish compatibility with every scanner mode or a deployment.
+
+Use Python 3.10 or later, Node.js 24 and a trusted source tree at
+[38c9ff7](https://github.com/PQBlocks/cbom-scanner/tree/38c9ff7868fd19657bd3ae27eaf3c9850e5b87a4).
+Only the original LF bytes of `src/pqblocks_scan/{__init__,cbom,discovery,models}.py`
+are needed. The check verifies their SHA-256 values before importing them
+in a temporary directory. The upstream source is not bundled. To check a
+verified unpacked distribution, append `--root PATH_TO_BUNDLE`.
+
+```sh
+python3 -I -S scripts/check-scanner.py PATH_TO_SCANNER/src public.json
+```

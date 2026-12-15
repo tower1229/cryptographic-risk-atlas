@@ -62,6 +62,10 @@ test('standalone distribution verifies its release, history and JSONL queries wi
     const cbom = run(['examples/cyclonedx/run.mjs', 'public.json', 'examples/cyclonedx/input.cdx.json', '--summary']);
     assert.equal(cbom.status, 0, cbom.stderr);
     assert.deepEqual(JSON.parse(cbom.stdout), JSON.parse(files.get('examples/cyclonedx/expected.json')));
+    const piped = run(['examples/cyclonedx/run.mjs', 'public.json', '-', '--summary'],
+      files.get('examples/cyclonedx/input.cdx.json'));
+    assert.equal(piped.status, 0, piped.stderr);
+    assert.equal(piped.stdout, cbom.stdout);
     const external = run(['examples/identifiers/benchmark.mjs', 'public.json']);
     assert.equal(external.status, 0, external.stderr);
     assert.equal(JSON.parse(external.stdout).rows.length, 35);

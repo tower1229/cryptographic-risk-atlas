@@ -7,6 +7,14 @@ node examples/cyclonedx/run.mjs public.json examples/cyclonedx/input.cdx.json --
 node examples/cyclonedx/run.mjs public.json examples/cyclonedx/input.cdx.json
 ```
 
+Pass `-` as the second argument to read one complete UTF-8 JSON document from a scanner pipeline. For example, in a POSIX shell:
+
+```sh
+cat examples/cyclonedx/input.cdx.json | node examples/cyclonedx/run.mjs public.json - --summary
+```
+
+The CLI checks the exact snapshot bytes against its approved SHA-256 before reading the inventory. Use code and data from the same verified distribution. The digest check depends on a trusted copy of the code. Input is buffered until EOF. A snapshot mismatch, malformed JSON, invalid envelope or an adapter `invalid-input` row exits with code 1, a diagnostic on stderr and no report on stdout. Unknown identities, unsupported assets and conflicting declarations remain reportable results.
+
 Compare the first command with [the expected summary](expected.json). The [20 constructed assets](input.cdx.json) include an ambiguous RSA name, conflicting ML parameters, a TLS suite and a hybrid group with and without explicit IANA namespaces, and an unknown name. The full report adds the snapshot revision, identifier sources, declarations, scope requirements and citations. Look up each citation's `source` in `public.json` under `evidence[].id`.
 
 ## What a match means

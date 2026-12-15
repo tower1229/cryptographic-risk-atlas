@@ -1,4 +1,9 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { jsonBytes } from '../../scripts/cli-files.mjs';
 import { test } from 'node:test';
 import { buildDataset } from '../../scripts/export-data.mjs';
 import { publicDataset } from '../../scripts/export-public.mjs';
@@ -170,4 +175,37 @@ test('legacy family OIDs cannot promote a component, primitive or family to a de
   }
   assert.equal(run('HMAC-SHA256', '1.2.840.113549.2.11', { primitive: 'mac' }).status, 'conflict');
   assert.equal(run('HMAC-SHA256', mac, { primitive: 'hash' }).status, 'conflict');
+});
+
+test('CBOM CLI checks exact snapshot bytes and emits one complete report for a file or stdin', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'cbom-cli-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const file = join(directory, 'public.json');
+  const bytes = jsonBytes(snapshot);
+  writeFileSync(file, bytes);
+  const run = (stdin, ...args) => spawnSync(process.execPath, ['examples/cyclonedx/run.mjs', file, ...args],
+    { input: stdin, encoding: 'utf8' });
+  const ok = run(jsonBytes(input), '-', '--summary');
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.deepEqual(JSON.parse(ok.stdout), expected);
+  const full = run('', 'examples/cyclonedx/input.cdx.json');
+  assert.equal(full.status, 0, full.stderr);
+  assert.deepEqual(JSON.parse(full.stdout), JSON.parse(JSON.stringify(report)));
+  function rejects(stdin, pattern, ...args) {
+    const result = run(stdin, ...args);
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, pattern);
+    assert.doesNotMatch(result.stderr, /private-fragment/);
+  }
+  rejects('private-fragment', /Invalid CBOM JSON/, '-');
+  rejects(Buffer.from([0xff]), /utf-8/i, '-');
+  rejects(jsonBytes({ ...input, specVersion: '1.5' }), /CycloneDX/, '-');
+  rejects(jsonBytes({ ...input, components: [...input.components, null] }), /component type/, '-');
+  rejects(jsonBytes({ ...input, components: [...input.components, { type: 'cryptographic-asset' }] }),
+    /Invalid cryptographic asset at \/components\/20/, '-', '--summary');
+  rejects('', /Usage/, '-', '--unknown');
+  writeFileSync(file, Buffer.concat([bytes, Buffer.from(' ')]));
+  rejects(jsonBytes(input), /Unapproved public snapshot/, '-');
+  rejects('', /Unapproved public snapshot/, 'examples/cyclonedx/input.cdx.json');
 });
