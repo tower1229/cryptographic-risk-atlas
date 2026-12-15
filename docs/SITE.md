@@ -1,5 +1,13 @@
 # Offline catalogue and comparison
 
+## Published catalogue
+
+Open the [live catalogue](https://tower1229.github.io/pqc-risk-db/) or download its [public snapshot](https://tower1229.github.io/pqc-risk-db/public.json).
+
+The [Repository checks workflow](../.github/workflows/ci.yml) builds the Pages artifact on Ubuntu and checks its public.json against the tested export. Pull requests exercise packaging without deploying. A push to `master` deploys that run's artifact after the three platforms agree on all checked digests. To rebuild after a failed deployment, run **Repository checks** manually on `master` with the Pages source set to **GitHub Actions**. The site updates independently of GitHub Releases.
+
+## Build locally
+
 With Node.js 24 and the repository dependencies installed, run these commands at the repository root. Use fresh paths for both outputs. If you already have the current approved public snapshot, pass its path to the second command and skip the export.
 
 ```sh

@@ -4,7 +4,7 @@ An open, evidence-backed database of classical and quantum cryptographic risks.
 
 Look up an algorithm or protocol identifier from a scanner. See which assessments apply to the observed use, parameters and threat model, what information is missing, and which sources support the result.
 
-[Search and compare offline](docs/SITE.md) · [Data snapshots and verification](releases/README.md) · [Quick start](#quick-start) · [Coverage and gaps](docs/COVERAGE.md) · [Offline reader](examples/public-reader/README.md)
+[Search the catalogue](https://tower1229.github.io/pqc-risk-db/) · [Build offline](docs/SITE.md) · [Data snapshots and verification](releases/README.md) · [Quick start](#quick-start) · [Coverage and gaps](docs/COVERAGE.md) · [Offline reader](examples/public-reader/README.md)
 
 ## What can you tell from an identifier?
 
