@@ -64,7 +64,7 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
       assert.ok(html.includes(' · Cryptographic Risk Atlas</title>'), file);
       assert.ok(html.includes('>Cryptographic Risk Atlas</a>'), file);
       assert.ok(html.includes('>PQC Risk DB</a>'), file);
-      const site = 'https://tower1229.github.io/pqc-risk-db/';
+      const site = 'https://tower1229.github.io/cryptographic-risk-atlas/';
       const canonical = `<link rel="canonical" href="${site}${file === 'index.html' ? '' : file}">`;
       assert.ok(html.includes(canonical), file);
       assert.ok(html.includes(`property="og:image" content="${site}share.png"`), file);

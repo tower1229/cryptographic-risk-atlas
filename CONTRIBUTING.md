@@ -1,6 +1,6 @@
 # Contributing
 
-[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
 
 Use Node.js 24, npm and a Git checkout with full history. Install the locked dependencies with `npm ci --ignore-scripts`. Run `npm run check` during development. From a clean checkout, run `npm run check:all` to reproduce CI, including the [release and candidate checks](releases/README.md#migration-and-rehearsal-checks). The same commands work on macOS, Linux and native Windows.
 

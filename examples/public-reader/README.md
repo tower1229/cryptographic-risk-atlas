@@ -1,6 +1,6 @@
 # Read public.json offline
 
-[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
 
 Use Node.js 24 and a verified Schema 0.6.0 public snapshot. If you received a candidate bundle, verify the trusted manifest as described in the bundle's README and run from the `consumer/` directory. In the source repository, you can supply a local export of the same version. [Public data contract](../../docs/DATA_CONTRACT.md#schema-compatibility)
 

@@ -1,6 +1,6 @@
 # Coverage
 
-[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
 
 For composite entities, count decisions whose scope names the composite separately from decisions about its components. A component relation can describe an optional configuration. It does not by itself establish that the configuration was used.
 

@@ -1,6 +1,6 @@
 # Query and release tests
 
-[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
 
 Run `npm test` from the repository root with Node.js 24 and full Git history. Tests cover source and saved-snapshot lookup, publication and approval checks, and the independent reader. Historical releases and the historical engine are reconstructed from pinned commits. [Migration and rehearsal checks](../../releases/README.md#migration-and-rehearsal-checks)
 

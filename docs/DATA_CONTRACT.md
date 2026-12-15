@@ -1,6 +1,6 @@
 # Data contract 0.6.0
 
-[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
 
 Schema 0.6.0 adds an optional authored fact field and extends the existing lookup response. The publisher and reference lookup support Schema 0.5.0 and 0.6.0. Author a parameter domain in 0.6.0 records. The [classification methodology](../METHODOLOGY.md) and [machine-readable criteria](../methodology/criteria.json) define the project tests. Source records use the [common definitions](../schemas/common.schema.json), [entity schema](../schemas/entity.schema.json) and [evidence schema](../schemas/evidence.schema.json).
 
