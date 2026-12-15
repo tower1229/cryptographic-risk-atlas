@@ -136,7 +136,7 @@ test('sample sizes come from the exercised fixtures and track the CLI baseline',
 });
 
 function withStatsDocs(run) {
-  return withTemporaryDirectory(join(tmpdir(), 'pqc stats 数据-'), (root) => {
+  return withTemporaryDirectory(join(tmpdir(), 'pqc stats data ✓-'), (root) => {
     for (const path of ['README.md', 'docs/COVERAGE.md', 'docs/DATA_CONTRACT.md', 'tests/query-contract/README.md']) {
       mkdirSync(dirname(join(root, path)), { recursive: true });
       writeFileSync(join(root, path), readFileSync(path));

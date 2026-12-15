@@ -41,7 +41,7 @@ For the next data change:
    node scripts/review-release.mjs old-public.json proposed-public.json --output change-queue.json
    ```
 
-   Check the baseline before appending a new approval entry. Reconstruction reads the chosen commit's reviewed records, criteria and methodology version using the current publisher. For example, the [composite review](../docs/reviews/composite-components.zh-CN.md) compares the 0.3.0 baseline at `b67da8d` with 0.3.1. The criteria digest stays identical across that transition.
+   Check the baseline before appending a new approval entry. Reconstruction reads the chosen commit's reviewed records, criteria and methodology version using the current publisher. For example, the [composite review](../docs/reviews/composite-components.md) compares the 0.3.0 baseline at `b67da8d` with 0.3.1. The criteria digest stays identical across that transition.
 
 2. Review each changed published object and criterion item, including affected paths. Specify every old direct and projected case's retained, replaced or withdrawn ranges. Use `buildReceipt(before, after, { trigger, replacements, explainChange, reviewFact })` from the native verifier to enumerate the receipt and partition same-ID or explicitly mapped replacements. Supply the reviewed reasons and dispositions in the two callbacks. Check its partitions and adjust the scope and reasons where the review requires a finer split. Keep unresolved individual reviews as `individual-review`. Verify the resulting complete JSON by passing it as the third argument to `scripts/review-release.mjs`. [Native comparison and verifier](../scripts/review-release.mjs)
 

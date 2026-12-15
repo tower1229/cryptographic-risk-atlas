@@ -187,7 +187,7 @@ test('new hash facts close only the mapped gaps and each property is necessary',
 });
 
 test('generated JSON and all Markdown blocks update together for an isolated validated export', () =>
-  withTemporaryDirectory(join(tmpdir(), 'pqc standards 数据-'), (root) => {
+  withTemporaryDirectory(join(tmpdir(), 'pqc standards data ✓-'), (root) => {
     const coveragePath = 'docs/COVERAGE.md';
     const provided = ['README.md', coveragePath, 'docs/DATA_CONTRACT.md', 'tests/query-contract/README.md'];
     for (const path of provided) {

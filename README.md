@@ -1,6 +1,6 @@
 # Cryptographic Risk Atlas
 
-[简体中文](README.zh-CN.md) · [Project identity and artwork](docs/BRAND.md)
+[Project identity and artwork](docs/BRAND.md)
 
 **PQC Risk DB** is the open, evidence-backed database behind Cryptographic Risk Atlas. Explore classical and quantum cryptographic risks for post-quantum migration, crypto-agility and cryptography bill of materials (CBOM) analysis.
 
@@ -64,7 +64,7 @@ Omit `--modulus 1024` to see the conditional result. Add `--snapshot public.json
 
 ## How it works
 
-[Entities](data/reviewed/entity/) separate facts backed by [source records](data/reviewed/evidence/) from assessments made under the [project methodology](METHODOLOGY.md). A component link describes a cryptographic role. For a composite such as Bitcoin, check the [guarantee under review](METHODOLOGY.md#11-assessing-a-composite), [authorization example](docs/DATA_CONTRACT.md#composite-authorization-observations) and [composite review (中文)](docs/reviews/composite-components.zh-CN.md).
+[Entities](data/reviewed/entity/) separate facts backed by [source records](data/reviewed/evidence/) from assessments made under the [project methodology](METHODOLOGY.md). A component link describes a cryptographic role. For a composite such as Bitcoin, check the [guarantee under review](METHODOLOGY.md#11-assessing-a-composite), [authorization example](docs/DATA_CONTRACT.md#composite-authorization-observations) and [composite review](docs/reviews/composite-components.md).
 
 [Data contract](docs/DATA_CONTRACT.md) · [JSON Schemas](schemas/) · [Offline reader](examples/public-reader/README.md) · [Contributing](CONTRIBUTING.md) · [Release review](releases/README.md)
 
