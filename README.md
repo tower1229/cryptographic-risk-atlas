@@ -1,45 +1,64 @@
 # PQC Risk DB
 
-PQC Risk DB is a machine-readable database of classical and quantum risks in cryptography. Scanner developers and researchers can look up an algorithm or protocol identifier, check which assessments apply to the observed use and parameters, and trace each result to its evidence.
+An open, evidence-backed database of classical and quantum cryptographic risks.
 
-[Browse entities](data/reviewed/entity/) · [Browse evidence](data/reviewed/evidence/) · [Coverage and gaps](docs/COVERAGE.md) · [Methodology](METHODOLOGY.md)
+Look up an algorithm or protocol identifier from a scanner. See which assessments apply to the observed use, parameters and threat model, what information is missing, and which sources support the result.
+
+[Search and compare offline](docs/SITE.md) · [Data snapshots and verification](releases/README.md) · [Quick start](#quick-start) · [Coverage and gaps](docs/COVERAGE.md) · [Offline reader](examples/public-reader/README.md)
+
+## What can you tell from an identifier?
+
+| Input | What you can establish | What else matters |
+| --- | --- | --- |
+| [`RS256`](data/reviewed/entity/jose-rs256.yaml) | The JOSE identifier specifies a signature scheme. The short-key assessment is `conditional`. | With a measured 1024-bit RSA modulus, signature authenticity is `weak` under [R16-A](METHODOLOGY.md#weak-today-weak). This example makes no claim of JOSE compliance. |
+| [`ML-DSA-44`](data/reviewed/entity/ml-dsa-44.yaml) | For direct pure ML-DSA signatures, the security category depends on the approved, compliant random bit generator used for key generation. | With the other [standard conditions](data/reviewed/evidence/fips204-signature-parameter-sets.yaml) met, 128 to under 192 bits of generator security strength gives Category 1 and at least 192 bits gives Category 2. |
+| [`TLS_AES_128_GCM_SHA256`](data/reviewed/entity/tls-aes-128-gcm-sha256.yaml) | TLS 1.3 uses AES-128-GCM for record protection and SHA-256 as the HKDF hash. | Assessing the connection requires separate handshake evidence for authentication and key exchange. The suite alone gives no connection-wide verdict. |
+
+Follow the RS256 evidence chain from the [JOSE mapping](data/reviewed/entity/jose-rs256.yaml) through the [RSA decision](data/reviewed/entity/rsa-signatures.yaml) to [NIST SP 800-57, Table 2](data/reviewed/evidence/nist-sp800-57pt1r5-table2-asymmetric-strengths.yaml).
+
+## Coverage and scale
 
 <!-- overview -->
+| Reference and measure | Covered | Share |
+| --- | ---: | ---: |
+| CycloneDX families recorded | 89/98 | 90.8% |
+| CycloneDX families with a definite assessment | 60/98 | 61.2% |
+| NIST IR 8547 Tables 2–8 members with reviewed facts | 44/46 | 95.7% |
+
 ![236 entities. Schemes 150, Configurations 33, Registry mappings 27, Composites 26. 378 evidence records · 1041 facts.](docs/assets/entities.svg) ![276 direct assessments. weak 79, quantum-vulnerable 69, quantum-safe 56, to-confirm 72. 41 projections excluded.](docs/assets/assessments.svg)
 <!-- /overview -->
 
-One entity can have several assessments for different uses or parameters. One publication can support multiple evidence records. Bars compare counts within each panel. They measure neither coverage nor how common a risk is in deployed systems.
+One reviewed member can count for a whole family. Fact coverage measures evidence for specified claims. Neither measure tells you how many scanner inputs will resolve. See [coverage definitions and gaps](docs/COVERAGE.md) and [machine-readable statistics](stats.json).
 
-For a composite such as Bitcoin, start with the [guarantee under review](METHODOLOGY.md#11-assessing-a-composite). A component link describes a cryptographic role. The composite's own decision states which operation can fail and under what conditions. See the [authorization example](docs/DATA_CONTRACT.md#composite-authorization-observations) and the [review of 26 composites (中文)](docs/reviews/composite-components.zh-CN.md).
+One entity can have several assessments for different uses or parameters. Bars compare counts within each panel. They do not measure prevalence in deployed systems.
 
-[Machine-readable statistics](stats.json)
-
-## What does RS256 tell you?
-
-In the JOSE namespace (`iana.jose.alg`), `RS256` identifies the signature scheme. The RSA modulus length is a separate observation.
-
-| Observed input | Signature authenticity |
-| --- | --- |
-| `RS256` alone | `conditional` because the modulus length is unknown |
-| `RS256` with a measured 1024-bit modulus | `weak` under [criterion R16-A](METHODOLOGY.md#weak-today-weak) |
-
-This scanner observation implies neither JOSE compliance nor a recommendation to use a 1024-bit key.
-
-[JOSE mapping](data/reviewed/entity/jose-rs256.yaml) → [RSA decision](data/reviewed/entity/rsa-signatures.yaml) → [NIST SP 800-57, Table 2 evidence](data/reviewed/evidence/nist-sp800-57pt1r5-table2-asymmetric-strengths.yaml)
-
-## Use the data
+## Quick start
 
 Run the reference CLI and export the database from the repository root with **Node.js 24** and npm. These commands work in native Windows terminals, macOS and Linux.
 
 ```sh
 npm ci --ignore-scripts
 npm run --silent lookup -- --view risk --modulus 1024 RS256 iana.jose.alg
+npm run --silent lookup -- --view risk TLS_AES_128_GCM_SHA256
 npm run export:public -- --output public.json
+node examples/public-reader/integration-demo.mjs public.json
 ```
+
+Inspect `entities[].decisions[].applicability` in the RS256 result and `entities[].notes` for the TLS handshake boundary. The offline demo includes ML-DSA-44 with missing and verified key-generation observations. The [offline reader supports a subset of the reference CLI](examples/public-reader/INTEGRATION.md).
 
 Use `npm run export:data -- --output full.json` for the full maintainer export. Each file export writes UTF-8 JSON with LF and no BOM, and requires a new file path in an existing directory. Use `npm run --silent export:public` or `npm run --silent export:data` to write the same JSON bytes to stdout.
 
 Omit `--modulus 1024` to see the conditional result. Add `--snapshot public.json` to query the saved export.
+
+## Integrations
+
+[Choose a consumer interface](docs/CONSUMERS.md) · [CBOMkit field results](docs/reviews/cbom-field-check.md)
+
+[Batch queries](examples/batch/README.md) use the reference engine. [Python](examples/python/README.md) traces a registered identifier to its evidence with the standard library. The [identifier sample](examples/identifiers/README.md) distinguishes native and adapter matches across five namespaces. The [CycloneDX example](examples/cyclonedx/README.md) reads a local inventory and reports ambiguous inputs, conflicting declarations and missing observations.
+
+## How it works
+
+[Entities](data/reviewed/entity/) separate facts backed by [source records](data/reviewed/evidence/) from assessments made under the [project methodology](METHODOLOGY.md). A component link describes a cryptographic role. For a composite such as Bitcoin, check the [guarantee under review](METHODOLOGY.md#11-assessing-a-composite), [authorization example](docs/DATA_CONTRACT.md#composite-authorization-observations) and [composite review (中文)](docs/reviews/composite-components.zh-CN.md).
 
 [Data contract](docs/DATA_CONTRACT.md) · [JSON Schemas](schemas/) · [Offline reader](examples/public-reader/README.md) · [Contributing](CONTRIBUTING.md) · [Release review](releases/README.md)
 
