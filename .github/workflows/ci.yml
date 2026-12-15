@@ -43,6 +43,18 @@ jobs:
           name: digests-${{ matrix.os }}
           path: dist/platform-digests.json
           if-no-files-found: error
+      - name: Build the catalogue from the checked public snapshot
+        if: runner.os == 'Linux'
+        run: |
+          npm run export:public -- --output dist/public.json
+          node scripts/site/build.mjs dist/public.json dist/site
+          digest=$(node -p 'require("./dist/platform-digests.json").files["public.json"]')
+          echo "$digest  dist/site/public.json" | sha256sum --check
+      - name: Package the static catalogue for Pages
+        if: runner.os == 'Linux'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: dist/site
 
   compare-digests:
     name: Compare cross-platform SHA-256 digests
@@ -70,3 +82,20 @@ jobs:
           dist/platform-digests/digests-ubuntu-latest/platform-digests.json
           dist/platform-digests/digests-macos-latest/platform-digests.json
           dist/platform-digests/digests-windows-latest/platform-digests.json
+
+  deploy-pages:
+    name: Deploy verified catalogue
+    needs: compare-digests
+    if: github.repository == 'tower1229/pqc-risk-db' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the artifact from this run
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

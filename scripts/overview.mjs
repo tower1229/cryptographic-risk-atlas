@@ -80,7 +80,19 @@ function chart({ title, rows, footer }, description) {
   return lines.join('\n') + '\n';
 }
 
-export function overviewFiles(root, dataset, stats) {
+function coverageTable({ cyclonedx, standards }) {
+  const row = (label, { numerator, denominator, percentage }) =>
+    `| ${label} | ${numerator}/${denominator} | ${percentage === null ? 'N/A' : percentage.toFixed(1) + '%'} |`;
+  return [
+    '| Reference and measure | Covered | Share |',
+    '| --- | ---: | ---: |',
+    row('CycloneDX families recorded', cyclonedx.cataloguePresence),
+    row('CycloneDX families with a definite assessment', cyclonedx.definiteAssessmentCoverage),
+    row('NIST IR 8547 Tables 2–8 members with reviewed facts', standards['nist-ir-8547'].coverage),
+  ].join('\n');
+}
+
+export function overviewFiles(root, dataset, stats, coverage) {
   const files = new Map();
   const images = overview(dataset, stats).map((panel) => {
     const groups = panel.rows.map(({ label, count }) => `${label} ${count}`).join(', ');
@@ -89,19 +101,22 @@ export function overviewFiles(root, dataset, stats) {
     files.set(path, chart(panel, description));
     return `![${panel.title}. ${description}](${path})`;
   });
-  files.set('README.md', replaceBlock(root, 'README.md', 'overview', images.join(' ')));
+  const body = coverage ? [coverageTable(coverage), images.join(' ')].join('\n\n') : images.join(' ');
+  files.set('README.md', replaceBlock(root, 'README.md', 'overview', body));
   return files;
 }
 
-export function syncOverview(root, dataset, write = false) {
-  const files = overviewFiles(root, dataset, databaseStats(dataset));
+export function syncOverview(root, dataset, write = false, coverage) {
+  const files = overviewFiles(root, dataset, databaseStats(dataset), coverage);
   syncGeneratedFiles(root, files, { write, label: 'overview', command: 'npm run overview' });
 }
 
 if (isMain(import.meta)) {
   const root = fileURLToPath(new URL('../', import.meta.url));
   try {
-    syncOverview(root, publicDataset(buildDataset(root)), process.argv[2] === '--write');
+    const { computeStats } = await import('./stats/compute.mjs');
+    const snapshot = publicDataset(buildDataset(root));
+    syncOverview(root, snapshot, process.argv[2] === '--write', computeStats(snapshot).coverage);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

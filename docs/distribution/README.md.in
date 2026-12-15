@@ -1,0 +1,23 @@
+# PQC Risk DB offline snapshot
+
+Start with [version.json](version.json) for the source commit, distribution version, schema, methodology, data revision and SHA-256 of [public.json](public.json). The distribution version identifies a package, even when the data bytes are unchanged. Read the [change history](CHANGELOG.md) before upgrading.
+
+## Verify before use
+
+Obtain the archive digest and expected commit through a trusted channel. Check the archive with a trusted SHA-256 utility before unpacking. If using loose files, authenticate [SHA256SUMS](SHA256SUMS) and check every entry with a trusted utility before running bundled code. The checksums alone cannot establish who supplied them.
+
+Open the unpacked directory with Node.js 24. Append the expected commit to the first command to pin the source. Keep new files outside this directory.
+
+```sh
+node --permission --allow-fs-read=. verify.mjs
+node --permission --allow-fs-read=. examples/public-reader/run.mjs public.json examples/public-reader/fixtures/rs256.input.json
+node --permission --allow-fs-read=. examples/public-reader/integration-demo.mjs
+```
+
+[Batch and programmatic lookup](examples/batch/README.md) · [Reader limits](examples/public-reader/INTEGRATION.md) · [Data contract](docs/DATA_CONTRACT.md) · [Coverage](docs/COVERAGE.md) · [Criteria](methodology/criteria.json) · [Methodology](METHODOLOGY.md) · [Citations](docs/CITATION.md) · [Licenses](LICENSE_POLICY.md) · [Third-party notices](THIRD_PARTY.md)
+
+## Integrations
+
+[Batch queries](examples/batch/README.md) use the reference engine. [Python](examples/python/README.md) traces a registered identifier to its evidence with the standard library. The [identifier sample](examples/identifiers/README.md) distinguishes native and adapter matches across five namespaces. The [CycloneDX example](examples/cyclonedx/README.md) reads a local inventory and reports ambiguous inputs, conflicting declarations and missing observations.
+
+Other languages can read public.json directly. Schema files describe source records. Follow the public data contract for projections, missing observations, conflicts and scope. An identity match alone cannot establish an applicable risk decision.

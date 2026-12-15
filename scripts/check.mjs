@@ -1,3 +1,4 @@
+import { distribute } from './distribution/build.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -79,6 +80,8 @@ function checkAll(directory, digestFile) {
       if (path !== 'version.json') files[`candidate/${bundle}/${path}`] = sha256(bytes);
     }
   }
+  const distribution = distribute(join(directory, 'distribution'), '2000.1.1', publicBytes, gitCommit);
+  for (const [path, bytes] of distribution.files) files['distribution/' + path] = sha256(bytes);
   if (digestFile !== undefined) writeNewFile(digestFile, jsonBytes({ git_commit: gitCommit, files }));
 }
 

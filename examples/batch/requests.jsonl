@@ -1,0 +1,5 @@
+{"id":"signing-key","value":"RS256","namespace":"iana.jose.alg","observations":{"use":"digital-signature","property":"signature-authenticity","when":{"observed_modulus_length":{"eq":1024,"unit":"bits"}}}}
+{"id":"unknown-strength","value":"ML-DSA-44"}
+{"id":"tls-records","value":"0x13,0x01","namespace":"iana.tls-cipher-suites"}
+{"id":"inconsistent-k","value":"ML-KEM-768","observations":{"when":{"k":{"eq":4,"unit":"count"}}}}
+{"id":"unknown","value":"unknown-input"}

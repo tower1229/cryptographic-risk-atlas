@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { buildDataset } from '../../scripts/export-data.mjs';
+import { publicDataset } from '../../scripts/export-public.mjs';
+import { jsonBytes, withTemporaryDirectory } from '../../scripts/cli-files.mjs';
+import { buildSite } from '../../scripts/site/build.mjs';
+import { pages } from '../../scripts/site/pages.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const snapshot = publicDataset(buildDataset(root));
+const bytes = jsonBytes(snapshot);
+
+test('offline catalogue uses approved bytes and resolves every local link, asset and evidence anchor', () => {
+  withTemporaryDirectory(join(tmpdir(), 'pqc-site-'), dir => {
+    const out = join(dir, 'site');
+    assert.throws(() => buildSite(Buffer.concat([bytes, Buffer.from(' ')]), out), /approved/);
+    assert.ok(!existsSync(out));
+    buildSite(bytes, out);
+    assert.throws(() => buildSite(bytes, out), /EEXIST/);
+    const read = path => readFileSync(join(out, path), 'utf8');
+    assert.deepEqual(readFileSync(join(out, 'public.json')), bytes);
+    assert.equal(readdirSync(join(out, 'entities')).length, snapshot.entities.length);
+    const evidence = read('evidence.html');
+    const index = read('index.html');
+    const comparison = read('compare.html');
+    for (const s of snapshot.evidence) assert.ok(evidence.includes(`id="${s.id}"`));
+    for (const e of snapshot.entities) {
+      const path = `entities/${e.id}.html`;
+      assert.ok(index.includes(`href="${path}"`));
+      assert.ok(comparison.includes(`<template id="${e.id}">`));
+      const html = read(path);
+      for (const f of e.facts) assert.ok(html.includes(`id="${f.id}"`));
+      for (const d of [...snapshot.decisions, ...snapshot.projections].filter(d => d.scope.entity === e.id)) {
+        assert.ok(html.includes(d.id) && comparison.includes(d.id));
+      }
+      assert.ok(html.includes('issues/new?') && html.includes(encodeURIComponent(snapshot.release.data_revision)));
+    }
+    const files = ['index.html', 'compare.html', 'evidence.html', ...snapshot.entities.map(e => `entities/${e.id}.html`)];
+    for (const file of files) {
+      const html = read(file);
+      assert.ok(!html.includes('undefined'), file);
+      assert.doesNotMatch(html, /<(?:script|link|img)[^>]+(?:href|src)="(?:https?:)?\/\//);
+      for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+        if (/^https?:/.test(url)) continue;
+        const [path, fragment] = url.split('#');
+        if (path) assert.ok(existsSync(resolve(out, dirname(file), path)), url);
+        if (path.endsWith('evidence.html') && fragment) assert.ok(evidence.includes(`id="${fragment}"`), url);
+      }
+    }
+  });
+});
+
+test('catalogue escapes data and rejects unsafe record paths', () => {
+  const changed = structuredClone(snapshot);
+  changed.entities[0].name = '"><script>alert(1)</script>';
+  const [, index] = pages(changed, 'digest').next().value;
+  assert.ok(index.includes('&lt;script&gt;'));
+  assert.ok(!index.includes('<script>alert'));
+  changed.entities[0].id = '../escape';
+  assert.throws(() => pages(changed, 'digest').next(), /Invalid page identifier/);
+});
+
+test('browser filters distinguish FIPS 204 from 2048 and mark external OID matches', () => {
+  const generator = pages(snapshot, 'digest');
+  const [, catalogue] = generator.next().value;
+  const [, evidence] = generator.next().value;
+  const source = readFileSync(join(root, 'scripts/site/browse.js'), 'utf8');
+  function browse(html, value) {
+    const rows = [...html.matchAll(/<(?:article|a) [^>]*data-search="([^"]+)"[^>]*>/g)].map(([tag, search]) => {
+      const native = tag.match(/data-native="([^"]+)"/)?.[1];
+      const hint = native && { hidden: true };
+      return { dataset: { search, native }, hint, querySelector: () => hint };
+    });
+    const form = { querySelector: s => s === 'input' ? { value } : null, addEventListener() {} };
+    const document = { querySelector: s => s === 'form.pair' ? null : s === '.count' ? {} : form,
+      querySelectorAll: () => rows };
+    runInNewContext(source, { document, window: { addEventListener: (_, fn) => fn() } });
+    return rows.filter(row => !row.hidden);
+  }
+  const hits = browse(evidence, 'FIPS 204');
+  assert.ok(hits.some(row => row.dataset.search.includes('fips204-signature-parameter-sets')));
+  assert.ok(!hits.some(row => row.dataset.search.includes('fips186')));
+  const oid = browse(catalogue, '1.2.840.10045.3.1.7');
+  assert.equal(oid.length, 1);
+  assert.match(oid[0].dataset.native, /^secp256r1 /);
+  assert.equal(oid[0].hint.hidden, false);
+  assert.equal(browse(catalogue, 'secp256r1').find(row => row.dataset.native.startsWith('secp256r1 ')).hint.hidden, true);
+  assert.equal(browse(catalogue, '1x2x840x10045x3x1x7').length, 0);
+  const detail = [...generator].find(([path]) => path === 'entities/secp256r1.html')[1];
+  assert.match(detail, /External identifier crosswalk/);
+  assert.match(detail, /rfc5480#section-2.1.1.1">asn1.oid · 1\.2\.840\.10045\.3\.1\.7/);
+});

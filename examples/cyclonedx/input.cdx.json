@@ -1,0 +1,208 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-1",
+      "name": "RSA-PKCS1-1.5",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-2",
+      "name": "RSA-PKCS1-1.5-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-3",
+      "name": "RSA-PKCS1-1.5-SHA-256-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-4",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-5",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-6",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-7",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-8",
+      "name": "ML-DSA-44",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.17",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-9",
+      "name": "TLS_AES_128_GCM_SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-10",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-11",
+      "name": "Vendor-Unknown",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-12",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.17",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-13",
+      "name": "ML-DSA-44",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "65"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-14",
+      "name": "AES-128",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.1",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-15",
+      "name": "SHA3-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.9"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-16",
+      "name": "ML-DSA-44",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-17",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-18",
+      "name": "ML-DSA-44",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "44"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-19",
+      "name": "TLS_AES_128_GCM_SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc-risk-db:namespace",
+          "value": "iana.tls-cipher-suites"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset-20",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc-risk-db:namespace",
+          "value": "iana.tls-supported-groups"
+        }
+      ]
+    }
+  ]
+}

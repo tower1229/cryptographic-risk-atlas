@@ -1,0 +1,65 @@
+# External identifier sample
+
+Run with Node.js 24 and a verified Schema 0.6.0 public export.
+
+```sh
+node examples/identifiers/benchmark.mjs public.json
+```
+
+[35 fixed inputs](benchmark.mjs) exercise selected spellings from five namespaces.
+The report includes the snapshot revision, expected identity or gap, actual route,
+source URLs, declared parameters and offline reader status. Each spelling counts
+once, including name and code for the same object. This sample measures neither
+registry completeness nor scanner accuracy.
+
+| Namespace | Inputs | Native | Additional exact | Primitive only | Unresolved | Reader profiles |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| asn1.oid | 8 | 1 | 7 | 0 | 0 | 3 |
+| iana.tls-cipher-suites | 6 | 1 | 1 | 0 | 4 | 0 |
+| iana.tls-supported-groups | 8 | 2 | 6 | 0 | 0 | 0 |
+| iana.jose.alg | 4 | 3 | 0 | 0 | 1 | 1 |
+| cyclonedx | 9 | 0 | 5 | 1 | 3 | 2 |
+
+Native counts exact namespace/value matches in the export. Additional exact
+counts identities from [the example adapter](resolve.mjs). For AES-128-GCM the
+adapter returns only the AES-128 primitive and retains GCM as a mode declaration.
+The unresolved inputs include four TLS 1.3 suites, HS256, ECDSA without further
+detail and two ambiguous RSA spellings. Reader profiles counts the subset of
+exact matches handled by the lightweight offline risk reader. All six return
+`conditional` with no observations. An `unsupported` reader result says nothing
+about the existence of assessments in the full data.
+
+```js
+import { resolveIdentifier } from './examples/identifiers/resolve.mjs';
+
+const result = resolveIdentifier(snapshot, {
+  namespace: 'cyclonedx', value: 'RSA-PKCS1-1.5-SHA-256-2048',
+});
+// result.entityId === 'rsassa-pkcs1-v1-5'
+// result.declared contains digestAlgorithm 'SHA-256' and keyLength 2048 (bits).
+```
+
+Use `status`, `scope` and `route` before consuming an ID. A registry name cannot
+prove a measured key size, a negotiated TLS group, a signing event or compliance.
+This helper accepts exact, case-sensitive tokens and a limited subset of CycloneDX
+patterns. It does not import new facts into the reviewed dataset. Use only trusted
+snapshots. For raw declarations, retain the original input alongside the result.
+
+## Reference scope
+
+Reviewed for this sample on 2026-12-15 against the public export at `5aca2e0`.
+The linked registries are live. The fixed inputs stay local for offline replay.
+
+- [RFC 5480 §2.1.1.1](https://www.rfc-editor.org/rfc/rfc5480#section-2.1.1.1),
+  [RFC 9881 §2](https://www.rfc-editor.org/rfc/rfc9881#section-2) and
+  [NIST CSOR, hash algorithms](https://csrc.nist.gov/projects/computer-security-objects-register/algorithm-registration)
+  supply curve, ML-DSA and hash OIDs. A curve OID does not imply an ECDSA signature.
+- [IANA TLS Supported Groups](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8),
+  [RFC 8446 Appendix B.4](https://www.rfc-editor.org/rfc/rfc8446#appendix-B.4) and
+  [IANA JOSE algorithms](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms)
+  supply the selected protocol identifiers.
+- [CycloneDX registry](https://cyclonedx.org/registry/cryptography/), pattern examples
+  and algorithm rows for RSAES-PKCS1 and RSASSA-PKCS1, describe overlapping names.
+  Supply `primitive: 'signature'` when independently established for the bare or
+  key-length-only spelling. The PKE spelling is unsupported. The other samples
+  exercise the AES, ML-KEM, ML-DSA, SHA-2 and ECDSA rows.

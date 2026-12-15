@@ -4,7 +4,7 @@ import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { approvedDigest } from './approved.mjs';
+import { approvedDigest, distributionVersion } from './approved.mjs';
 
 const sha256Pattern = /^[a-f0-9]{64}$/;
 const fileName = /^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$/;
@@ -63,13 +63,23 @@ export function verifyConsumer(directory, expectedCommit) {
   requireNode24();
   const { files, checksums } = verifyChecksums(directory);
   const manifest = JSON.parse(files.get('version.json'));
-  assert.equal(manifest.candidate, 'phase1-t6-internal');
+  if (distributionVersion) {
+    assert.equal(manifest.distribution_version, distributionVersion, 'Distribution version');
+    assert.equal(manifest.candidate, undefined);
+    const history = JSON.parse(files.get('changes.json'));
+    assert.equal(history.distribution_version, distributionVersion);
+    assert.equal(history.snapshot_sha256, approvedDigest);
+  } else {
+    assert.equal(manifest.candidate, 'phase1-t6-internal');
+  }
   assert.match(manifest.git_commit, sha256Pattern, 'Invalid SHA-256 Git commit');
-  if (expectedCommit !== undefined) assert.equal(manifest.git_commit, expectedCommit, 'Candidate Git commit');
+  if (expectedCommit !== undefined) assert.equal(manifest.git_commit, expectedCommit, 'Source Git commit');
   assert.match(manifest.package_lock_sha256, sha256Pattern, 'Invalid lock file digest');
-  assert.match(manifest.tools.node, /^24\.\d+\.\d+$/, 'Builder must use Node.js 24');
-  assert.match(manifest.tools.npm, /^\d+\.\d+\.\d+$/, 'Invalid npm version');
-  assert.match(manifest.tools.git, /^git version \d+\.\d+\.\d+\S*(?: \([^\r\n]+\))?$/, 'Invalid Git version');
+  if (!distributionVersion) {
+    assert.match(manifest.tools.node, /^24\.\d+\.\d+$/, 'Builder must use Node.js 24');
+    assert.match(manifest.tools.npm, /^\d+\.\d+\.\d+$/, 'Invalid npm version');
+    assert.match(manifest.tools.git, /^git version \d+\.\d+\.\d+\S*(?: \([^\r\n]+\))?$/, 'Invalid Git version');
+  }
   const bytes = files.get('public.json');
   const snapshot = JSON.parse(bytes);
   assert.deepEqual(manifest.public, publicVersion(bytes), 'Manifest public version');

@@ -1,0 +1,151 @@
+import { fixedIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
+import { benchmark } from '../../examples/identifiers/benchmark.mjs';
+
+const repo = 'https://github.com/tower1229/pqc-risk-db';
+const kinds = { scheme: 'Scheme', configuration: 'Configuration', registry_mapping: 'Registry mapping', composite: 'Composite' };
+const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const list = (rows, fn) => rows.map(fn).join('');
+const json = (value) => `<pre>${esc(JSON.stringify(value, null, 2))}</pre>`;
+const identifiers = (e) => [...(e.synonyms ?? []), ...e.identifiers.map(i => i.namespace + ' · ' + i.value)];
+const search = (values) => esc(values.join(' ').toLowerCase());
+const recordLink = (type, id, label) =>
+  `<a href="${repo}/${type}/master/data/reviewed/${label}/${id}.yaml">${type === 'blob' ? 'Source' : 'History'}</a>`;
+
+function links({ id }, type, revision) {
+  const body = `## Affected records\n${id}\n${revision}\n\n## Primary source\nPublisher, version, URL, precise location and scope\n\n## Proposed correction\n`;
+  const query = new URLSearchParams({ title: '[data] ' + id, body });
+  return `<div class="actions">${recordLink('blob', id, type)} ${recordLink('commits', id, type)}
+    <a href="${repo}/issues/new?${esc(query)}">Report a correction ↗</a></div>`;
+}
+
+function engraving() {
+  const loops = Array.from({ length: 36 }, (_, i) =>
+    `<ellipse cx="150" cy="105" rx="138" ry="47" transform="rotate(${i * 5} 150 105)"/>`);
+  return `<svg aria-hidden="true" class="engraving" viewBox="0 -38 300 286" fill="none" stroke="currentColor" stroke-width=".8">${loops.join('')}</svg>`;
+}
+
+function heading(title, text) {
+  return `<section class="hero"><div><h1>${esc(title)}</h1><p>${text}</p></div>${engraving()}</section>`;
+}
+
+function page(title, tab, data, digest, body, prefix = '') {
+  const { data_revision, methodology_revision } = data.release;
+  const nav = [['index', 'Catalogue'], ['evidence', 'Evidence'], ['compare', 'Compare']];
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} · PQC Risk DB</title><link rel="stylesheet" href="${prefix}style.css">
+<script defer src="${prefix}browse.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="${prefix}index.html"><span aria-hidden="true">◎</span> PQC Risk DB</a>
+<nav>${list(nav, ([id, label]) => `<a href="${prefix}${id}.html"${tab === id ? ' aria-current="page"' : ''}>${label}</a>`)}</nav>
+<a class="download" href="${prefix}public.json" download>↓ Public JSON</a></header>
+<main id="main">${body}</main>
+<footer><b>Snapshot</b> <code>${esc(data_revision)}</code><br>
+Schema ${esc(data.schema_version)} · Methodology ${esc(methodology_revision)} · <a href="${repo}/blob/master/METHODOLOGY.md">Methodology on GitHub ↗</a>
+<br>File SHA-256 <code>${digest}</code><br>Source and history links open the current repository.
+<a href="${repo}/blob/master/LICENSE_POLICY.md">License scope ↗</a></footer></body></html>\n`;
+}
+
+function filters(label, count, withKinds = false) {
+  return `<form role="search"><input type="search" aria-label="${label}" placeholder="${label}">
+    ${withKinds ? `<select aria-label="Entity type"><option value="">All types</option>${list(Object.entries(kinds),
+      ([key, value]) => `<option value="${key}">${value}</option>`)}</select>` : ''}
+    <button type="reset">Reset</button></form><p class="count" aria-live="polite">${count} records</p>`;
+}
+
+function crosswalks(snapshot) {
+  const candidates = [...fixedIdentifiers()].map(input => resolveIdentifier(snapshot, input));
+  const examples = benchmark(snapshot).rows.filter(row => row.input.namespace === 'cyclonedx');
+  return Map.groupBy([...candidates, ...examples].filter(row =>
+    row.status === 'matched' && row.route === 'adapter' && row.scope === 'entity'), row => row.entityId);
+}
+
+function catalogue(entities, byId, external) {
+  return heading('Cryptographic risk catalogue', 'Look up algorithms, parameters and protocol identifiers. Counts include projected assessments. Check each scope before applying it to an asset.') +
+    filters('Search names, identifiers or aliases', entities.length, true) +
+    `<div class="row labels" aria-hidden="true"><span>Entity</span><span>Type</span><span>Assessments</span><span>Facts</span></div>` +
+    list(entities, e => {
+      const native = [e.id, e.name, ...identifiers(e)];
+      const extra = (external.get(e.id) ?? []).flatMap(({ input }) => [input.namespace, input.value]);
+      return `<a class="row" href="entities/${e.id}.html" data-kind="${e.kind}" data-native="${search(native)}" data-search="${search([...native, ...extra])}">
+        <strong>${esc(e.name)}${extra.length ? '<small data-crosswalk hidden> · External crosswalk</small>' : ''}</strong>
+        <span>${kinds[e.kind]}</span><span>${byId.get(e.id)?.length ?? 0}<i> assessments</i></span><span>${e.facts.length}<i> facts</i></span></a>`;
+    });
+}
+
+function scopeTable(scope) {
+  const lines = Object.entries(scope).filter(([key]) => !['entity', 'when'].includes(key));
+  const render = ([key, value]) => `<dt>${esc(key.replaceAll('_', ' '))}</dt><dd>${esc(typeof value === 'string' ? value : JSON.stringify(value))}</dd>`;
+  return `<dl>${list(lines, render)}${list(Object.entries(scope.when ?? {}), render)}</dl>`;
+}
+
+function assessments(rows, prefix) {
+  if (!rows.length) return '<p>No scoped assessments recorded. See the reviewed facts.</p>';
+  return list(rows, d => `<section class="decision"><span class="status ${esc(d.status)}">${esc(d.status)}</span>
+    <small>${d.decision ? 'Projected' : 'Direct'} · ${esc(d.criteria?.join(', ') ?? 'Open question')}</small>
+    <h3>${esc(d.scope.property ?? d.scope.use ?? d.id)}</h3>
+    ${scopeTable(d.scope)}<p>${esc(d.reason)}</p>${d.question ? `<p>${esc(d.question)}</p>${json(d.resolution_needed)}` : ''}
+    <details><summary>Decision and basis</summary>${json(d)}</details>
+    ${list([...new Set(d.citations.map(c => c.source))], id => `<a class="cite" href="${prefix}evidence.html#${id}">${id}</a>`)}</section>`);
+}
+
+function identity(e) {
+  return `<small>${kinds[e.kind]} · ${e.id}</small>
+    ${list(identifiers(e), s => `<code class="alias">${esc(s)}</code>`)}`;
+}
+
+function detail(e, decisions, revision, external = []) {
+  return `<a href="../index.html">← Catalogue</a><h1>${esc(e.name)}</h1>${identity(e)}
+    ${external.length ? `<details><summary>External identifier crosswalk · ${external.length}</summary>
+      <p>These search aids come from the identifier adapter, outside the approved snapshot. Declared parameters are unverified.</p>
+      ${list(external, ({ input, sources }) => `<a class="cite" href="${esc(sources[0])}">${esc(input.namespace)} · ${esc(input.value)} ↗</a>`)}</details>` : ''}
+    <p><a href="../compare.html#left=${e.id}">Compare this entity →</a></p>
+    ${links(e, 'entity', revision)}
+    <h2>Scoped assessments</h2><p>Read each scope separately. A projection applies a decision through a recorded binding. No asset observations have been evaluated.</p>
+    ${assessments(decisions, '../')}
+    <h2>Reviewed facts</h2>${list(e.facts, f => `<article id="${esc(f.id)}"><code>${esc(f.id)}</code>
+      ${f.relation?.target ? `<p><a href="${esc(f.relation.target)}.html">Related entity · ${esc(f.relation.target)} →</a></p>` : ''}
+      ${f.statement ? '<p>' + esc(f.statement) + '</p>' : json(f.relation)}<details><summary>Scope and structured data</summary>${json(f)}</details>
+      ${list(f.evidence, id => `<a class="cite" href="../evidence.html#${id}">${id}</a>`)}</article>`)}
+    <h2>Entity record</h2><details><summary>All fields, notes and institutional positions</summary>${json(e)}</details>`;
+}
+
+function evidence(data) {
+  const sources = data.evidence;
+  return heading('Evidence index', 'Find the source, document version and exact location behind a reviewed claim.') +
+    filters('Search sources, titles or locators', sources.length) +
+    list(sources, s => {
+      if (!/^https?:\/\//.test(s.url)) throw new Error('Invalid source URL');
+      return `<article id="${s.id}" data-search="${search([s.id, s.publisher, s.title, s.document_id, s.document_version, s.locator])}">
+        <code>${s.id}</code><h3><a href="${esc(s.url)}">${esc(s.title)} ↗</a></h3>
+        <small>${esc([s.publisher, s.document_id, s.document_version].filter(Boolean).join(' · '))}</small>
+        <p>${esc(s.locator)}</p>${links(s, 'evidence', data.release.data_revision)}</article>`;
+    });
+}
+
+function compare(entities, byId) {
+  const options = list(entities, e => `<option value="${e.id}">${esc(e.name)} · ${e.id}</option>`);
+  return heading('Compare scopes', 'Compare two records side by side. Uses, threats and parameter conditions may differ. Counts include projections.') +
+    `<noscript>Enable JavaScript to compare entities.</noscript><form class="pair" action="compare.html">
+    <select aria-label="First entity" name="left">${options}</select>
+    <select aria-label="Second entity" name="right">${options}</select></form><div class="pair" id="results"></div>` +
+    list(entities, e => `<template id="${e.id}"><div><h2><a href="entities/${e.id}.html">${esc(e.name)} →</a></h2>
+      ${identity(e)}<p>${e.facts.length} facts · ${byId.get(e.id)?.length ?? 0} assessments</p>
+      ${assessments(byId.get(e.id) ?? [], '')}</div></template>`);
+}
+
+export function* pages(data, digest) {
+  for (const { id } of [...data.entities, ...data.evidence]) {
+    if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid page identifier ' + id);
+  }
+  const external = crosswalks(data);
+  const byId = Map.groupBy([...data.decisions, ...data.projections], d => d.scope.entity);
+  const entities = data.entities.toSorted((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  yield ['index.html', page('Catalogue', 'index', data, digest, catalogue(entities, byId, external))];
+  yield ['evidence.html', page('Evidence', 'evidence', data, digest, evidence(data))];
+  yield ['compare.html', page('Compare', 'compare', data, digest, compare(entities, byId))];
+  for (const e of entities) {
+    yield [`entities/${e.id}.html`, page(e.name, 'index', data, digest,
+      detail(e, byId.get(e.id) ?? [], data.release.data_revision, external.get(e.id)), '../')];
+  }
+}

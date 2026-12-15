@@ -1,4 +1,26 @@
-# Actual version approval
+# Data snapshots and verification
+
+[GitHub Releases](https://github.com/tower1229/pqc-risk-db/releases) lists published versions. If no release is listed, use the source build below. A CI artifact is a preview until the release owner publishes it.
+
+For a published release, download the versioned archive and verify its SHA-256 against an independently trusted digest before extraction. In the extracted `bundle/`, use Node.js 24 to run `node --permission --allow-fs-read=. verify.mjs` with the trusted source commit as the final argument. Check a standalone public.json against `public.sha256` in an authenticated version.json. You can read the JSON without Node.js.
+
+## Prepare a distribution
+
+Choose a unique calendar version `YYYY.M.sequence` for each package. Schema version identifies data format, methodology revision identifies decision rules, and data revision identifies the public records. The snapshot file digest covers the exact exported bytes. Review changes.json for all transitions after your installed snapshot. A package-only update can preserve the snapshot digest.
+
+From a clean checkout with full history, Node.js 24 and locked dependencies, use a new directory. The following version is illustrative.
+
+```sh
+npm run check:all
+npm run build:distribution -- 2026.12.1 dist/bundle
+cd dist/bundle
+node --permission --allow-fs-read=. verify.mjs
+node scripts/batch.mjs public.json examples/batch/requests.jsonl
+```
+
+The [manual workflow](../.github/workflows/distribution.yml) runs the checks, packages the consumer files, verifies a fresh extraction and uploads a review artifact. The workflow has read-only repository permissions. Before publishing, check the chosen commit's cross-platform CI, included material, [license scope](../LICENSE_POLICY.md), [third-party notices](../THIRD_PARTY.md), source terms, version uniqueness and channel. Publish the archive, digest, public.json, version.json, changes.json and CHANGELOG.md together at the verified commit. Record the commit and archive digest through a trusted channel. Keep earlier versions immutable.
+
+## Actual version approval
 
 `npm run check:release:actual` builds the current public export and verifies the approved history. CI runs the same command with `--snapshot` pointing to the public export it has just built and reproduced. The first approval rebuilds T1, reconciles the preserved T3a/T3b/T3c dispositions against the T5b endpoint, and checks the exact impact index and full receipt against their recorded digests. [Initial approval](0.6.0/approval.json) · [Signed impact index](0.6.0/initial-impact-index.json)
 

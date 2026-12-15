@@ -43,7 +43,7 @@ function renderFiles(root, snapshot, stats) {
   const ir8547 = standards['nist-ir-8547'];
   return new Map([
     ['stats.json', jsonBytes(stats)],
-    ...overviewFiles(root, snapshot, stats.database),
+    ...overviewFiles(root, snapshot, stats.database, stats.coverage),
     ['docs/COVERAGE.md', replaceBlocks(root, 'docs/COVERAGE.md', {
       'stats:cyclonedx': catalogueMarkdown(cyclonedx),
       'stats:ir8547': ir8547Markdown(ir8547),
