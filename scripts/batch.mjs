@@ -37,7 +37,9 @@ export function openSnapshot(bytes) {
   const snapshot = JSON.parse(bytes);
   return (request) => {
     validate(request);
-    return lookup(snapshot, request.value, request.namespace, request.view === undefined ? 'risk' : request.view, request.observations);
+    // The engine shares evidence and scope objects with its input. Isolate each caller.
+    const { value, namespace, view = 'risk', observations } = request;
+    return structuredClone(lookup(snapshot, value, namespace, view, observations));
   };
 }
 

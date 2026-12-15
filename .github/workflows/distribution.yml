@@ -1,0 +1,62 @@
+name: Prepare offline distribution
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Distribution version (YYYY.M.sequence)'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check:all
+      - run: npm run build:distribution -- "$VERSION" dist/bundle
+      - name: Generate static catalogue from the same bytes
+        run: node scripts/site/build.mjs dist/bundle/public.json dist/site
+      - name: Archive and verify the unpacked payload
+        run: |
+          cd dist
+          archive="pqc-risk-db-$VERSION.tar.gz"
+          tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -czf "$archive" bundle
+          sha256sum "$archive" > "$archive.sha256"
+          mkdir replay
+          tar -xzf "$archive" -C replay
+          cd replay/bundle
+          sha256sum -c SHA256SUMS
+          node --permission --allow-fs-read=. verify.mjs "$GITHUB_SHA"
+          node --permission --allow-fs-read=. scripts/batch.mjs public.json examples/batch/requests.jsonl > /dev/null
+          digest=$(node -p 'require("./version.json").public.sha256')
+          python3 examples/python/trace.py public.json "$digest" iana.jose.alg RS256 > ../trace.json
+          python3 -c 'import json; t=json.load(open("../trace.json")); assert t["identity"] == "matched" and t["branches"] and t["evidence"]'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: pqc-risk-db-${{ inputs.version }}
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+            dist/bundle/public.json
+            dist/bundle/version.json
+            dist/bundle/changes.json
+            dist/bundle/CHANGELOG.md
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: site-${{ inputs.version }}
+          path: dist/site/
+          if-no-files-found: error
