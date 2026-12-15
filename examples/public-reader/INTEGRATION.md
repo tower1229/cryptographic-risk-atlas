@@ -1,6 +1,6 @@
 # Integrate scanner observations with the public snapshot
 
-Use Node.js 24, `public.json`, and the adjacent `read-public.mjs` module. This guide targets the current public data, Schema `0.6.0` and methodology `0.3.0`. Obtain the public bundle through a trusted channel and verify that the snapshot is 1,818,037 bytes with SHA-256 `03f8fc23bd85df36d4bf7cb55a1bf40e05c966a3c58b6f3a646aef31338ad00f`. The constructed inputs below run offline. [Fixed inputs and command-line examples](README.md)
+Use Node.js 24, `public.json`, and the adjacent `read-public.mjs` module. The reader supports Schema `0.6.0` and methodology `0.3.0` or `0.3.1`. Obtain the public bundle through a trusted channel and verify the snapshot against that bundle’s trusted manifest. The constructed inputs below run offline. [Fixed inputs and command-line examples](README.md)
 
 ## Choose an interface and interpret results
 

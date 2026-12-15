@@ -12,9 +12,16 @@ export const serializeSnapshot = jsonBytes;
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 export function rebuildSnapshot(revision) {
-  const documents = readGitBlobs(revision, ['data/reviewed', 'data/candidates'], { select: (path) => /\.ya?ml$/.test(path) })
+  const rules = 'methodology/criteria.json';
+  const files = readGitBlobs(revision, ['data/reviewed', 'data/candidates', rules],
+    { select: (path) => path === rules || /\.ya?ml$/.test(path) });
+  const spec = files.find(({ path }) => path === rules);
+  assert.ok(spec, 'Missing historical methodology');
+  const { version, criteria } = JSON.parse(spec.bytes);
+  assert.ok(version && Array.isArray(criteria), 'Invalid historical methodology');
+  const documents = files.filter((file) => file !== spec)
     .map(({ path, bytes }) => ({ path, collection: path.split('/')[1], record: parseYaml(bytes.toString('utf8'), path) }));
-  const snapshot = publicDataset(assembleDataset(documents));
+  const snapshot = publicDataset(assembleDataset(documents, { criteria, methodologyRevision: version }));
   assertPublicSnapshot(snapshot);
   return snapshot;
 }

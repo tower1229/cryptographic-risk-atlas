@@ -17,4 +17,14 @@ facts:
       curve points. These operations are distinct from the validator signature protocol.
     evidence:
       - eip2537-spec
+  - id: ethereum-bls12381-precompile-component-bls12-381
+    scope:
+      entity: ethereum-bls12381-precompile
+    evidence:
+      - eip2537-spec
+    relation:
+      kind: component
+      target: bls12-381
+      reuse: false
+      role: Arithmetic and pairing groups
 decisions: []

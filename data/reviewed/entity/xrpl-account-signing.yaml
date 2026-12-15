@@ -102,6 +102,26 @@ facts:
     evidence:
       - xrpl-setregularkey
       - xrpl-signerlistset
+  - id: xrpl-account-signing-component-secp256k1
+    scope:
+      entity: xrpl-account-signing
+    evidence:
+      - xrpl-cryptographic-keys
+    relation:
+      kind: component
+      target: secp256k1
+      reuse: false
+      role: Account ECDSA option
+  - id: xrpl-account-signing-component-rfc8032-ed25519
+    scope:
+      entity: xrpl-account-signing
+    evidence:
+      - xrpl-cryptographic-keys
+    relation:
+      kind: component
+      target: rfc8032-ed25519
+      reuse: false
+      role: Account Ed25519 option
 decisions:
   - id: xrpl-account-signing-secp256k1-crqc-decision
     scope:

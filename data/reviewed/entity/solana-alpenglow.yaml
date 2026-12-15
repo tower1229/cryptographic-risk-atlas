@@ -41,6 +41,16 @@ facts:
       - solana-pq-roadmap-dec2026
       - cfrg-bls-signature-v04
       - shor-quantum-discrete-logarithms
+  - id: solana-alpenglow-component-bls12-381
+    scope:
+      entity: solana-alpenglow
+    evidence:
+      - solana-pq-roadmap-dec2026
+    relation:
+      kind: component
+      target: bls12-381
+      reuse: false
+      role: Group used for validator signatures
 decisions:
   - id: solana-alpenglow-validator-signature-decision
     scope:

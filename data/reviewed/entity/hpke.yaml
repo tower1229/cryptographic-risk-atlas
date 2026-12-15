@@ -80,6 +80,136 @@ facts:
       - rfc9180-hpke-dhkem-base
       - rfc7748-risk-review
       - proos-zalka-ecdlp
+  - id: hpke-component-secp256r1
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: secp256r1
+      reuse: false
+      role: DHKEM option 0x0010
+  - id: hpke-component-secp384r1
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: secp384r1
+      reuse: false
+      role: DHKEM option 0x0011
+  - id: hpke-component-secp521r1
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: secp521r1
+      reuse: false
+      role: DHKEM option 0x0012
+  - id: hpke-component-x25519
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: x25519
+      reuse: false
+      role: DHKEM option 0x0020
+  - id: hpke-component-x448
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: x448
+      reuse: false
+      role: DHKEM option 0x0021
+  - id: hpke-component-hkdf
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: hkdf
+      reuse: false
+      role: DHKEM extract-and-expand and suite key schedule
+  - id: hpke-component-sha-256
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: HKDF digest option
+  - id: hpke-component-sha-384
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: sha-384
+      reuse: false
+      role: HKDF digest option
+  - id: hpke-component-sha-512
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: HKDF digest option
+  - id: hpke-component-aes-128
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: aes-128
+      reuse: false
+      role: AES-128-GCM option
+  - id: hpke-component-aes-256
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: aes-256
+      reuse: false
+      role: AES-256-GCM option
+  - id: hpke-component-chacha20
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: chacha20
+      reuse: false
+      role: ChaCha20Poly1305 encryption option
+  - id: hpke-component-poly1305
+    scope:
+      entity: hpke
+    evidence:
+      - rfc9180-hpke-dhkem-base
+    relation:
+      kind: component
+      target: poly1305
+      reuse: false
+      role: ChaCha20Poly1305 authentication option
 decisions:
   - id: hpke-ech-base-dhkem-confidentiality
     scope:

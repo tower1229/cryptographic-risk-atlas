@@ -52,6 +52,16 @@ facts:
       ceremony. The count refers to contributions.
     evidence:
       - ethereum-kzg-ceremony-wrap
+  - id: ethereum-blob-kzg-component-kzg
+    scope:
+      entity: ethereum-blob-kzg
+    evidence:
+      - eip4844-spec
+    relation:
+      kind: component
+      target: kzg
+      reuse: false
+      role: Blob commitment scheme
 decisions:
   - id: ethereum-blob-kzg-binding-crqc-decision
     scope:

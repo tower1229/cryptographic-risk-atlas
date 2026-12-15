@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: xrpl-single-key-authority
+publisher: XRP Ledger
+title: Cryptographic Keys
+url: https://xrpl.org/docs/concepts/accounts/cryptographic-keys
+document_id: Cryptographic Keys
+document_version: Developer documentation
+locator: Master Key Pair and Regular Key Pair. Enabled master authority, replacement of regular keys,
+  exceptions and consequences of disclosure.
+accessed_at: 2026-12-15T03:59:30.412Z
+reviewed_at: 2026-12-15T04:01:00.815Z
+specification_status: not_applicable
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

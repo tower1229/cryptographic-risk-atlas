@@ -1,0 +1,61 @@
+schema_version: 0.6.0
+record_type: entity
+id: bitcoin-ecdsa
+name: Bitcoin ECDSA
+kind: configuration
+identifiers: []
+facts:
+  - id: bitcoin-ecdsa-definition
+    scope:
+      entity: bitcoin-ecdsa
+    kind: definition
+    statement: Bitcoin uses secp256k1 ECDSA for traditional transaction signatures. P2PKH and version-zero
+      P2WPKH commit to a public-key hash and require a public key and a signature at spend time.
+    evidence:
+      - bitcoin-p2pkh-spend
+      - bip141-witness-p2wpkh
+  - id: bitcoin-ecdsa-crqc
+    scope:
+      entity: bitcoin-ecdsa
+      protocol: Bitcoin
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        bitcoin_output_type:
+          - P2PK
+          - P2PKH
+          - P2WPKH
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: The Bitcoin exposure analysis identifies P2PK public keys and disclosed P2PKH or P2WPKH keys as
+      susceptible to quantum discrete-log recovery. A public-key hash alone does not supply the
+      verification key.
+    evidence:
+      - google-quantumai-bitcoin-outputs
+      - bitcoin-p2pkh-spend
+      - bip141-witness-p2wpkh
+      - proos-zalka-ecdlp
+  - id: bitcoin-ecdsa-component-secp256k1
+    scope:
+      entity: bitcoin-ecdsa
+    evidence:
+      - bitcoin-p2pkh-spend
+    relation:
+      kind: component
+      target: secp256k1
+      reuse: false
+      role: ECDSA group for transaction verification
+decisions:
+  - id: bitcoin-ecdsa-crqc-decision
+    scope:
+      from: bitcoin-ecdsa-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The known verification point permits recovery of a signing scalar in this model. Only individual
+      signature authenticity is in scope. No confirmation race, spendability or hash inversion is assumed.
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

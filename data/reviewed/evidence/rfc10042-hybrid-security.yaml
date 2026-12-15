@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc10042-hybrid-security
+publisher: IETF
+title: Post-Quantum/Traditional Hybrid Key Exchange with the Module-Lattice-Based Key-Encapsulation
+  Mechanism for Use in SSH
+url: https://www.rfc-editor.org/rfc/rfc10042.html
+document_id: RFC 10042
+document_version: RFC 10042
+locator: Sections 1 and 5. Independence and security relative to the stronger scheme, per-connection
+  randomness, KDF and random-oracle assumptions.
+accessed_at: 2026-12-15T03:59:30.412Z
+reviewed_at: 2026-12-15T04:01:00.815Z
+specification_status: final
+source_published_at: 2026-08
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

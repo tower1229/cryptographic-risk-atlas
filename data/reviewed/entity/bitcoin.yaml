@@ -5,8 +5,8 @@ name: Bitcoin
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:47:44.150Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-15T03:52:23.000Z
+  reviewer: Codex primary-source review and same-agent second pass on Bitcoin spend authorization
 synonyms:
   - BTC
 identifiers: []
@@ -33,4 +33,88 @@ facts:
       target: bitcoin-hash160
       reuse: false
       role: Script hash operation
-decisions: []
+  - id: bitcoin-component-bitcoin-ecdsa
+    scope:
+      entity: bitcoin
+    evidence:
+      - google-quantumai-bitcoin-outputs
+    relation:
+      kind: component
+      target: bitcoin-ecdsa
+      reuse: false
+      role: P2PK, P2PKH and P2WPKH transaction signatures with exposed signer key
+  - id: bitcoin-component-sha-256
+    scope:
+      entity: bitcoin
+    evidence:
+      - bitcoin-header-hash
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Double hashing of block headers and Merkle tree inputs
+  - id: bitcoin-ecdsa-spend-crqc
+    scope:
+      entity: bitcoin
+      protocol: Bitcoin
+      use: spend-authorization
+      property: spend-authorization-unforgeability
+      threat: CRQC running Shor’s algorithm
+      when:
+        bitcoin_output_type: [P2PK, P2PKH, P2WPKH]
+        signer_public_key_known: true
+    kind: quantum-attack
+    statement: >-
+      For an unspent standard single-key output, the output script identifies the type.
+      The adversary must already know the corresponding valid verification key. P2PK
+      publishes it directly. For P2PKH and P2WPKH a prior disclosure must supply a key
+      whose encoding matches the committed hash. The Bitcoin at-rest analysis shows
+      that quantum recovery of the key permits a forged transaction to satisfy this
+      output's authorization check.
+    evidence:
+      - google-quantumai-bitcoin-outputs
+      - bitcoin-p2pkh-spend
+      - bip141-witness-p2wpkh
+      - proos-zalka-ecdlp
+  - id: bitcoin-taproot-spend-crqc
+    scope:
+      entity: bitcoin
+      protocol: Bitcoin
+      use: spend-authorization
+      property: spend-authorization-unforgeability
+      threat: CRQC running Shor’s algorithm
+      when:
+        bitcoin_output_type: P2TR
+        signer_public_key_known: true
+    kind: quantum-attack
+    statement: >-
+      A P2TR output publishes the tweaked output key. For a valid public point,
+      the Bitcoin at-rest analysis identifies an unauthorized spend via the key
+      path under quantum discrete-log recovery. Under BIP 341 a valid BIP 340
+      signature for that output key satisfies key-path authorization independently
+      of any alternative script path.
+    evidence:
+      - google-quantumai-bitcoin-outputs
+      - bip341-spec
+      - bip340-spec
+      - proos-zalka-ecdlp
+decisions:
+  - id: bitcoin-ecdsa-spend-qv
+    scope:
+      from: bitcoin-ecdsa-spend-crqc
+    status: quantum-vulnerable
+    criteria: [M-QV-001]
+    reason: >-
+      The matching public key and a forged ECDSA signature meet the single-key spend
+      requirements. A key hash alone does not establish exposure. This concerns
+      authorization of that output, without predicting transaction confirmation or
+      a break of Bitcoin consensus.
+  - id: bitcoin-taproot-spend-qv
+    scope:
+      from: bitcoin-taproot-spend-crqc
+    status: quantum-vulnerable
+    criteria: [M-QV-001]
+    reason: >-
+      The key path alone authorizes a spend under BIP 341. Additional checks in
+      alternative script paths do not protect this path. This finding concerns
+      authorization of that output and makes no claim about mining or consensus.

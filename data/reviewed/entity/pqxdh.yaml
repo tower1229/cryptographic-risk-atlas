@@ -78,6 +78,76 @@ facts:
       required by this library version.
     evidence:
       - libsignal-v075-pqxdh-required
+  - id: pqxdh-component-x25519
+    scope:
+      entity: pqxdh
+    evidence:
+      - signal-pqxdh-primitives
+    relation:
+      kind: component
+      target: x25519
+      reuse: false
+      role: DH option for Curve25519
+  - id: pqxdh-component-x448
+    scope:
+      entity: pqxdh
+    evidence:
+      - signal-pqxdh-primitives
+    relation:
+      kind: component
+      target: x448
+      reuse: false
+      role: Alternative DH option for Curve448
+  - id: pqxdh-component-xeddsa
+    scope:
+      entity: pqxdh
+    evidence:
+      - signal-pqxdh-primitives
+    relation:
+      kind: component
+      target: xeddsa
+      reuse: false
+      role: Prekey signatures
+  - id: pqxdh-component-hkdf
+    scope:
+      entity: pqxdh
+    evidence:
+      - signal-pqxdh-primitives
+    relation:
+      kind: component
+      target: hkdf
+      reuse: false
+      role: Initial shared-secret derivation
+  - id: pqxdh-component-sha-256
+    scope:
+      entity: pqxdh
+    evidence:
+      - signal-pqxdh-primitives
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Example 256-bit digest for HKDF
+  - id: pqxdh-component-sha-512
+    scope:
+      entity: pqxdh
+    evidence:
+      - signal-pqxdh-primitives
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Example 512-bit digest for HKDF
+  - id: pqxdh-component-crystals-kyber
+    scope:
+      entity: pqxdh
+    evidence:
+      - signal-pqxdh-rev3
+    relation:
+      kind: component
+      target: crystals-kyber
+      reuse: false
+      role: Example IND-CCA KEM parameter Kyber-1024, application dependent
 decisions:
   - id: pqxdh-public-key-crqc-decision
     scope:

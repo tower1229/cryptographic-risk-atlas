@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: xrpl-validation-key-250
+publisher: XRPL Foundation
+title: STValidation.cpp
+url: https://github.com/XRPLF/rippled/blob/2.5.0/src/libxrpl/protocol/STValidation.cpp
+document_id: rippled
+document_version: 2.5.0
+locator: STValidation::isValid, getSignerPublic key type assertion and verifyDigest.
+accessed_at: 2026-12-15T03:32:45.080Z
+reviewed_at: 2026-12-15T03:35:18.373Z
+specification_status: not_applicable
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

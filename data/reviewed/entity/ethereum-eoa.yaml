@@ -63,6 +63,16 @@ facts:
     evidence:
       - ethereum-pqai-dec2026
       - proos-zalka-ecdlp
+  - id: ethereum-eoa-component-secp256k1
+    scope:
+      entity: ethereum-eoa
+    evidence:
+      - eip7702-spec
+    relation:
+      kind: component
+      target: secp256k1
+      reuse: false
+      role: EIP-7702 transaction and authorization signing curve
 decisions:
   - id: ethereum-eoa-public-key-crqc-decision
     scope:

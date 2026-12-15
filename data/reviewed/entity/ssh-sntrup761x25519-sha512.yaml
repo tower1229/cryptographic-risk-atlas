@@ -67,6 +67,36 @@ facts:
       - openssh-85-default-kex
       - openssh-89-default-kex
       - openssh-90-default-kex
+  - id: ssh-sntrup761x25519-sha512-component-sntrup761
+    scope:
+      entity: ssh-sntrup761x25519-sha512
+    evidence:
+      - rfc9941-sntrup761
+    relation:
+      kind: component
+      target: sntrup761
+      reuse: false
+      role: KEM contribution
+  - id: ssh-sntrup761x25519-sha512-component-x25519
+    scope:
+      entity: ssh-sntrup761x25519-sha512
+    evidence:
+      - rfc9941-sntrup761
+    relation:
+      kind: component
+      target: x25519
+      reuse: false
+      role: Ephemeral ECDH contribution
+  - id: ssh-sntrup761x25519-sha512-component-sha-512
+    scope:
+      entity: ssh-sntrup761x25519-sha512
+    evidence:
+      - rfc9941-sntrup761
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Hash of the KEM secret followed by the ECDH secret
 decisions:
   - id: ssh-sntrup761x25519-sha512-hybrid-floor
     scope:

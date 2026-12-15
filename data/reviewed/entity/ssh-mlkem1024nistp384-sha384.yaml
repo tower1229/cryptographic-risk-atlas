@@ -5,8 +5,8 @@ name: mlkem1024nistp384-sha384
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:41:08.823Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-15T04:01:00.815Z
+  reviewer: Codex, composite review and same-agent second pass, Methodology 0.3.1
 identifiers: []
 facts:
   - id: ssh-mlkem1024nistp384-sha384-construction
@@ -19,6 +19,48 @@ facts:
       shared secret followed by the ECDH shared secret.
     evidence:
       - rfc10042-ssh-hybrid
+  - id: ssh-mlkem1024nistp384-sha384-component-ml-kem-1024
+    scope:
+      entity: ssh-mlkem1024nistp384-sha384
+    evidence:
+      - rfc10042-ssh-hybrid
+    relation:
+      kind: component
+      target: ml-kem-1024
+      reuse: false
+      role: KEM contribution
+  - id: ssh-mlkem1024nistp384-sha384-component-secp384r1
+    scope:
+      entity: ssh-mlkem1024nistp384-sha384
+    evidence:
+      - rfc10042-ssh-hybrid
+    relation:
+      kind: component
+      target: secp384r1
+      reuse: false
+      role: Ephemeral ECDH contribution
+  - id: ssh-mlkem1024nistp384-sha384-component-sha-384
+    scope:
+      entity: ssh-mlkem1024nistp384-sha384
+    evidence:
+      - rfc10042-ssh-hybrid
+    relation:
+      kind: component
+      target: sha-384
+      reuse: false
+      role: Hash of the KEM secret followed by the ECDH secret
+  - id: ssh-mlkem1024nistp384-sha384-combiner-assumptions
+    scope:
+      entity: ssh-mlkem1024nistp384-sha384
+      protocol: SSH
+      use: key-agreement
+      property: key-establishment-secrecy
+    kind: definition
+    statement: RFC 10042 describes security relative to the stronger independent scheme. Section 5 requires
+      fresh ephemeral key pairs and fresh encapsulation randomness. The passive argument assumes hash
+      behavior as a KDF, while the chosen-ciphertext argument uses a stronger random-oracle assumption.
+    evidence:
+      - rfc10042-hybrid-security
 decisions:
   - id: ssh-mlkem1024nistp384-sha384-hybrid-floor
     scope:

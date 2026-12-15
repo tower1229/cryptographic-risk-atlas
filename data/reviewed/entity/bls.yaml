@@ -35,6 +35,16 @@ facts:
       - cfrg-bls-signature-v04
       - proos-zalka-ecdlp
     kind: quantum-attack
+  - id: bls-component-bls12-381
+    scope:
+      entity: bls
+    evidence:
+      - ethereum-phase0-bls-v150
+    relation:
+      kind: component
+      target: bls12-381
+      reuse: false
+      role: Ethereum Beacon Chain ciphersuite group
 decisions:
   - id: bls-beacon-validator-decision
     scope:

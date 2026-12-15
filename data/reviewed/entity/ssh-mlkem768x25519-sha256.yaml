@@ -5,8 +5,8 @@ name: mlkem768x25519-sha256
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:33:36.908Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-15T04:01:00.815Z
+  reviewer: Codex, composite review and same-agent second pass, Methodology 0.3.1
 identifiers: []
 facts:
   - id: ssh-mlkem768x25519-sha256-construction
@@ -47,6 +47,48 @@ facts:
     statement: OpenSSH 10.6 added a default-enabled sshd log message for a negotiated non-post-quantum exchange.
     evidence:
       - openssh-106-release
+  - id: ssh-mlkem768x25519-sha256-component-ml-kem-768
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+    evidence:
+      - rfc10042-ssh-hybrid
+    relation:
+      kind: component
+      target: ml-kem-768
+      reuse: false
+      role: KEM contribution
+  - id: ssh-mlkem768x25519-sha256-component-x25519
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+    evidence:
+      - rfc10042-ssh-hybrid
+    relation:
+      kind: component
+      target: x25519
+      reuse: false
+      role: Ephemeral ECDH contribution
+  - id: ssh-mlkem768x25519-sha256-component-sha-256
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+    evidence:
+      - rfc10042-ssh-hybrid
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Hash of the KEM secret followed by the ECDH secret
+  - id: ssh-mlkem768x25519-sha256-combiner-assumptions
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+      protocol: SSH
+      use: key-agreement
+      property: key-establishment-secrecy
+    kind: definition
+    statement: RFC 10042 describes security relative to the stronger independent scheme. Section 5 requires
+      fresh ephemeral key pairs and fresh encapsulation randomness. The passive argument assumes hash
+      behavior as a KDF, while the chosen-ciphertext argument uses a stronger random-oracle assumption.
+    evidence:
+      - rfc10042-hybrid-security
 decisions:
   - id: ssh-mlkem768x25519-sha256-hybrid-floor
     scope:

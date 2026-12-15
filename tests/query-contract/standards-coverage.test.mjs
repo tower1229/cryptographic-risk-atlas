@@ -201,7 +201,7 @@ test('generated JSON and all Markdown blocks update together for an isolated val
     const old = readFileSync(doc, 'utf8').replace(/(<!-- stats:[\w-]+ -->)\n[\s\S]*?(?=<!-- \/stats:)/g, '$1\nStale.\n');
     writeFileSync(doc, old.replace('## External policy leads', manual + '\n\n## External policy leads'));
     syncStats(root, { snapshot, write: true });
-    assert.match(readFileSync(doc, 'utf8'), /Catalogue presence is 88\/98/);
+    assert.match(readFileSync(doc, 'utf8'), /Catalogue presence is 89\/98/);
     assert.match(readFileSync(doc, 'utf8'), /Reviewed fact coverage is 44\/46/);
 
     const record = futureHash('shake128', properties);
@@ -215,7 +215,7 @@ test('generated JSON and all Markdown blocks update together for an isolated val
     const generated = readFileSync(doc, 'utf8');
     const result = JSON.parse(readFileSync(stats)).coverage.standards;
     assert.ok(generated.includes(manual + '\n\n## External policy leads'));
-    assert.match(generated, /Catalogue presence is 88\/98/);
+    assert.match(generated, /Catalogue presence is 89\/98/);
     assert.match(generated, /Reviewed fact coverage is 45\/46 \(97\.8%\)/);
     assert.match(generated, /\| 15\/16 \(93\.8%\) \|/);
     assert.match(generated, /1 Table 8 gap remains/);

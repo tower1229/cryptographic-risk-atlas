@@ -58,6 +58,16 @@ facts:
       output type.
     evidence:
       - bip361-sunset
+  - id: bitcoin-taproot-component-bitcoin-bip340
+    scope:
+      entity: bitcoin-taproot
+    evidence:
+      - bip341-spec
+    relation:
+      kind: component
+      target: bitcoin-bip340
+      reuse: false
+      role: Key-path signature verification
 decisions:
   - id: bitcoin-taproot-public-key-crqc-decision
     scope:

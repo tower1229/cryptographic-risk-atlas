@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: secp521r1
+name: P-521
+kind: configuration
+identifiers: []
+facts:
+  - id: secp521r1-definition
+    scope:
+      entity: secp521r1
+    kind: definition
+    statement: SEC 2 defines the prime-field curve secp521r1. Selecting a curve alone leaves the operation
+      unspecified.
+    evidence:
+      - sec2-p521
+decisions: []
+synonyms:
+  - secp521r1
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

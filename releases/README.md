@@ -4,13 +4,16 @@
 
 For the next data change:
 
-1. Use a full local history and start with the last approved source commit. The first such commit is `c3d68a3073c3301e084957b1a940216896e9c1dd9760b9042cc0402a98388176`. With the current schema and methodology, these commands rebuild that snapshot, export the proposed version, and write the change queue. Run them from the repository root and choose new output paths.
+1. Use a full local history. Before editing data, run `npm run check:release:actual` on the approved base and record its full `git rev-parse HEAD`. The last `after_sha256` in [approvals.json](approvals.json) identifies the required baseline bytes. The same entry's `before_commit` identifies the preceding version. Use the recorded base in place of `BASE_COMMIT` below. Run these commands from the repository root with new output paths.
 
    ```sh
-   node scripts/release/rebuild-snapshot.mjs --commit c3d68a3073c3301e084957b1a940216896e9c1dd9760b9042cc0402a98388176 old-public.json
+   node scripts/release/rebuild-snapshot.mjs --commit BASE_COMMIT old-public.json
+   node scripts/check-real-release.mjs --snapshot old-public.json
    npm run export:public -- --output proposed-public.json
    node scripts/review-release.mjs old-public.json proposed-public.json --output change-queue.json
    ```
+
+   Check the baseline before appending a new approval entry. Reconstruction reads the chosen commit's reviewed records, criteria and methodology version using the current publisher. For example, the [composite review](../docs/reviews/composite-components.zh-CN.md) compares the 0.3.0 baseline at `b67da8d` with 0.3.1. The criteria digest stays identical across that transition.
 
 2. Review each changed published object and criterion item, including affected paths. Specify every old direct and projected case's retained, replaced or withdrawn ranges. Use `buildReceipt(before, after, { trigger, replacements, explainChange, reviewFact })` from the native verifier to enumerate the receipt and partition same-ID or explicitly mapped replacements. Supply the reviewed reasons and dispositions in the two callbacks. Check its partitions and adjust the scope and reasons where the review requires a finer split. Keep unresolved individual reviews as `individual-review`. Verify the resulting complete JSON by passing it as the third argument to `scripts/review-release.mjs`. [Native comparison and verifier](../scripts/review-release.mjs)
 

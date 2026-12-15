@@ -17,4 +17,53 @@ facts:
     statement: Bitcoin Script OP_HASH160 applies SHA-256 and then RIPEMD-160 to the supplied stack item.
     evidence:
       - bitcoin-script-hash160
-decisions: []
+  - id: bitcoin-hash160-component-sha-256
+    scope:
+      entity: bitcoin-hash160
+    evidence:
+      - bitcoin-script-hash160
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Inner hash of the stack item
+  - id: bitcoin-hash160-component-ripemd-160
+    scope:
+      entity: bitcoin-hash160
+    evidence:
+      - bitcoin-script-hash160
+    relation:
+      kind: component
+      target: ripemd-160
+      reuse: false
+      role: Outer hash of the SHA-256 result
+  - id: bitcoin-hash160-p2wpkh-premise
+    scope:
+      entity: bitcoin-hash160
+      use: hashing
+      property: preimage-resistance
+      protocol: Bitcoin P2WPKH
+      when:
+        signer_public_key_known: false
+    kind: definition
+    statement: A version-zero P2WPKH witness program commits to the HASH160 of an encoded public key. The
+      quantum exposure analysis distinguishes finding a public key from its hash from recovering a scalar
+      for a disclosed key.
+    evidence:
+      - bip141-witness-p2wpkh
+      - bitcoin-script-hash160
+      - google-quantumai-bitcoin-outputs
+decisions:
+  - id: bitcoin-hash160-p2wpkh-review
+    scope:
+      from: bitcoin-hash160-p2wpkh-premise
+      narrow:
+        threat: Quantum preimage search against an unrevealed P2WPKH key hash
+    status: to-confirm
+    question: What post-quantum security category applies to preimage search for a valid public-key encoding
+      matching this P2WPKH hash?
+    resolution_needed: A reviewed work factor or category comparison for the composed HASH160 operation on
+      this input domain and the specified preimage property.
+    reason: The exposure analysis distinguishes key disclosure from hash inversion but does not establish the
+      category of this composition. A collision estimate for RIPEMD-160 does not settle this preimage
+      question.

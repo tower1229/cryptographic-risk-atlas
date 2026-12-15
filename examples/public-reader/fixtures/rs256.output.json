@@ -1,9 +1,9 @@
 {
   "schema_version": "0.6.0",
   "release": {
-    "methodology_revision": "0.3.0",
+    "methodology_revision": "0.3.1",
     "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
-    "data_revision": "sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f"
+    "data_revision": "sha256:73d938a5a6cf630221b7e6ec8b50742e5b01370a4c21a12dc2c3e2f9aeea3c8c"
   },
   "input": {
     "value": "RS256",

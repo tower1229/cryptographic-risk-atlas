@@ -47,6 +47,116 @@ facts:
     evidence:
       - rfc9383-spake2plus
       - proos-zalka-ecdlp
+  - id: spake2plus-component-secp256r1
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: secp256r1
+      reuse: false
+      role: P-256 suite group
+  - id: spake2plus-component-secp384r1
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: secp384r1
+      reuse: false
+      role: P-384 suite group
+  - id: spake2plus-component-secp521r1
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: secp521r1
+      reuse: false
+      role: P-521 suite group
+  - id: spake2plus-component-edwards25519
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: edwards25519
+      reuse: false
+      role: Edwards group option
+  - id: spake2plus-component-edwards448
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: edwards448
+      reuse: false
+      role: Edwards group option
+  - id: spake2plus-component-sha-256
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Transcript digest option
+  - id: spake2plus-component-sha-512
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Transcript digest option
+  - id: spake2plus-component-hkdf
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: hkdf
+      reuse: false
+      role: Derivation in Table 1 suites
+  - id: spake2plus-component-hmac
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: hmac
+      reuse: false
+      role: Confirmation MAC option
+  - id: spake2plus-component-cmac
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: cmac
+      reuse: false
+      role: CMAC-AES-128 confirmation option
+  - id: spake2plus-component-aes-128
+    scope:
+      entity: spake2plus
+    evidence:
+      - rfc9383-spake2plus
+    relation:
+      kind: component
+      target: aes-128
+      reuse: false
+      role: AES primitive in the CMAC option
 decisions:
   - id: spake2plus-recorded-exchange-decision
     scope:

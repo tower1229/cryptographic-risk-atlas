@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: bitcoin-p2pkh-spend
+publisher: Bitcoin Developer Guide
+title: Transactions
+url: https://developer.bitcoin.org/devguide/transactions.html
+document_id: Bitcoin Developer Guide, Transactions
+document_version: Developer Guide
+locator: P2PKH Script Validation, key generation, public-key hash and signature script using secp256k1 ECDSA.
+accessed_at: 2026-12-15T03:32:45.080Z
+reviewed_at: 2026-12-15T03:35:18.373Z
+specification_status: not_applicable
+license_note: Project-authored factual summary and passage locator.
+review_status: reviewed

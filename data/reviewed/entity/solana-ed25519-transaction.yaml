@@ -51,6 +51,16 @@ facts:
     evidence:
       - solana-signature-precompiles
       - solana-transaction-format
+  - id: solana-ed25519-transaction-component-rfc8032-ed25519
+    scope:
+      entity: solana-ed25519-transaction
+    evidence:
+      - solana-transaction-format
+    relation:
+      kind: component
+      target: rfc8032-ed25519
+      reuse: false
+      role: Ed25519 signature family for the serialized transaction message
 decisions:
   - id: solana-ed25519-transaction-public-key-crqc-decision
     scope:

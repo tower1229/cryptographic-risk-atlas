@@ -1,0 +1,116 @@
+schema_version: 0.6.0
+record_type: entity
+id: signal-double-ratchet
+name: Signal Double Ratchet
+kind: composite
+identifiers: []
+facts:
+  - id: signal-double-ratchet-definition
+    scope:
+      entity: signal-double-ratchet
+    kind: definition
+    statement: The classical ratchet mixes Diffie-Hellman outputs into the root chain and advances symmetric
+      message chains.
+    evidence:
+      - signal-ratchet-recommendations
+  - id: signal-double-ratchet-crqc
+    scope:
+      entity: signal-double-ratchet
+      protocol: Signal Double Ratchet
+      use: key-agreement
+      property: post-compromise-security
+      conditions:
+        - A one-time compromise exposes the classical ratchet state, and subsequent DH public shares and
+          encrypted traffic are recorded.
+        - Recovery relies on classical DH alone, without an independent fresh secret.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: Section 8.11 describes loss of classical ratchet healing when an adversary records later
+      traffic after device compromise and subsequently has a CRQC.
+    evidence:
+      - signal-ratchet-recommendations
+      - signal-spqr-rollout
+      - proos-zalka-ecdlp
+  - id: signal-double-ratchet-component-x25519
+    scope:
+      entity: signal-double-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: x25519
+      reuse: false
+      role: Recommended DH option
+  - id: signal-double-ratchet-component-x448
+    scope:
+      entity: signal-double-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: x448
+      reuse: false
+      role: Alternative recommended DH option
+  - id: signal-double-ratchet-component-hkdf
+    scope:
+      entity: signal-double-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: hkdf
+      reuse: false
+      role: Recommended root chain KDF
+  - id: signal-double-ratchet-component-hmac
+    scope:
+      entity: signal-double-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: hmac
+      reuse: false
+      role: Recommended symmetric chain KDF
+  - id: signal-double-ratchet-component-sha-256
+    scope:
+      entity: signal-double-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Recommended HKDF digest option
+  - id: signal-double-ratchet-component-sha-512
+    scope:
+      entity: signal-double-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Alternative recommended HKDF digest option
+  - id: signal-double-ratchet-component-aes-256
+    scope:
+      entity: signal-double-ratchet
+    evidence:
+      - signal-ratchet-recommendations
+    relation:
+      kind: component
+      target: aes-256
+      reuse: false
+      role: CBC encryption in the optional ENCRYPT example with HMAC. SIV is an alternative.
+decisions:
+  - id: signal-double-ratchet-crqc-decision
+    scope:
+      from: signal-double-ratchet-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Quantum recovery of the recorded DH contributions defeats the sole source of fresh secret input in
+      this scenario. The conclusion excludes the combined Triple Ratchet key.
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-15T03:35:18.373Z
+  reviewer: Codex, primary-source review and same-agent second pass (component audit)

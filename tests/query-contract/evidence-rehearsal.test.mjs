@@ -49,7 +49,7 @@ test('the 96-bit erratum supersedes the active estimate across the reviewed sign
   const { base, proposed, receipt } = scenario;
   assert.deepEqual(publicDataset(read(scenario.full)), proposed);
   assert.deepEqual(proposed.criteria, base.criteria);
-  assert.equal(proposed.release.methodology_revision, '0.3.0');
+  assert.equal(proposed.release.methodology_revision, '0.3.1');
   assert.equal(proposed.release.criteria_revision, base.release.criteria_revision);
   assert.equal(byId(base.evidence, erratumId), undefined);
   const source = byId(proposed.evidence, erratumId);

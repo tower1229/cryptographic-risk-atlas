@@ -57,6 +57,66 @@ facts:
       - signal-x3dh-rev1
       - rfc7748-risk-review
       - proos-zalka-ecdlp
+  - id: x3dh-component-x25519
+    scope:
+      entity: x3dh
+    evidence:
+      - signal-x3dh-primitives
+    relation:
+      kind: component
+      target: x25519
+      reuse: false
+      role: DH option for Curve25519
+  - id: x3dh-component-x448
+    scope:
+      entity: x3dh
+    evidence:
+      - signal-x3dh-primitives
+    relation:
+      kind: component
+      target: x448
+      reuse: false
+      role: Alternative DH option for Curve448
+  - id: x3dh-component-xeddsa
+    scope:
+      entity: x3dh
+    evidence:
+      - signal-x3dh-primitives
+    relation:
+      kind: component
+      target: xeddsa
+      reuse: false
+      role: Prekey signatures
+  - id: x3dh-component-hkdf
+    scope:
+      entity: x3dh
+    evidence:
+      - signal-x3dh-primitives
+    relation:
+      kind: component
+      target: hkdf
+      reuse: false
+      role: Initial shared-secret derivation
+  - id: x3dh-component-sha-256
+    scope:
+      entity: x3dh
+    evidence:
+      - signal-x3dh-primitives
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Example 256-bit digest for HKDF
+  - id: x3dh-component-sha-512
+    scope:
+      entity: x3dh
+    evidence:
+      - signal-x3dh-primitives
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Example 512-bit digest for HKDF
 decisions:
   - id: x3dh-classical-dh-decision
     scope:
