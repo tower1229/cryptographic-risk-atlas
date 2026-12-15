@@ -89,7 +89,7 @@ try {
   const { values } = parseArgs({ options: { all: { type: 'boolean' }, 'digest-file': { type: 'string' } } });
   assert.ok(npm, 'Invoke this check with npm run check or npm run check:all');
   if (values.all) {
-    withTemporaryDirectory(join(tmpdir(), 'pqc checks 数据-'), (directory) => checkAll(directory, values['digest-file']));
+    withTemporaryDirectory(join(tmpdir(), 'pqc checks data ✓-'), (directory) => checkAll(directory, values['digest-file']));
   } else {
     assert.equal(values['digest-file'], undefined, '--digest-file requires check:all');
     check();

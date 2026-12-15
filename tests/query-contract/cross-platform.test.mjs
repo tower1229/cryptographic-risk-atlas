@@ -10,7 +10,7 @@ import { withTemporaryDirectory } from '../../scripts/cli-files.mjs';
 import { readGitBlobs, withHistoricalTree } from '../../scripts/release/git-history.mjs';
 import { sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
 
-const inTemp = (run) => withTemporaryDirectory(join(tmpdir(), 'pqc test 数据 #'), run);
+const inTemp = (run) => withTemporaryDirectory(join(tmpdir(), 'pqc test data ✓ #'), run);
 const scriptPath = (name) => fileURLToPath(new URL(`../../scripts/${name}.mjs`, import.meta.url));
 const node = (script, args, cwd) => spawnSync(process.execPath, [scriptPath(script), ...args], {
   cwd, maxBuffer: 8 * 1024 * 1024,
@@ -19,7 +19,7 @@ const node = (script, args, cwd) => spawnSync(process.execPath, [scriptPath(scri
 for (const name of ['public', 'data']) {
   test(`export:${name} writes the same UTF-8 bytes to stdout and a new file`, () => inTemp((cwd) => {
     const script = `export-${name}`;
-    const filename = 'export 数据 #.json';
+    const filename = 'export data ✓ #.json';
     const output = join(cwd, filename);
     const toStdout = node(script, [], cwd);
     assert.equal(toStdout.status, 0, toStdout.stderr.toString());
@@ -48,7 +48,7 @@ test('Git history reads original blob bytes and returns repository-relative path
   const git = (...args) => execFileSync('git', args, { cwd });
   git('init', '--quiet');
   mkdirSync(join(cwd, 'files'));
-  const names = ['files/empty.bin', 'files/历史 #.bin'];
+  const names = ['files/empty.bin', 'files/history ✓ #.bin'];
   const payload = Buffer.from([0xef, 0xbb, 0xbf, 0, 13, 10, 0xff]);
   writeFileSync(join(cwd, names[0]), '');
   writeFileSync(join(cwd, names[1]), payload);
@@ -79,7 +79,7 @@ test('Temporary historical files are removed on successful and failed child exec
 });
 
 test('Release snapshot and change queue can be written without shell redirection', () => inTemp((cwd) => {
-  const before = 'T1 快照.json';
+  const before = 'T1 snapshot ✓.json';
   const after = 'approved snapshot.json';
   const from = node('release/rebuild-snapshot', [before], cwd);
   assert.equal(from.status, 0, from.stderr.toString());
