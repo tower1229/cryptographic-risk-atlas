@@ -1,9 +1,10 @@
+import { atlas, coverage } from './atlas.mjs';
+import { esc } from './escape.mjs';
 import { fixedIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
 import { benchmark } from '../../examples/identifiers/benchmark.mjs';
 
 const repo = 'https://github.com/tower1229/pqc-risk-db';
 const kinds = { scheme: 'Scheme', configuration: 'Configuration', registry_mapping: 'Registry mapping', composite: 'Composite' };
-const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const list = (rows, fn) => rows.map(fn).join('');
 const json = (value) => `<pre>${esc(JSON.stringify(value, null, 2))}</pre>`;
 const identifiers = (e) => [...(e.synonyms ?? []), ...e.identifiers.map(i => i.namespace + ' · ' + i.value)];
@@ -30,11 +31,11 @@ function heading(title, text) {
 
 function page(title, tab, data, digest, body, prefix = '') {
   const { data_revision, methodology_revision } = data.release;
-  const nav = [['index', 'Catalogue'], ['evidence', 'Evidence'], ['compare', 'Compare']];
+  const nav = [['index', 'Catalogue'], ['atlas', 'Atlas'], ['evidence', 'Evidence'], ['compare', 'Compare'], ['coverage', 'Coverage']];
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · PQC Risk DB</title><link rel="stylesheet" href="${prefix}style.css">
-<script defer src="${prefix}browse.js"></script></head>
+<script defer src="${prefix}browse.js"></script>${tab === 'atlas' ? '<link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script>' : ''}</head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="${prefix}index.html"><span aria-hidden="true">◎</span> PQC Risk DB</a>
 <nav>${list(nav, ([id, label]) => `<a href="${prefix}${id}.html"${tab === id ? ' aria-current="page"' : ''}>${label}</a>`)}</nav>
@@ -99,7 +100,8 @@ function detail(e, decisions, revision, external = []) {
     ${external.length ? `<details><summary>External identifier crosswalk · ${external.length}</summary>
       <p>These search aids come from the identifier adapter, outside the approved snapshot. Declared parameters are unverified.</p>
       ${list(external, ({ input, sources }) => `<a class="cite" href="${esc(sources[0])}">${esc(input.namespace)} · ${esc(input.value)} ↗</a>`)}</details>` : ''}
-    <p><a href="../compare.html#left=${e.id}">Compare this entity →</a></p>
+    <p><a href="../compare.html#left=${e.id}">Compare this entity →</a>
+      ${e.kind === 'composite' ? ` · <a href="../atlas.html#${e.id}">Explore in Atlas →</a>` : ''}</p>
     ${links(e, 'entity', revision)}
     <h2>Scoped assessments</h2><p>Read each scope separately. A projection applies a decision through a recorded binding. No asset observations have been evaluated.</p>
     ${assessments(decisions, '../')}
@@ -144,6 +146,8 @@ export function* pages(data, digest) {
   yield ['index.html', page('Catalogue', 'index', data, digest, catalogue(entities, byId, external))];
   yield ['evidence.html', page('Evidence', 'evidence', data, digest, evidence(data))];
   yield ['compare.html', page('Compare', 'compare', data, digest, compare(entities, byId))];
+  yield ['atlas.html', page('Atlas', 'atlas', data, digest, atlas(entities, byId))];
+  yield ['coverage.html', page('Coverage', 'coverage', data, digest, coverage(data))];
   for (const e of entities) {
     yield [`entities/${e.id}.html`, page(e.name, 'index', data, digest,
       detail(e, byId.get(e.id) ?? [], data.release.data_revision, external.get(e.id)), '../')];
