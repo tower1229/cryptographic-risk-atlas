@@ -1,4 +1,4 @@
-# PQC Risk DB Phase 1 internal candidate for maintainers
+# Cryptographic Risk Atlas · PQC Risk DB Phase 1 internal candidate for maintainers
 
 Keep this bundle alongside `consumer/` from the same candidate. The full export and audit material are for internal maintenance. See `consumer/LICENSE_POLICY.md` for the terms that apply to project-authored material. Review third-party excerpts in the full export separately.
 

@@ -1,5 +1,7 @@
 # Source and review policy
 
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
+
 The [data contract](docs/DATA_CONTRACT.md) defines facts, evidence links and scoped decisions.
 
 ## Select a source for each claim

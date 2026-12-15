@@ -2,7 +2,7 @@
   "name": "pqc-risk-db",
   "version": "0.1.0",
   "private": true,
-  "description": "Source-backed public cryptographic risk knowledge data",
+  "description": "Cryptographic Risk Atlas — PQC Risk DB, an evidence-backed database of classical and quantum cryptographic risks",
   "license": "0BSD",
   "type": "module",
   "engines": {

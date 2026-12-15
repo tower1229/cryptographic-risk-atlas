@@ -2,7 +2,7 @@
 
 Project-authored material requires no attribution. The guidance below supports reproducible research. Third-party material remains subject to the terms of its original source.
 
-When citing a project decision, identify **PQC Risk DB** and the **Phase 1 internal candidate**. Include the Git commit, schema and methodology versions, `release.data_revision`, `release.criteria_revision`, and the SHA-256 of `public.json` from the version manifest. Give the stable IDs and applicability scope used in your work. For a projection, cite both the original decision and the binding path. [Version manifest](../version.json)
+When citing a project decision, identify **PQC Risk DB** from **Cryptographic Risk Atlas** and the **Phase 1 internal candidate**. Include the Git commit, schema and methodology versions, `release.data_revision`, `release.criteria_revision`, and the SHA-256 of `public.json` from the version manifest. Give the stable IDs and applicability scope used in your work. For a projection, cite both the original decision and the binding path. [Version manifest](../version.json)
 
 For example, follow the fixed RS256 output to `rsa-short-sig-r16-a` and record `origin.path`, criterion `R16-A`, supporting fact `rsa-short-sig-range-strength`, and the original locators in `sources`. Distinguish the specification requirement, the values supported by the sources, and the project's inference for a nonstandard modulus length. When citing an institutional policy, record the institution, original status, scope, and document version separately. [Fixed RS256 output](../examples/public-reader/fixtures/rs256.output.json)
 

@@ -1,5 +1,7 @@
 # External identifier sample
 
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
+
 Run with Node.js 24 and a verified Schema 0.6.0 public export.
 
 ```sh

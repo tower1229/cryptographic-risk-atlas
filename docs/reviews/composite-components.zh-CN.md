@@ -4,7 +4,7 @@
 
 ### 人工确认
 
-2026-12-15，项目维护者确认 [PR #23](https://github.com/tower1229/pqc-risk-db/pull/23) 中提交 `54be5d4` 的全部 11 项 M-QV-001 判断，同意按原适用条件保留“量子脆弱”评定并合并。范围包括 Bitcoin ECDSA 与两条支出路径、Ethereum EOA、Signal 经典 Double Ratchet 恢复、Solana 单签、X448、XEdDSA、XRPL 主密钥与常规密钥授权及单个验证者签名。此次确认针对评定处置，原始证据复查仍由上述代理完成。[回执](../../releases/composite-components.review.json)中的 `individual-review` 标识判据需要逐项判断的方式。
+2026-12-15，项目维护者确认 [PR #23](https://github.com/tower1229/cryptographic-risk-atlas/pull/23) 中提交 `54be5d4` 的全部 11 项 M-QV-001 判断，同意按原适用条件保留“量子脆弱”评定并合并。范围包括 Bitcoin ECDSA 与两条支出路径、Ethereum EOA、Signal 经典 Double Ratchet 恢复、Solana 单签、X448、XEdDSA、XRPL 主密钥与常规密钥授权及单个验证者签名。此次确认针对评定处置，原始证据复查仍由上述代理完成。[回执](../../releases/composite-components.review.json)中的 `individual-review` 标识判据需要逐项判断的方式。
 
 ## 核查结果
 

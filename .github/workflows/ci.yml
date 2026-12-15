@@ -86,7 +86,7 @@ jobs:
   deploy-pages:
     name: Deploy verified catalogue
     needs: compare-digests
-    if: github.repository == 'tower1229/pqc-risk-db' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'tower1229/cryptographic-risk-atlas' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

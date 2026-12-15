@@ -1,5 +1,7 @@
 # Read a CycloneDX cryptography inventory offline
 
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
+
 Use Node.js 24 from the directory containing `examples/` and `scripts/` with a verified `public.json`. In a source checkout, create a local snapshot with `npm run export:public -- --output public.json` at a new path.
 
 ```sh

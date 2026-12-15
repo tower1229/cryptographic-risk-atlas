@@ -1,4 +1,4 @@
-# PQC Risk DB offline snapshot
+# Cryptographic Risk Atlas · PQC Risk DB offline snapshot
 
 Start with [version.json](version.json) for the source commit, distribution version, schema, methodology, data revision and SHA-256 of [public.json](public.json). The distribution version identifies a package, even when the data bytes are unchanged. Read the [change history](CHANGELOG.md) before upgrading.
 

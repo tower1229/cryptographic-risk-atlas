@@ -20,7 +20,7 @@ header, nav, .brand, .actions, form { display: flex; align-items: center; gap: 1
 header { border-bottom: 1px solid var(--rule); min-height: 80px; justify-content: space-between; }
 header a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .93rem; }
 .brand { gap: .5rem; font-size: 1.15rem; letter-spacing: -.04em; }
-.brand span { font: bold 2.1rem/1 Georgia, serif; color: var(--green); }
+.brand img { flex: none; }
 nav a { padding: .6rem 0; }
 nav [aria-current] { color: var(--green); box-shadow: 0 2px var(--green); }
 .download, button { border: 1px solid var(--rule); border-radius: 6px; padding: .65em 1em; }
@@ -83,10 +83,20 @@ dt::first-letter { text-transform: uppercase; }
 .metric { display:grid; grid-template-columns: 2fr 2fr 1fr; align-items:center; gap:1rem; padding:1rem 0; border-top:1px solid var(--rule); }
 .metric progress { width:100%; accent-color:var(--green); }
 .metric span { text-align:right; font-variant-numeric:tabular-nums; }
-@media (max-width: 890px) {
+@media (max-width: 1000px) {
   header { flex-wrap: wrap; padding-top: .8rem; gap: .3rem; }
   nav { order: 3; width: 100%; justify-content: space-between; gap:.4rem; flex-wrap:wrap; }
   nav a { font-size:clamp(.72rem,3.35vw,.93rem); }
   .metric { grid-template-columns: 1fr auto; gap:.4rem; }
   .metric progress { grid-row:2; grid-column:1/-1; }
+}
+
+@media (max-width: 520px) {
+  header .brand { width: min(55%, 186px); font-size: 1rem; line-height: 1.1; }
+  .brand img { width: 30px; height: 30px; }
+  header .download { padding: .55em .7em; }
+}
+@media (max-width: 350px) {
+  header .brand { font-size: .85rem; gap: .25rem; width: 55%; }
+  header .download { font-size: .74rem; }
 }

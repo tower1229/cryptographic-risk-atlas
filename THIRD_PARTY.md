@@ -1,5 +1,7 @@
 # Third-party materials
 
+[Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
+
 The [project licenses](LICENSE_POLICY.md) apply only to original project material. These notices cover source records, examples, tests, review records and outputs, including text that appears outside `excerpt`. Use the source ID and version, then follow the record's URL and locator. Do not assume that a publisher's permission for one edition, web page, software file or registry covers all linked materials.
 
 ## Standards and registries
