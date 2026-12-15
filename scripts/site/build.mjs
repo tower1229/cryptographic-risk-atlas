@@ -15,7 +15,7 @@ export function buildSite(bytes, output) {
   mkdirSync(join(output, 'entities'));
   const write = (path, data) => writeNewFile(join(output, path), data);
   write('public.json', bytes);
-  for (const asset of ['style.css', 'browse.js']) write(asset, readFileSync(new URL(asset, import.meta.url)));
+  for (const asset of ['style.css', 'browse.js', 'atlas.css', 'atlas.js']) write(asset, readFileSync(new URL(asset, import.meta.url)));
   for (const [path, html] of pages(snapshot, digest)) write(path, html);
 }
 

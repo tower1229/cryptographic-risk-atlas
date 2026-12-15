@@ -25,6 +25,22 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     const read = path => readFileSync(join(out, path), 'utf8');
     assert.deepEqual(readFileSync(join(out, 'public.json')), bytes);
     assert.equal(readdirSync(join(out, 'entities')).length, snapshot.entities.length);
+    const atlas = read('atlas.html');
+    const coverage = read('coverage.html');
+    const composites = snapshot.entities.filter(e => e.kind === 'composite');
+    assert.equal(atlas.match(/class="sector"/g).length, composites.length);
+    for (const e of composites) {
+      const profile = atlas.split(`data-profile="${e.id}"`)[1].split('</section>')[0];
+      assert.ok(profile.includes(`href="entities/${e.id}.html"`));
+      const targets = new Set(e.facts.filter(f => f.relation?.kind === 'component').map(f => f.relation.target));
+      assert.equal((profile.match(/class="line part"/g) ?? []).length, targets.size);
+      for (const id of targets) assert.ok(profile.includes(`href="entities/${id}.html"`));
+    }
+    const stats = JSON.parse(readFileSync(join(root, 'stats.json'), 'utf8')).coverage;
+    for (const ratio of [stats.cyclonedx.cataloguePresence, stats.cyclonedx.definiteAssessmentCoverage,
+      ...Object.values(stats.standards).map(s => s.coverage)]) {
+      assert.ok(coverage.includes(`${ratio.numerator} / ${ratio.denominator} · ${ratio.percentage}%`));
+    }
     const evidence = read('evidence.html');
     const index = read('index.html');
     const comparison = read('compare.html');
@@ -40,7 +56,7 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
       }
       assert.ok(html.includes('issues/new?') && html.includes(encodeURIComponent(snapshot.release.data_revision)));
     }
-    const files = ['index.html', 'compare.html', 'evidence.html', ...snapshot.entities.map(e => `entities/${e.id}.html`)];
+    const files = ['index.html', 'atlas.html', 'coverage.html', 'compare.html', 'evidence.html', ...snapshot.entities.map(e => `entities/${e.id}.html`)];
     for (const file of files) {
       const html = read(file);
       assert.ok(!html.includes('undefined'), file);
