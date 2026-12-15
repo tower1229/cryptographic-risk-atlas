@@ -1,0 +1,162 @@
+[
+  {
+    "pointer": "/components/0",
+    "name": "RSA-PKCS1-1.5",
+    "status": "ambiguous",
+    "scope": null,
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/1",
+    "name": "RSA-PKCS1-1.5-2048",
+    "status": "matched",
+    "scope": "entity",
+    "entityId": "rsassa-pkcs1-v1-5",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/2",
+    "name": "RSA-PKCS1-1.5-SHA-256-2048",
+    "status": "matched",
+    "scope": "entity",
+    "entityId": "rsassa-pkcs1-v1-5",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/3",
+    "name": "ECDSA",
+    "status": "partial",
+    "scope": "family",
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/4",
+    "name": "AES-128-GCM",
+    "status": "matched",
+    "scope": "primitive",
+    "entityId": "aes-128",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/5",
+    "name": "SHA-256",
+    "status": "matched",
+    "scope": "entity",
+    "entityId": "sha-256",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/6",
+    "name": "ML-KEM-768",
+    "status": "matched",
+    "scope": "entity",
+    "entityId": "ml-kem-768",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/7",
+    "name": "ML-DSA-44",
+    "status": "matched",
+    "scope": "entity",
+    "entityId": "ml-dsa-44",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/8",
+    "name": "TLS_AES_128_GCM_SHA256",
+    "status": "unrecognized",
+    "scope": null,
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/9",
+    "name": "X25519MLKEM768",
+    "status": "unrecognized",
+    "scope": null,
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/10",
+    "name": "Vendor-Unknown",
+    "status": "unrecognized",
+    "scope": null,
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/11",
+    "name": "ML-KEM-768",
+    "status": "conflict",
+    "scope": null,
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/12",
+    "name": "ML-DSA-44",
+    "status": "conflict",
+    "scope": null,
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/13",
+    "name": "AES-128",
+    "status": "partial",
+    "scope": null,
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/14",
+    "name": "SHA3-384",
+    "status": "partial",
+    "scope": null,
+    "entityId": null,
+    "risk": null
+  },
+  {
+    "pointer": "/components/15",
+    "name": "ML-DSA-44",
+    "status": "matched",
+    "scope": "entity",
+    "entityId": "ml-dsa-44",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/16",
+    "name": "ML-KEM-768",
+    "status": "matched",
+    "scope": "entity",
+    "entityId": "ml-kem-768",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/17",
+    "name": "ML-DSA-44",
+    "status": "matched",
+    "scope": "entity",
+    "entityId": "ml-dsa-44",
+    "risk": "conditional"
+  },
+  {
+    "pointer": "/components/18",
+    "name": "TLS_AES_128_GCM_SHA256",
+    "status": "matched",
+    "scope": "tls-cipher-suite",
+    "entityId": "tls-aes-128-gcm-sha256",
+    "risk": "no-decision"
+  },
+  {
+    "pointer": "/components/19",
+    "name": "X25519MLKEM768",
+    "status": "matched",
+    "scope": "tls-group",
+    "entityId": "tls-x25519mlkem768",
+    "risk": "conditional"
+  }
+]
