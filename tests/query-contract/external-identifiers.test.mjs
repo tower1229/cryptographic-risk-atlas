@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { benchmark } from '../../examples/identifiers/benchmark.mjs';
+import { resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
+import { buildDataset } from '../../scripts/export-data.mjs';
+import { publicDataset } from '../../scripts/export-public.mjs';
+import { lookup } from '../../scripts/query.mjs';
+
+const snapshot = publicDataset(buildDataset());
+const resolve = (value, primitive) => resolveIdentifier(snapshot,
+  { namespace: 'cyclonedx', value, ...(primitive && { primitive }) });
+
+test('fixed external sample separates identity routes, gaps and offline risk profiles', () => {
+  const { summary, rows } = benchmark(snapshot);
+  const document = Object.entries(summary).map(([id, totals]) => '| ' + [id, ...Object.values(totals)].join(' | ') + ' |');
+  const readme = readFileSync(new URL('../../examples/identifiers/README.md', import.meta.url), 'utf8');
+  assert.ok(readme.includes(document.join('\n')));
+  assert.equal(new Set(rows.map(({ input }) => JSON.stringify(input))).size, 35);
+  for (const row of rows) {
+    const { input, expectedId, expectedStatus, nativeId, riskStatus, queriedId } = row;
+    const hint = JSON.stringify(input);
+    const native = lookup(snapshot, input.value, input.namespace, 'risk');
+    assert.equal(native.entities[0]?.id ?? null, nativeId, hint);
+    assert.equal(row.entityId ?? null, expectedId, hint);
+    assert.equal(row.status, expectedStatus, hint);
+    if (!expectedId || row.scope === 'primitive') assert.equal(riskStatus, null, hint);
+    else {
+      assert.equal(queriedId, expectedId, hint);
+      assert.equal(lookup(snapshot, expectedId, undefined, 'risk').entities[0].id, expectedId, hint);
+      const supported = /^(ml-dsa-|ml-kem-|jose-rs256$)/.test(expectedId);
+      assert.equal(riskStatus, supported ? 'conditional' : 'unsupported', hint);
+    }
+    if (expectedId) assert.ok(row.sources.some((url) => url.startsWith('https://')), hint);
+  }
+});
+
+test('PKCS1 names retain declarations without turning them into measured RSA parameters', () => {
+  const name = 'RSA-PKCS1-1.5';
+  assert.equal(resolve(name).status, 'ambiguous');
+  assert.equal(resolve(name, 'signature').entityId, 'rsassa-pkcs1-v1-5');
+  assert.equal(resolve(name, 'pke').status, 'unsupported');
+  assert.equal(resolve(name + '-2048').status, 'ambiguous');
+  assert.deepEqual(resolve(name + '-2048', 'signature').declared, { keyLength: 2048 });
+  assert.deepEqual(resolve(name + '-SHA-256').declared, { digestAlgorithm: 'SHA-256' });
+  for (const bits of [2047, 2048, 2049]) {
+    const result = resolve(name + '-SHA-256-' + bits);
+    assert.deepEqual(result.declared, { digestAlgorithm: 'SHA-256', keyLength: bits });
+    assert.equal(result.entityId, 'rsassa-pkcs1-v1-5');
+    assert.equal(result.observations, undefined);
+  }
+  assert.equal(resolve(name + '-SHA-256', 'pke').status, 'unsupported');
+  for (const suffix of ['-0', '-02048', '-2048 ', '-2048x', '-9007199254740992', '-SHA-256-2048\n']) {
+    assert.notEqual(resolve(name + suffix).status, 'matched');
+  }
+});
+
+test('no namespace fallback, key-size defaults, missing targets or conflicting crosswalks', () => {
+  assert.equal(resolve('RS256').status, 'unrecognized');
+  assert.equal(resolve('ML-KEM-768', 'signature').status, 'unsupported');
+  assert.equal(resolve('AES-GCM').status, 'unrecognized');
+  assert.deepEqual(resolve('AES-128-GCM').declared, { keyLength: 128, mode: 'GCM' });
+  assert.equal(resolveIdentifier(snapshot, { namespace: 'asn1.oid', value: '2.16.840.1.101.3.4.1' }).status, 'unrecognized');
+  const input = { namespace: 'iana.tls-supported-groups', value: '23' };
+  const missing = { ...snapshot, entities: snapshot.entities.filter((e) => e.id !== 'secp256r1') };
+  assert.equal(resolveIdentifier(missing, input).status, 'unrecognized');
+  const conflict = { id: 'another-target', identifiers: [input] };
+  assert.equal(resolveIdentifier({ ...snapshot, entities: [...snapshot.entities, conflict] }, input).status, 'ambiguous');
+});

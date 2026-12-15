@@ -1,0 +1,22 @@
+# Offline catalogue and comparison
+
+With Node.js 24 and the repository dependencies installed, run these commands at the repository root. Use fresh paths for both outputs. If you already have the current approved public snapshot, pass its path to the second command and skip the export.
+
+```sh
+npm run export:public -- --output public.json
+node scripts/site/build.mjs public.json site
+```
+
+Open `site/index.html` directly or serve the entire output directory at a static host such as GitHub Pages. Keep its files together. The builder checks the exact snapshot bytes against the [approval ledger](../releases/approvals.json) and validates the public data before creating the directory. It refuses an existing destination. Building locally does not publish the site.
+
+## Explore a snapshot
+
+- **Catalogue** searches names, entity IDs, synonyms, namespaces and identifier values. Space-separated terms must all appear in a record. Try `jose RS256`. Search is case-insensitive. Numeric terms match whole digit sequences. An **External crosswalk** label marks hits that rely on [adapter mappings](../examples/identifiers/README.md) outside the approved snapshot, including fixed OIDs, TLS identifiers and selected CycloneDX examples. Open the entity’s crosswalk to inspect the source. Primitive-only and ambiguous mappings are excluded. Use the [reference CLI](../README.md#quick-start) for exact namespace resolution and observation checks.
+- **Entity pages** list direct and projected assessments with the applicable conditions, reviewed facts, related entities and source references. Expand a decision for its complete basis and binding information. Counts include projected and unresolved assessments.
+- **Evidence** searches source records, including document versions and locators. Citation links open the corresponding anchor in the offline index.
+- **Compare** displays two records with independent scopes. Choose either record to change the pair. The URL fragment preserves the selection. Comparing two statuses without checking the use, threat, property and prerequisites can be misleading.
+- **Public JSON** downloads the approved input unchanged. Each page shows the data revision, schema and methodology versions and the separate file SHA-256. Verify downloaded data using a trusted [distribution](../releases/README.md) before integration.
+
+Search and comparison use local JavaScript. The catalogue, entity records and source index remain readable with JavaScript disabled. Only external references, repository history, methodology links and correction forms require network access. The correction link pre-fills the affected record and revision. Include the specific fact or decision ID and primary-source location before submitting. Repository links follow the current master branch, which may differ from the snapshot.
+
+Run `node --test tests/query-contract/site.test.mjs` to check the build, local links, record coverage and handling of invalid input.
