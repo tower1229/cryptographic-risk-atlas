@@ -1,6 +1,10 @@
 # 组合资产的整体评定与组件风险
 
-2026-12-15，Codex 逐条核对并由同一代理二次复查。尚待维护者独立复核。基线为 b67da8d，公开导出数据版本为 `sha256:73d938a5a6cf630221b7e6ec8b50742e5b01370a4c21a12dc2c3e2f9aeea3c8c`，Schema 0.6.0，[方法 0.3.1](../../METHODOLOGY.md#11-assessing-a-composite)。
+2026-12-15，Codex 逐条核对并由同一代理二次复查。基线为 b67da8d，公开导出数据版本为 `sha256:73d938a5a6cf630221b7e6ec8b50742e5b01370a4c21a12dc2c3e2f9aeea3c8c`，Schema 0.6.0，[方法 0.3.1](../../METHODOLOGY.md#11-assessing-a-composite)。
+
+### 人工确认
+
+2026-12-15，项目维护者确认 [PR #23](https://github.com/tower1229/pqc-risk-db/pull/23) 中提交 `54be5d4` 的全部 11 项 M-QV-001 判断，同意按原适用条件保留“量子脆弱”评定并合并。范围包括 Bitcoin ECDSA 与两条支出路径、Ethereum EOA、Signal 经典 Double Ratchet 恢复、Solana 单签、X448、XEdDSA、XRPL 主密钥与常规密钥授权及单个验证者签名。此次确认针对评定处置，原始证据复查仍由上述代理完成。[回执](../../releases/composite-components.review.json)中的 `individual-review` 标识判据需要逐项判断的方式。
 
 ## 核查结果
 
