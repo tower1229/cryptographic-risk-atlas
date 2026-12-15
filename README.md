@@ -1,10 +1,16 @@
-# PQC Risk DB
+# Cryptographic Risk Atlas
 
-An open, evidence-backed database of classical and quantum cryptographic risks.
+[简体中文](README.zh-CN.md) · [Project identity and artwork](docs/BRAND.md)
+
+**PQC Risk DB** is the open, evidence-backed database behind Cryptographic Risk Atlas. Explore classical and quantum cryptographic risks for post-quantum migration, crypto-agility and cryptography bill of materials (CBOM) analysis.
+
+[Catalogue](https://tower1229.github.io/pqc-risk-db/) · [Atlas](https://tower1229.github.io/pqc-risk-db/atlas.html) · [Evidence](https://tower1229.github.io/pqc-risk-db/evidence.html) · [Compare](https://tower1229.github.io/pqc-risk-db/compare.html) · [Coverage](https://tower1229.github.io/pqc-risk-db/coverage.html)
 
 Look up an algorithm or protocol identifier from a scanner. See which assessments apply to the observed use, parameters and threat model, what information is missing, and which sources support the result.
 
-[Search the catalogue](https://tower1229.github.io/pqc-risk-db/) · [Build offline](docs/SITE.md) · [Data snapshots and verification](releases/README.md) · [Quick start](#quick-start) · [Coverage and gaps](docs/COVERAGE.md) · [Offline reader](examples/public-reader/README.md)
+[Build offline](docs/SITE.md) · [Data snapshots and verification](releases/README.md) · [Quick start](#quick-start) · [Coverage and gaps](docs/COVERAGE.md) · [Offline reader](examples/public-reader/README.md)
+
+Try [Bitcoin in the atlas](https://tower1229.github.io/pqc-risk-db/atlas.html#bitcoin) to see why a composite and its components have separate assessments. For integrations, use the [consumer guide](docs/CONSUMERS.md). For citations, record the [snapshot and scope](releases/README.md#citing-a-snapshot).
 
 ## What can you tell from an identifier?
 

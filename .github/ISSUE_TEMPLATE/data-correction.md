@@ -1,6 +1,6 @@
 ---
 name: Data correction or source update
-about: Report an incorrect claim, omitted condition, dispute, or revised source
+about: Report a PQC Risk DB record, missing condition or revised source in Cryptographic Risk Atlas
 title: "[data] "
 labels: ""
 assignees: ""

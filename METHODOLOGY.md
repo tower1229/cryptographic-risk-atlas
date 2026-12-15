@@ -1,5 +1,7 @@
 # Classification methodology
 
+[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+
 Version 0.3.1 · 2026-12-15
 
 The [data contract](docs/DATA_CONTRACT.md) defines the encoding of facts and decisions. The [machine criteria](methodology/criteria.json) encode the versioned predicates.

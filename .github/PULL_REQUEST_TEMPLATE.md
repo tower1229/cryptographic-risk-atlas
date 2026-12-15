@@ -1,6 +1,6 @@
 ## Change
 
-<!-- Describe the reader-visible change and affected records or commands. -->
+<!-- Describe what changes for Cryptographic Risk Atlas readers and PQC Risk DB consumers. -->
 
 ## Evidence and review
 

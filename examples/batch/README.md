@@ -1,5 +1,7 @@
 # Batch lookup
 
+[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+
 Use Node.js 24 and the verified public.json from the same distribution. From the package root or the source checkout with a local export, run
 
 ```sh

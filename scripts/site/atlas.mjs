@@ -163,7 +163,7 @@ export function atlas(entities, byId) {
       Number(!a.synonyms?.length) - Number(!b.synonyms?.length) ||
       a.name.localeCompare(b.name, 'en'),
   );
-  return `<div class="top"><div><h1>Cryptographic risk atlas</h1>
+  return `<div class="top"><div><h1>Composite risk atlas</h1>
     <p>Explore how composite systems and their individual components are assessed.</p></div>
     <div class="switch"><button data-mode="radial" aria-pressed="true">◉ Radial</button><button data-mode="matrix" aria-pressed="false">▦ Matrix</button></div></div>
     <noscript>Enable JavaScript to explore the atlas or open the <a href="index.html">catalogue</a>.</noscript>

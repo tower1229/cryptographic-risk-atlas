@@ -57,10 +57,18 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
       assert.ok(html.includes('issues/new?') && html.includes(encodeURIComponent(snapshot.release.data_revision)));
     }
     const files = ['index.html', 'atlas.html', 'coverage.html', 'compare.html', 'evidence.html', ...snapshot.entities.map(e => `entities/${e.id}.html`)];
+    assert.ok(existsSync(join(out, 'share.png')));
     for (const file of files) {
       const html = read(file);
       assert.ok(!html.includes('undefined'), file);
-      assert.doesNotMatch(html, /<(?:script|link|img)[^>]+(?:href|src)="(?:https?:)?\/\//);
+      assert.ok(html.includes(' · Cryptographic Risk Atlas</title>'), file);
+      assert.ok(html.includes('>Cryptographic Risk Atlas</a>'), file);
+      assert.ok(html.includes('>PQC Risk DB</a>'), file);
+      const site = 'https://tower1229.github.io/pqc-risk-db/';
+      const canonical = `<link rel="canonical" href="${site}${file === 'index.html' ? '' : file}">`;
+      assert.ok(html.includes(canonical), file);
+      assert.ok(html.includes(`property="og:image" content="${site}share.png"`), file);
+      assert.doesNotMatch(html.replace(canonical, ''), /<(?:script|link|img)[^>]+(?:href|src)="(?:https?:)?\/\//);
       for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
         if (/^https?:/.test(url)) continue;
         const [path, fragment] = url.split('#');

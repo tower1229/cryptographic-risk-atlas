@@ -1,5 +1,7 @@
 # Citing PQC Risk DB
 
+Use **PQC Risk DB** as the dataset name and **Cryptographic Risk Atlas** as the project name.
+
 Record the distribution version, source commit, snapshot SHA-256, schema, methodology and data and criteria revisions from [version.json](../version.json). Include the stable entity, decision and fact IDs and the applicable conditions. For a projection, identify the source decision and binding path.
 
 Cite the original publisher, document version, URL and locator from each evidence record. Distinguish the publisher's statement from the project's interpretation. [Source policy](../SOURCE_POLICY.md) · [License scope](../LICENSE_POLICY.md) · [Third-party notices](../THIRD_PARTY.md)

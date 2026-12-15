@@ -1,5 +1,7 @@
 # Integrating PQC Risk DB
 
+PQC Risk DB powers [Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/). The repository, distribution filenames and CBOM namespace retain the identifier `pqc-risk-db`.
+
 Choose a [verified snapshot](../releases/README.md) and keep its version manifest with your results. Review [data and software licensing](../LICENSE_POLICY.md) before redistribution.
 
 | Task | Entry point | What the result establishes |

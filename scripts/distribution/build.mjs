@@ -17,7 +17,7 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 
 export function changeFiles(version, snapshot) {
   let previous = initial.snapshot;
-  const lines = ['# PQC Risk DB ' + version, '',
+  const lines = ['# Cryptographic Risk Atlas · PQC Risk DB ' + version, '',
     'Approved data transitions since the initial Schema 0.6.0 baseline, oldest first. ' +
     'Match your public.json SHA-256 to a transition and review all later changes. ' +
     'For an unknown baseline, re-evaluate the full inventory. See [record IDs and reasons](changes.json).', ''];

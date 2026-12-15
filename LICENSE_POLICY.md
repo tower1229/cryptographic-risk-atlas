@@ -1,4 +1,4 @@
-# PQC Risk DB licensing
+# Cryptographic Risk Atlas and PQC Risk DB licensing
 
 Effective 2026-12-13 for the project-owned material distributed with this notice. Both licenses permit commercial use, modification and redistribution without project or personal attribution, payment or a requirement to publish changes. The licenses apply to different components.
 

@@ -1,5 +1,7 @@
 # Trace a registered identifier in Python
 
+[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+
 Use Python 3.10 or newer with the standard library. From a verified distribution, replace DIGEST with the trusted public.sha256 field from version.json.
 
 ```sh

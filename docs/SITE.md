@@ -1,4 +1,6 @@
-# Offline catalogue and comparison
+# Cryptographic Risk Atlas website and offline catalogue
+
+The website presents **PQC Risk DB** under the [Cryptographic Risk Atlas name and visual identity](BRAND.md). The canonical page and sharing URLs point to the public site. The icon, styles and scripts are local for offline use.
 
 ## Published catalogue
 

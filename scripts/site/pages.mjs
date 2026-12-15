@@ -4,6 +4,15 @@ import { fixedIdentifiers, resolveIdentifier } from '../../examples/identifiers/
 import { benchmark } from '../../examples/identifiers/benchmark.mjs';
 
 const repo = 'https://github.com/tower1229/pqc-risk-db';
+const brand = 'Cryptographic Risk Atlas';
+const site = 'https://tower1229.github.io/pqc-risk-db/';
+const summaries = {
+  index: 'Search PQC Risk DB for evidence-backed assessments of classical and quantum cryptographic risks by algorithm, parameter or protocol identifier.',
+  atlas: 'Explore composite systems and the independent assessments of their components in PQC Risk DB.',
+  evidence: 'Find the original documents, versions and locators behind cryptographic risk assessments.',
+  compare: 'Compare two cryptographic records and inspect their uses, threat models and prerequisites.',
+  coverage: 'Check PQC Risk DB coverage of CycloneDX families, NIST standards and selected IANA entries.',
+};
 const kinds = { scheme: 'Scheme', configuration: 'Configuration', registry_mapping: 'Registry mapping', composite: 'Composite' };
 const list = (rows, fn) => rows.map(fn).join('');
 const json = (value) => `<pre>${esc(JSON.stringify(value, null, 2))}</pre>`;
@@ -29,19 +38,34 @@ function heading(title, text) {
   return `<section class="hero"><div><h1>${esc(title)}</h1><p>${text}</p></div>${engraving()}</section>`;
 }
 
-function page(title, tab, data, digest, body, prefix = '') {
+function page(title, tab, data, digest, body, prefix = '', entityId = '') {
+  const pageTitle = esc(title) + ' · ' + brand;
+  const description = entityId ? `Explore ${esc(title)} in PQC Risk DB. Review recorded facts, applicable conditions and supporting sources.` : summaries[tab];
+  const url = site + (entityId ? 'entities/' + entityId + '.html' : tab === 'index' ? '' : tab + '.html');
   const { data_revision, methodology_revision } = data.release;
   const nav = [['index', 'Catalogue'], ['atlas', 'Atlas'], ['evidence', 'Evidence'], ['compare', 'Compare'], ['coverage', 'Coverage']];
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · PQC Risk DB</title><link rel="stylesheet" href="${prefix}style.css">
+<title>${pageTitle}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${url}">
+<meta property="og:site_name" content="${brand}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${pageTitle}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${site}share.png">
+<meta property="og:image:alt" content="Cryptographic Risk Atlas · Composite systems and their components">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${prefix}mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${prefix}style.css">
 <script defer src="${prefix}browse.js"></script>${tab === 'atlas' ? '<link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script>' : ''}</head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="${prefix}index.html"><span aria-hidden="true">◎</span> PQC Risk DB</a>
+<header><a class="brand" href="${prefix}index.html"><img src="${prefix}mark.svg" alt="" width="35" height="35">${brand}</a>
 <nav>${list(nav, ([id, label]) => `<a href="${prefix}${id}.html"${tab === id ? ' aria-current="page"' : ''}>${label}</a>`)}</nav>
 <a class="download" href="${prefix}public.json" download>↓ Public JSON</a></header>
 <main id="main">${body}</main>
-<footer><b>Snapshot</b> <code>${esc(data_revision)}</code><br>
+<footer><a href="${repo}">PQC Risk DB</a> · <b>Snapshot</b> <code>${esc(data_revision)}</code><br>
 Schema ${esc(data.schema_version)} · Methodology ${esc(methodology_revision)} · <a href="${repo}/blob/master/METHODOLOGY.md">Methodology on GitHub ↗</a>
 <br>File SHA-256 <code>${digest}</code><br>Source and history links open the current repository.
 <a href="${repo}/blob/master/LICENSE_POLICY.md">License scope ↗</a></footer></body></html>\n`;
@@ -62,7 +86,7 @@ function crosswalks(snapshot) {
 }
 
 function catalogue(entities, byId, external) {
-  return heading('Cryptographic risk catalogue', 'Look up algorithms, parameters and protocol identifiers. Counts include projected assessments. Check each scope before applying it to an asset.') +
+  return heading('Risk catalogue', 'Search PQC Risk DB for classical and quantum risks by algorithm, parameter or protocol identifier. Counts include projected assessments. Check each scope before applying it to an asset.') +
     filters('Search names, identifiers or aliases', entities.length, true) +
     `<div class="row labels" aria-hidden="true"><span>Entity</span><span>Type</span><span>Assessments</span><span>Facts</span></div>` +
     list(entities, e => {
@@ -150,6 +174,6 @@ export function* pages(data, digest) {
   yield ['coverage.html', page('Coverage', 'coverage', data, digest, coverage(data))];
   for (const e of entities) {
     yield [`entities/${e.id}.html`, page(e.name, 'index', data, digest,
-      detail(e, byId.get(e.id) ?? [], data.release.data_revision, external.get(e.id)), '../')];
+      detail(e, byId.get(e.id) ?? [], data.release.data_revision, external.get(e.id)), '../', e.id)];
   }
 }

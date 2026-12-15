@@ -1,8 +1,14 @@
 # Data snapshots and verification
 
+[Cryptographic Risk Atlas](https://tower1229.github.io/pqc-risk-db/) · PQC Risk DB
+
 [GitHub Releases](https://github.com/tower1229/pqc-risk-db/releases) lists published versions. If no release is listed, use the source build below. A CI artifact is a preview until the release owner publishes it.
 
 For a published release, download the versioned archive and verify its SHA-256 against an independently trusted digest before extraction. In the extracted `bundle/`, use Node.js 24 to run `node --permission --allow-fs-read=. verify.mjs` with the trusted source commit as the final argument. Check a standalone public.json against `public.sha256` in an authenticated version.json. You can read the JSON without Node.js.
+
+## Citing a snapshot
+
+Cite **PQC Risk DB**, the database published by **Cryptographic Risk Atlas**. Record the source commit, distribution version if available, public.json SHA-256, schema version, methodology, data and criteria revisions. Include the entity and decision IDs, applicable conditions and the original source locators. The [live site](https://tower1229.github.io/pqc-risk-db/) follows the main branch and can change between releases.
 
 ## Prepare a distribution
 

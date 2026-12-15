@@ -11,7 +11,7 @@ body {
   font-size: 15px;
 }
 
-@media (min-width: 891px) {
+@media (min-width: 1120px) {
   nav {
     gap: 32px;
   }
