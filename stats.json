@@ -2,29 +2,29 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:0369553b8d85547da251ce499f68cf18b21784808785db12db58d6ce0843891f",
+    "dataRevision": "sha256:33f8c96b52650037e3884a60b6fb4f7baa3c6ac6df4a5e9d0bfe377e1c17a98c",
     "methodologyRevision": "0.3.0",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
   "database": {
     "entities": {
-      "total": 216,
+      "total": 222,
       "byKind": {
-        "scheme": 139,
+        "scheme": 145,
         "configuration": 27,
         "registry_mapping": 27,
         "composite": 23
       }
     },
-    "evidenceRecords": 350,
-    "facts": 838,
+    "evidenceRecords": 356,
+    "facts": 878,
     "directAssessments": {
-      "total": 236,
+      "total": 256,
       "byStatus": {
-        "weak": 71,
-        "quantum-vulnerable": 57,
-        "quantum-safe": 49,
-        "to-confirm": 59
+        "weak": 75,
+        "quantum-vulnerable": 58,
+        "quantum-safe": 56,
+        "to-confirm": 67
       }
     },
     "projections": 41,
@@ -261,15 +261,15 @@
         "denominatorRule": "Count one member per named row or variant, expanding ML-DSA and SLH-DSA by named parameter set and counting LMS/HSS and XMSS/XMSSMT once each.",
         "denominator": 46,
         "counts": {
-          "covered": 40,
+          "covered": 44,
           "partial": 0,
-          "missing": 6
+          "missing": 2
         },
         "coverage": {
-          "numerator": 40,
+          "numerator": 44,
           "denominator": 46,
-          "fraction": 0.8695652173913043,
-          "percentage": 87
+          "fraction": 0.9565217391304348,
+          "percentage": 95.7
         },
         "groups": [
           {
@@ -620,18 +620,18 @@
             "locator": "§4.1.3, Table 8, printed pp. 18–19",
             "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
             "metric": "hash-strength-facts",
-            "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
+            "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output, and Table 8 gives no numeric length. Each SHAKE row needs a reviewed fact that carries the Table 8 category under that premise. Output-length strength facts and to-confirm decisions do not meet it. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
             "denominator": 16,
             "counts": {
-              "covered": 10,
+              "covered": 14,
               "partial": 0,
-              "missing": 6
+              "missing": 2
             },
             "coverage": {
-              "numerator": 10,
+              "numerator": 14,
               "denominator": 16,
-              "fraction": 0.625,
-              "percentage": 62.5
+              "fraction": 0.875,
+              "percentage": 87.5
             },
             "members": [
               {
@@ -725,17 +725,7 @@
                   }
                 },
                 "premise": "FIPS 180",
-                "status": "missing",
-                "unmet": [
-                  {
-                    "fact": "sha-512-224-collision-resistance",
-                    "reason": "missing-entity"
-                  },
-                  {
-                    "fact": "sha-512-224-preimage-resistance",
-                    "reason": "missing-entity"
-                  }
-                ]
+                "status": "covered"
               },
               {
                 "id": "sha-256",
@@ -797,17 +787,7 @@
                   }
                 },
                 "premise": "FIPS 180",
-                "status": "missing",
-                "unmet": [
-                  {
-                    "fact": "sha-512-256-collision-resistance",
-                    "reason": "missing-entity"
-                  },
-                  {
-                    "fact": "sha-512-256-preimage-resistance",
-                    "reason": "missing-entity"
-                  }
-                ]
+                "status": "covered"
               },
               {
                 "id": "sha-384",
@@ -961,17 +941,23 @@
                     }
                   }
                 },
-                "premise": "FIPS 202, sufficiently long output",
+                "premise": "FIPS 202, sufficiently long output (no numeric length stated)",
                 "status": "missing",
                 "unmet": [
                   {
-                    "fact": "shake128-collision-resistance",
-                    "reason": "missing-entity"
+                    "fact": "shake128-table8-collision-category",
+                    "reason": "missing-fact"
                   },
                   {
-                    "fact": "shake128-preimage-resistance",
-                    "reason": "missing-entity"
+                    "fact": "shake128-table8-preimage-category",
+                    "reason": "missing-fact"
                   }
+                ],
+                "unresolved": [
+                  "shake128-collision-resistance-decision",
+                  "shake128-intermediate-output-collision-decision",
+                  "shake128-intermediate-output-preimage-decision",
+                  "shake128-preimage-resistance-decision"
                 ]
               },
               {
@@ -1003,17 +989,7 @@
                   }
                 },
                 "premise": "FIPS 202",
-                "status": "missing",
-                "unmet": [
-                  {
-                    "fact": "sha3-384-collision-resistance",
-                    "reason": "missing-entity"
-                  },
-                  {
-                    "fact": "sha3-384-preimage-resistance",
-                    "reason": "missing-entity"
-                  }
-                ]
+                "status": "covered"
               },
               {
                 "id": "sha3-512",
@@ -1044,17 +1020,7 @@
                   }
                 },
                 "premise": "FIPS 202",
-                "status": "missing",
-                "unmet": [
-                  {
-                    "fact": "sha3-512-collision-resistance",
-                    "reason": "missing-entity"
-                  },
-                  {
-                    "fact": "sha3-512-preimage-resistance",
-                    "reason": "missing-entity"
-                  }
-                ]
+                "status": "covered"
               },
               {
                 "id": "shake256",
@@ -1084,17 +1050,23 @@
                     }
                   }
                 },
-                "premise": "FIPS 202, sufficiently long output",
+                "premise": "FIPS 202, sufficiently long output (no numeric length stated)",
                 "status": "missing",
                 "unmet": [
                   {
-                    "fact": "shake256-collision-resistance",
-                    "reason": "missing-entity"
+                    "fact": "shake256-table8-collision-category",
+                    "reason": "missing-fact"
                   },
                   {
-                    "fact": "shake256-preimage-resistance",
-                    "reason": "missing-entity"
+                    "fact": "shake256-table8-preimage-category",
+                    "reason": "missing-fact"
                   }
+                ],
+                "unresolved": [
+                  "shake256-collision-resistance-decision",
+                  "shake256-intermediate-output-collision-decision",
+                  "shake256-intermediate-output-preimage-decision",
+                  "shake256-preimage-resistance-decision"
                 ]
               },
               {

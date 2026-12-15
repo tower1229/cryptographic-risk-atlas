@@ -1,0 +1,19 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp800-185-cshake-shake-boundary
+publisher: National Institute of Standards and Technology
+title: "SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash, and ParallelHash"
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf#page=13
+document_id: NIST SP 800-185
+document_version: December 2016
+locator: §3.2 last paragraph and §3.3 (pp. 7–8); §8.2.1 (p. 19).
+source_published_at: 2016-12
+accessed_at: '2026-12-14T06:46:49Z'
+reviewed_at: 2026-12-14T08:07:35.080Z
+review_status: reviewed
+specification_status: final
+excerpt: "When N and S are both empty strings, cSHAKE(X, L, N, S) is equivalent to SHAKE as defined in FIPS 202."
+content_sha256: 0ebcdfb5b145bcb6a8a0f49737a201e8fb30dce06951595a07010774d402d7c5
+license_note: U.S. Government work published by NIST. This record provides a factual summary, a short quotation and a source locator.
+gaps:
+  - The CSRC page carries a planning note dated 2026-10-08 that the initial public draft of SP 800-185 Revision 1 was open for comment through 2026-12-07. This record cites the December 2016 final edition only.

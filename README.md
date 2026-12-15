@@ -5,7 +5,7 @@ PQC Risk DB is a machine-readable database of classical and quantum risks in cry
 [Browse entities](data/reviewed/entity/) · [Browse evidence](data/reviewed/evidence/) · [Coverage and gaps](docs/COVERAGE.md) · [Methodology](METHODOLOGY.md)
 
 <!-- overview -->
-![216 entities. Schemes 139, Configurations 27, Registry mappings 27, Composites 23. 350 evidence records · 838 facts.](docs/assets/entities.svg) ![236 direct assessments. weak 71, quantum-vulnerable 57, quantum-safe 49, to-confirm 59. 41 projections excluded.](docs/assets/assessments.svg)
+![222 entities. Schemes 145, Configurations 27, Registry mappings 27, Composites 23. 356 evidence records · 878 facts.](docs/assets/entities.svg) ![256 direct assessments. weak 75, quantum-vulnerable 58, quantum-safe 56, to-confirm 67. 41 projections excluded.](docs/assets/assessments.svg)
 <!-- /overview -->
 
 One entity can have several assessments for different uses or parameters. One publication can support multiple evidence records. Bars compare counts within each panel. They measure neither coverage nor how common a risk is in deployed systems.

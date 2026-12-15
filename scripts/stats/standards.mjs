@@ -173,8 +173,14 @@ function evaluateMember(member, metric, maps) {
   const status = unmet.length === 0 ? 'covered' : unmet.length === required ? 'missing' : 'partial';
   const sourceStrengths = metric === 'hash-strength-facts' ? Object.fromEntries(hashProperties.map((property) =>
     [property, facts.find(({ scope }) => scope.property === property).values])) : undefined;
+  // Reviewed open questions are reported beside an unmet row. They never satisfy a requirement.
+  const unresolved = metric === 'hash-strength-facts' && unmet.length ? [...maps.decisions.values()]
+    .filter(({ scope, status: verdict }) => scope.entity === entity && verdict === 'to-confirm' &&
+      hashProperties.includes(scope.property))
+    .map(({ id: decisionId }) => decisionId).toSorted() : [];
   return { id, name, entity, locator, ...(url && { url }), ...(identifier && { identifier: identifier.value }),
-    ...(sourceStrengths && { sourceStrengths, premise }), status, ...(unmet.length && { unmet }) };
+    ...(sourceStrengths && { sourceStrengths, premise }), status, ...(unmet.length && { unmet }),
+    ...(unresolved.length && { unresolved }) };
 }
 
 function summarize(members) {

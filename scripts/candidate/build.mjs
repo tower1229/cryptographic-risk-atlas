@@ -4,13 +4,14 @@ import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { jsonBytes, removeTemporaryDirectory } from '../cli-files.mjs';
-import { rebuildT1, serializeSnapshot } from '../release/rebuild-snapshot.mjs';
+import { rebuildSnapshot, rebuildT1, serializeSnapshot } from '../release/rebuild-snapshot.mjs';
 import { buildDataset } from '../export-data.mjs';
 import { assertPublicSnapshot, publicDataset } from '../export-public.mjs';
+import ledger from '../../releases/approvals.json' with { type: 'json' };
 import initialApproval from '../../releases/0.6.0/approval.json' with { type: 'json' };
 import { consumerFiles } from './consumer-files.mjs';
 import { assertRelativeLinks } from './package-docs.mjs';
-import { assertPinnedPublic, checksumText, fileInfo, pinnedPublic, requireNode24, sha256, verifyConsumer } from './verify.mjs';
+import { publicVersion, checksumText, fileInfo, requireNode24, sha256, verifyConsumer } from './verify.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
@@ -48,7 +49,8 @@ function build() {
   const full = buildDataset();
   const snapshot = publicDataset(full);
   const bytes = serializeSnapshot(snapshot);
-  assertPinnedPublic(bytes, snapshot);
+  const pinnedPublic = publicVersion(bytes);
+  execFileSync(process.execPath, ['scripts/check-real-release.mjs'], { cwd: root });
   assertPublicSnapshot(snapshot);
   const t1 = rebuildT1();
   const t1Bytes = serializeSnapshot(t1);
@@ -67,6 +69,11 @@ function build() {
     ['t1-public.json', t1Bytes],
     ['impact-index.json', read('releases/0.6.0/initial-impact-index.json')],
   ]);
+  // Preserve the signed initial comparison and every later transition.
+  for (const [i, entry] of ledger.updates.entries()) {
+    maintainer.set(`before-${i}.json`, serializeSnapshot(rebuildSnapshot(entry.before_commit)));
+    maintainer.set(`update-${i}.json`, read('releases/' + entry.receipt));
+  }
   assertClean();
   mkdirSync(dirname(destination), { recursive: true });
   mkdirSync(destination); // Exclusive even if another build created the path after the preflight.
@@ -85,8 +92,9 @@ function finishCandidate(destination, { commit, consumer, maintainer, full, full
   const consumerChecksums = writeChecksums(consumerDir, consumer);
   writeFiles(maintainerDir, maintainer);
   const receiptPath = join(maintainerDir, 'release-receipt.json');
+  const initialPath = ledger.updates.length ? join(maintainerDir, 'before-0.json') : join(consumerDir, 'public.json');
   const impact = execFileSync(process.execPath, [join(root, 'scripts/release/rebuild-initial-receipt.mjs'),
-    join(maintainerDir, 't1-public.json'), join(consumerDir, 'public.json'), receiptPath], { cwd: root });
+    join(maintainerDir, 't1-public.json'), initialPath, receiptPath], { cwd: root });
   assert.equal(sha256(impact), initialApproval.index, 'Initial approved impact index digest');
   assert.deepEqual(impact, maintainer.get('impact-index.json'), 'T5b impact index drift');
   const receipt = readFileSync(receiptPath);
