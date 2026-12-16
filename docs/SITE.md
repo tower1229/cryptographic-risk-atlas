@@ -4,9 +4,9 @@ The website presents **PQC Risk DB** under the [Cryptographic Risk Atlas name an
 
 ## Published catalogue
 
-Open the [live catalogue](https://tower1229.github.io/cryptographic-risk-atlas/) or download its [public snapshot](https://tower1229.github.io/cryptographic-risk-atlas/public.json).
+Open the [live catalogue](https://tower1229.github.io/cryptographic-risk-atlas/) or download its [public snapshot](https://tower1229.github.io/cryptographic-risk-atlas/public.json) and [statistics](https://tower1229.github.io/cryptographic-risk-atlas/stats.json). The statistics and Coverage page use the same calculation from the approved snapshot.
 
-The [Repository checks workflow](../.github/workflows/ci.yml) builds the Pages artifact on Ubuntu and checks its public.json against the tested export. Pull requests exercise packaging without deploying. A push to `master` deploys that run's artifact after the three platforms agree on all checked digests. To rebuild after a failed deployment, run **Repository checks** manually on `master` with the Pages source set to **GitHub Actions**. The site updates independently of GitHub Releases.
+The [Repository checks workflow](../.github/workflows/ci.yml) builds the Pages artifact on Ubuntu and verifies both JSON files against their tested SHA-256 digests. Pull requests exercise packaging without deploying. A push to `master` deploys that run's artifact after the three platforms agree on all checked digests. To rebuild after a failed deployment, run **Repository checks** manually on `master` with the Pages source set to **GitHub Actions**. The site updates independently of GitHub Releases.
 
 ## Build locally
 

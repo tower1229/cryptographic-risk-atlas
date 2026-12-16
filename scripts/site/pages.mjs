@@ -160,7 +160,7 @@ function compare(entities, byId) {
       ${assessments(byId.get(e.id) ?? [], '')}</div></template>`);
 }
 
-export function* pages(data, digest) {
+export function* pages(data, digest, coverageStats) {
   for (const { id } of [...data.entities, ...data.evidence]) {
     if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid page identifier ' + id);
   }
@@ -171,7 +171,7 @@ export function* pages(data, digest) {
   yield ['evidence.html', page('Evidence', 'evidence', data, digest, evidence(data))];
   yield ['compare.html', page('Compare', 'compare', data, digest, compare(entities, byId))];
   yield ['atlas.html', page('Atlas', 'atlas', data, digest, atlas(entities, byId))];
-  yield ['coverage.html', page('Coverage', 'coverage', data, digest, coverage(data))];
+  yield ['coverage.html', page('Coverage', 'coverage', data, digest, coverage(coverageStats))];
   for (const e of entities) {
     yield [`entities/${e.id}.html`, page(e.name, 'index', data, digest,
       detail(e, byId.get(e.id) ?? [], data.release.data_revision, external.get(e.id)), '../', e.id)];

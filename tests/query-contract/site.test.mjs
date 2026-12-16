@@ -14,6 +14,8 @@ import { pages } from '../../scripts/site/pages.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const snapshot = publicDataset(buildDataset(root));
 const bytes = jsonBytes(snapshot);
+const expectedStats = readFileSync(join(root, 'stats.json'), 'utf8');
+const coverageStats = JSON.parse(expectedStats).coverage;
 
 test('offline catalogue uses approved bytes and resolves every local link, asset and evidence anchor', () => {
   withTemporaryDirectory(join(tmpdir(), 'pqc-site-'), dir => {
@@ -36,9 +38,9 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
       assert.equal((profile.match(/class="line part"/g) ?? []).length, targets.size);
       for (const id of targets) assert.ok(profile.includes(`href="entities/${id}.html"`));
     }
-    const stats = JSON.parse(readFileSync(join(root, 'stats.json'), 'utf8')).coverage;
-    for (const ratio of [stats.cyclonedx.cataloguePresence, stats.cyclonedx.definiteAssessmentCoverage,
-      ...Object.values(stats.standards).map(s => s.coverage)]) {
+    assert.equal(read('stats.json'), expectedStats);
+    for (const ratio of [coverageStats.cyclonedx.cataloguePresence, coverageStats.cyclonedx.definiteAssessmentCoverage,
+      ...Object.values(coverageStats.standards).map(s => s.coverage)]) {
       assert.ok(coverage.includes(`${ratio.numerator} / ${ratio.denominator} · ${ratio.percentage}%`));
     }
     const evidence = read('evidence.html');
@@ -82,15 +84,15 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
 test('catalogue escapes data and rejects unsafe record paths', () => {
   const changed = structuredClone(snapshot);
   changed.entities[0].name = '"><script>alert(1)</script>';
-  const [, index] = pages(changed, 'digest').next().value;
+  const [, index] = pages(changed, 'digest', coverageStats).next().value;
   assert.ok(index.includes('&lt;script&gt;'));
   assert.ok(!index.includes('<script>alert'));
   changed.entities[0].id = '../escape';
-  assert.throws(() => pages(changed, 'digest').next(), /Invalid page identifier/);
+  assert.throws(() => pages(changed, 'digest', coverageStats).next(), /Invalid page identifier/);
 });
 
 test('browser filters distinguish FIPS 204 from 2048 and mark external OID matches', () => {
-  const generator = pages(snapshot, 'digest');
+  const generator = pages(snapshot, 'digest', coverageStats);
   const [, catalogue] = generator.next().value;
   const [, evidence] = generator.next().value;
   const source = readFileSync(join(root, 'scripts/site/browse.js'), 'utf8');
