@@ -14,6 +14,7 @@ export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-c
 export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
 
 const alreadyWeak = [
+  'blake3-unkeyed-128-bit-output-decision', 'hmac-sha1-short-secret-key-decision',
   'pbes2-rc5-cbc-pad-short-key-weak',
   'rc5-cbc-pad-short-key-decision', 'srp-field-1024-estimate-decision', 'srp-field-1536-estimate-decision',
   'blake2-id-blake2s128-decision', 'blake2-id-blake2s160-decision', 'blake2-id-blake2b160-decision',
