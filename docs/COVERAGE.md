@@ -27,7 +27,7 @@ One reviewed member or applicable projection counts toward family coverage. A fa
 
 The [final report](https://csrc.nist.gov/pubs/ir/8547/final) locates these tables in §§4.1.1–4.1.3, printed pp. 15–19. The denominator expands ML-DSA and SLH-DSA by named parameter set, counts each of LMS/HSS and XMSS/XMSSMT once, and counts each named hash/XOF variant separately. A covered row meets all mapped checks. A partial row meets some checks, and a missing row meets none. In these tables, the checks cover reviewed facts for each row's stated properties and conditions. Policy notes and assessment scope can differ from the source's general text.
 
-The [December scope review](reviews/pm-data-review.md) distinguishes a Category 1 lower bound from the exact Table 8 categories. SHAKE128, SHAKE256, Ascon-XOF128 and Ascon-CXOF128 retain scoped assessments at full strength. All four remain gaps in the exact-category checks.
+The [classification methodology](../METHODOLOGY.md) distinguishes a Category 1 lower bound from the exact Table 8 categories. SHAKE128, SHAKE256, Ascon-XOF128 and Ascon-CXOF128 retain scoped assessments at full strength. All four remain gaps in the exact-category checks.
 
 <!-- stats:ir8547 -->
 The catalogue counts 46 members in the [October 2026 Final PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf). Reviewed fact coverage is 42/46 (91.3%), with 0 partial, 4 missing.

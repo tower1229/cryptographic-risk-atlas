@@ -57,7 +57,7 @@ Claim edit history is tracked in Git rather than a separate claim-change timesta
 
 ## Independent specialist review
 
-Distinguish a source check, a maintainer's decision on a proposed change and a specialist's independent assessment. Record only completed work under the actual reviewer's identity. The [December review queue](docs/reviews/pm-data-review.md#independent-specialist-review-queue) lists the evidence and scope to record for specialist review.
+Distinguish a source check, a maintainer's decision on a proposed change and a specialist's independent assessment. Record only completed work under the actual reviewer's identity. For each specialist assessment, record the reviewer’s expertise, date, snapshot digest, assessment ID, conditions, source locator, disposition and rationale. The source checkout contains the pending queue in `docs/reviews/pm-data-review.md`.
 
 ## Submit and review changes
 
