@@ -42,7 +42,7 @@
     {"number":36,"name":"XMSS","previous":"explicit","entities":["xmss-xmssmt-sp800208"],"explicit":["xmss-xmssmt-qs-cat3","xmss-xmssmt-qs-cat5"]},
     {"number":37,"name":"LMS","previous":"explicit","entities":["lms-hss-sp800208"],"explicit":["lms-hss-qs-cat3","lms-hss-qs-cat5"]},
     {"number":38,"name":"ML-KEM","previous":"explicit","entities":["ml-kem","ml-kem-1024","ml-kem-512","ml-kem-768"],"explicit":["ml-kem-1024-qs","ml-kem-512-qs","ml-kem-768-qs"]},
-    {"number":39,"name":"IKE-PRF","previous":"pending","entities":["ike-prf"],"pending":["ike-prf-initial-modp-ike-sa-decision","ike-prf-rfc8784-ppk-sk-d-decision"]},
+    {"number":39,"name":"IKE-PRF","previous":"pending","entities":["ike-prf"],"explicit":["ike-prf-initial-modp-ike-sa-decision"],"pending":["ike-prf-rfc8784-ppk-sk-d-decision"]},
     {"number":40,"name":"ANSI-KDF","previous":"pending","entities":["ansi-kdf"],"pending":["ansi-kdf-x942-cms-wrapping-decision"]},
     {"number":41,"name":"SSH-KDF","previous":"pending","entities":["ssh-kdf"],"pending":["ssh-kdf-initial-group14-keys-decision"]},
     {"number":42,"name":"TLS-PRF","previous":"pending","entities":["tls-prf"],"pending":["tls-prf-full-static-rsa-key-block-decision"]},

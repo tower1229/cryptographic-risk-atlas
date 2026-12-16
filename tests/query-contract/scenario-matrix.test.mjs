@@ -64,7 +64,7 @@ function assertHistoricalScenarios(directory) {
   const currentPath = join(directory, 'current.json');
   writeFileSync(currentPath, bytes);
   const current = run('--expect', 't3c', '--snapshot', currentPath);
-  // Pin RC5 recognition and the new PBES2 case without editing the archive.
+  // Pin the IKEv2, RC5 and PBES2 changes without editing the archive.
   assert.equal(current.status, 1, current.stderr.toString());
   const live = JSON.parse(current.stdout);
   assertPublicSnapshot(candidate);
@@ -75,8 +75,21 @@ function assertHistoricalScenarios(directory) {
     actual: { identification: 'matched', entities: ['rc5'] } };
   const pbes2 = { set: 'cyclonedx', id: 'CDX-86', field: 'explicit',
     expected: ['pbes2-des-cbc-pad-weak'], actual: ['pbes2-des-cbc-pad-weak', 'pbes2-rc5-cbc-pad-short-key-weak'] };
-  assert.deepEqual(live, { ...report, baselineMatches: false, differences: [rc5, pbes2],
-    rawDifferences: report.rawDifferences.toSpliced(1, 0, rc5, pbes2),
+  const initial = 'ike-prf-initial-modp-ike-sa-decision';
+  const ppk = 'ike-prf-rfc8784-ppk-sk-d-decision';
+  const differences = [
+    { set: 'cyclonedx', id: 'CDX-39', field: 'explicit', expected: [], actual: [initial] },
+    { set: 'cyclonedx', id: 'CDX-39', field: 'pending', expected: [initial, ppk], actual: [ppk] },
+    rc5, pbes2,
+  ];
+  assert.deepEqual(live, { ...report, baselineMatches: false, differences,
+    cyclonedx: {
+      ...report.cyclonedx,
+      counts: { explicit: 60, pending: 28, facts: 0, missing: 10 },
+      gaps: report.cyclonedx.gaps.filter(row => row.number !== 39),
+      historicalChanges: [{ number: 39, name: 'IKE-PRF', previous: 'pending', current: 'explicit' }],
+    },
+    rawDifferences: report.rawDifferences.toSpliced(1, 0, ...differences),
     version: { ...report.version, methodology_revision: '0.3.1', data_revision: candidate.release.data_revision } });
   assert.deepEqual(report.differences, []);
   const old = run('--snapshot', historical);

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="266" viewBox="0 0 350 266" role="img" aria-labelledby="title desc">
 <title id="title">236 entities</title>
-<desc id="desc">Schemes 150, Configurations 33, Registry mappings 27, Composites 26. 378 evidence records · 1041 facts.</desc>
+<desc id="desc">Schemes 150, Configurations 33, Registry mappings 27, Composites 26. 378 evidence records · 1042 facts.</desc>
 <style>
 text { font-family: "Segoe UI", Arial, sans-serif; fill: #162f49; font-weight: 600 }
 .panel { fill: #f1f6fb } .track { fill: #d9e4ef } .note { fill: #415c76; font-weight: 400 }
@@ -39,5 +39,5 @@ text { font-family: "Segoe UI", Arial, sans-serif; fill: #162f49; font-weight: 6
   <rect class="track" y="9" width="314" height="6" rx="3"/>
   <rect class="bar" y="9" width="54.43" height="6" rx="3" fill="#2972c7"/>
 </g>
-<text class="note" x="18" y="249" font-size="15">378 evidence records · 1041 facts</text>
+<text class="note" x="18" y="249" font-size="15">378 evidence records · 1042 facts</text>
 </svg>

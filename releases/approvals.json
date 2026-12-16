@@ -11,6 +11,12 @@
       "after_sha256": "42fb03ccf1c57ccae753f93f47b9e9f8541cdba0ec0f47d7a246ab3fa3685bda",
       "receipt": "composite-components.review.json",
       "receipt_sha256": "5754652411eea9737c2f7ac358d9c3857a69eba8d375a403242d74f98b4cc674"
+    },
+    {
+      "before_commit": "6d6250a0ff1bfa54aa38228d45f7b5c45e63674d32320dc4c791764a658b6c49",
+      "after_sha256": "2974e1ca895ad4dae93d9aff69296cc9214ad2b3e73038669b4ff922d2cfdc33",
+      "receipt": "ikev2-initial-sa.review.json",
+      "receipt_sha256": "a5b77feef646f60e7142200f31943f8894689f18baa501cfe357277ffe19b51a"
     }
   ]
 }

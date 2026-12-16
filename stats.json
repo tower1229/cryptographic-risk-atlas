@@ -2,7 +2,7 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:73d938a5a6cf630221b7e6ec8b50742e5b01370a4c21a12dc2c3e2f9aeea3c8c",
+    "dataRevision": "sha256:51166e3fb50b65b567a6bcc99d1a7c958a1f2c0f3d3c57370cf44d702d6316f4",
     "methodologyRevision": "0.3.1",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
@@ -17,14 +17,14 @@
       }
     },
     "evidenceRecords": 378,
-    "facts": 1041,
+    "facts": 1042,
     "directAssessments": {
       "total": 276,
       "byStatus": {
         "weak": 79,
-        "quantum-vulnerable": 69,
+        "quantum-vulnerable": 70,
         "quantum-safe": 56,
-        "to-confirm": 72
+        "to-confirm": 71
       }
     },
     "projections": 41,
@@ -41,8 +41,8 @@
       },
       "denominator": 98,
       "counts": {
-        "explicit": 60,
-        "pending": 29,
+        "explicit": 61,
+        "pending": 28,
         "facts": 0,
         "missing": 9
       },
@@ -54,10 +54,10 @@
         "percentage": 90.8
       },
       "definiteAssessmentCoverage": {
-        "numerator": 60,
+        "numerator": 61,
         "denominator": 98,
-        "fraction": 0.6122448979591837,
-        "percentage": 61.2
+        "fraction": 0.6224489795918368,
+        "percentage": 62.2
       },
       "missingFamilies": [
         {
@@ -131,11 +131,6 @@
         {
           "number": 28,
           "name": "Salsa20",
-          "coverage": "pending"
-        },
-        {
-          "number": 39,
-          "name": "IKE-PRF",
           "coverage": "pending"
         },
         {
