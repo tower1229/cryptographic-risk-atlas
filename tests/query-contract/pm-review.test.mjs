@@ -124,6 +124,21 @@ test('navigation and projections have separate ownership and scope rules', () =>
   }
 });
 
+test('optional components cannot recommend mutually exclusive configurations', () => {
+  const byScheme = { use: 'password-based-encryption', property: 'key-search-resistance',
+    when: { encryption_scheme: 'DES-CBC-Pad', known_plaintext_available: true } };
+  assert.deepEqual(links(query('aes-256', byScheme)), []);
+  assert.deepEqual(links(query('aes-256')), ['aes-veracrypt-xts-volume-integrity-decision']);
+  assert.deepEqual(links(query('secp256k1')), ['bitcoin-bip340-public-key-crqc-decision']);
+  assert.deepEqual(links(query('secp521r1')), ['hpke-ech-base-dhkem-confidentiality']);
+  for (const when of [{ hpke_kem: 'DHKEM(X25519, HKDF-SHA256)' }, { hpke_mode: 'Auth' }]) {
+    assert.deepEqual(links(query('secp521r1', { when })), []);
+  }
+  assert.deepEqual(links(query('secp521r1', { protocol: 'ECH',
+    when: { hpke_kem: 'DHKEM(P-521, HKDF-SHA512)', hpke_mode: 'Base' } })),
+  ['hpke-ech-base-dhkem-confidentiality']);
+});
+
 test('migration policy remains distinct from assessed properties and hybrid evidence gaps', () => {
   const owner = id => snapshot.entities.find(entity => entity.id === id);
   assert.deepEqual(owner('sha-1').institutional_stances.map(x => x.original_status), ['Deprecated', 'Disallowed after 2030']);

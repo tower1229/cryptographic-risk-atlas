@@ -101,7 +101,7 @@ For example, `lookup --view risk --use digital-signature --property signature-au
 
 ### Related assessments
 
-For a resolved entity, the risk and combined views may include `related_assessments`. Each item identifies a neighboring `entity`, its `name`, the `relation` and `role`, the connecting `fact` ID and candidate `assessment_ids` on that neighbor. Follow the fact in the public snapshot to see which entity owns the relationship. Navigation follows one non-transferring binding in either direction. The query filters out incompatible scopes. Missing observations can still leave several possibilities.
+For a resolved entity, the risk and combined views may include `related_assessments`. Each item identifies a neighboring `entity`, its `name`, the `relation` and `role`, the connecting `fact` ID and candidate `assessment_ids` on that neighbor. Follow the fact in the public snapshot to see which entity owns the relationship. Navigation follows a single non-transferring relationship. Component links lead back to cases whose basis cites that exact component fact. Mere membership in a construction with optional algorithms is insufficient. Other links can be followed in either direction. The query checks the intersection of the relationship and assessment scopes against the observations. Missing observations can still leave several possibilities.
 
 For example, `rsa-2048` can lead to a signature or OAEP assessment while returning `no-decision` itself. Query the selected owner with the actual observations to evaluate applicability. Related IDs do not change `decision_coverage`, confer a status, or count toward projections.
 

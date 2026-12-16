@@ -3,7 +3,7 @@
   "release": {
     "methodology_revision": "0.3.2",
     "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
-    "data_revision": "sha256:c81eb1c20e9045fd5f0be2de871e4bc74deee02a689c40e3ae5227c6b23a17fb"
+    "data_revision": "sha256:0ec5bdf4abcfa3acbdb108f97021fd322a79c85011c3d7b17f41d53eace7a965"
   },
   "input": {
     "value": "RS256",

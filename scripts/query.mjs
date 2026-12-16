@@ -294,12 +294,17 @@ function relatedAssessments(release, maps, owner, observations) {
     if (path.reuse || path.binding_facts.length !== 1) continue;
     const { entity, ...constraints } = path.scope;
     if (entity !== owner && path.target !== owner) continue;
-    if (scopeMatch(constraints, observations) === 'excluded') continue;
     const target = entity === owner ? path.target : entity;
     const fact = maps.facts.get(path.id);
-    const assessments = [...release.decisions, ...release.projections].filter(row =>
-      row.scope.entity === target && intersectScopes(row.scope, constraints) &&
-      scopeMatch(row.scope, { ...observations, entity: target }) !== 'excluded');
+    const assessments = [...release.decisions, ...release.projections].filter(row => {
+      if (row.scope.entity !== target) return false;
+      // A component can be just one of several mutually exclusive options.
+      // Only link back to a case that actually cites this component fact.
+      if (fact.relation.kind === 'component' &&
+          (entity !== target || !row.basis.includes(fact.id))) return false;
+      const scope = intersectScopes(row.scope, constraints);
+      return scope && scopeMatch(scope, { ...observations, entity: target }) !== 'excluded';
+    });
     if (assessments.length) links.push({
       entity: target, name: maps.entities.get(target).name, relation: fact.relation.kind,
       role: fact.relation.role, fact: path.id, assessment_ids: assessments.map(row => row.id),

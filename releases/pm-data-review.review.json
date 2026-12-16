@@ -1,5 +1,5 @@
 {
-  "trigger": "2026-12-16 maintainer-approved local PM review. Codex source and scope checks. No specialist sign-off or external release.",
+  "trigger": "2026-12-16 maintainer-approved local PM review. Codex source and scope checks. No specialist sign-off or external release. Follow-up query review narrowed component navigation and added two non-transferring curve links.",
   "from": {
     "methodology_revision": "0.3.1",
     "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
@@ -8,7 +8,7 @@
   "to": {
     "methodology_revision": "0.3.2",
     "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
-    "data_revision": "sha256:c81eb1c20e9045fd5f0be2de871e4bc74deee02a689c40e3ae5227c6b23a17fb"
+    "data_revision": "sha256:0ec5bdf4abcfa3acbdb108f97021fd322a79c85011c3d7b17f41d53eace7a965"
   },
   "inventory": {
     "entities": {
@@ -25,8 +25,8 @@
     },
     "facts": {
       "before": 1059,
-      "after": 1129,
-      "union": 1129,
+      "after": 1131,
+      "union": 1131,
       "unchanged": 710
     },
     "criteria": {
@@ -49,8 +49,8 @@
     },
     "bindings": {
       "before": 213,
-      "after": 237,
-      "union": 237,
+      "after": 239,
+      "union": 239,
       "unchanged": 146
     },
     "projections": {
@@ -4177,6 +4177,19 @@
     },
     {
       "kind": "facts",
+      "id": "secp256k1-related-bip340",
+      "fields": [
+        "evidence",
+        "id",
+        "relation",
+        "scope",
+        "sources"
+      ],
+      "action": "new",
+      "reason": "Navigate to the Bitcoin BIP 340 signature case using secp256k1. No transfer to the curve or unrelated optional components."
+    },
+    {
+      "kind": "facts",
       "id": "secp256r1-curve-identifier",
       "fields": [
         "evidence",
@@ -4251,6 +4264,19 @@
       ],
       "action": "replaced",
       "reason": "Refresh source metadata or review provenance. Scope and substance unchanged."
+    },
+    {
+      "kind": "facts",
+      "id": "secp521r1-related-hpke-ech",
+      "fields": [
+        "evidence",
+        "id",
+        "relation",
+        "scope",
+        "sources"
+      ],
+      "action": "new",
+      "reason": "Link only the ECH Base case using P-521 DHKEM 0x0012. Do not associate X25519 Auth or a P-256 suite with this curve."
     },
     {
       "kind": "facts",
@@ -8130,6 +8156,36 @@
       ],
       "action": "new",
       "reason": "Constrain reuse by the binding premises."
+    },
+    {
+      "kind": "bindings",
+      "id": "secp256k1-related-bip340",
+      "fields": [
+        "binding_facts",
+        "id",
+        "parameters",
+        "provenance",
+        "reuse",
+        "scope",
+        "target"
+      ],
+      "action": "new",
+      "reason": "Navigate to the Bitcoin BIP 340 signature case using secp256k1. No transfer to the curve or unrelated optional components."
+    },
+    {
+      "kind": "bindings",
+      "id": "secp521r1-related-hpke-ech",
+      "fields": [
+        "binding_facts",
+        "id",
+        "parameters",
+        "provenance",
+        "reuse",
+        "scope",
+        "target"
+      ],
+      "action": "new",
+      "reason": "Link only the ECH Base case using P-521 DHKEM 0x0012. Do not associate X25519 Auth or a P-256 suite with this curve."
     },
     {
       "kind": "bindings",
