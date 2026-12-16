@@ -1,4 +1,3 @@
-import { computeStats } from '../stats/compute.mjs';
 import { esc } from './escape.mjs';
 
 const risk = {
@@ -184,8 +183,7 @@ function metric(name, ratio) {
     <span>${numerator} / ${denominator} · ${percentage}%</span></div>`;
 }
 
-export function coverage(data) {
-  const { cyclonedx: c, standards } = computeStats(data).coverage;
+export function coverage({ cyclonedx: c, standards }) {
   return `<h1>Catalogue coverage</h1><p>Each reference set has its own denominator. Coverage measures what the database records and does not indicate security.</p>
     <h2>CycloneDX</h2><p>Algorithm families in the <a href="${esc(c.source.registryUrl)}">cryptography registry</a> snapshot dated ${esc(c.source.lastUpdated.slice(0, 10))}.</p>
     ${metric('In the catalogue', c.cataloguePresence)}${metric('At least one definite assessment', c.definiteAssessmentCoverage)}
