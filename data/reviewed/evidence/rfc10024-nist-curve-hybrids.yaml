@@ -2,11 +2,12 @@ schema_version: 0.6.0
 record_type: evidence
 id: rfc10024-nist-curve-hybrids
 publisher: IETF
-title: RFC 10024
+title: "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3"
 url: https://www.rfc-editor.org/rfc/rfc10024.html
 document_id: RFC 10024
 document_version: August 2026
 locator: Sections 4.1–4.3, 6, 7.2 and 7.3.
+source_published_at: 2026-08
 accessed_at: 2026-12-11T13:33:36.908Z
 reviewed_at: 2026-12-11T13:33:36.908Z
 review_status: reviewed

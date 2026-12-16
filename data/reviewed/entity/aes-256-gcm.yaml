@@ -1,0 +1,57 @@
+schema_version: 0.6.0
+record_type: entity
+id: aes-256-gcm
+name: AES-256-GCM
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T04:56:20Z
+  reviewer: Codex primary-source review
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: '2.16.840.1.101.3.4.1.46'
+    facts:
+      - aes-256-gcm-identifier
+synonyms:
+  - id-aes256-GCM
+facts:
+  - id: aes-256-gcm-identifier
+    scope:
+      entity: aes-256-gcm
+    kind: definition
+    statement: RFC 5084 assigns id-aes256-GCM to AES-GCM with a 256-bit AES key.
+    evidence:
+      - rfc5084-aes256-gcm-identifier
+  - id: aes-256-gcm-construction
+    scope:
+      entity: aes-256-gcm
+      use: authenticated-encryption
+    kind: definition
+    statement: >
+      AES-256-GCM uses the AES-256 block cipher in Galois/Counter Mode.
+      The generic name gives the AES key length. IV and tag lengths depend on the profile and parameters.
+    evidence:
+      - nist-sp80038d-gcm-definition
+      - rfc5084-aes256-gcm-identifier
+    values:
+      key_length:
+        eq: 256
+        unit: bits
+    relation:
+      kind: component
+      target: aes-256
+      reuse: false
+      role: underlying block cipher
+  - id: aes-256-gcm-cms-parameters
+    scope:
+      entity: aes-256-gcm
+      protocol: CMS
+      use: authenticated-encryption
+    kind: definition
+    statement: >
+      In CMS the id-aes256-GCM AlgorithmIdentifier carries GCMParameters with the nonce
+      and authentication tag length. An omitted aes-ICVlen field represents 12 octets.
+    evidence:
+      - rfc5084-aes256-gcm-identifier
+decisions: []

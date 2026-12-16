@@ -1,0 +1,37 @@
+schema_version: 0.6.0
+record_type: entity
+id: x509-sha256-with-rsa-encryption
+name: sha256WithRSAEncryption
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T04:56:20Z
+  reviewer: Codex primary-source review
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: '1.2.840.113549.1.1.11'
+    facts:
+      - x509-sha256-with-rsa-encryption-signature
+facts:
+  - id: x509-sha256-with-rsa-encryption-signature
+    scope:
+      entity: x509-sha256-with-rsa-encryption
+      use: digital-signature
+      property: signature-authenticity
+    kind: definition
+    statement: >
+      sha256WithRSAEncryption identifies an RSASSA-PKCS1-v1_5 signature with SHA-256.
+      The modulus bit length is obtained from the signing key independently of this identifier.
+    evidence:
+      - rfc4055-rsa-sha256-signature-identifier
+    values:
+      signature_hash: SHA-256
+    relation:
+      kind: binding
+      target: rsassa-pkcs1-v1-5
+      reuse: true
+      role: RSASSA-PKCS1-v1_5 signature algorithm
+      fixed:
+        signature_hash: x509-sha256-with-rsa-encryption-signature
+decisions: []

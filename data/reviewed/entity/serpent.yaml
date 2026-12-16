@@ -6,8 +6,8 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:29:25.742Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T05:01:13.223Z
+  reviewer: Codex primary-source and scope review
 facts:
   - id: serpent-veracrypt-xts-serpent
     scope:
@@ -17,30 +17,4 @@ facts:
     evidence:
       - veracrypt-xts-serpent
     kind: definition
-  - id: serpent-veracrypt-xts-volume-integrity
-    kind: absence
-    scope:
-      entity: serpent
-      use: volume-encryption
-      property: stored-data-integrity
-      when:
-        implementation: VeraCrypt
-        volume_cipher: Serpent-XTS
-        integrity_required: true
-        adversary_can_modify_volume: true
-        independent_integrity_verification: false
-    statement: VeraCrypt documents a single-cipher Serpent volume using XTS and states that the volume
-      encryption layer does not verify stored data integrity. The manual assigns verification to the user if
-      an adversary can modify the encrypted data.
-    evidence:
-      - veracrypt-xts-serpent
-      - veracrypt-volume-authenticity
-decisions:
-  - id: serpent-veracrypt-xts-volume-integrity-decision
-    scope:
-      from: serpent-veracrypt-xts-volume-integrity
-    status: weak
-    criteria:
-      - R16-C
-    reason: The selected volume layer leaves the required integrity check absent when no independent verifier is
-      present.
+decisions: []

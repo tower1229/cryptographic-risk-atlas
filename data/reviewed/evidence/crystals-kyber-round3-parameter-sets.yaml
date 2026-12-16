@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: crystals-kyber-round3-parameter-sets
+publisher: "CRYSTALS-Kyber submission team"
+title: "CRYSTALS-Kyber: Algorithm Specifications And Supporting Documentation"
+url: https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf
+document_id: "CRYSTALS-Kyber round 3 submission"
+document_version: "3.02"
+source_published_at: 2021-08-04
+locator: "§1.4, Table 1 and symmetric primitives (pp. 10–11)."
+accessed_at: 2026-12-16T04:56:20Z
+reviewed_at: 2026-12-16T04:56:20Z
+review_status: reviewed
+specification_status: draft
+license_note: Project-authored factual summary with a locator to the original publication.

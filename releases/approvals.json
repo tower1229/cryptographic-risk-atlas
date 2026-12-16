@@ -29,6 +29,12 @@
       "after_sha256": "a32a092a0ec4a41085d37d57cdf0b925764861796a8713e0dceda91c3ff6efc0",
       "receipt": "tls-and-mac-scopes.review.json",
       "receipt_sha256": "9523b3e78de590bf57043366fc6ab677eaa1e1ebf039b8ad1a79e188fae22892"
+    },
+    {
+      "before_commit": "ad8f111af40b70b00a93a8d5bd02788d5853a8815a6f0eb2a8fe6071d7b3de0e",
+      "after_sha256": "d10ef48fcf6b61614e4ea27f3ab1e200031697a7bf40a749fa17554d89f86af1",
+      "receipt": "pm-data-review.review.json",
+      "receipt_sha256": "cc3fb00c04bd3134cc862ab33024f1ea9f9480b03ac263cb31d8d29dab349d25"
     }
   ]
 }

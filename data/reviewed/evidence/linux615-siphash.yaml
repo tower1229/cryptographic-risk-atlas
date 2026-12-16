@@ -7,6 +7,7 @@ url: https://docs.kernel.org/6.15/security/siphash.html
 document_version: Linux 6.15
 locator: SipHash, usage examples and variant description before Struct-passing Pitfalls
 document_id: SipHash - a short input PRF
+source_published_at: 2025-05
 accessed_at: 2026-12-11T10:53:53.704Z
 reviewed_at: 2026-12-11T10:53:53.704Z
 review_status: reviewed

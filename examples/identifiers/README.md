@@ -16,16 +16,16 @@ registry completeness nor scanner accuracy.
 
 | Namespace | Inputs | Native | Additional exact | Primitive only | Unresolved | Reader profiles |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| asn1.oid | 8 | 1 | 7 | 0 | 0 | 3 |
+| asn1.oid | 8 | 2 | 6 | 0 | 0 | 3 |
 | iana.tls-cipher-suites | 6 | 1 | 1 | 0 | 4 | 0 |
 | iana.tls-supported-groups | 8 | 2 | 6 | 0 | 0 | 0 |
-| iana.jose.alg | 4 | 3 | 0 | 0 | 1 | 1 |
+| iana.jose.alg | 4 | 4 | 0 | 0 | 0 | 1 |
 | cyclonedx | 9 | 0 | 5 | 1 | 3 | 2 |
 
 Native counts exact namespace/value matches in the export. Additional exact
 counts identities from [the example adapter](resolve.mjs). For AES-128-GCM the
 adapter returns only the AES-128 primitive and retains GCM as a mode declaration.
-The unresolved inputs include four TLS 1.3 suites, HS256, ECDSA without further
+The unresolved inputs include four TLS 1.3 suites, ECDSA without further
 detail and two ambiguous RSA spellings. Reader profiles counts the subset of
 exact matches handled by the lightweight offline risk reader. All six return
 `conditional` with no observations. An `unsupported` reader result says nothing
@@ -49,8 +49,10 @@ snapshots. For raw declarations, retain the original input alongside the result.
 
 ## Reference scope
 
-Reviewed for this sample on 2026-12-15 against the public export at `5aca2e0`.
 The linked registries are live. The fixed inputs stay local for offline replay.
+The original sample was reviewed on 2026-12-15 against the public export at
+`5aca2e0`. The table reflects the current export with native P-256 OID and HS256
+coverage.
 
 - [RFC 5480 §2.1.1.1](https://www.rfc-editor.org/rfc/rfc5480#section-2.1.1.1),
   [RFC 9881 §2](https://www.rfc-editor.org/rfc/rfc9881#section-2) and

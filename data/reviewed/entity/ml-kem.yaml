@@ -5,8 +5,8 @@ name: ML-KEM
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:55:12Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-16T04:57:13.048Z
+  reviewer: Codex primary-source review of institutional guidance
 specification_status: final
 identifiers: []
 facts:
@@ -35,11 +35,17 @@ facts:
       - ncsc-dec2026-pqc-research
       - openai-anthropic-dec2026-cryptography
   - id: ml-kem-nist-dec2026
+    kind: policy
+    scope: {entity: ml-kem}
+    statement: NIST reaffirmed confidence in its PQC standards. NIST urged faster PQC migration, prioritizing high-risk and critical systems. It plans a more aggressive deprecation timeline for encryption vulnerable to quantum attacks. No revised dates were announced.
+    evidence: [nist-dec2026-research-statement]
+decisions: []
+institutional_stances:
+  - institution: NIST
+    document_version: December 3, 2026
     scope:
       entity: ml-kem
-    statement: On December 3 NIST reaffirmed confidence in its PQ standards, urged
-      acceleration for high-risk applications and announced a future revision of
-      its deprecation timeline.
-    evidence:
-      - nist-dec2026-research-statement
-decisions: []
+      use: key-establishment
+      conditions: [General migration guidance for public and private organizations.]
+    original_status: Accelerate planned PQC migration
+    facts: [ml-kem-nist-dec2026]

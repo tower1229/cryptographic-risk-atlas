@@ -13,10 +13,25 @@ facts:
       unspecified.
     evidence:
       - sec2-p521
+  - id: secp521r1-related-hpke-ech
+    scope:
+      entity: secp521r1
+      use: ech-clienthello-encryption
+      property: clienthello-inner-confidentiality
+      protocol: ECH
+      when:
+        hpke_kem: DHKEM(P-521, HKDF-SHA512)
+        hpke_mode: Base
+    evidence: [sec2-p521, rfc9180-hpke-dhkem-base, rfc9849-ech-base-suite]
+    relation:
+      kind: binding
+      target: hpke
+      reuse: false
+      role: P-521 in DHKEM 0x0012 for ECH Base mode
 decisions: []
 synonyms:
   - secp521r1
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-15T03:35:18.373Z
-  reviewer: Codex, primary-source review and same-agent second pass (component audit)
+  reviewed_at: 2026-12-16T05:26:37.136Z
+  reviewer: Codex, primary-source and navigation scope review

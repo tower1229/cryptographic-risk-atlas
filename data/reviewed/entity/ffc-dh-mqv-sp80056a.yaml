@@ -5,7 +5,8 @@ name: Finite Field DH and MQV (SP 800-56A scope)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T03:31:41Z
+  reviewed_at: 2026-12-16T05:14:15.268Z
+  reviewer: Codex primary-source review of institutional guidance
   imported_from: c16ee07
 specification_status: final
 identifiers: []
@@ -173,6 +174,18 @@ facts:
         unit: bits
     kind: strength
     valuation: source-estimate
+  - id: ffc-dh-mqv-sp80056a-nist-dec2026
+    kind: policy
+    scope: {entity: ffc-dh-mqv-sp80056a}
+    statement: NIST urged faster PQC migration, prioritizing high-risk and critical systems. It plans a more aggressive deprecation timeline for encryption vulnerable to quantum attacks. No revised dates were announced.
+    evidence: [nist-dec2026-research-statement]
+  - id: ffc-dh-mqv-sp80056a-nsa-nss-acceleration
+    kind: policy
+    scope: {entity: ffc-dh-mqv-sp80056a, use: key-establishment}
+    statement: NSA calls on US National Security Systems owners, operators and vendors to accelerate
+      migration immediately. Its inventory covers public-key dependencies and signatures. NSS owners
+      and operators should prioritize CNSA 2.0. The advice applies to a system using this mechanism.
+    evidence: [nsa-nss-pqc-acceleration, nsa-pp-26-4956-inventory]
 decisions:
   - id: ffc-dh-mqv-qv
     scope:
@@ -311,3 +324,19 @@ institutional_stances:
     original_status: Disallowed
     facts:
       - ffc-dh-short-noncompliant-range
+  - institution: NIST
+    document_version: December 3, 2026
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      conditions: [General migration guidance for public and private organizations.]
+    original_status: Accelerate planned PQC migration
+    facts: [ffc-dh-mqv-sp80056a-nist-dec2026]
+  - institution: NSA
+    document_version: December 2, 2026
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      conditions: [Owners and operators of US National Security Systems and their vendors.]
+    original_status: Immediately accelerate the transition to PQC
+    facts: [ffc-dh-mqv-sp80056a-nsa-nss-acceleration]

@@ -7,6 +7,7 @@ url: https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf
 document_id: Hamming Quasi-Cyclic
 document_version: October 12, 2026 submission
 locator: Section 4, Tables 8 and 9, encapsulation key, seed-form decapsulation key, ciphertext and shared key sizes.
+source_published_at: 2026-10-12
 accessed_at: 2026-12-11T13:37:12.447Z
 reviewed_at: 2026-12-11T13:37:12.447Z
 review_status: reviewed

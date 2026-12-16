@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { withTemporaryDirectory } from '../../scripts/cli-files.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataset } from '../../scripts/export-public.mjs';
+import { rebuildT1 } from '../../scripts/release/rebuild-snapshot.mjs';
 import { syncStats } from '../../scripts/stats/index.mjs';
 import { standardsCatalogs, standardsCoverage } from '../../scripts/stats/standards.mjs';
 
@@ -21,10 +22,11 @@ const expectedGroups = {
   'iana-tls': { 'selected-cipher-suites': 7 },
   'iana-jose': { ps: 3, rs: 3, es384: 1, eddsa: 3 },
 };
-const hashGaps = ['shake128', 'shake256'];
+const hashGaps = ['shake128', 'shake256', 'ascon-xof128', 'ascon-cxof128'];
 
 const entity = (snapshot, target) => snapshot.entities.find(({ id }) => id === target);
 const fact = (snapshot, owner, target) => entity(snapshot, owner).facts.find(({ id }) => id === target);
+const historicalAscon = entity(rebuildT1(), 'ascon');
 const member = (report, catalog, target) => report[catalog].groups.flatMap(({ members }) => members).find(({ id }) => id === target);
 const group = (report, catalog, target) => report[catalog].groups.find(({ id }) => id === target);
 const cloneReport = (alter) => {
@@ -103,6 +105,7 @@ test('a registry identifier alone does not prove its row, parameters or binding'
 
 test('scoped Ascon properties and signature applicability conditions are checked independently', () => {
   const modified = cloneReport((s) => {
+    for (const id of ['ascon-xof128', 'ascon-cxof128']) withHash(s, id, properties);
     const ascon = entity(s, 'ascon');
     ascon.facts = ascon.facts.filter(({ id }) => id !== 'ascon-ascon-hash256-preimage-resistance');
     fact(s, 'ascon', 'ascon-ascon-cxof128-collision-resistance').scope.when.variant = 'Ascon-XOF128';
@@ -114,6 +117,15 @@ test('scoped Ascon properties and signature applicability conditions are checked
   for (const id of ['ascon-hash256', 'ascon-cxof128', 'ascon-xof128', 'ml-dsa-44', 'slh-dsa-sha2-192s']) {
     assert.equal(member(modified, ir, id).status, 'partial');
   }
+  assert.deepEqual(member(modified, ir, 'ascon-hash256').unmet, [
+    { fact: 'ascon-ascon-hash256-preimage-resistance', reason: 'missing-fact' },
+  ]);
+  assert.deepEqual(member(modified, ir, 'ascon-cxof128').unmet, [
+    { fact: 'ascon-ascon-cxof128-collision-resistance', reason: 'wrong-scope' },
+  ]);
+  assert.deepEqual(member(modified, ir, 'ascon-xof128').unmet, [
+    { fact: 'ascon-ascon-xof128-preimage-resistance', reason: 'wrong-scope' },
+  ]);
   assert.equal(member(modified, ir, 'ascon-aead128').status, 'covered');
   assert.equal(member(modified, 'fips-204', 'ml-dsa-44').status, 'partial');
   assert.equal(member(modified, 'fips-204', 'ml-dsa-65').status, 'covered');
@@ -155,32 +167,31 @@ test('invalid catalogue definitions fail before reporting dynamic results', () =
   }
 });
 
-function futureHash(id, properties) {
-  const row = standardsCatalogs[0].groups.at(-1).members.find((row) => row.id === id);
-  const record = {
-    ...structuredClone(publicAuthorRecords(snapshot).find(({ record }) => record.id === 'sha-224').record),
-    id: row.entity, name: row.name, decisions: [], notes: [],
-    facts: row.facts.filter(({ scope }) => properties.includes(scope.property)).map(({ fact, evidence, kind, scope, values }) => ({
-      id: fact, evidence, kind, scope: { ...scope, entity: row.entity }, values,
-      statement: 'Synthetic fixture for a pinned hash strength.',
-    })),
-  };
-  return record;
-}
-
 const properties = ['collision-resistance', 'preimage-resistance'];
-// A future reviewed record replaces the existing entity with the same ID.
-const withHash = (s, record) => { s.entities = [...s.entities.filter(({ id }) => id !== record.id), record]; };
+
+function withHash(s, id, properties) {
+  const row = standardsCatalogs[0].groups.at(-1).members.find((row) => row.id === id);
+  const record = entity(s, row.entity);
+  const replacements = row.facts.filter(({ scope }) => properties.includes(scope.property))
+    .map(({ fact, evidence, kind, scope, values, statementRevision }) => ({
+      id: fact, evidence: [...evidence], kind, scope: { ...structuredClone(scope), entity: row.entity },
+      values: structuredClone(values),
+      statement: statementRevision ? historicalAscon.facts.find(({ id }) => id === fact).statement
+        : 'Synthetic fixture for a pinned hash strength.',
+    }));
+  const ids = new Set(replacements.map(({ id }) => id));
+  record.facts = [...record.facts.filter(({ id }) => !ids.has(id)), ...replacements];
+}
 
 test('new hash facts close only the mapped gaps and each property is necessary', () => {
   for (const id of hashGaps) {
     for (const property of properties) {
-      const partial = cloneReport((s) => withHash(s, futureHash(id, [property])));
+      const partial = cloneReport((s) => withHash(s, id, [property]));
       assert.equal(member(partial, ir, id).status, 'partial');
-      assert.equal(group(partial, ir, 'table-8').coverage.numerator, 14);
+      assert.equal(group(partial, ir, 'table-8').coverage.numerator, 12);
     }
   }
-  const closed = cloneReport((s) => hashGaps.forEach((id) => withHash(s, futureHash(id, properties))));
+  const closed = cloneReport((s) => hashGaps.forEach((id) => withHash(s, id, properties)));
   assert.deepEqual(group(closed, ir, 'table-8').counts, { covered: 16, partial: 0, missing: 0 });
   assert.equal(closed[ir].coverage.numerator, 46);
   assert.equal(closed[ir].denominator, 46);
@@ -202,11 +213,14 @@ test('generated JSON and all Markdown blocks update together for an isolated val
     writeFileSync(doc, old.replace('## External policy leads', manual + '\n\n## External policy leads'));
     syncStats(root, { snapshot, write: true });
     assert.match(readFileSync(doc, 'utf8'), /Catalogue presence is 89\/98/);
-    assert.match(readFileSync(doc, 'utf8'), /Reviewed fact coverage is 44\/46/);
+    assert.match(readFileSync(doc, 'utf8'), /Reviewed fact coverage is 42\/46/);
 
-    const record = futureHash('shake128', properties);
-    const altered = publicDataset(assembleDataset([...publicAuthorRecords(snapshot).filter(({ record: { id } }) => id !== record.id),
-      { path: record.id, collection: 'reviewed', record }]));
+    const records = publicAuthorRecords(snapshot);
+    const entry = records.find(({ record }) => record.id === 'shake128');
+    // The hypothetical Table 8 facts replace this entity's numeric strength scopes in the isolated export.
+    entry.record = { ...entry.record, facts: [], identifiers: [], decisions: [], notes: [] };
+    withHash({ entities: [entry.record] }, 'shake128', properties);
+    const altered = publicDataset(assembleDataset(records));
     assertPublicSnapshot(altered);
     const before = [doc, stats].map((path) => [readFileSync(path), statSync(path, { bigint: true }).mtimeNs]);
     assert.throws(() => syncStats(root, { snapshot: altered }), /stats.json: stale[\s\S]*docs\/COVERAGE.md: stale/);
@@ -216,11 +230,13 @@ test('generated JSON and all Markdown blocks update together for an isolated val
     const result = JSON.parse(readFileSync(stats)).coverage.standards;
     assert.ok(generated.includes(manual + '\n\n## External policy leads'));
     assert.match(generated, /Catalogue presence is 89\/98/);
-    assert.match(generated, /Reviewed fact coverage is 45\/46 \(97\.8%\)/);
-    assert.match(generated, /\| 15\/16 \(93\.8%\) \|/);
-    assert.match(generated, /1 Table 8 gap remains/);
+    assert.match(generated, /Reviewed fact coverage is 43\/46 \(93\.5%\)/);
+    assert.match(generated, /\| 13\/16 \(81\.3%\) \|/);
+    assert.match(generated, /3 Table 8 gaps remain/);
     assert.doesNotMatch(generated, /\| \[SHAKE128\]/);
-    assert.match(generated, /\| \[SHAKE256\]/);
+    for (const name of ['SHAKE256', 'Ascon-XOF128', 'Ascon-CXOF128']) {
+      assert.ok(generated.includes(`| [${name}]`));
+    }
     assert.match(generated, /IANA TLS Cipher Suites[\s\S]*7\/7/);
     assert.equal(member(result, ir, 'shake128').status, 'covered');
     const after = [doc, stats].map((path) => [readFileSync(path), statSync(path, { bigint: true }).mtimeNs]);
@@ -229,21 +245,35 @@ test('generated JSON and all Markdown blocks update together for an isolated val
     assert.deepEqual([doc, stats].map((path) => [readFileSync(path), statSync(path, { bigint: true }).mtimeNs]), after);
   }));
 
-test('SHAKE rows keep presence, classical strength, quantum category and open questions distinct', () => {
-  for (const [id, threshold] of [['shake128', 256], ['shake256', 512]]) {
+test('XOF rows keep presence, full-strength category floors, Table 8 gaps and open questions distinct', () => {
+  const rows = [
+    ['shake128', 'shake128', 128, 256, 128],
+    ['shake256', 'shake256', 256, 512, 256],
+    ['ascon-xof128', 'ascon', 128, 256, 256, 'Ascon-XOF128'],
+    ['ascon-cxof128', 'ascon', 128, 256, 256, 'Ascon-CXOF128'],
+  ];
+  for (const [id, owner, strength, collisionLength, preimageLength, variant] of rows) {
     const row = member(report, ir, id);
-    assert.ok(entity(snapshot, id), id + ' is present');
+    assert.ok(entity(snapshot, owner), id + ' is present');
     assert.equal(row.status, 'missing');
-    assert.deepEqual(row.unmet.map(({ fact, reason }) => [fact, reason]), [
-      [id + '-table8-collision-category', 'missing-fact'], [id + '-table8-preimage-category', 'missing-fact']]);
-    const classical = fact(snapshot, id, id + '-collision-resistance');
-    assert.equal(classical.valuation, 'project-inference');
-    assert.equal(classical.values.nist_security_category, undefined);
-    assert.deepEqual(classical.scope.when.output_length, { ge: threshold, unit: 'bits' });
-    const open = snapshot.decisions.filter(({ scope, status }) => scope.entity === id && status === 'to-confirm')
+    const factPrefix = variant ? 'ascon-' + id : id;
+    assert.deepEqual(row.unmet, ['collision', 'preimage'].map((property) => variant
+      ? { fact: factPrefix + '-' + property + '-resistance', reason: 'wrong-fact' }
+      : { fact: id + '-table8-' + property + '-category', reason: 'missing-fact' }));
+    for (const [property, length] of [['collision', collisionLength], ['preimage', preimageLength]]) {
+      const reviewed = fact(snapshot, owner, factPrefix + '-' + property + '-resistance');
+      assert.equal(reviewed.valuation, 'project-inference');
+      assert.deepEqual(reviewed.values.classical_strength, { eq: strength, unit: 'bits' });
+      assert.deepEqual(reviewed.values.nist_security_category, { ge: 1, unit: 'category' });
+      assert.deepEqual(reviewed.scope.when.output_length, { ge: length, unit: 'bits' });
+      assert.equal(reviewed.scope.when.variant, variant);
+      assert.ok(reviewed.evidence.includes('nist-ir8547-approved-symmetric-floor'));
+    }
+    const open = snapshot.decisions.filter(({ scope, status }) =>
+      scope.entity === owner && status === 'to-confirm' && scope.when?.variant === variant)
       .map(({ id: decision }) => decision).toSorted();
-    assert.equal(open.length, 4);
-    assert.deepEqual(row.unresolved, open);
+    assert.equal(open.length, variant ? 0 : 2);
+    assert.deepEqual(row.unresolved ?? [], open);
   }
   // Table 8 states no numeric output length, so a category attached to a numeric threshold does not match the row.
   const numeric = cloneReport((s) => {

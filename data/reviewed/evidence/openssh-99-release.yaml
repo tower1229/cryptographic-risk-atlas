@@ -7,6 +7,7 @@ url: https://www.openssh.org/txt/release-9.9
 document_id: OpenSSH 9.9 release notes
 document_version: OpenSSH 9.9
 locator: New features, IANA-assigned name for NTRUPrime/X25519.
+source_published_at: 2024-09-19
 accessed_at: 2026-12-11T13:41:08.823Z
 reviewed_at: 2026-12-11T13:41:08.823Z
 review_status: reviewed

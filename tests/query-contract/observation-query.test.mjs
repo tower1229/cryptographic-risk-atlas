@@ -180,7 +180,9 @@ test('A2 a bare Ed25519 is ambiguous between RFC 8032 and JWS, and only the sele
   const unspecified = first(query('RSASSA-PKCS1-v1_5', undefined, collision));
   assert.ok(unspecified.decisions.some((d) => d.applicability_details?.requirements.some((t) => t.parameter === 'signature_hash')));
   assert.equal(query('sha1WithRSAEncryption').identification, 'unrecognized');
-  assert.equal(query('sha256WithRSAEncryption').identification, 'unrecognized');
+  const sha256 = query('sha256WithRSAEncryption', undefined, collision);
+  assert.equal(sha256.identification, 'matched');
+  assert.deepEqual(first(sha256).decisions, []);
 });
 
 test('A2 synthetic cross-namespace homonyms stay ambiguous without a namespace', () => {

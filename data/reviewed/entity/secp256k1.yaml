@@ -5,8 +5,8 @@ name: secp256k1
 kind: configuration
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:35:26.449Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-16T05:26:37.136Z
+  reviewer: Codex, primary-source and navigation scope review
 identifiers: []
 facts:
   - id: secp256k1-parameters
@@ -17,4 +17,16 @@ facts:
       alone leaves the protocol operation unspecified.
     evidence:
       - sec2-v2-curve-parameters
+  - id: secp256k1-related-bip340
+    scope:
+      entity: secp256k1
+      use: digital-signature
+      property: signature-authenticity
+      protocol: Bitcoin BIP340
+    evidence: [sec2-v2-curve-parameters, bip340-spec]
+    relation:
+      kind: binding
+      target: bitcoin-bip340
+      reuse: false
+      role: Schnorr signature group in BIP 340
 decisions: []

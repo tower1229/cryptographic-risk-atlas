@@ -7,7 +7,7 @@ url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=21
 document_id: NIST IR 8547
 document_version: October 2026 Final
 locator: §4.1, printed page 14, the scope of SP 800-131A and the four status definitions; Appendix A, disallowed, for restrictions on applying cryptographic protection.
-source_published_at: 2026-10
+source_published_at: '2026-10-27'
 accessed_at: '2026-12-08T04:57:30Z'
 reviewed_at: '2026-12-08T05:00:51Z'
 review_status: reviewed

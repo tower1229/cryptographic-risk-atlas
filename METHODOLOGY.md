@@ -2,7 +2,7 @@
 
 [Cryptographic Risk Atlas](https://tower1229.github.io/cryptographic-risk-atlas/) · PQC Risk DB
 
-Version 0.3.1 · 2026-12-15
+Version 0.3.2 · 2026-12-16
 
 The [data contract](docs/DATA_CONTRACT.md) defines the encoding of facts and decisions. The [machine criteria](methodology/criteria.json) encode the versioned predicates.
 
@@ -30,7 +30,7 @@ An overall decision describes one guarantee of the named composite. The same obj
 
 Use a direct decision on the composite for a newly established consequence. Keep descriptive component links non-transferring. A separately reviewed binding may project a decision only within its matching use, property and constraints. Positive assurance must cover the complete evaluated construction and all relevant alternatives within scope. When the evidence leaves a specific question unresolved, record what would resolve it. Missing observations alone do not create a new `to-confirm` decision.
 
-Revision 0.3.1 clarifies composite review and leaves the six machine predicates and their precedence unchanged. The methodology version changes in the release header while the criteria digest stays the same. Reassess the effective scope and basis of changed records separately.
+Revision 0.3.2 clarifies online verification and the symmetric security floor. It leaves the six machine predicates and their precedence unchanged. The methodology version changes in the release header while the criteria digest stays the same. Reassess the effective scope and basis of changed records separately.
 
 ## 2. Classification rules
 
@@ -43,6 +43,8 @@ R16 defines three criteria for a classical `weak` assessment. Any one criterion 
 | `R16-A` | Classical security strength strictly below 112 bits for the evaluated use | Cite an applicable standard's table or row, or original cryptanalysis connecting the strength to the relevant parameters and property. Exactly 112 bits is outside `R16-A`. A threshold comparison alone does not establish practical compromise of a specific deployment. [NIST SP 800-57 Part 1 Rev. 5 §5.6.1, Tables 2 and 3](https://doi.org/10.6028/NIST.SP.800-57pt1r5) |
 | `R16-B` | A design flaw with a publicly demonstrated practical attack | Cite the original research and define the broken property, construction, attack model, and prerequisites. Results specific to an implementation or deployment establish only that scope. |
 | `R16-C` | The scheme lacks the encryption or authentication protection being evaluated | Cite the specification defining the construction and identify the missing protection (such as peer authentication in anonymous key exchange or bulk encryption in null cipher suites). The missing protection must be relevant to the evaluated use. |
+
+A single online comparison can have a known success probability even when the attacker cannot repeat it. Record that probability in the scoped `limit` fact. Do not enter its negative base-two logarithm as `classical_strength` for R16-A. Require evidence of work for the evaluated attack model, including the feasibility of the assumed queries in that model. A published operation count for a theoretical high-query model remains specific to that model. See [SP 800-38B Appendix A](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38B.pdf#page=16).
 
 Deprecation notices, migration deadlines, and legacy labels alone do not qualify for `weak`. For example, SHA-1's signature collision assessment stays scoped to collision resistance and does not transfer to HMAC uses. Implementation, deployment, and institutional policy belong in their own scopes.
 
@@ -62,6 +64,8 @@ Deprecation notices, migration deadlines, and legacy labels alone do not qualify
 | Rule | Criterion | Required evidence |
 | --- | --- | --- |
 | `M-QS-001` | Reviewed authoritative evidence supports resistance to known quantum attacks at or above the NIST PQC Category 1 floor under the stated parameters, use, and operating assumptions | Cite the governing standard or authoritative evaluation, preserve the attack model and decisive operating prerequisites (such as RBG strength or state persistence), and record objective strength in typed fact values when stated. |
+
+[IR 8547 §4.1.3](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) supports a Category 1 lower bound for an approved symmetric primitive with at least 128 classical bits in the evaluated property. Preserve the underlying assessment, scope and operating assumptions. Mark a cross-standard derivation as a project inference. Where Table 8 leaves the output size unspecified, the classical plateau alone cannot establish the exact higher category. A range containing weaker outputs needs a separate review before any subdivision.
 
 A post-quantum name, standardization listing, quantum-resistant component in a composite, or mere absence of a published attack is insufficient on its own to assign `M-QS-001`.
 

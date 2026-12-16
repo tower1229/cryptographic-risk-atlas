@@ -7,6 +7,7 @@ url: https://www.rfc-editor.org/rfc/rfc9879.html
 document_id: RFC 9879
 document_version: Published RFC
 locator: Sections 5 and 9 (KDF selection, encoded key length and short HMAC keys).
+source_published_at: 2025-09
 accessed_at: 2026-12-11T12:27:59.214Z
 reviewed_at: 2026-12-11T12:27:59.214Z
 review_status: reviewed

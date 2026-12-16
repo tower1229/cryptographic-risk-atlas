@@ -63,15 +63,19 @@
     },
     "dsa-short-sig-r16-a": {
       "targets": [
-        "dsa-short-sig-r16-a-modulus"
+        "dsa-fips186-2-r16-a"
       ],
       "reason": "T3a keeps the nine documented historical pairs in the former modulus case. The remainder of the modulus case and the entire nonoverlapping subgroup case are withdrawn.",
       "qualitative": {
-        "dsa-short-sig-r16-a-modulus": {
+        "dsa-fips186-2-r16-a@dsa-historical-pairs": {
           "before": {
-            "conditions": ["Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."]
+            "conditions": [
+              "Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."
+            ]
           },
-          "after": { "conditions": [] },
+          "after": {
+            "conditions": []
+          },
           "disposition": "scope-change",
           "reason": "The two-variable nine-pair scope replaces the broader legacy disjunction. Complete observed inputs suffice inside the reviewed scope."
         }
@@ -82,12 +86,39 @@
             "entity": "dsa-signature-fips186",
             "use": "digital-signature",
             "property": "signature-authenticity",
-            "when": { "L": { "lt": 2048, "unit": "bits" } },
-            "conditions": ["Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."],
-            "except": [{ "when": {
-              "L": { "in": [512, 576, 640, 704, 768, 832, 896, 960, 1024], "unit": "bits" },
-              "N": { "eq": 160, "unit": "bits" }
-            } }]
+            "when": {
+              "L": {
+                "lt": 2048,
+                "unit": "bits"
+              }
+            },
+            "conditions": [
+              "Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."
+            ],
+            "except": [
+              {
+                "when": {
+                  "L": {
+                    "in": [
+                      512,
+                      576,
+                      640,
+                      704,
+                      768,
+                      832,
+                      896,
+                      960,
+                      1024
+                    ],
+                    "unit": "bits"
+                  },
+                  "N": {
+                    "eq": 160,
+                    "unit": "bits"
+                  }
+                }
+              }
+            ]
           },
           "reason": "Only the FIPS 186-2 §4 pairs have a reviewed short-parameter strength bound here."
         },
@@ -96,9 +127,25 @@
             "entity": "dsa-signature-fips186",
             "use": "digital-signature",
             "property": "signature-authenticity",
-            "when": { "N": { "lt": 224, "unit": "bits" } },
-            "conditions": ["Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."],
-            "except": [{ "when": { "L": { "lt": 2048, "unit": "bits" } } }]
+            "when": {
+              "N": {
+                "lt": 224,
+                "unit": "bits"
+              }
+            },
+            "conditions": [
+              "Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N."
+            ],
+            "except": [
+              {
+                "when": {
+                  "L": {
+                    "lt": 2048,
+                    "unit": "bits"
+                  }
+                }
+              }
+            ]
           },
           "reason": "None of the documented short pairs lie in the old subgroup branch after excluding L<2048."
         }
@@ -213,26 +260,42 @@
     },
     "ffc-dh-1024-160-r16-a": {
       "targets": [
-        "ffc-dh-1024-160-r16-a"
-      ]
+        "ffc-dh-short-r16-a-legacy-fa"
+      ],
+      "qualitative": {
+        "ffc-dh-short-r16-a-legacy-fa@ffc-dh-legacy-fa": {
+          "before": {
+            "conditions": [
+              "Applies to finite-field DH with L = 1024 bits and N = 160 bits; falls outside the SP 800-56A Rev. 3 approved sets modeled by ffc-dh-mqv-sp80056a."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "SP 800-56A row in SP 800-131A Rev. 2 Table 4: legacy FA parameter set (len(p), len(q)) = (1024, 160)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The same legacy FA lengths L = 1024 and N = 160 identify the historical finite-field DH pair. The modern approval boundary is unchanged."
+        }
+      }
     },
     "ffc-dh-1024-160-qv": {
       "targets": [
-        "ffc-dh-1024-160-r16-a"
+        "ffc-dh-short-r16-a-legacy-fa"
       ],
       "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact.",
       "qualitative": {
-        "ffc-dh-1024-160-r16-a": {
+        "ffc-dh-short-r16-a-legacy-fa@ffc-dh-legacy-fa": {
           "before": {
             "conditions": []
           },
           "after": {
             "conditions": [
-              "Applies to finite-field DH with L = 1024 bits and N = 160 bits; falls outside the SP 800-56A Rev. 3 approved sets modeled by ffc-dh-mqv-sp80056a."
+              "SP 800-56A row in SP 800-131A Rev. 2 Table 4: legacy FA parameter set (len(p), len(q)) = (1024, 160)."
             ]
           },
           "disposition": "equivalent",
-          "reason": "The old decision already fixed both lengths at 1024 and 160. The approval consequence follows from that pair and is not an additional observation."
+          "reason": "The same legacy FA lengths L = 1024 and N = 160 identify the historical finite-field DH pair. The modern approval boundary is unchanged."
         }
       }
     },
@@ -845,8 +908,24 @@
     },
     "tdea-2key-r16-a": {
       "targets": [
-        "tdea-2key-r16-a"
-      ]
+        "tdea-3des-2tdea-r16-a"
+      ],
+      "qualitative": {
+        "tdea-3des-2tdea-r16-a@tdea-2key-specialization": {
+          "before": {
+            "conditions": [
+              "Applies to two-key TDEA (Key1 != Key2, Key3 = Key1); does not transfer to three-key TDEA (3TDEA)."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Applies only when two-key TDEA (Key1 != Key2, Key3 = Key1) is confirmed; does not transfer to 3TDEA or to TDEA occurrences whose keying option is unknown."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "Both formulations require confirmed 2TDEA with K1 = K3 and K1 distinct from K2. The binding fixes this keying option."
+        }
+      }
     },
     "tdea-3des-2tdea-r16-a": {
       "targets": [
@@ -1501,6 +1580,11 @@
         "before": "§4.1.2 Key Establishment, printed page 17, Table 5 (\"Post-quantum key-establishment schemes\") and its introductory sentence, listing ML-KEM [FIPS203] parameter sets ML-KEM-512 (128 bits classical security strength, Security Category 1), ML-KEM-768 (192 bits classical security strength, Security Category 3), and ML-KEM-1024 (256 bits classical security strength, Security Category 5).",
         "after": "§4.1.2 Key Establishment, printed page 17, Table 5 (\"Post-quantum key-establishment schemes\") and the adjacent parameter selection discussion, listing ML-KEM [FIPS203] parameter sets ML-KEM-512 (128 bits classical security strength, Security Category 1), ML-KEM-768 (192 bits classical security strength, Security Category 3), and ML-KEM-1024 (256 bits classical security strength, Security Category 5).",
         "reason": "Reviewed against the publisher or author copy during the 41325c2f source audit."
+      },
+      "source_published_at": {
+        "before": "2026-10",
+        "after": "2026-10-27",
+        "reason": "Verified the publication metadata for the cited edition. The referenced provision remains the same."
       }
     },
     "nist-sp800-208-scope-and-applications": {
@@ -1610,6 +1694,48 @@
         "before": "§1 Introduction (printed page 1, PDF page 6), paragraphs stating that Diffie-Hellman key exchange relies on the Discrete Log Problem and that Shor's algorithm on a sufficiently powerful quantum computer efficiently solves it; Table 1 (printed page 2, PDF page 7), Finite Field Cryptography row (Purpose = Signatures, key exchange; Impact from large-scale quantum computer = No longer secure).",
         "after": "§1 Introduction (printed page 1, PDF page 6), paragraphs stating that Diffie-Hellman key exchange relies on the Discrete Log Problem and that Shor's algorithm on a sufficiently powerful quantum computer efficiently solves it; Table 1 (printed page 2, PDF page 7), DSA (Finite Field Cryptography) row (Purpose = Signatures, key exchange; Impact from large-scale quantum computer = No longer secure).",
         "reason": "Reviewed against the publisher or author copy during the 41325c2f source audit."
+      }
+    },
+    "nist-ir8547-key-establishment-transition": {
+      "source_published_at": {
+        "before": "2026-10",
+        "after": "2026-10-27",
+        "reason": "Verified the publication metadata for the cited edition. The referenced provision remains the same."
+      }
+    },
+    "nist-ir8547-key-establishment": {
+      "source_published_at": {
+        "before": "2026-10",
+        "after": "2026-10-27",
+        "reason": "Verified the publication metadata for the cited edition. The referenced provision remains the same."
+      }
+    },
+    "nist-ir8547-ml-kem-guidance": {
+      "source_published_at": {
+        "before": "2026-10",
+        "after": "2026-10-27",
+        "reason": "Verified the publication metadata for the cited edition. The referenced provision remains the same."
+      }
+    },
+    "nist-ir8547-signature-transition": {
+      "source_published_at": {
+        "before": "2026-10",
+        "after": "2026-10-27",
+        "reason": "Verified the publication metadata for the cited edition. The referenced provision remains the same."
+      }
+    },
+    "nist-ir8547-signatures": {
+      "source_published_at": {
+        "before": "2026-10",
+        "after": "2026-10-27",
+        "reason": "Verified the publication metadata for the cited edition. The referenced provision remains the same."
+      }
+    },
+    "nist-ir8547-transition-status": {
+      "source_published_at": {
+        "before": "2026-10",
+        "after": "2026-10-27",
+        "reason": "Verified the publication metadata for the cited edition. The referenced provision remains the same."
       }
     }
   }

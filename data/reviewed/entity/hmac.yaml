@@ -6,8 +6,8 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:35:04.615Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T04:58:47.621Z
+  reviewer: Codex scope review and same-agent source recheck
 specification_status: final
 facts:
   - id: hmac-approved-definition
@@ -32,10 +32,15 @@ facts:
         mac_tag_length:
           eq: 256
           unit: bits
-    kind: definition
-    statement: NIST approves HMAC, and SP 800-57 Part 1 Table 3 lists SHA-256 under HMAC subject to the
-      key-strength caveat. The table reports classical strength. IR 8547 §4.1.3 gives a general quantum
-      assessment for approved symmetric primitives.
+    kind: resistance
+    valuation: project-inference
+    values:
+      classical_strength: {eq: 256, unit: bits}
+      nist_security_category: {ge: 1, unit: category}
+    statement: For an independent uniform 256-bit HMAC key, SP 800-107 Rev. 1 §5.3.4 bounds
+      brute-force key strength by the lesser of the key strength and twice the internal hash
+      state size. SHA-256 has a 256-bit state. SP 800-57 Part 1 Table 3 supports this use.
+      IR 8547 §4.1.3 places approved symmetric primitives at this strength at Category 1 or higher.
     evidence:
       - nist-approved-hmac-mac
       - nist-sp80057-hash-based-strengths
@@ -45,9 +50,8 @@ decisions:
   - id: hmac-sha256-full-tag-decision
     scope:
       from: hmac-sha256-full-tag
-    status: to-confirm
-    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
-      this complete use and property.
-    question: What authoritative assessment establishes key-search-resistance for this HMAC configuration?
-    resolution_needed: An authoritative quantum key-recovery rating applying to full-tag HMAC-SHA-256 with this
-      256-bit secret key.
+    status: quantum-safe
+    criteria: [M-QS-001]
+    reason: For this full-tag HMAC with a uniform independent key the classical key-search
+      strength meets the IR 8547 §4.1.3 premise. The floor concerns key search only.
+      Forgery, password-derived keys and protocols using HMAC require separate analysis.

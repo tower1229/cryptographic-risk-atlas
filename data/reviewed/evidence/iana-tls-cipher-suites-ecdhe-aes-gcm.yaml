@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-tls-cipher-suites-ecdhe-aes-gcm
+publisher: Internet Assigned Numbers Authority (IANA)
+title: Transport Layer Security (TLS) Parameters
+url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
+document_id: TLS Cipher Suites
+document_version: Registry displayed with Last Updated 2026-11-05
+locator: TLS Cipher Suites (tls-parameters-4), rows 0xC0,0x2B, 0xC0,0x2C, 0xC0,0x2F and 0xC0,0x30.
+accessed_at: 2026-12-16T04:57:17Z
+reviewed_at: 2026-12-16T04:57:17Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary and source locator.

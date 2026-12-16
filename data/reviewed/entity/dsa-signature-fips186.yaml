@@ -5,7 +5,8 @@ name: DSA (FIPS 186 scope)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-13T05:13:15Z
+  reviewed_at: 2026-12-16T05:00:58.387Z
+  reviewer: Codex primary-source and scope review
   imported_from: c16ee07
 specification_status: deprecated
 identifiers: []
@@ -162,6 +163,18 @@ facts:
       - fips186-4-dsa-and-p192-parameters
       - shor-quantum-discrete-logarithms
     kind: quantum-attack
+  - id: dsa-historical-pairs
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      when: *historical-pair
+    evidence: [fips186-2-historical-dsa-parameters, nist-sp800-131ar2-table2-digital-signatures]
+    relation:
+      kind: binding
+      target: dsa-fips186-2-signature
+      reuse: true
+      role: Historical FIPS 186-2 parameter pairs only
 decisions:
   - id: dsa-2048-256-discrete-log-qv
     scope:
@@ -201,16 +214,6 @@ decisions:
     basis:
       - dsa-3072-256-discrete-log
     reason: Under the stated quantum threat solving the DSA discrete logarithm recovers the signing key.
-  - id: dsa-short-sig-r16-a-modulus
-    scope:
-      from: dsa-short-sig-range-strength
-    status: weak
-    criteria:
-      - R16-A
-    reason: >-
-      FIPS 186-2 §4 establishes the nine historical pairs. SP 800-131A Rev. 2 §3 Table 2 supplies
-      their bound.
-      {{comparison}}
 notes:
   - scope:
       entity: dsa-signature-fips186

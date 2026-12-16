@@ -7,6 +7,7 @@ url: https://www.openssh.org/txt/release-8.5
 document_id: OpenSSH 8.5 release notes
 document_version: OpenSSH 8.5
 locator: Changes since OpenSSH 8.4, experimental post-quantum exchange.
+source_published_at: 2021-03-03
 accessed_at: 2026-12-11T13:41:08.823Z
 reviewed_at: 2026-12-11T13:41:08.823Z
 review_status: reviewed

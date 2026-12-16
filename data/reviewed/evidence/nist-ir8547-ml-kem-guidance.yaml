@@ -7,7 +7,7 @@ url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24
 document_id: NIST IR 8547
 document_version: October 2026 Final
 locator: §4.1.2 Key Establishment, printed page 17, first paragraph immediately following Table 5 (continuing onto printed page 18), stating that at publication ML-KEM is the only approved post-quantum key-establishment scheme based on public-key cryptography, recommending ML-KEM-768 as the default parameter set for its large security margin at a reasonable performance cost, permitting other parameter sets when ML-KEM-768 is impractical or higher security is required, and noting HQC was selected for standardization as a future alternative.
-source_published_at: 2026-10
+source_published_at: '2026-10-27'
 accessed_at: '2026-12-09T03:38:13Z'
 reviewed_at: '2026-12-09T03:52:20Z'
 review_status: reviewed

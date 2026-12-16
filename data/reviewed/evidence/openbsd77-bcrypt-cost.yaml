@@ -7,6 +7,7 @@ url: https://man.openbsd.org/OpenBSD-7.7/crypt_newhash.3
 document_id: crypt_newhash(3)
 document_version: OpenBSD 7.7
 locator: DESCRIPTION, crypt_checkpass comparison and crypt_newhash salt and explicit bcrypt,<rounds> preference.
+source_published_at: 2025-04-28
 accessed_at: '2026-12-11T12:28:56Z'
 reviewed_at: '2026-12-11T12:28:56Z'
 review_status: reviewed

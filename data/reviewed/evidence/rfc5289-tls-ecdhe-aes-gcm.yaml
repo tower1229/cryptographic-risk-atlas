@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5289-tls-ecdhe-aes-gcm
+publisher: Internet Engineering Task Force (IETF)
+title: TLS Elliptic Curve Cipher Suites with SHA-256/384 and AES Galois Counter Mode (GCM)
+url: https://www.rfc-editor.org/rfc/rfc5289.html#section-3.2
+document_id: RFC 5289
+document_version: Published RFC
+locator: §§3.2, 4 and 5, ECDHE AES-GCM suite definitions.
+source_published_at: 2008-08
+accessed_at: 2026-12-16T04:57:17Z
+reviewed_at: 2026-12-16T04:57:17Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary and source locator.

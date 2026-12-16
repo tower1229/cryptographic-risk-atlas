@@ -5,8 +5,8 @@ name: ECIES
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:08:19.923Z
-  reviewer: Codex independent review of Muse C against primary sources
+  reviewed_at: 2026-12-16T05:00:58.387Z
+  reviewer: Codex primary-source and scope review
 identifiers: []
 facts:
   - id: ecies-definition
@@ -83,7 +83,7 @@ facts:
       - 3gpp-ts33501-v1890-suci
     relation:
       kind: component
-      target: ansi-kdf
+      target: ansi-x963-kdf
       reuse: false
       role: ANSI X9.63 KDF in both SUCI profiles
   - id: ecies-component-sha-256

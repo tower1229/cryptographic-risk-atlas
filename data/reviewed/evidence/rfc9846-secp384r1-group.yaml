@@ -2,11 +2,12 @@ schema_version: 0.6.0
 record_type: evidence
 id: rfc9846-secp384r1-group
 publisher: IETF
-title: RFC 9846
+title: "The Transport Layer Security (TLS) Protocol Version 1.3"
 url: https://www.rfc-editor.org/rfc/rfc9846.html#section-4.3.7
 document_id: RFC 9846
 document_version: July 2026
 locator: Sections 4.3.7 and 4.3.8, NamedGroup and ECDHE key share.
+source_published_at: 2026-07
 accessed_at: 2026-12-11T13:41:08.823Z
 reviewed_at: 2026-12-11T13:41:08.823Z
 review_status: reviewed

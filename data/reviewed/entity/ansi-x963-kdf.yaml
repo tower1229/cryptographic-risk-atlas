@@ -1,0 +1,37 @@
+schema_version: 0.6.0
+record_type: entity
+id: ansi-x963-kdf
+name: ANSI X9.63 KDF
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T05:00:58.387Z
+  reviewer: Codex primary-source and scope review
+identifiers: []
+synonyms: [ANSI X9.63, X963KDF, X9.63 KDF]
+facts:
+  - id: ansi-kdf-definition
+    kind: definition
+    scope:
+      entity: ansi-x963-kdf
+      use: key-derivation
+      when:
+        variant: ANSI X9.63
+        implementation: OpenSSL 3.5
+    statement: OpenSSL 3.5 exposes X963KDF for ANSI X9.63. The implementation accepts a digest, a shared secret
+      and shared information for key derivation.
+    evidence:
+      - openssl35-x963-kdf-definition
+  - id: ansi-x963-kdf-family
+    scope:
+      entity: ansi-x963-kdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when: {variant: ANSI X9.63}
+    evidence: [openssl35-x963-kdf-definition]
+    relation:
+      kind: binding
+      target: ansi-kdf
+      reuse: false
+      role: ANSI X9.63 derivation
+decisions: []

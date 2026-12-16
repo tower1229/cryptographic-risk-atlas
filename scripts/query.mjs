@@ -286,6 +286,33 @@ function fixedSpecificationChecks(entity, { evidence }, observations) {
 
 const preventsDecision = (check) => ['invalid', 'conflict', 'unverified'].includes(check.result);
 
+// One-hop navigation only. An incoming component link describes the containing
+// construction. It never authorizes a verdict on the component itself.
+function relatedAssessments(release, maps, owner, observations) {
+  const links = [];
+  for (const path of release.bindings) {
+    if (path.reuse || path.binding_facts.length !== 1) continue;
+    const { entity, ...constraints } = path.scope;
+    if (entity !== owner && path.target !== owner) continue;
+    const target = entity === owner ? path.target : entity;
+    const fact = maps.facts.get(path.id);
+    const assessments = [...release.decisions, ...release.projections].filter(row => {
+      if (row.scope.entity !== target) return false;
+      // A component can be just one of several mutually exclusive options.
+      // Only link back to a case that actually cites this component fact.
+      if (fact.relation.kind === 'component' &&
+          (entity !== target || !row.basis.includes(fact.id))) return false;
+      const scope = intersectScopes(row.scope, constraints);
+      return scope && scopeMatch(scope, { ...observations, entity: target }) !== 'excluded';
+    });
+    if (assessments.length) links.push({
+      entity: target, name: maps.entities.get(target).name, relation: fact.relation.kind,
+      role: fact.relation.role, fact: path.id, assessment_ids: assessments.map(row => row.id),
+    });
+  }
+  return links;
+}
+
 export function lookup(release, value, namespace, view = 'full', observations = {}) {
   if (!views.includes(view)) throw new QueryInputError('view must be full, risk, or policy');
   validateObservations(observations);
@@ -359,6 +386,10 @@ export function lookup(release, value, namespace, view = 'full', observations = 
       result.decisions.forEach((entry) => select([...entry.basis, ...(entry.binding_basis ?? [])]));
       result.bindings = release.bindings.filter((path) => path.scope.entity === id &&
         scopeMatch(path.scope, observed) !== 'excluded');
+      if (!invalid && !unresolved && identification === 'matched') {
+        const related = relatedAssessments(release, maps, id, context);
+        if (related.length) result.related_assessments = related;
+      }
       result.bindings.forEach((path) => select([...path.binding_facts, ...Object.values(path.parameters).map((p) => p.fact)]));
       result.criterion_checks = unresolved || invalid ? [] : criterionChecksFor(release, id, result.bindings, observed);
       result.criterion_checks.forEach((check) => ids.add(check.fact));

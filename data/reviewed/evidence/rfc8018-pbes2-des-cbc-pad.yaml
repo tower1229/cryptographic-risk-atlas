@@ -7,6 +7,7 @@ url: https://www.rfc-editor.org/rfc/rfc8018.html
 document_id: RFC 8018
 document_version: Published RFC
 locator: Section 6.2 and Appendix B.2.1 (PBES2 scheme selection and the effective DES key length).
+source_published_at: 2017-01
 accessed_at: 2026-12-11T12:27:59.214Z
 reviewed_at: 2026-12-11T12:27:59.214Z
 review_status: reviewed

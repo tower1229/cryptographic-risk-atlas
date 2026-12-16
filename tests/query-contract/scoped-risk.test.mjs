@@ -41,7 +41,7 @@ const cases = [
     ranges: { observed_modulus_length: [2048] },
   },
   {
-    name: 'ANSI-KDF', id: 'ansi-kdf-x942-cms-wrapping-decision',
+    name: 'X942KDF', id: 'ansi-kdf-x942-cms-wrapping-decision',
     fact: 'ansi-kdf-x942-kek-recovery', scope: { ...derived, protocol: 'RFC 2631' },
     when: {
       kdf_profile: 'RFC 2631 X9.42-derived KEK', ffdh_modulus_length: bits(2048),

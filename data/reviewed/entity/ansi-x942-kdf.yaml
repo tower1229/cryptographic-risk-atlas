@@ -1,0 +1,107 @@
+schema_version: 0.6.0
+record_type: entity
+id: ansi-x942-kdf
+name: ANSI X9.42 ASN.1 KDF
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T05:00:58.387Z
+  reviewer: Codex primary-source and scope review
+identifiers: []
+synonyms: [ANSI X9.42 ASN.1, X942KDF, X942KDF-ASN1, ANSI X9.42]
+facts:
+  - id: ansi-kdf-openssl35-x942-kdf-definition
+    kind: definition
+    scope:
+      entity: ansi-x942-kdf
+      use: key-derivation
+      when:
+        implementation: OpenSSL 3.5
+        variant: ANSI X9.42 ASN.1
+    statement: OpenSSL’s X942KDF-ASN1 takes a DH shared secret and DER-encoded OtherInfo containing a counter. The
+      implementation accepts the names X942KDF-ASN1 and X942KDF.
+    evidence:
+      - openssl35-x942-kdf-definition
+  - id: ansi-kdf-x942-cms-wrapping
+    scope:
+      entity: ansi-x942-kdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        kdf_profile: RFC 2631 X9.42-derived KEK
+        ffdh_modulus_length:
+          ge: 2048
+          unit: bits
+        ffdh_subgroup_length:
+          ge: 224
+          unit: bits
+        ffdh_public_values_and_parameters_available: true
+        der_otherinfo_available: true
+      protocol: RFC 2631
+      threat: CRQC running Shor’s algorithm
+    kind: definition
+    statement: RFC 2631 specifies the X9.42-derived key-wrapping profile, including finite-field ZZ and DER
+      OtherInfo. The Shor result concerns the discrete logarithm.
+    evidence:
+      - rfc2631-x942-derivation
+      - openssl35-x942-kdf-definition
+      - shor-quantum-discrete-logarithms
+  - id: ansi-kdf-x942-kek-recovery
+    kind: quantum-attack
+    scope:
+      entity: ansi-x942-kdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        kdf_profile: RFC 2631 X9.42-derived KEK
+        ffdh_modulus_length:
+          ge: 2048
+          unit: bits
+        ffdh_subgroup_length:
+          ge: 224
+          unit: bits
+        ffdh_public_values_and_parameters_available: true
+        der_otherinfo_available: true
+      protocol: RFC 2631
+      threat: CRQC running Shor’s algorithm
+    valuation: project-inference
+    statement: Shor’s finite-field discrete logarithm algorithm on a CRQC compromises ZZ for the
+      specified public DH inputs. The fixed-width encoding and available DER OtherInfo determine the
+      remaining inputs for the RFC 2631 wrapping key.
+    passage: RFC 2631 §§2.1.1–2.1.2 and NIST IR 8547 §2.1.2.
+    evidence:
+      - rfc2631-x942-derivation
+      - shor-quantum-discrete-logarithms
+      - nist-ir8547-key-establishment
+  - id: ansi-x942-kdf-family
+    scope:
+      entity: ansi-x942-kdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when: {variant: [ANSI X9.42 ASN.1, ANSI X9.42]}
+    evidence: [openssl35-x942-kdf-definition]
+    relation:
+      kind: binding
+      target: ansi-kdf
+      reuse: false
+      role: ANSI X9.42 ASN.1 derivation
+  - id: ansi-x942-variant
+    kind: definition
+    scope: {entity: ansi-x942-kdf}
+    parameter_domain:
+      parameter: variant
+      allowed_values: [ANSI X9.42 ASN.1, ANSI X9.42]
+      exhaustive: true
+    statement: This record covers the ASN.1 X9.42 KDF and excludes the distinct X9.63 input construction.
+    evidence: [openssl35-x942-kdf-definition, openssl35-x963-kdf-definition]
+decisions:
+  - id: ansi-kdf-x942-cms-wrapping-decision
+    scope:
+      from: ansi-kdf-x942-cms-wrapping
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - ansi-kdf-x942-kek-recovery
+    reason: The X9.42 profile has no independent secret protecting the KEK once ZZ is compromised
+      and OtherInfo is available. This does not depend on SHA-1 collisions.

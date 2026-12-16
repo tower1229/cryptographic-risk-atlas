@@ -7,6 +7,8 @@ url: https://signal.org/docs/specifications/pqxdh/
 document_id: The PQXDH Key Agreement Protocol
 document_version: Revision 3, updated 2024-01-23
 locator: Sections 2.1, 3.3, 4.1 and 4.7–4.8.
+source_published_at: 2023-05-24
+source_updated_at: 2024-01-23
 accessed_at: 2026-12-11T13:33:36.908Z
 reviewed_at: 2026-12-11T13:33:36.908Z
 review_status: reviewed

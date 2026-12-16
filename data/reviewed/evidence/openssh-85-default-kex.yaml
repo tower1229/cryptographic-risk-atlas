@@ -7,6 +7,7 @@ url: https://github.com/openssh/openssh-portable/blob/V_8_5_P1/myproposal.h
 document_id: OpenSSH Portable default proposal
 document_version: OpenSSH 8.5p1
 locator: KEX_SERVER_KEX and KEX_CLIENT_KEX definitions.
+source_published_at: 2021-03-03
 accessed_at: 2026-12-11T13:47:44.150Z
 reviewed_at: 2026-12-11T13:47:44.150Z
 review_status: reviewed

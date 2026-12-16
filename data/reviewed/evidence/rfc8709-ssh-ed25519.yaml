@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8709-ssh-ed25519
+publisher: Internet Engineering Task Force (IETF)
+title: Ed25519 and Ed448 Public Key Algorithms for the Secure Shell (SSH) Protocol
+url: https://www.rfc-editor.org/rfc/rfc8709.html#section-3
+document_id: RFC 8709
+document_version: Published RFC
+locator: §§3–7, ssh-ed25519 algorithm, public key, signature and verification.
+source_published_at: 2020-02
+accessed_at: 2026-12-16T04:57:17Z
+reviewed_at: 2026-12-16T04:57:17Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary and source locator.

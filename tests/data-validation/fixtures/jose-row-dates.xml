@@ -8,6 +8,15 @@ This fixture contains the official rows needed for row-date checks, the group-le
 <registry xmlns="http://www.iana.org/assignments" id="jose">
   <updated>2026-11-16</updated>
   <registry id="web-signature-encryption-algorithms">
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>HS256</value>
+      <description>HMAC using SHA-256</description>
+      <usage>alg</usage>
+      <requirements>Required</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.2"/>
+      <analysis>n/a</analysis>
+    </record>
 <record date="2015-01-23" updated="2015-01-30">
       <value>ES256</value>
       <description>ECDSA using P-256 and SHA-256</description>

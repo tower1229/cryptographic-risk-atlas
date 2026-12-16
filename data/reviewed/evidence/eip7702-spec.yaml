@@ -7,6 +7,7 @@ url: https://eips.ethereum.org/EIPS/eip-7702
 document_id: EIP-7702
 document_version: Specification as accessed December 2026
 locator: Specification, Set code transaction and authorization list processing.
+source_published_at: 2024-05-08
 accessed_at: 2026-12-11T13:35:26.449Z
 reviewed_at: 2026-12-11T13:35:26.449Z
 review_status: reviewed

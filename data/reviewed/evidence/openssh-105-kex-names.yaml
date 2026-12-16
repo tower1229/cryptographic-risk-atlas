@@ -7,6 +7,7 @@ url: https://github.com/openssh/openssh-portable/blob/V_10_5_P1/kex-names.c
 document_id: OpenSSH Portable kex-names.c
 document_version: OpenSSH 10.5p1
 locator: kexalgs[] entry KEX_MLKEM768NISTP256_SHA256.
+source_published_at: 2026-08-11
 accessed_at: 2026-12-11T13:55:12.382Z
 reviewed_at: 2026-12-11T13:55:12.382Z
 review_status: reviewed

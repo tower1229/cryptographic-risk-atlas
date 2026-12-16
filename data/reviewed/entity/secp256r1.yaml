@@ -7,8 +7,21 @@ review_status: reviewed
 review:
   reviewed_at: 2026-12-11T13:35:26.449Z
   reviewer: Codex primary-source review of Muse collection
-identifiers: []
+identifiers:
+  - namespace: asn1.oid
+    value: '1.2.840.10045.3.1.7'
+    facts:
+      - secp256r1-curve-identifier
 facts:
+  - id: secp256r1-curve-identifier
+    scope:
+      entity: secp256r1
+    kind: definition
+    statement: >
+      RFC 5480 identifies secp256r1, also named prime256v1 and P-256, as a named curve parameter
+      for ECC subject public keys. This curve identifier leaves the cryptographic operation unspecified.
+    evidence:
+      - rfc5480-p256-curve-identifier
   - id: secp256r1-parameters
     scope:
       entity: secp256r1
@@ -51,3 +64,4 @@ decisions:
     reason: A CRQC can recover an ephemeral scalar from a public share and compute the ECDHE shared secret.
 synonyms:
   - secp256r1
+  - prime256v1

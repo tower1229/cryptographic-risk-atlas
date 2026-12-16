@@ -2,11 +2,12 @@ schema_version: 0.6.0
 record_type: evidence
 id: rfc10042-ssh-hybrid
 publisher: IETF
-title: RFC 10042
+title: "Post-Quantum/Traditional Hybrid Key Exchange with the Module-Lattice-Based Key-Encapsulation Mechanism for Use in SSH"
 url: https://www.rfc-editor.org/rfc/rfc10042.html
 document_id: RFC 10042
 document_version: RFC 10042
 locator: Section 2, key exchange algorithm names and shared secret derivation.
+source_published_at: 2026-08
 accessed_at: 2026-12-11T13:33:36.908Z
 reviewed_at: 2026-12-11T13:33:36.908Z
 review_status: reviewed

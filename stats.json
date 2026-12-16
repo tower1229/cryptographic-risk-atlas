@@ -2,34 +2,34 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:f915914407ec6f00d355e763a1268ae7e98219c55eeed3a8f80f682639cdacc9",
-    "methodologyRevision": "0.3.1",
+    "dataRevision": "sha256:0ec5bdf4abcfa3acbdb108f97021fd322a79c85011c3d7b17f41d53eace7a965",
+    "methodologyRevision": "0.3.2",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
   "database": {
     "entities": {
-      "total": 236,
+      "total": 254,
       "byKind": {
-        "scheme": 150,
-        "configuration": 33,
-        "registry_mapping": 27,
+        "scheme": 154,
+        "configuration": 37,
+        "registry_mapping": 37,
         "composite": 26
       }
     },
-    "evidenceRecords": 384,
-    "facts": 1059,
+    "evidenceRecords": 405,
+    "facts": 1131,
     "directAssessments": {
-      "total": 281,
+      "total": 278,
       "byStatus": {
-        "weak": 86,
+        "weak": 78,
         "quantum-vulnerable": 78,
-        "quantum-safe": 56,
+        "quantum-safe": 61,
         "to-confirm": 61
       }
     },
-    "projections": 41,
+    "projections": 48,
     "criteria": 6,
-    "bindings": 213
+    "bindings": 239
   },
   "coverage": {
     "cyclonedx": {
@@ -41,9 +41,9 @@
       },
       "denominator": 98,
       "counts": {
-        "explicit": 75,
-        "pending": 14,
-        "facts": 0,
+        "explicit": 65,
+        "pending": 20,
+        "facts": 4,
         "missing": 9
       },
       "recorded": 89,
@@ -54,10 +54,10 @@
         "percentage": 90.8
       },
       "definiteAssessmentCoverage": {
-        "numerator": 75,
+        "numerator": 65,
         "denominator": 98,
-        "fraction": 0.7653061224489796,
-        "percentage": 76.5
+        "fraction": 0.6632653061224489,
+        "percentage": 66.3
       },
       "missingFamilies": [
         {
@@ -99,6 +99,16 @@
       ],
       "unresolvedFamilies": [
         {
+          "number": 23,
+          "name": "CMAC",
+          "coverage": "pending"
+        },
+        {
+          "number": 24,
+          "name": "UMAC",
+          "coverage": "pending"
+        },
+        {
           "number": 25,
           "name": "ChaCha",
           "coverage": "pending"
@@ -117,6 +127,11 @@
           "number": 28,
           "name": "Salsa20",
           "coverage": "pending"
+        },
+        {
+          "number": 32,
+          "name": "IDEA",
+          "coverage": "facts"
         },
         {
           "number": 45,
@@ -139,8 +154,43 @@
           "coverage": "pending"
         },
         {
+          "number": 50,
+          "name": "CAMELLIA",
+          "coverage": "facts"
+        },
+        {
+          "number": 51,
+          "name": "Twofish",
+          "coverage": "facts"
+        },
+        {
+          "number": 64,
+          "name": "TUAK",
+          "coverage": "pending"
+        },
+        {
+          "number": 65,
+          "name": "ZUC",
+          "coverage": "pending"
+        },
+        {
+          "number": 66,
+          "name": "SNOW3G",
+          "coverage": "pending"
+        },
+        {
           "number": 72,
           "name": "Whirlpool",
+          "coverage": "pending"
+        },
+        {
+          "number": 73,
+          "name": "Serpent",
+          "coverage": "facts"
+        },
+        {
+          "number": 81,
+          "name": "SipHash",
           "coverage": "pending"
         },
         {
@@ -182,15 +232,15 @@
         "denominatorRule": "Count one member per named row or variant, expanding ML-DSA and SLH-DSA by named parameter set and counting LMS/HSS and XMSS/XMSSMT once each.",
         "denominator": 46,
         "counts": {
-          "covered": 44,
+          "covered": 42,
           "partial": 0,
-          "missing": 2
+          "missing": 4
         },
         "coverage": {
-          "numerator": 44,
+          "numerator": 42,
           "denominator": 46,
-          "fraction": 0.9565217391304348,
-          "percentage": 95.7
+          "fraction": 0.9130434782608695,
+          "percentage": 91.3
         },
         "groups": [
           {
@@ -544,15 +594,15 @@
             "notes": "Each variant needs collision and preimage facts. SHA-1 hashing uses `sha-1`. The separate `sha1-signature-hash` record covers signature collision resistance. Table 8’s SHA-1 footnote 4 on FIPS-validated modules after 2030 is outside those hash strength records. Footnote 3 defines the preimage work factor. XOF ratings require sufficiently long output, and Table 8 gives no numeric length. Each SHAKE row needs a reviewed fact that carries the Table 8 category under that premise. Output-length strength facts and to-confirm decisions do not meet it. [Continuation](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=26)",
             "denominator": 16,
             "counts": {
-              "covered": 14,
+              "covered": 12,
               "partial": 0,
-              "missing": 2
+              "missing": 4
             },
             "coverage": {
-              "numerator": 14,
+              "numerator": 12,
               "denominator": 16,
-              "fraction": 0.875,
-              "percentage": 87.5
+              "fraction": 0.75,
+              "percentage": 75
             },
             "members": [
               {
@@ -875,10 +925,8 @@
                   }
                 ],
                 "unresolved": [
-                  "shake128-collision-resistance-decision",
                   "shake128-intermediate-output-collision-decision",
-                  "shake128-intermediate-output-preimage-decision",
-                  "shake128-preimage-resistance-decision"
+                  "shake128-intermediate-output-preimage-decision"
                 ]
               },
               {
@@ -984,10 +1032,8 @@
                   }
                 ],
                 "unresolved": [
-                  "shake256-collision-resistance-decision",
                   "shake256-intermediate-output-collision-decision",
-                  "shake256-intermediate-output-preimage-decision",
-                  "shake256-preimage-resistance-decision"
+                  "shake256-intermediate-output-preimage-decision"
                 ]
               },
               {
@@ -1050,7 +1096,17 @@
                   }
                 },
                 "premise": "SP 800-232, sufficiently long output",
-                "status": "covered"
+                "status": "missing",
+                "unmet": [
+                  {
+                    "fact": "ascon-ascon-xof128-collision-resistance",
+                    "reason": "wrong-fact"
+                  },
+                  {
+                    "fact": "ascon-ascon-xof128-preimage-resistance",
+                    "reason": "wrong-fact"
+                  }
+                ]
               },
               {
                 "id": "ascon-cxof128",
@@ -1081,7 +1137,17 @@
                   }
                 },
                 "premise": "SP 800-232, sufficiently long output",
-                "status": "covered"
+                "status": "missing",
+                "unmet": [
+                  {
+                    "fact": "ascon-ascon-cxof128-collision-resistance",
+                    "reason": "wrong-fact"
+                  },
+                  {
+                    "fact": "ascon-ascon-cxof128-preimage-resistance",
+                    "reason": "wrong-fact"
+                  }
+                ]
               }
             ]
           }

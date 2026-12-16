@@ -126,9 +126,12 @@ export const scenarios = [
       ['NIST', 'Disallowed after 2035', ['rsa-signature-nist-disallowed', 'rsa-signature-legacy-verification-scope']],
       ['Executive Office of the President of the United States', 'PQC for digital signatures by December 31, 2031', ['rsa-signature-priority-hva-deadline']],
       ['Office of Management and Budget', 'Phase 4 (Signature Migration – 2031)', ['rsa-signature-priority-plan-phase']],
+      ['NIST', 'Accelerate planned PQC migration', ['rsa-signature-fips186-nist-dec2026']],
+      ['NSA', 'Immediately accelerate the transition to PQC', ['rsa-signature-fips186-nsa-nss-acceleration']],
     ],
     evidence: ['nist-ir8547-signature-transition', 'nist-ir8547-transition-status',
-      'eo14412-priority-signatures', 'omb-m2615-signature-phase'],
+      'eo14412-priority-signatures', 'omb-m2615-signature-phase', 'nist-dec2026-research-statement', 'nsa-nss-pqc-acceleration',
+      'nsa-pp-26-4956-inventory'],
   }),
   scenario('PQC-01', kem, kemComplete, 'ml-kem-768', 'matched', {
     controlled: true, decisions: [kemDecision], checks: [domainCheck('ML-KEM-768', 'allowed')], evidence: kemEvidence,

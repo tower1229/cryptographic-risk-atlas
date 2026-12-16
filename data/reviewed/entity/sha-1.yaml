@@ -5,8 +5,8 @@ name: SHA-1
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T06:53:12.730Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-16T04:57:13.048Z
+  reviewer: Codex primary-source review of institutional guidance
 specification_status: final
 identifiers: []
 facts:
@@ -59,6 +59,12 @@ facts:
       identity certification.
     evidence:
       - leurent-peyrin-shambles
+  - id: sha-1-nist-transition
+    kind: policy
+    scope: {entity: sha-1}
+    statement: NIST has deprecated SHA-1 for all remaining technical applications. After 2030,
+      the prohibition applies to use in FIPS-validated cryptographic modules.
+    evidence: [nist-ir8547-sha1-policy]
 decisions:
   - id: sha-1-collision-resistance-decision
     scope:
@@ -89,3 +95,14 @@ notes:
     facts:
       - sha-1-collision-resistance
       - sha-1-preimage-resistance
+institutional_stances:
+  - institution: NIST
+    document_version: October 2026 Final
+    scope: {entity: sha-1, conditions: [All remaining technical applications.]}
+    original_status: Deprecated
+    facts: [sha-1-nist-transition]
+  - institution: NIST
+    document_version: October 2026 Final
+    scope: {entity: sha-1, conditions: [Use in FIPS-validated cryptographic modules.]}
+    original_status: Disallowed after 2030
+    facts: [sha-1-nist-transition]

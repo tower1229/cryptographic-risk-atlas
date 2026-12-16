@@ -1,0 +1,41 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-ed25519
+name: ssh-ed25519
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T04:57:17Z
+  reviewer: Codex transport primary-source review
+specification_status: final
+identifiers:
+  - namespace: iana.ssh.pubkey
+    value: ssh-ed25519
+    facts:
+      - ssh-ed25519-registration
+facts:
+  - id: ssh-ed25519-registration
+    scope:
+      entity: ssh-ed25519
+    kind: definition
+    statement: IANA registers ssh-ed25519 as an SSH public key algorithm with public key format ssh-ed25519.
+    evidence:
+      - iana-ssh-parameters-rsa-sha2-ed25519
+  - id: ssh-ed25519-signature
+    scope:
+      entity: ssh-ed25519
+      protocol: SSH
+      use:
+        - digital-signature
+        - ssh-host-key-signature
+    kind: definition
+    statement: RFC 8709 defines ssh-ed25519 for SSH signatures using Ed25519. The public key and signature
+      fields carry 32 and 64 octets respectively, within their SSH encodings.
+    evidence:
+      - rfc8709-ssh-ed25519
+decisions: []
+notes:
+  - scope:
+      entity: ssh-ed25519
+    statement: A key listing or an advertised algorithm identifies a key type or capability. Verify that
+      the signature under assessment uses this algorithm.

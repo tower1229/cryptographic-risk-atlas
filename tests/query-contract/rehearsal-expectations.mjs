@@ -9,35 +9,42 @@ const josePaths = [
   'jose-rs384-binding/rsassa-pkcs1-v1-5-rsa-binding',
   'jose-rs512-binding/rsassa-pkcs1-v1-5-rsa-binding',
 ];
-const generalSignaturePaths = ['rsassa-pkcs1-v1-5-rsa-binding', 'rsassa-pss-rsa-binding', 'rsa-x931-rsa-signature-binding'];
+const generalSignaturePaths = [
+  'x509-sha256-with-rsa-encryption-signature/rsassa-pkcs1-v1-5-rsa-binding',
+  'rsassa-pkcs1-v1-5-rsa-binding', 'rsassa-pss-rsa-binding', 'rsa-x931-rsa-signature-binding'];
 export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-config-binding', 'rsa-signature-fips186-rsa-binding'];
 export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
 
 const alreadyWeak = [
   'pbkdf2-pkcs12-short-key-search-bound-decision', 'pbmac1-pkcs12-short-key-search-bound-decision',
-  'scrypt-pkcs12-short-key-search-bound-decision', 'snow3g-lte-eia1-mac-guessing-bound-decision',
-  'tuak-aka-f1-mac-a-64-guessing-bound-decision',
+  'scrypt-pkcs12-short-key-search-bound-decision',
+
   'blake3-unkeyed-128-bit-output-decision', 'hmac-sha1-short-secret-key-decision',
   'pbes2-rc5-cbc-pad-short-key-weak',
   'rc5-cbc-pad-short-key-decision', 'srp-field-1024-estimate-decision', 'srp-field-1536-estimate-decision',
   'blake2-id-blake2s128-decision', 'blake2-id-blake2s160-decision', 'blake2-id-blake2b160-decision',
-  'cmac-ipsec-cmac-96-decision', 'md2-full-checksum-collision-decision', 'md2-preimage-decision',
+   'md2-full-checksum-collision-decision', 'md2-preimage-decision',
   'milenage-aka-f1-mac-a-decision', 'pbes2-des-cbc-pad-weak', 'ripemd-128-collision-estimate-decision',
-  'ripemd-160-generic-collision-decision', 'umac-openssh-umac-64-decision', 'zuc-lte-eia3-mac-decision',
-  'a5-1-gsm-session-key-decision', 'cast5-short-key-decision', 'pbes1-cipher-key-bound-decision', 'rsaes-oaep-rsa1024-decision',
+  'ripemd-160-generic-collision-decision',
+  'a5-1-gsm-session-key-decision', 'cast5-short-key-decision', 'pbes1-cipher-key-bound-decision',
   'sha-1-collision-resistance-decision', 'ssh-rsa-signature-collision-weak',
-  'des-single-r16-a', 'dsa-1024-160-r16-a', 'dsa-fips186-2-r16-a', 'dsa-short-sig-r16-a-modulus',
-  'ecdh-p192-r16-a', 'ecdsa-p192-r16-a', 'ffc-dh-1024-160-r16-a',
+  'des-single-r16-a', 'dsa-1024-160-r16-a', 'dsa-fips186-2-r16-a',
+  'ecdh-p192-r16-a', 'ecdsa-p192-r16-a',
   'ffc-dh-modp-1024-r16-a', 'ffc-dh-short-r16-a-legacy-fa', 'ffc-dh-short-r16-a-modulus', 'ffc-dh-short-r16-a-subgroup',
   'md5-signature-r16-a', 'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
   'rc2-short-effective-key-decision', 'rc2-short-input-key-decision', 'md4-unrestricted-preimage-decision',
   'rsa-short-sig-r16-a', 'sha1-signature-r16-a', 'ssh-kex-gex-sha1-method-r16-a',
-  'ssh-kex-group14-sha1-method-r16-a', 'tdea-2key-r16-a', 'tdea-3des-2tdea-r16-a',
+  'ssh-kex-group14-sha1-method-r16-a',  'tdea-3des-2tdea-r16-a',
   'tls10-handshake-integrity-r16-a', 'tls11-handshake-integrity-r16-a', 'tls-dhe-export-r16-a', 'tls-rsa-export-r16-a',
   'shake128-short-output-collision-decision', 'shake128-short-output-preimage-decision',
   'shake256-short-output-collision-decision', 'shake256-short-output-preimage-decision',
 ];
+const oaepPath = '@rsaes-oaep-1024-transport';
 const alreadyWeakPaths = [
+  'rsa-1024-key-establishment-strength' + oaepPath,
+  'tdea-3des-2tdea-r16-a@tdea-2key-specialization',
+  'dsa-fips186-2-r16-a@dsa-historical-pairs',
+  'ffc-dh-short-r16-a-legacy-fa@ffc-dh-legacy-fa',
   'rc2-short-effective-key-decision@rc2-40-cbc-effective-length',
   ...[...josePaths, ...generalSignaturePaths, 'rsa-1024-signature-rsa-binding'].map((path) => `rsa-short-sig-r16-a@${path}`),
   'ssh-kex-gex-sha1-method-r16-a@ssh-dh-group-exchange-sha1-binds-ssh-kex-gex-sha1-method',
@@ -70,11 +77,11 @@ const interval = threshold({ direct: shakeIntermediate(128, 'decision'),
 const evidence = { direct: [rsaDecision], projected: rsa2048Projections, individual: [] };
 export const expectedReviews = {
   '01-scope': {
-    direct: ['rsaes-oaep-rsa1024-decision', 'rsaes-oaep-rsa1024-crqc-verdict',
+    direct: [
       'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
       'rsa-1024-key-establishment-crqc-verdict', 'rsa-sub2048-key-establishment-crqc-verdict',
       'srp-field-1024-estimate-decision', 'srp-field-1536-estimate-decision'],
-    projected: [],
+    projected: ['rsa-1024-key-establishment-strength' + oaepPath, 'rsa-1024-key-establishment-crqc-verdict' + oaepPath],
     individual: [],
   },
   '02-from-official-to-120': floor120,

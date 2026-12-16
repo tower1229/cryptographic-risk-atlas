@@ -5,8 +5,8 @@ name: ECDH
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:37:12.447Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-16T05:01:13.223Z
+  reviewer: Codex primary-source and scope review
 identifiers: []
 facts:
   - id: ecdh-family
@@ -17,4 +17,15 @@ facts:
       protocol determine the instantiated operation.
     evidence:
       - nist-sp80056ar3-dh-mqv-scope
+  - id: ecdh-related-ecc-dh-mqv-sp80056a
+    scope:
+      entity: ecdh
+      use: key-establishment
+      property: key-establishment-secrecy
+    evidence: [nist-sp80056ar3-dh-mqv-scope]
+    relation:
+      kind: binding
+      target: ecc-dh-mqv-sp80056a
+      reuse: false
+      role: Elliptic-curve DH under SP 800-56A
 decisions: []

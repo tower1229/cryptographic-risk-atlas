@@ -7,6 +7,7 @@ url: https://csrc.nist.gov/files/pubs/fips/186-3/final/docs/fips_186-3.pdf
 document_id: FIPS 186-3
 document_version: June 2009
 locator: "Section 4.2, Selection of Parameter Sizes and Hash Functions for DSA: (1024, 160) parameter pair."
+source_published_at: 2009-06
 accessed_at: '2026-12-11T07:49:03+00:00'
 reviewed_at: '2026-12-11T07:49:03+00:00'
 review_status: reviewed
