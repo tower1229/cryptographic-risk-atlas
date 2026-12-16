@@ -11,12 +11,12 @@ The [CycloneDX cryptography catalogue](https://cyclonedx.org/registry/cryptograp
 
 | Classification | Families |
 | --- | ---: |
-| At least one definite assessment | 69 |
-| Only `to-confirm` assessments | 20 |
+| At least one definite assessment | 75 |
+| Only `to-confirm` assessments | 14 |
 | Facts only | 0 |
 | Missing | 9 |
 
-Catalogue presence is 89/98 (90.8%). Definite assessment coverage is 69/98 (70.4%).
+Catalogue presence is 89/98 (90.8%). Definite assessment coverage is 75/98 (76.5%).
 
 The missing families are Skipjack, 3GPP-XOR, CAST6, RC6, HC, RABBIT, A5/2, CMEA, Yarrow.
 <!-- /stats:cyclonedx -->

@@ -6,8 +6,8 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:29:25.742Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T04:16:08.030Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 facts:
   - id: tuak-etsi-tuak-catalog
     scope:
@@ -41,13 +41,58 @@ facts:
     evidence:
       - etsi-ts135231-integrity
       - etsi-tr135934-tuak-evaluation
+  - id: tuak-aka-f1-mac-a-64-guessing-bound
+    kind: strength
+    valuation: project-inference
+    scope:
+      entity: tuak
+      use: aka-network-authentication
+      property: mac-unforgeability
+      when:
+        variant: TUAK f1 MAC-A
+        tag_length:
+          eq: 64
+          unit: bits
+        verification_model: online single-tag guessing
+        other_acceptance_checks:
+          - satisfied
+          - true
+    values:
+      classical_strength:
+        le: 64
+        unit: bits
+    statement: For one fresh, otherwise admissible TUAK f1 authentication challenge, the receiver
+      compares a single 64-bit MAC-A with its expected value. A uniform independent guess matches
+      with probability 2^-64. This measures the tag comparison alone. The USIM sequence number must
+      independently meet the freshness and range checks.
+    passage: TS 35.231 Table 3 and §6.2, TS 33.102 §6.3.3 Figure 9 and Annex C.2.
+    evidence:
+      - etsi-ts135231-integrity
+      - etsi-ts133102-aka-verifier
 decisions:
+  - id: tuak-aka-f1-mac-a-64-guessing-bound-decision
+    scope:
+      from: tuak-aka-f1-mac-a-64-guessing-bound
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - tuak-aka-f1-mac-a-64
+    reason: The bound measures only one online tag comparison with all other checks satisfied.
+      {{comparison}} It implies no retry budget or practical protocol compromise.
   - id: tuak-aka-f1-mac-a-64-decision
     scope:
       from: tuak-aka-f1-mac-a-64
+      narrow:
+        except:
+          - when:
+              verification_model: online single-tag guessing
+              other_acceptance_checks:
+                - satisfied
+                - true
     status: to-confirm
-    reason: The specification sets the tag length and TR 35.934 provides a qualitative classical assessment. The
-      reviewed clauses do not assign the forgery strength for the selected 64-bit profile.
+    reason: Outside the single-tag comparison with other checks satisfied, the tag width alone cannot
+      establish an achievable forgery rate under the receiver’s state and retry constraints.
     question: What strength against MAC forgery has been established for this exact authentication profile?
-    resolution_needed: An assessment of the 64-bit TUAK f1 configuration, including the applicable subscriber
-      key length, valid challenge and sequence state, and the retry budget.
+    resolution_needed: An assessment of the 64-bit TUAK f1 configuration, including the applicable
+      subscriber key length, valid challenge and sequence state, and the retry budget.

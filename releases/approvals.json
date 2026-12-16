@@ -23,6 +23,12 @@
       "after_sha256": "82ebac5c18f909e8b56e3c027ee6c0fc894e76248e9737a635f19778fe5f98da",
       "receipt": "scoped-risk-batch1.review.json",
       "receipt_sha256": "d14f023cd1d4123fcfd371e259892defa9d69a36315291e61724cff3ae92267c"
+    },
+    {
+      "before_commit": "ac35548dafe7e4ce310842bf4a72ac571a39003823a9775ceaf08014d1106b1e",
+      "after_sha256": "a32a092a0ec4a41085d37d57cdf0b925764861796a8713e0dceda91c3ff6efc0",
+      "receipt": "tls-and-mac-scopes.review.json",
+      "receipt_sha256": "9523b3e78de590bf57043366fc6ab677eaa1e1ebf039b8ad1a79e188fae22892"
     }
   ]
 }

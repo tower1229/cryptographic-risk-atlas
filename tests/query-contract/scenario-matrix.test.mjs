@@ -77,6 +77,7 @@ function assertHistoricalScenarios(directory) {
     expected: ['pbes2-des-cbc-pad-weak'], actual: ['pbes2-des-cbc-pad-weak', 'pbes2-rc5-cbc-pad-short-key-weak'] };
   const promotions = [
     [16, 'j-pake-p256-recorded-key-decision'],
+    [21, 'hkdf-tls13-ffdhe-handshake-decision'],
     [22, 'hmac-sha1-short-secret-key-decision'],
     [39, 'ike-prf-initial-modp-ike-sa-decision'],
     [40, 'ansi-kdf-x942-cms-wrapping-decision'],
@@ -87,6 +88,14 @@ function assertHistoricalScenarios(directory) {
     [60, 'opaque-3dh-session-key-quantum-premises-decision'],
     [62, 'spake2-p256-forward-secrecy-decision'],
   ];
+  // Split decisions leave the original pending ID on the complementary scope.
+  const splits = [
+    [64, 'tuak-aka-f1-mac-a-64-guessing-bound-decision'],
+    [66, 'snow3g-lte-eia1-mac-guessing-bound-decision'],
+    [84, 'pbkdf2-pkcs12-short-key-search-bound-decision'],
+    [87, 'pbmac1-pkcs12-short-key-search-bound-decision'],
+    [89, 'scrypt-pkcs12-short-key-search-bound-decision'],
+  ];
   const differences = promotions.flatMap(([number, decision]) => {
     const { explicit, pending = [] } = catalog.families.find(row => row.number === number);
     assert.ok(explicit.includes(decision));
@@ -96,13 +105,18 @@ function assertHistoricalScenarios(directory) {
       { ...key, field: 'pending', expected: [...pending, decision].sort(), actual: pending },
     ];
   });
+  for (const [number, decision] of splits) {
+    differences.push({ set: 'cyclonedx', id: 'CDX-' + number, field: 'explicit',
+      expected: [], actual: [decision] });
+  }
   differences.push(rc5, pbes2);
+  differences.sort((a, b) => a.id.localeCompare(b.id));
   // OPAQUE already had a definite assessment for a different AKE.
-  const promoted = new Set(promotions.map(([n]) => n).filter(n => n !== 60));
+  const promoted = new Set([...promotions, ...splits].map(([n]) => n).filter(n => n !== 60));
   assert.deepEqual(live, { ...report, baselineMatches: false, differences,
     cyclonedx: {
       ...report.cyclonedx,
-      counts: { explicit: 68, pending: 20, facts: 0, missing: 10 },
+      counts: { explicit: 74, pending: 14, facts: 0, missing: 10 },
       gaps: report.cyclonedx.gaps.filter(row => !promoted.has(row.number)),
       historicalChanges: report.cyclonedx.gaps.filter(row => promoted.has(row.number))
         .map(({ number, name }) => ({ number, name, previous: 'pending', current: 'explicit' })),

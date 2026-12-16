@@ -5,8 +5,8 @@ name: PBKDF2
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:27:59.214Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-16T04:16:08.030Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -47,17 +47,60 @@ facts:
     statement: RFC 9879 section 9 warns that very small derived HMAC keys facilitate brute force and
       recommends rejecting KDF parameters specifying fewer than 20 octets.
     evidence: [rfc9879-pbmac1-short-derived-key]
+  - id: pbkdf2-pkcs12-short-key-search-bound
+    kind: strength
+    valuation: project-inference
+    scope:
+      entity: pbkdf2
+      use: password-based-key-derivation
+      property: key-search-resistance
+      when:
+        profile: PKCS12-PBMAC1
+        mac: HMAC-SHA-256
+        derived_key_used_as_mac_key: true
+        derived_key_length: &shortMacKey { in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], unit: bytes }
+        mac_verification_context_available: true
+    values:
+      classical_strength:
+        le: 104
+        unit: bits
+    statement: "The verification context requires an accepted PKCS #12 PBMAC1 configuration, the
+      authenticated bytes and the full matching HMAC-SHA-256 tag. With the derived octets used
+      directly as the MAC key, a 1–13 octet key permits at most 2^104 candidate keys for offline
+      comparison. This bound bypasses password derivation and concerns MAC key search only."
+    passage: RFC 9879 §§5 and 9, RFC 8018 §7.1 and SP 800-107 Rev. 1 §5.3.4 (effective HMAC key strength).
+    evidence:
+      - rfc9879-pbmac1-short-derived-key
+      - rfc8018-pbmac1-definition
+      - nist-sp800107-hash-mac-strength
 decisions:
+  - id: pbkdf2-pkcs12-short-key-search-bound-decision
+    scope:
+      from: pbkdf2-pkcs12-short-key-search-bound
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - pbkdf2-pkcs12-short-key-guidance
+    reason: Direct search of the accepted MAC key is bounded by its byte length. {{comparison}} This
+      does not establish password recovery or unique key identification.
   - id: pbkdf2-pkcs12-short-key-review
     scope:
       from: pbkdf2-pkcs12-short-key-guidance
+      narrow:
+        except:
+          - when:
+              derived_key_length: *shortMacKey
+              mac_verification_context_available: true
     status: to-confirm
-    basis: [pbkdf2-pkcs12-short-key-guidance]
+    basis:
+      - pbkdf2-pkcs12-short-key-guidance
     question: What classical key-search rating applies to the accepted HMAC key in this profile?
-    resolution_needed: Obtain an authoritative strength rating or work-factor assessment for the actual
-      derived-key size used in this PKCS 12 configuration.
-    reason: RFC 9879 gives a rejection recommendation and discusses brute force without assigning a
-      numerical work factor for each accepted size.
+    resolution_needed: Establish a key-search bound for the actual accepted length, available
+      verification material and comparison model.
+    reason: Outside the verified 1–13 octet branch, a short key may lack a usable comparison. Fourteen
+      octets reach the 112-bit boundary, and the recommendation to reject lengths below 20 octets
+      does not establish weakness for 14–19 octets.
   - id: pbkdf2-confirm-hmac-md5-prf
     scope:
       entity: pbkdf2

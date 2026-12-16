@@ -2,7 +2,7 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:3d20853d9176b65c7bf9d984ac2661c23c8ce7c8c76e359329f447cc18f6dbef",
+    "dataRevision": "sha256:f915914407ec6f00d355e763a1268ae7e98219c55eeed3a8f80f682639cdacc9",
     "methodologyRevision": "0.3.1",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
@@ -16,15 +16,15 @@
         "composite": 26
       }
     },
-    "evidenceRecords": 381,
-    "facts": 1051,
+    "evidenceRecords": 384,
+    "facts": 1059,
     "directAssessments": {
-      "total": 276,
+      "total": 281,
       "byStatus": {
-        "weak": 81,
-        "quantum-vulnerable": 77,
+        "weak": 86,
+        "quantum-vulnerable": 78,
         "quantum-safe": 56,
-        "to-confirm": 62
+        "to-confirm": 61
       }
     },
     "projections": 41,
@@ -41,8 +41,8 @@
       },
       "denominator": 98,
       "counts": {
-        "explicit": 69,
-        "pending": 20,
+        "explicit": 75,
+        "pending": 14,
         "facts": 0,
         "missing": 9
       },
@@ -54,10 +54,10 @@
         "percentage": 90.8
       },
       "definiteAssessmentCoverage": {
-        "numerator": 69,
+        "numerator": 75,
         "denominator": 98,
-        "fraction": 0.7040816326530612,
-        "percentage": 70.4
+        "fraction": 0.7653061224489796,
+        "percentage": 76.5
       },
       "missingFamilies": [
         {
@@ -99,11 +99,6 @@
       ],
       "unresolvedFamilies": [
         {
-          "number": 21,
-          "name": "HKDF",
-          "coverage": "pending"
-        },
-        {
           "number": 25,
           "name": "ChaCha",
           "coverage": "pending"
@@ -144,16 +139,6 @@
           "coverage": "pending"
         },
         {
-          "number": 64,
-          "name": "TUAK",
-          "coverage": "pending"
-        },
-        {
-          "number": 66,
-          "name": "SNOW3G",
-          "coverage": "pending"
-        },
-        {
           "number": 72,
           "name": "Whirlpool",
           "coverage": "pending"
@@ -169,23 +154,8 @@
           "coverage": "pending"
         },
         {
-          "number": 84,
-          "name": "PBKDF2",
-          "coverage": "pending"
-        },
-        {
-          "number": 87,
-          "name": "PBMAC1",
-          "coverage": "pending"
-        },
-        {
           "number": 88,
           "name": "bcrypt",
-          "coverage": "pending"
-        },
-        {
-          "number": 89,
-          "name": "scrypt",
           "coverage": "pending"
         },
         {

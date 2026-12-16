@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp80056ar3-tls-groups
+publisher: NIST
+title: Recommendation for Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Ar3.pdf#page=144
+document_id: NIST SP 800-56A
+document_version: Revision 3, April 2018
+locator: Appendix D, Table 26, ffdhe2048 (TLS ID 256), supported target security strength (printed page 133).
+source_published_at: 2018-04
+accessed_at: 2026-12-16T04:16:08.030Z
+reviewed_at: 2026-12-16T04:16:08.030Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored summary and locator only.
