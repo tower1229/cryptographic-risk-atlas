@@ -5,8 +5,8 @@ name: OPAQUE
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: '2026-12-11T12:33:33Z'
-  reviewer: Codex primary-source review of conditional family assessment
+  reviewed_at: 2026-12-16T04:04:17.267Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -88,6 +88,33 @@ facts:
       acquisition of the envelope.
     evidence:
       - rfc9807-opaque-alternate-ake-oprf
+  - id: opaque-3dh-session-key-recovery
+    kind: quantum-attack
+    scope:
+      entity: opaque
+      use: password-authenticated-key-exchange
+      property: key-establishment-secrecy
+      protocol: OPAQUE-3DH (RFC 9807)
+      when:
+        named_curve:
+          - ristretto255
+          - P-256
+        handshake_shares_recorded: true
+        both_matching_static_public_keys_known: true
+        preamble_inputs_known: true
+      threat: CRQC running Shor’s algorithm
+    valuation: project-inference
+    statement: The three DH contributions in the P-256 and ristretto255 profiles are vulnerable to
+      Shor’s algorithm on a CRQC given the recorded ephemeral shares and matching static public
+      keys. DeriveKeys uses those contributions and the bound preamble without an additional
+      password secret.
+    passage: RFC 9807 §§6.4.1–6.4.4 and 7, RFC 9496 §§3–4 and Proos and Zalka on elliptic curve
+      discrete logarithms.
+    evidence:
+      - rfc9807-opaque-3dh-session-key
+      - rfc9496-ristretto255-group
+      - proos-zalka-ecdlp
+      - shor-quantum-discrete-logarithms
 decisions:
   - id: opaque-alternate-pq-ake-dictionary-decision
     scope:
@@ -102,13 +129,14 @@ decisions:
       from: opaque-3dh-session-key-quantum-premises
       narrow:
         threat: CRQC running Shor’s algorithm
-    status: to-confirm
-    question: Can a CRQC recover this recorded 3DH session key given both matching static public keys and
-      the complete preamble inputs?
-    resolution_needed: Provide an authoritative assessment directly evaluating OPAQUE-3DH session-key recovery
-      for these groups and observations.
-    reason: RFC 9807 specifies the inputs to the 3DH key schedule. Its explicit quantum discussion in
-      Appendix B concerns a different AKE.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - opaque-3dh-session-key-recovery
+    reason: All three DH terms and the preamble are accounted for under the stated observations. A
+      wire recording alone need not supply those observations. The export key and alternate AKE are
+      outside this assessment.
 notes:
   - scope:
       entity: opaque

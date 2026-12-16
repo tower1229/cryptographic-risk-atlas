@@ -5,8 +5,8 @@ name: IKE-PRF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:35:04.615Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T03:07:05Z
+  reviewer: Codex primary-source review and IKEv2 initial SA reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -49,6 +49,29 @@ facts:
     evidence:
       - rfc7296-ikev2-prf-definition
       - rfc8784-ike-prf-ppk-security
+  - id: ike-prf-initial-modp-key-recovery
+    scope:
+      entity: ike-prf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        exchange: initial IKE_SA_INIT
+        dh_group: 2048-bit MODP group 14
+        only_classical_dh_secret: true
+        initial_exchange_transcript_available: true
+      protocol: IKEv2
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    valuation: project-inference
+    statement: A CRQC running Shor’s algorithm can solve the Group 14 discrete logarithm and recover the
+      only secret in the original IKEv2 exchange. The recorded nonces and SPIs supply the remaining
+      inputs to SKEYSEED and prf+, so the initial IKE SA keys can be rederived. RFC 8784 explicitly
+      identifies the initial encryption and integrity keys as recoverable even in its PPK extension.
+    passage: RFC 7296 §§1.2, 2.13–2.14 and Appendix B, RFC 8784 §§1, 3, 6 and Appendix A, NIST IR 8547 §2.1.2.
+    evidence:
+      - rfc7296-ikev2-prf-definition
+      - rfc8784-ike-prf-ppk-security
+      - nist-ir8547-key-establishment
   - id: ike-prf-rfc8784-ppk-sk-d
     scope:
       entity: ike-prf
@@ -75,12 +98,14 @@ decisions:
   - id: ike-prf-initial-modp-ike-sa-decision
     scope:
       from: ike-prf-initial-modp-ike-sa
-    status: to-confirm
-    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
-      this complete use and property.
-    question: What authoritative assessment establishes derived-key-secrecy for this IKE-PRF configuration?
-    resolution_needed: An authoritative assessment of the recovery of the specific IKE PRF-derived keys in this
-      original RFC 7296 profile, with scope distinguished from the PPK-protected subkeys.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - ike-prf-initial-modp-key-recovery
+    reason: With the initial exchange recorded and Group 14 DH as the only secret, Shor’s algorithm
+      on a CRQC enables recovery of the original IKE SA keys, including those protecting IKE_AUTH.
+      This conclusion excludes subkeys derived with an independent PPK.
   - id: ike-prf-rfc8784-ppk-sk-d-decision
     scope:
       from: ike-prf-rfc8784-ppk-sk-d

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: blake3-output-prefix
+publisher: BLAKE3 team
+title: BLAKE3 specification
+url: https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.tex
+document_id: BLAKE3-specs/blake3.tex
+document_version: Design document as accessed
+locator: Root output discussion, correspondence between shorter outputs and prefixes of longer outputs.
+accessed_at: 2026-12-16T04:04:17.267Z
+reviewed_at: 2026-12-16T04:04:17.267Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored summary and locator only.

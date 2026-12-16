@@ -6,8 +6,8 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:29:25.742Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T04:16:08.030Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 facts:
   - id: snow3g-etsi-snow3g-catalog
     scope:
@@ -42,14 +42,58 @@ facts:
     evidence:
       - etsi-ts133401-integrity
       - etsi-sage-uia2-security
+  - id: snow3g-lte-eia1-mac-guessing-bound
+    kind: strength
+    valuation: project-inference
+    scope:
+      entity: snow3g
+      use: lte-signalling-integrity
+      property: mac-unforgeability
+      when:
+        variant: 128-EIA1
+        tag_length:
+          eq: 32
+          unit: bits
+        verification_model: online single-tag guessing
+        other_acceptance_checks:
+          - satisfied
+          - true
+    values:
+      classical_strength:
+        le: 32
+        unit: bits
+    statement: For one fresh, otherwise admissible 128-EIA1 signalling message, the receiver compares a
+      single 32-bit MAC-I or NAS-MAC with its expected value. A uniform independent guess matches
+      with probability 2^-32. This measures the tag comparison alone. COUNT, bearer and replay checks
+      must already be satisfied.
+    passage: TS 33.401 Annex B.2.1–B.2.2, MAC comparison and 128-EIA1.
+    evidence:
+      - etsi-ts133401-integrity
 decisions:
+  - id: snow3g-lte-eia1-mac-guessing-bound-decision
+    scope:
+      from: snow3g-lte-eia1-mac-guessing-bound
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - snow3g-lte-eia1-mac
+    reason: The bound measures only one online tag comparison with all other checks satisfied.
+      {{comparison}} It implies no retry budget or practical protocol compromise.
   - id: snow3g-lte-eia1-mac-decision
     scope:
       from: snow3g-lte-eia1-mac
+      narrow:
+        except:
+          - when:
+              verification_model: online single-tag guessing
+              other_acceptance_checks:
+                - satisfied
+                - true
     status: to-confirm
-    reason: The evaluated UIA2 probability bound limits adversarial success; it does not demonstrate an attack
-      attaining that bound for this LTE profile.
+    reason: Outside the single-tag comparison with other checks satisfied, the tag width alone cannot
+      establish an achievable forgery rate under the receiver’s state and retry constraints.
     question: What strength against MAC forgery has been established for this exact authentication profile?
-    resolution_needed: An achievable forgery probability or strength estimate covering the stated LTE signalling
-      use, per-key traffic, bearer/count processing and receiver limits, or an authoritative quantum
-      assessment for the same property.
+    resolution_needed: An achievable forgery probability or strength estimate covering the stated LTE
+      signalling use, per-key traffic, bearer/count processing and receiver limits, or an
+      authoritative quantum assessment for the same property.

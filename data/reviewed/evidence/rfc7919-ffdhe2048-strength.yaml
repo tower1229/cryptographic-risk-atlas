@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc7919-ffdhe2048-strength
+publisher: RFC Editor
+title: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security (TLS)
+url: https://www.rfc-editor.org/rfc/rfc7919.html
+document_id: RFC 7919
+document_version: Published RFC
+locator: §§5.2 and 8.2 and Appendix A.1. Short exponents, range of estimates and the ffdhe2048
+  symmetric-equivalent estimate.
+source_published_at: 2016-08
+accessed_at: 2026-12-16T04:16:08.030Z
+reviewed_at: 2026-12-16T04:16:08.030Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored summary and locator only.

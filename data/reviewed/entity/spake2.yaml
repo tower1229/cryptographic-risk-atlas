@@ -5,8 +5,8 @@ name: SPAKE2
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: '2026-12-11T12:33:33Z'
-  reviewer: Codex primary-source review of conditional family assessment
+  reviewed_at: 2026-12-16T04:04:17.267Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -46,15 +46,39 @@ facts:
       and computes Ke from a transcript that includes the shared point, scalar, shares and identities.
     evidence:
       - rfc9382-spake2-definition
+  - id: spake2-p256-ke-recovery
+    kind: quantum-attack
+    scope:
+      entity: spake2
+      use: key-establishment
+      property: key-establishment-secrecy
+      protocol: RFC 9382
+      when:
+        ciphersuite: SPAKE2-P256-SHA256-HKDF-HMAC
+        handshake_shares_recorded: true
+        matching_password_scalar_known: true
+        transcript_identities_known: true
+        masking_points: RFC 9382 P-256 M and N
+      threat: CRQC running Shor’s algorithm
+    valuation: project-inference
+    statement: With matching w and the standard masking points known, the recorded P-256 shares no
+      longer conceal the ephemeral group contributions from a CRQC running Shor’s algorithm. The
+      shared point, shares, scalar and identities determine the transcript used for Ke.
+    passage: RFC 9382 §§3–4 and 6 and Proos and Zalka on elliptic curve discrete logarithms.
+    evidence:
+      - rfc9382-spake2-definition
+      - proos-zalka-ecdlp
 decisions:
   - id: spake2-p256-forward-secrecy-decision
     scope:
       from: spake2-p256-forward-secrecy
       narrow:
         threat: CRQC running Shor’s algorithm
-    status: to-confirm
-    question: Can a CRQC recover Ke from these recorded SPAKE2 inputs after exposure of w?
-    resolution_needed: Provide an authoritative assessment of Ke confidentiality in the RFC 9382 P-256 profile under
-      the specified exposure and transcript conditions.
-    reason: The RFC defines the ciphersuite and transcript. It does not evaluate quantum recovery of Ke
-      with the stated inputs.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - spake2-p256-ke-recovery
+    reason: The specified password scalar exposure and transcript inputs leave no separate secret
+      protecting Ke against this quantum threat. The conclusion is confined to the named SPAKE2
+      suite.

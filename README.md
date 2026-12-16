@@ -28,10 +28,10 @@ Follow the RS256 evidence chain from the [JOSE mapping](data/reviewed/entity/jos
 | Reference and measure | Covered | Share |
 | --- | ---: | ---: |
 | CycloneDX families recorded | 89/98 | 90.8% |
-| CycloneDX families with a definite assessment | 60/98 | 61.2% |
+| CycloneDX families with a definite assessment | 75/98 | 76.5% |
 | NIST IR 8547 Tables 2–8 members with reviewed facts | 44/46 | 95.7% |
 
-![236 entities. Schemes 150, Configurations 33, Registry mappings 27, Composites 26. 378 evidence records · 1041 facts.](docs/assets/entities.svg) ![276 direct assessments. weak 79, quantum-vulnerable 69, quantum-safe 56, to-confirm 72. 41 projections excluded.](docs/assets/assessments.svg)
+![236 entities. Schemes 150, Configurations 33, Registry mappings 27, Composites 26. 384 evidence records · 1059 facts.](docs/assets/entities.svg) ![281 direct assessments. weak 86, quantum-vulnerable 78, quantum-safe 56, to-confirm 61. 41 projections excluded.](docs/assets/assessments.svg)
 <!-- /overview -->
 
 One reviewed member can count for a whole family. Fact coverage measures evidence for specified claims. Neither measure tells you how many scanner inputs will resolve. See [coverage definitions and gaps](docs/COVERAGE.md) and [machine-readable statistics](stats.json).

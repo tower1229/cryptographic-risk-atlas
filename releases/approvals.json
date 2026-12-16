@@ -11,6 +11,24 @@
       "after_sha256": "42fb03ccf1c57ccae753f93f47b9e9f8541cdba0ec0f47d7a246ab3fa3685bda",
       "receipt": "composite-components.review.json",
       "receipt_sha256": "5754652411eea9737c2f7ac358d9c3857a69eba8d375a403242d74f98b4cc674"
+    },
+    {
+      "before_commit": "6d6250a0ff1bfa54aa38228d45f7b5c45e63674d32320dc4c791764a658b6c49",
+      "after_sha256": "2974e1ca895ad4dae93d9aff69296cc9214ad2b3e73038669b4ff922d2cfdc33",
+      "receipt": "ikev2-initial-sa.review.json",
+      "receipt_sha256": "a5b77feef646f60e7142200f31943f8894689f18baa501cfe357277ffe19b51a"
+    },
+    {
+      "before_commit": "9193066a2535479f97111bc0b389bfda830683e9172f56c835a7c4f22a48e11f",
+      "after_sha256": "82ebac5c18f909e8b56e3c027ee6c0fc894e76248e9737a635f19778fe5f98da",
+      "receipt": "scoped-risk-batch1.review.json",
+      "receipt_sha256": "d14f023cd1d4123fcfd371e259892defa9d69a36315291e61724cff3ae92267c"
+    },
+    {
+      "before_commit": "ac35548dafe7e4ce310842bf4a72ac571a39003823a9775ceaf08014d1106b1e",
+      "after_sha256": "a32a092a0ec4a41085d37d57cdf0b925764861796a8713e0dceda91c3ff6efc0",
+      "receipt": "tls-and-mac-scopes.review.json",
+      "receipt_sha256": "9523b3e78de590bf57043366fc6ab677eaa1e1ebf039b8ad1a79e188fae22892"
     }
   ]
 }

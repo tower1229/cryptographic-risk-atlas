@@ -5,8 +5,8 @@ name: ANSI-KDF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:35:04.615Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T04:04:17.267Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: unknown
 identifiers: []
 facts:
@@ -58,13 +58,41 @@ facts:
       - rfc2631-x942-derivation
       - openssl35-x942-kdf-definition
       - shor-quantum-discrete-logarithms
+  - id: ansi-kdf-x942-kek-recovery
+    kind: quantum-attack
+    scope:
+      entity: ansi-kdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        kdf_profile: RFC 2631 X9.42-derived KEK
+        ffdh_modulus_length:
+          ge: 2048
+          unit: bits
+        ffdh_subgroup_length:
+          ge: 224
+          unit: bits
+        ffdh_public_values_and_parameters_available: true
+        der_otherinfo_available: true
+      protocol: RFC 2631
+      threat: CRQC running Shor’s algorithm
+    valuation: project-inference
+    statement: Shor’s finite-field discrete logarithm algorithm on a CRQC compromises ZZ for the
+      specified public DH inputs. The fixed-width encoding and available DER OtherInfo determine the
+      remaining inputs for the RFC 2631 wrapping key.
+    passage: RFC 2631 §§2.1.1–2.1.2 and NIST IR 8547 §2.1.2.
+    evidence:
+      - rfc2631-x942-derivation
+      - shor-quantum-discrete-logarithms
+      - nist-ir8547-key-establishment
 decisions:
   - id: ansi-kdf-x942-cms-wrapping-decision
     scope:
       from: ansi-kdf-x942-cms-wrapping
-    status: to-confirm
-    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
-      this complete use and property.
-    question: What authoritative assessment establishes derived-key-secrecy for this ANSI-KDF configuration?
-    resolution_needed: An authoritative assessment that directly establishes a quantum compromise of wrapping-key
-      confidentiality in the RFC 2631 profile under the stated capture conditions.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - ansi-kdf-x942-kek-recovery
+    reason: The X9.42 profile has no independent secret protecting the KEK once ZZ is compromised
+      and OtherInfo is available. This does not depend on SHA-1 collisions.

@@ -5,8 +5,8 @@ name: SSH-KDF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:35:04.615Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T04:04:17.267Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -46,13 +46,36 @@ facts:
     evidence:
       - ssh-group14-initial-derivation
       - shor-quantum-discrete-logarithms
+  - id: ssh-kdf-group14-initial-recovery
+    kind: quantum-attack
+    scope:
+      entity: ssh-kdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        exchange: initial diffie-hellman-group14-sha1
+        complete_initial_kex_transcript_available: true
+      protocol: SSH
+      threat: CRQC running Shor’s algorithm
+    valuation: project-inference
+    statement: Shor’s algorithm on a CRQC compromises the Group 14 DH secret. The recorded initial
+      exchange and that secret determine the exchange hash, which is also the initial session
+      identifier. Host authentication contributes no further secret to transport key derivation.
+    passage: RFC 4253 §§7.2, 8 and 8.2, RFC 9142 §3.2.2 and NIST IR 8547 §2.1.2.
+    evidence:
+      - ssh-group14-initial-derivation
+      - rfc9142-ssh-kex-guidance
+      - shor-quantum-discrete-logarithms
+      - nist-ir8547-key-establishment
 decisions:
   - id: ssh-kdf-initial-group14-keys-decision
     scope:
       from: ssh-kdf-initial-group14-keys
-    status: to-confirm
-    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
-      this complete use and property.
-    question: What authoritative assessment establishes derived-key-secrecy for this SSH-KDF configuration?
-    resolution_needed: An authoritative quantum-recovery assessment for the transport keys derived by this exact
-      SSH key schedule.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - ssh-kdf-group14-initial-recovery
+    reason: The initial directional keys depend on the recoverable DH secret and recorded inputs.
+      The SHA-1 collision estimate for SSH authentication does not measure passive transport key
+      recovery.
