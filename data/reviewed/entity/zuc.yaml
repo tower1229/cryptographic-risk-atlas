@@ -6,8 +6,8 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:29:25.742Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T04:58:47.621Z
+  reviewer: Codex scope review and same-agent source recheck
 facts:
   - id: zuc-etsi-zuc-catalog
     scope:
@@ -26,7 +26,7 @@ facts:
       - open5gs-zuc-nas
     kind: definition
   - id: zuc-lte-eia3-mac
-    kind: strength
+    kind: limit
     scope:
       entity: zuc
       use: lte-signalling-integrity
@@ -41,21 +41,18 @@ facts:
         nonce_unique_per_key: true
         new_message_has_more_32_bit_words: true
     statement: For 128-EIA3 in the stated single-forgery model, Theorem 7 bounds success by 2^-32. Its first
-      case gives equality for a fresh message occupying more 32-bit words. This directly establishes a
-      32-bit online forgery ceiling in that case.
+      case gives equality for a fresh message occupying more 32-bit words. This equality concerns a single
+      attempt under those premises.
     evidence:
       - etsi-ts133401-integrity
       - etsi-sage-eia3-security
-    values:
-      classical_strength:
-        le: 32
-        unit: bits
 decisions:
   - id: zuc-lte-eia3-mac-decision
     scope:
       from: zuc-lte-eia3-mac
-    status: weak
-    reason: The evaluated work factor refers to a forgery in the specified MAC model. {{comparison}} LTE
-      receiver checks and attempt limits affect deployment exposure.
-    criteria:
-      - R16-A
+    status: to-confirm
+    reason: The probability of one successful comparison is 2^-32. It does not establish an
+      achievable work factor across successive verification attempts.
+    question: What forgery strength is supported for this 32-bit tag under the receiver's actual limits?
+    resolution_needed: A security assessment or feasible attack cost accounting for
+      nonce uniqueness, LTE state and allowed verification attempts.

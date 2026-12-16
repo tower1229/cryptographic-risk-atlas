@@ -5,7 +5,8 @@ name: Two-Key Triple Data Encryption Algorithm (2TDEA)
 kind: configuration
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T05:13:33Z
+  reviewed_at: 2026-12-16T05:00:58.387Z
+  reviewer: Codex primary-source and scope review
   imported_from: c16ee07
 specification_status: withdrawn
 identifiers: []
@@ -110,37 +111,13 @@ facts:
     relation:
       kind: specialization
       target: tdea-3des
-      reuse: false
+      reuse: true
       role: specialization
       fixed:
         keying_option: tdea-2key-sp80067r2-definition
         effective_key_length: tdea-2key-sp80067r2-definition
         block_size: tdea-2key-sp80067r2-definition
-decisions:
-  - id: tdea-2key-r16-a
-    scope:
-      entity: tdea-2key
-      use: symmetric-encryption
-      property: confidentiality
-      when:
-        keying_option: 2TDEA
-        effective_key_length:
-          eq: 112
-          unit: bits
-        block_size:
-          eq: 64
-          unit: bits
-      conditions:
-        - Applies to two-key TDEA (Key1 != Key2, Key3 = Key1); does not transfer to three-key TDEA (3TDEA).
-    status: weak
-    criteria:
-      - R16-A
-    basis:
-      - tdea-2key-sp80067r2-definition
-      - tdea-2key-strength-le-80
-    reason: >-
-      The SP 800-57 Part 1 Rev. 5 Table 2 estimate is for two-key TDEA. {{comparison}} Three-key
-      TDEA has a separate 112-bit estimate.
+decisions: []
 notes:
   - scope:
       entity: tdea-2key

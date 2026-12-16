@@ -12,7 +12,7 @@ test('public projection is deterministic, reference-complete and allowlisted', (
   assertPublicSnapshot(release);
   assert.deepEqual(release, publicDataset(buildDataset()));
   assert.equal(release.schema_version, '0.6.0');
-  assert.equal(release.release.methodology_revision, '0.3.1');
+  assert.equal(release.release.methodology_revision, '0.3.2');
   assert.deepEqual(byId(release.criteria, 'R16-A').test.predicate, bits('lt', 112));
   assert.ok(release.evidence.every((source) => !Object.hasOwn(source, 'accessed_at') && !Object.hasOwn(source, 'excerpt')));
   assert.ok(release.entities.every((entity) => !Object.hasOwn(entity, 'claims') && !Object.hasOwn(entity, 'assessments')));
@@ -85,12 +85,20 @@ test('weak fixed case has one status while quantum source evidence remains query
 
 test('legacy DSA bounds and historical policy predicates retain distinct scopes', () => {
   const record = byId(release.entities, 'dsa-signature-fips186');
-  const short = release.decisions.filter((d) => d.id.startsWith('dsa-short-sig-r16-a'));
-  assert.deepEqual(short.map(({ id }) => id), ['dsa-short-sig-r16-a-modulus']);
   const historic = record.facts.find((fact) => fact.id === 'dsa-short-sig-verify-legacy-range');
-  assert.deepEqual(historic.scope.when.L, { in: [512, 576, 640, 704, 768, 832, 896, 960, 1024], unit: 'bits' });
+  const pair = {
+    L: { in: [512, 576, 640, 704, 768, 832, 896, 960, 1024], unit: 'bits' },
+    N: { eq: 160, unit: 'bits' },
+  };
+  assert.deepEqual(historic.scope.when, pair);
   assert.equal(historic.scope.use, 'historical-signature-verification');
-  assert.ok(short.every((row) => !row.basis.includes(historic.id)));
+  assert.ok(!release.decisions.some(({ scope, criteria }) => scope.entity === record.id && criteria?.includes('R16-A')));
+  const short = release.projections.filter(({ scope, criteria }) => scope.entity === record.id && criteria?.includes('R16-A'));
+  assert.deepEqual(short.map(({ id }) => id), ['dsa-fips186-2-r16-a@dsa-historical-pairs']);
+  assert.deepEqual(short[0].scope, {
+    entity: record.id, use: 'digital-signature', property: 'signature-authenticity', when: pair,
+  });
+  assert.ok(!short[0].basis.includes(historic.id));
 });
 
 test('Sweet32 and TLS scope guards preserve the reviewed boundaries', () => {

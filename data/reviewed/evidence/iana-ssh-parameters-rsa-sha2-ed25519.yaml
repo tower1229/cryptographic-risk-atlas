@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-ssh-parameters-rsa-sha2-ed25519
+publisher: Internet Assigned Numbers Authority (IANA)
+title: Secure Shell (SSH) Protocol Parameters — Public Key Algorithm Names
+url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml#ssh-parameters-19
+document_id: IANA SSH Protocol Parameters
+document_version: Registry (ssh-parameters-19) displayed with Last Updated 2026-09-08
+locator: Public Key Algorithm Names (ssh-parameters-19), rows rsa-sha2-256, rsa-sha2-512 and ssh-ed25519.
+accessed_at: 2026-12-16T04:57:17Z
+reviewed_at: 2026-12-16T04:57:17Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary and source locator.

@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-jose-hs256
+publisher: "Internet Assigned Numbers Authority (IANA)"
+title: "JSON Object Signing and Encryption (JOSE)"
+url: https://www.iana.org/assignments/jose/jose.xml
+document_id: "JSON Web Signature and Encryption Algorithms"
+document_version: null
+source_published_at: 2015-01-23
+source_updated_at: 2015-01-30
+locator: registry[@id="web-signature-encryption-algorithms"]/record[value="HS256"]. The row describes HMAC with SHA-256 for alg, lists Required as the implementation requirement, and refers to RFC 7518 §3.2.
+accessed_at: 2026-12-16T05:01:05Z
+reviewed_at: 2026-12-16T05:01:05Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

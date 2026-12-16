@@ -5,8 +5,8 @@ name: UMAC
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:29:25.742Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-16T04:58:47.621Z
+  reviewer: Codex scope review and same-agent source recheck
 specification_status: final
 identifiers: []
 facts:
@@ -32,7 +32,7 @@ facts:
     evidence:
       - openbsd77-openssh-umac
   - id: umac-openssh-umac-64
-    kind: strength
+    kind: limit
     scope:
       entity: umac
       use: ssh-packet-authentication
@@ -46,21 +46,17 @@ facts:
         other_acceptance_checks: satisfied
     statement: OpenSSH lists this 64-bit UMAC packet authentication mode. RFC 4418 gives the single random-guess
       success probability for UMAC-64. For an otherwise eligible fresh message, a uniformly random candidate
-      matches its valid tag with probability 2^-64. This bounds the online tag-guessing work factor
-      independently of the secret key size.
+      matches its valid tag with probability 2^-64. The result concerns one guess.
     evidence:
       - openbsd77-openssh-umac
       - rfc4418-tag-guessing
-    values:
-      classical_strength:
-        le: 64
-        unit: bits
 decisions:
   - id: umac-openssh-umac-64-decision
     scope:
       from: umac-openssh-umac-64
-    status: weak
-    criteria:
-      - R16-A
-    reason: The evaluated strength is the online tag-guessing work-factor ceiling. {{comparison}} Attempt
-      limits and other receiver checks govern actual deployment success.
+    status: to-confirm
+    reason: The probability of one successful comparison is 2^-64. It does not establish an
+      achievable work factor across successive verification attempts.
+    question: What forgery strength is supported for this 64-bit tag under the receiver's actual limits?
+    resolution_needed: A security assessment or feasible attack cost accounting for
+      the SSH connection lifetime and handling of failed verifications.

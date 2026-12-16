@@ -7,6 +7,7 @@ url: https://security.apple.com/assets/files/Security_analysis_of_the_iMessage_P
 document_id: Security analysis of the iMessage PQ3 protocol
 document_version: Analysis accompanying the 2024 PQ3 announcement
 locator: Sections 2.1, 4 and 5.1, Definition 17 and Theorem 1.
+source_published_at: 2024-02-21
 accessed_at: 2026-12-11T13:47:44.150Z
 reviewed_at: 2026-12-11T13:47:44.150Z
 review_status: reviewed

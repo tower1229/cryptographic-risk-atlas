@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl-ciphers-ecdhe-aes-gcm
+publisher: OpenSSL Project
+title: openssl-ciphers
+url: https://docs.openssl.org/3.5/man1/openssl-ciphers/#aes-cipher-suites-for-tls-v12
+document_id: openssl-ciphers
+document_version: OpenSSL 3.5
+locator: CIPHER SUITE NAMES, AES cipher suites for TLS v1.2, ECDHE-ECDSA and ECDHE-RSA AES-GCM rows.
+accessed_at: 2026-12-16T04:57:17Z
+reviewed_at: 2026-12-16T04:57:17Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored mapping summary. OpenSSL documents the source under Apache License 2.0.

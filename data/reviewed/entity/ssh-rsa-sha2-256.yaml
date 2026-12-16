@@ -1,0 +1,46 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-rsa-sha2-256
+name: rsa-sha2-256
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T04:57:17Z
+  reviewer: Codex transport primary-source review
+specification_status: final
+identifiers:
+  - namespace: iana.ssh.pubkey
+    value: rsa-sha2-256
+    facts:
+      - ssh-rsa-sha2-256-registration
+facts:
+  - id: ssh-rsa-sha2-256-registration
+    scope:
+      entity: ssh-rsa-sha2-256
+    kind: definition
+    statement: IANA registers rsa-sha2-256 as an SSH public key algorithm with public key format ssh-rsa.
+    evidence:
+      - iana-ssh-parameters-rsa-sha2-ed25519
+  - id: ssh-rsa-sha2-256-signature
+    scope:
+      entity: ssh-rsa-sha2-256
+      protocol: SSH
+      use:
+        - digital-signature
+        - ssh-host-key-signature
+    kind: definition
+    statement: RFC 8332 defines rsa-sha2-256 for server and client authentication using RSASSA-PKCS1-v1_5
+      with SHA-256.
+    values:
+      signature_hash: SHA-256
+    evidence:
+      - rfc8332-rsa-key-format
+decisions: []
+notes:
+  - scope:
+      entity: ssh-rsa-sha2-256
+    statement: The same ssh-rsa public key encoding can be used with multiple signature algorithms.
+      Verify the actual signature algorithm and read the modulus length from the key used in the operation.
+    facts:
+      - ssh-rsa-sha2-256-registration
+      - ssh-rsa-sha2-256-signature

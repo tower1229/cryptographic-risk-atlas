@@ -5,8 +5,8 @@ name: RSAES-OAEP
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:08:19.923Z
-  reviewer: Codex independent review of Muse C against primary sources
+  reviewed_at: 2026-12-16T05:00:58.387Z
+  reviewer: Codex primary-source and scope review
 identifiers: []
 facts:
   - id: rsaes-oaep-definition
@@ -126,15 +126,20 @@ facts:
       classical_strength:
         eq: 128
         unit: bits
-decisions:
-  - id: rsaes-oaep-rsa1024-decision
+  - id: rsaes-oaep-1024-transport
     scope:
-      from: rsaes-oaep-rsa1024
-    status: weak
-    criteria:
-      - R16-A
-    reason: The RSA trapdoor bounds the security of this key transport regardless of the OAEP hash or MGF.
-      {{comparison}}
+      entity: rsaes-oaep
+      use: key-establishment
+      property: key-establishment-secrecy
+      when:
+        observed_modulus_length: {eq: 1024, unit: bits}
+    evidence: [rfc8017-rsaes-oaep-encryption, nist-sp800-57pt1r5-table2-asymmetric-strengths]
+    relation:
+      kind: binding
+      target: rsa-1024-key-establishment
+      reuse: true
+      role: OAEP transport with an observed 1024-bit RSA modulus
+decisions:
   - id: rsaes-oaep-rsa2048-decision
     scope:
       from: rsaes-oaep-rsa2048

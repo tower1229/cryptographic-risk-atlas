@@ -2,11 +2,12 @@ schema_version: 0.6.0
 record_type: evidence
 id: rfc9941-sntrup761
 publisher: IETF
-title: RFC 9941
+title: "Secure Shell (SSH) Key Exchange Method Using Hybrid Streamlined NTRU Prime sntrup761 and X25519 with SHA-512: sntrup761x25519-sha512"
 url: https://www.rfc-editor.org/rfc/rfc9941.html
 document_id: RFC 9941
 document_version: RFC 9941
 locator: Introduction and protocol description, naming and Appendix on implementation history.
+source_published_at: 2026-04
 accessed_at: 2026-12-11T13:33:36.908Z
 reviewed_at: 2026-12-11T13:33:36.908Z
 review_status: reviewed

@@ -59,7 +59,7 @@ export const candidateCatalog = {
     reason: 'The unsupported short-subgroup branch has been withdrawn. DSA remains explicitly covered.',
     fields: { explicit: [
       exact, 'dsa-2048-224-signature-quantum-discrete-log-decision', 'dsa-2048-256-discrete-log-qv',
-      'dsa-3072-256-discrete-log-qv', historic, projection, 'dsa-short-sig-r16-a-modulus',
+      'dsa-3072-256-discrete-log-qv', historic, historic + '@dsa-historical-pairs', projection,
     ] },
   },
 };

@@ -5,8 +5,8 @@ name: SHAKE256
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-14T08:07:35.080Z
-  reviewer: Codex independent review of Grok IR 8547 Table 8 research (abd93d2, corrected in 0633bf7)
+  reviewed_at: 2026-12-16T04:58:47.621Z
+  reviewer: Codex scope review and same-agent source recheck
 specification_status: final
 identifiers:
   - namespace: asn1.oid
@@ -57,7 +57,7 @@ facts:
     evidence:
       - nist-csor-hash-algorithm-oids
   - id: shake256-collision-resistance
-    kind: strength
+    kind: resistance
     scope:
       entity: shake256
       use: extendable-output-function
@@ -67,11 +67,14 @@ facts:
           ge: 512
           unit: bits
     statement: >-
-      Source facts: FIPS 202 Appendix A.1 Table 4 gives SHAKE256 collision strength min(d/2, 256) bits for a d-bit output. NIST IR 8547 §4.1.3 Table 8 lists SHAKE256 "(assuming large enough output size)" with 256 bits of classical collision strength and Category 5, without a numeric output length. Derived: min(d/2, 256) equals 256 bits exactly when d is at least 512 bits. No reviewed source states that the Table 8 category applies from 512 bits, so this fact records no category.
+      Source facts: FIPS 202 Appendix A.1 Table 4 gives SHAKE256 collision strength min(d/2, 256) bits for a d-bit output. NIST IR 8547 §4.1.3 Table 8 lists SHAKE256 "(assuming large enough output size)" with 256 bits of classical collision strength and Category 5, without a numeric output length. Derived: min(d/2, 256) equals 256 bits exactly when d is at least 512 bits. The exact Table 8 category threshold remains unspecified.
+      The approved XOF at this classical strength meets the general lower bound in IR 8547 §4.1.3.
     evidence:
       - fips202-security-strengths-table4
       - nist-ir8547-symmetric-strengths
+      - nist-ir8547-approved-symmetric-floor
     values:
+      nist_security_category: {ge: 1, unit: category}
       classical_strength:
         eq: 256
         unit: bits
@@ -119,7 +122,7 @@ facts:
         unit: bits
     valuation: project-inference
   - id: shake256-preimage-resistance
-    kind: strength
+    kind: resistance
     scope:
       entity: shake256
       use: extendable-output-function
@@ -129,11 +132,14 @@ facts:
           ge: 256
           unit: bits
     statement: >-
-      Source facts: FIPS 202 Appendix A.1 Table 4 gives first-preimage strength as at least min(d, 256) bits and second-preimage strength as min(d, 256) bits. The text after Table 4 states that a d-bit random function cannot provide more than d bits against preimage and second-preimage attacks, and that first-preimage resistance exceeds 256 bits when d > r + c/2 (1344 bits for SHAKE256). NIST IR 8547 Table 8 footnote 3 measures preimage security strength by the work needed to find a first or second preimage, and Table 8 lists SHAKE256 "(assuming large enough output size)" with 256 bits and Category 5, without a numeric output length. Derived: for d of at least 256 bits, second-preimage strength is exactly 256 bits and first-preimage strength is at least 256 bits, so the combined footnote 3 measure, set by the weaker of the two, is 256 bits. No reviewed source states that the Table 8 category applies from 256 bits, so this fact records no category.
+      Source facts: FIPS 202 Appendix A.1 Table 4 gives first-preimage strength as at least min(d, 256) bits and second-preimage strength as min(d, 256) bits. The text after Table 4 states that a d-bit random function cannot provide more than d bits against preimage and second-preimage attacks, and that first-preimage resistance exceeds 256 bits when d > r + c/2 (1344 bits for SHAKE256). NIST IR 8547 Table 8 footnote 3 measures preimage security strength by the work needed to find a first or second preimage, and Table 8 lists SHAKE256 "(assuming large enough output size)" with 256 bits and Category 5, without a numeric output length. Derived: for d of at least 256 bits, second-preimage strength is exactly 256 bits and first-preimage strength is at least 256 bits, so the combined footnote 3 measure, set by the weaker of the two, is 256 bits. The exact Table 8 category threshold remains unspecified.
+      The approved XOF at this classical strength meets the general lower bound in IR 8547 §4.1.3.
     evidence:
       - fips202-security-strengths-table4
       - nist-ir8547-symmetric-strengths
+      - nist-ir8547-approved-symmetric-floor
     values:
+      nist_security_category: {ge: 1, unit: category}
       classical_strength:
         eq: 256
         unit: bits
@@ -184,13 +190,11 @@ decisions:
   - id: shake256-collision-resistance-decision
     scope:
       from: shake256-collision-resistance
-    status: to-confirm
-    reason: >-
-      FIPS 202 gives a 256-bit classical strength for these output lengths, and NIST IR 8547 Table 8 assigns Category 5 to SHAKE256 only under its unquantified large-enough output assumption. Reaching the classical value does not by itself establish the quantum category, and no reviewed source states the output length at which the category applies.
-    question: >-
-      Does an authoritative quantum security assessment establish NIST security category 5, or any category of at least 1, for SHAKE256 collision resistance at output lengths of 512 bits or more?
-    resolution_needed: >-
-      A NIST or equally authoritative publication that assesses SHAKE256 itself for collision resistance against quantum adversaries at a stated numeric output length, for example a statement of the output size assumed by the NIST IR 8547 Table 8 SHAKE256 row. A rating of another hash function with the same output length, or a classical strength formula, does not resolve this question.
+    status: quantum-safe
+    criteria: [M-QS-001]
+    reason: At 512 or more output bits, FIPS 202 Table 4 establishes 256 bits of classical
+      collision resistance for the approved XOF under the IR 8547 measure. Section 4.1.3
+      supports at least Category 1. Table 8 gives no numeric threshold for its higher rating.
   - id: shake256-short-output-collision-decision
     scope:
       from: shake256-short-output-collision-strength
@@ -212,13 +216,11 @@ decisions:
   - id: shake256-preimage-resistance-decision
     scope:
       from: shake256-preimage-resistance
-    status: to-confirm
-    reason: >-
-      FIPS 202 gives a 256-bit classical strength for these output lengths, and NIST IR 8547 Table 8 assigns Category 5 to SHAKE256 only under its unquantified large-enough output assumption. Reaching the classical value does not by itself establish the quantum category, and no reviewed source states the output length at which the category applies.
-    question: >-
-      Does an authoritative quantum security assessment establish NIST security category 5, or any category of at least 1, for SHAKE256 preimage resistance at output lengths of 256 bits or more?
-    resolution_needed: >-
-      A NIST or equally authoritative publication that assesses SHAKE256 itself for preimage resistance against quantum adversaries at a stated numeric output length, for example a statement of the output size assumed by the NIST IR 8547 Table 8 SHAKE256 row. A rating of another hash function with the same output length, or a classical strength formula, does not resolve this question.
+    status: quantum-safe
+    criteria: [M-QS-001]
+    reason: At 256 or more output bits, FIPS 202 Table 4 establishes 256 bits of classical
+      preimage resistance for the approved XOF under the IR 8547 measure. Section 4.1.3
+      supports at least Category 1. Table 8 gives no numeric threshold for its higher rating.
   - id: shake256-short-output-preimage-decision
     scope:
       from: shake256-short-output-preimage-strength

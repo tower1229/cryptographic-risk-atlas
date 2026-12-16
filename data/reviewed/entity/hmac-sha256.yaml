@@ -1,0 +1,34 @@
+schema_version: 0.6.0
+record_type: entity
+id: hmac-sha256
+name: HMAC-SHA-256
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T04:56:20Z
+  reviewer: Codex primary-source review
+specification_status: final
+identifiers: []
+synonyms:
+  - id-hmacWithSHA256
+facts:
+  - id: hmac-sha256-variant
+    scope:
+      entity: hmac-sha256
+      use: message-authentication-code
+    kind: definition
+    statement: >
+      RFC 4231 defines HMAC-SHA-256 as HMAC with SHA-256 and names it id-hmacWithSHA256 in ASN.1.
+      The secret-key length and whether the tag is truncated depend on the caller or protocol.
+    evidence:
+      - rfc4231-hmac-sha256-identifier
+    values:
+      hash_algorithm: SHA-256
+    relation:
+      kind: specialization
+      target: hmac
+      reuse: false
+      role: HMAC with the SHA-256 hash function
+      fixed:
+        hash_algorithm: hmac-sha256-variant
+decisions: []

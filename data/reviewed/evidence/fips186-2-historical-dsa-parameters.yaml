@@ -7,6 +7,7 @@ url: https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub186-2.pdf
 document_id: FIPS 186-2
 document_version: January 2000
 locator: "Section 4, DSA Parameters: L from 512 through 1024 in multiples of 64 and 160-bit q."
+source_published_at: 2000-01-27
 accessed_at: '2026-12-11T07:49:03+00:00'
 reviewed_at: '2026-12-11T07:49:03+00:00'
 review_status: reviewed

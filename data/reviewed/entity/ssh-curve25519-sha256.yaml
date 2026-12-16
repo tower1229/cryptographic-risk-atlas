@@ -1,0 +1,50 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-curve25519-sha256
+name: curve25519-sha256
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T04:57:17Z
+  reviewer: Codex transport primary-source review
+specification_status: final
+identifiers:
+  - namespace: iana.ssh.kex
+    value: curve25519-sha256
+    facts:
+      - ssh-curve25519-sha256-registration
+facts:
+  - id: ssh-curve25519-sha256-registration
+    scope:
+      entity: ssh-curve25519-sha256
+    kind: definition
+    statement: IANA registers curve25519-sha256 as an SSH key exchange method.
+    evidence:
+      - iana-ssh-parameters-curve25519-sha256
+  - id: ssh-curve25519-sha256-key-exchange
+    scope:
+      entity: ssh-curve25519-sha256
+      protocol: SSH
+      use: ssh-key-exchange
+    kind: definition
+    statement: RFC 8731 specifies ephemeral Diffie-Hellman key exchange with X25519 and SHA-256 as the
+      SSH exchange hash.
+    values:
+      kex_hash: SHA-256
+    evidence:
+      - rfc8731-ssh-curve25519-sha256
+  - id: ssh-curve25519-sha256-vendor-name
+    scope:
+      entity: ssh-curve25519-sha256
+    kind: definition
+    statement: RFC 8731 identifies curve25519-sha256@libssh.org as the same SSH key exchange method.
+    evidence:
+      - rfc8731-ssh-curve25519-sha256
+decisions: []
+notes:
+  - scope:
+      entity: ssh-curve25519-sha256
+    statement: Verify which key exchange method the peers selected. The host key and its signature
+      algorithm are selected separately.
+synonyms:
+  - curve25519-sha256@libssh.org

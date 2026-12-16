@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5480-p256-curve-identifier
+publisher: "Internet Engineering Task Force (IETF)"
+title: "Elliptic Curve Cryptography Subject Public Key Information"
+url: https://www.rfc-editor.org/rfc/rfc5480.html#section-2.1.1.1
+document_id: "RFC 5480"
+document_version: "March 2009 (Standards Track)"
+source_published_at: 2009-03
+locator: "§2.1.1.1, namedCurve parameters, the prime256v1 and P-256 names, and the secp256r1 ASN.1 definition."
+accessed_at: 2026-12-16T04:56:20Z
+reviewed_at: 2026-12-16T04:56:20Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

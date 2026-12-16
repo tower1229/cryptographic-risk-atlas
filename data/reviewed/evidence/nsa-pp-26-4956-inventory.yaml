@@ -1,0 +1,18 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nsa-pp-26-4956-inventory
+publisher: National Security Agency
+title: Immediate Actions to Push Toward Post-Quantum
+url: https://www.aha.org/system/files/media/file/2026/12/national-security-agency-cybersecurity-advisory-immediate-actions-to-push-toward-post-quantum-december-2026.pdf#page=1
+document_id: PP-26-4956
+document_version: December 2026 Ver 1.0
+locator: >-
+  NSA Cybersecurity Advisory, p. 1, Introduction, section 1 and footnote 1.
+  Original advisory hosted by the American Hospital Association. NSA release 4662430
+  identifies this advisory by title. The NSA download was unavailable during review.
+source_published_at: '2026-12'
+accessed_at: 2026-12-16T05:14:15.268Z
+reviewed_at: 2026-12-16T05:14:15.268Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored summary of the inventory guidance and NSS qualification.

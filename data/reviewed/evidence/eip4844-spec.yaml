@@ -7,6 +7,7 @@ url: https://eips.ethereum.org/EIPS/eip-4844
 document_id: EIP-4844
 document_version: Specification as accessed December 2026
 locator: Parameters, Blob transaction and Point evaluation precompile.
+source_published_at: 2022-03-02
 accessed_at: 2026-12-11T13:35:26.449Z
 reviewed_at: 2026-12-11T13:35:26.449Z
 review_status: reviewed

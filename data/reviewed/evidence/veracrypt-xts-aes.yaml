@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: veracrypt-xts-aes
+publisher: VeraCrypt
+title: Encryption Algorithms
+url: https://veracrypt.io/en/Encryption%20Algorithms.html
+document_version: Project manual as accessed
+locator: Encryption Algorithms table, AES single-cipher row
+document_id: Encryption Algorithms
+accessed_at: 2026-12-16T05:00:58.387Z
+reviewed_at: 2026-12-16T05:00:58.387Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

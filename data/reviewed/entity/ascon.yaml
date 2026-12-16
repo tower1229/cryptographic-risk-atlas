@@ -5,8 +5,8 @@ name: Ascon
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:29:25.742Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-16T04:58:47.621Z
+  reviewer: Codex scope review and same-agent source recheck
 specification_status: final
 identifiers: []
 facts:
@@ -144,16 +144,19 @@ facts:
         preimage_domain_not_restricted: true
     statement: For sufficiently long outputs of Ascon-XOF128, NIST IR 8547 Table 8 specifies Category 2 for
       preimage-resistance. SP 800-232 §5.5 Table 9 gives 128 classical bits at output lengths of at least
-      256 bits for this property.
+      256 bits for this property. Section 4.1.3 supports at least Category 1 here.
+      Table 8 leaves the output size for Category 2 unspecified.
     evidence:
       - nist-ir8547-ascon-strengths
       - nist-sp800232-aead128-security
+      - nist-ir8547-approved-symmetric-floor
+    valuation: project-inference
     values:
       classical_strength:
         eq: 128
         unit: bits
       nist_security_category:
-        eq: 2
+        ge: 1
         unit: category
   - id: ascon-ascon-xof128-collision-resistance
     kind: resistance
@@ -168,16 +171,19 @@ facts:
           unit: bits
     statement: For sufficiently long outputs of Ascon-XOF128, NIST IR 8547 Table 8 specifies Category 2 for
       collision-resistance. SP 800-232 §5.5 Table 9 gives 128 classical bits at output lengths of at least
-      256 bits for this property.
+      256 bits for this property. Section 4.1.3 supports at least Category 1 here.
+      Table 8 leaves the output size for Category 2 unspecified.
     evidence:
       - nist-ir8547-ascon-strengths
       - nist-sp800232-aead128-security
+      - nist-ir8547-approved-symmetric-floor
+    valuation: project-inference
     values:
       classical_strength:
         eq: 128
         unit: bits
       nist_security_category:
-        eq: 2
+        ge: 1
         unit: category
   - id: ascon-ascon-cxof128-preimage-resistance
     kind: resistance
@@ -193,16 +199,19 @@ facts:
         preimage_domain_not_restricted: true
     statement: For sufficiently long outputs of Ascon-CXOF128, NIST IR 8547 Table 8 specifies Category 2 for
       preimage-resistance. SP 800-232 §5.5 Table 9 gives 128 classical bits at output lengths of at least
-      256 bits for this property.
+      256 bits for this property. Section 4.1.3 supports at least Category 1 here.
+      Table 8 leaves the output size for Category 2 unspecified.
     evidence:
       - nist-ir8547-ascon-strengths
       - nist-sp800232-aead128-security
+      - nist-ir8547-approved-symmetric-floor
+    valuation: project-inference
     values:
       classical_strength:
         eq: 128
         unit: bits
       nist_security_category:
-        eq: 2
+        ge: 1
         unit: category
   - id: ascon-ascon-cxof128-collision-resistance
     kind: resistance
@@ -217,16 +226,19 @@ facts:
           unit: bits
     statement: For sufficiently long outputs of Ascon-CXOF128, NIST IR 8547 Table 8 specifies Category 2 for
       collision-resistance. SP 800-232 §5.5 Table 9 gives 128 classical bits at output lengths of at least
-      256 bits for this property.
+      256 bits for this property. Section 4.1.3 supports at least Category 1 here.
+      Table 8 leaves the output size for Category 2 unspecified.
     evidence:
       - nist-ir8547-ascon-strengths
       - nist-sp800232-aead128-security
+      - nist-ir8547-approved-symmetric-floor
+    valuation: project-inference
     values:
       classical_strength:
         eq: 128
         unit: bits
       nist_security_category:
-        eq: 2
+        ge: 1
         unit: category
 decisions:
   - id: ascon-ascon-aead128-confidentiality-decision
@@ -263,29 +275,29 @@ decisions:
     status: quantum-safe
     criteria:
       - M-QS-001
-    reason: The NIST rating for the selected XOF and property meets the project’s Category 1 baseline at the
-      stated output length.
+    reason: The approved XOF reaches 128 classical bits in this scope. IR 8547 §4.1.3 supports
+      at least Category 1 without assuming a numeric threshold for Table 8's higher rating.
   - id: ascon-ascon-xof128-collision-resistance-decision
     scope:
       from: ascon-ascon-xof128-collision-resistance
     status: quantum-safe
     criteria:
       - M-QS-001
-    reason: The NIST rating for the selected XOF and property meets the project’s Category 1 baseline at the
-      stated output length.
+    reason: The approved XOF reaches 128 classical bits in this scope. IR 8547 §4.1.3 supports
+      at least Category 1 without assuming a numeric threshold for Table 8's higher rating.
   - id: ascon-ascon-cxof128-preimage-resistance-decision
     scope:
       from: ascon-ascon-cxof128-preimage-resistance
     status: quantum-safe
     criteria:
       - M-QS-001
-    reason: The NIST rating for the selected XOF and property meets the project’s Category 1 baseline at the
-      stated output length.
+    reason: The approved XOF reaches 128 classical bits in this scope. IR 8547 §4.1.3 supports
+      at least Category 1 without assuming a numeric threshold for Table 8's higher rating.
   - id: ascon-ascon-cxof128-collision-resistance-decision
     scope:
       from: ascon-ascon-cxof128-collision-resistance
     status: quantum-safe
     criteria:
       - M-QS-001
-    reason: The NIST rating for the selected XOF and property meets the project’s Category 1 baseline at the
-      stated output length.
+    reason: The approved XOF reaches 128 classical bits in this scope. IR 8547 §4.1.3 supports
+      at least Category 1 without assuming a numeric threshold for Table 8's higher rating.

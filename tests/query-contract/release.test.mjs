@@ -51,7 +51,7 @@ test('formal export reconciles every c16ee07 entity, fact, judgment, parameter a
 
 test('trial 1 covers all three outgoing RSA case ranges and independent withdrawals', () => {
   const { before, after, receipt } = trial('01-scope');
-  const withdrawn = receipt.partitions.decisions.filter((entry) => entry.parts.some((part) => part.action === 'withdrawn'));
+  const withdrawn = [...receipt.partitions.decisions, ...receipt.partitions.projections].filter((entry) => entry.parts.some((part) => part.action === 'withdrawn'));
   const fieldCases = withdrawn.filter(({ id }) => id.startsWith('srp-field-'));
   assert.deepEqual(fieldCases.map(({ id }) => id), ['srp-field-1024-estimate-decision', 'srp-field-1536-estimate-decision']);
   for (const { id, parts } of fieldCases) {
@@ -61,14 +61,14 @@ test('trial 1 covers all three outgoing RSA case ranges and independent withdraw
   }
   const outgoing = withdrawn.filter((entry) => !fieldCases.includes(entry));
   assert.deepEqual(outgoing.map(({ id }) => id).sort(), [
-    'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength', 'rsaes-oaep-rsa1024-decision',
+    'rsa-1024-key-establishment-strength', 'rsa-1024-key-establishment-strength@rsaes-oaep-1024-transport', 'rsa-sub2048-key-establishment-strength',
   ]);
   for (const entry of outgoing) {
     const [replacement, withdrawal] = entry.parts;
     assert.equal(replacement.action, 'replaced');
     assert.equal(replacement.scope.threat, quantumPremise);
     assert.equal(withdrawal.action, 'withdrawn');
-    assert.equal(after.decisions.find((row) => row.id === replacement.replacement).status, 'quantum-vulnerable');
+    assert.equal([...after.decisions, ...after.projections].find((row) => row.id === replacement.replacement).status, 'quantum-vulnerable');
   }
   const count = (n) => outgoing.filter(({ parts }) => scopeMatch(parts[0].scope, { when: modulus(n), threat: quantumPremise }) !== 'excluded').length;
   assert.deepEqual([1024, 1536, 2048].map(count), [3, 1, 0]);
@@ -82,12 +82,12 @@ test('trial 1 covers all three outgoing RSA case ranges and independent withdraw
   }
   for (const entry of outgoing) {
     const missing = structuredClone(receipt);
-    missing.partitions.decisions.find((row) => row.id === entry.id).parts.pop();
+    [...missing.partitions.decisions, ...missing.partitions.projections].find((row) => row.id === entry.id).parts.pop();
     assert.throws(() => assertReceipt(before, after, missing), /uncovered old range/);
   }
   const idsOnly = structuredClone(receipt);
   for (const { id } of outgoing) {
-    const row = idsOnly.partitions.decisions.find((item) => item.id === id);
+    const row = [...idsOnly.partitions.decisions, ...idsOnly.partitions.projections].find((item) => item.id === id);
     row.parts = [{ replacement: row.parts[0].replacement }];
   }
   assert.throws(() => assertReceipt(before, after, idsOnly), /invalid scope disposition/);

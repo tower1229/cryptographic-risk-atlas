@@ -92,6 +92,8 @@ test('T4 RSA projection and separate institutional statements trace back to the 
     ['Executive Office of the President of the United States', 'PQC for digital signatures by December 31, 2031',
       ['rsa-signature-priority-hva-deadline']],
     ['Office of Management and Budget', 'Phase 4 (Signature Migration – 2031)', ['rsa-signature-priority-plan-phase']],
+    ['NIST', 'Accelerate planned PQC migration', ['rsa-signature-fips186-nist-dec2026']],
+    ['NSA', 'Immediately accelerate the transition to PQC', ['rsa-signature-fips186-nsa-nss-acceleration']],
   ]);
   assert.ok(policy.every((row) => row.scope.conditions.length &&
     row.basis.every(({ sources }) => sources.every(({ url, locator }) => url && locator))));

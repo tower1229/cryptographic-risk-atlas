@@ -5,7 +5,8 @@ name: EdDSA (FIPS 186 scope)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-08T05:00:51Z
+  reviewed_at: 2026-12-16T05:14:15.268Z
+  reviewer: Codex primary-source review of institutional guidance
   imported_from: c16ee07
 specification_status: final
 identifiers: []
@@ -94,6 +95,18 @@ facts:
     evidence:
       - nist-ir8547-transition-status
       - nist-ir8547-signature-transition
+  - id: eddsa-signature-fips186-nist-dec2026
+    kind: policy
+    scope: {entity: eddsa-signature-fips186}
+    statement: NIST urged faster PQC migration, prioritizing high-risk and critical systems. It plans a more aggressive deprecation timeline for encryption vulnerable to quantum attacks. No revised dates were announced.
+    evidence: [nist-dec2026-research-statement]
+  - id: eddsa-signature-fips186-nsa-nss-acceleration
+    kind: policy
+    scope: {entity: eddsa-signature-fips186, use: digital-signature}
+    statement: NSA calls on US National Security Systems owners, operators and vendors to accelerate
+      migration immediately. Its inventory covers public-key dependencies and signatures. NSS owners
+      and operators should prioritize CNSA 2.0. The advice applies to a system using this mechanism.
+    evidence: [nsa-nss-pqc-acceleration, nsa-pp-26-4956-inventory]
 decisions:
   - id: eddsa-signature-qv
     scope:
@@ -174,3 +187,19 @@ institutional_stances:
     original_status: Phase 4 (Signature Migration – 2031)
     facts:
       - eddsa-signature-priority-plan-phase
+  - institution: NIST
+    document_version: December 3, 2026
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      conditions: [General migration guidance for public and private organizations.]
+    original_status: Accelerate planned PQC migration
+    facts: [eddsa-signature-fips186-nist-dec2026]
+  - institution: NSA
+    document_version: December 2, 2026
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      conditions: [Owners and operators of US National Security Systems and their vendors.]
+    original_status: Immediately accelerate the transition to PQC
+    facts: [eddsa-signature-fips186-nsa-nss-acceleration]

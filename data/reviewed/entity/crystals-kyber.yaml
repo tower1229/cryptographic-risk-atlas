@@ -9,6 +9,20 @@ review:
   reviewer: Codex primary-source review of Muse collection
 identifiers: []
 facts:
+  - id: crystals-kyber-round3-parameter-set-domain
+    scope:
+      entity: crystals-kyber
+    kind: definition
+    statement: Version 3.02 of the round-three CRYSTALS-Kyber submission defines three parameter sets.
+    parameter_domain:
+      parameter: parameter_set
+      allowed_values:
+        - Kyber512
+        - Kyber768
+        - Kyber1024
+      exhaustive: true
+    evidence:
+      - crystals-kyber-round3-parameter-sets
   - id: crystals-kyber-standardization
     scope:
       entity: crystals-kyber

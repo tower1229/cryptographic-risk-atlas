@@ -20,7 +20,7 @@ const samples = {
     ['29', 'x25519'], ['30', 'x448'], ['4588', 'tls-x25519mlkem768'], ['X25519MLKEM768', 'tls-x25519mlkem768'],
   ],
   'iana.jose.alg': [
-    ['RS256', 'jose-rs256'], ['ES256', 'jose-es256'], ['PS256', 'jose-ps256'], ['HS256', null],
+    ['RS256', 'jose-rs256'], ['ES256', 'jose-es256'], ['PS256', 'jose-ps256'], ['HS256', 'jose-hs256'],
   ],
   cyclonedx: [
     ['RSA-PKCS1-1.5', null, 'ambiguous'], ['RSA-PKCS1-1.5-2048', null, 'ambiguous'],

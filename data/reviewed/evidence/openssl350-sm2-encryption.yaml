@@ -8,6 +8,7 @@ document_id: OpenSSL crypto/sm2/sm2_crypt.c
 document_version: openssl-3.5.0
 locator: ossl_sm2_encrypt and ossl_sm2_decrypt, recipient public point and private scalar, ciphertext point,
   X9.63 KDF and message recovery.
+source_published_at: 2025-04-08
 accessed_at: 2026-12-11T11:08:19.923Z
 reviewed_at: 2026-12-11T11:08:19.923Z
 review_status: reviewed

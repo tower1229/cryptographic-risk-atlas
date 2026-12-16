@@ -6,8 +6,8 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T04:16:08.030Z
-  reviewer: Codex primary-source review and scoped risk reassessment
+  reviewed_at: 2026-12-16T04:58:47.621Z
+  reviewer: Codex scope review and same-agent source recheck
 facts:
   - id: tuak-etsi-tuak-catalog
     scope:
@@ -42,7 +42,7 @@ facts:
       - etsi-ts135231-integrity
       - etsi-tr135934-tuak-evaluation
   - id: tuak-aka-f1-mac-a-64-guessing-bound
-    kind: strength
+    kind: limit
     valuation: project-inference
     scope:
       entity: tuak
@@ -57,10 +57,6 @@ facts:
         other_acceptance_checks:
           - satisfied
           - true
-    values:
-      classical_strength:
-        le: 64
-        unit: bits
     statement: For one fresh, otherwise admissible TUAK f1 authentication challenge, the receiver
       compares a single 64-bit MAC-A with its expected value. A uniform independent guess matches
       with probability 2^-64. This measures the tag comparison alone. The USIM sequence number must
@@ -73,13 +69,13 @@ decisions:
   - id: tuak-aka-f1-mac-a-64-guessing-bound-decision
     scope:
       from: tuak-aka-f1-mac-a-64-guessing-bound
-    status: weak
-    criteria:
-      - R16-A
-    basis:
-      - tuak-aka-f1-mac-a-64
-    reason: The bound measures only one online tag comparison with all other checks satisfied.
-      {{comparison}} It implies no retry budget or practical protocol compromise.
+    status: to-confirm
+    basis: [tuak-aka-f1-mac-a-64]
+    reason: The probability of one successful comparison is 2^-64. It does not establish an
+      achievable work factor across successive verification attempts.
+    question: What forgery strength is supported for this 64-bit tag under the receiver's actual limits?
+    resolution_needed: A security assessment or feasible attack cost accounting for
+      AKA sequence checks and retries per subscriber key.
   - id: tuak-aka-f1-mac-a-64-decision
     scope:
       from: tuak-aka-f1-mac-a-64

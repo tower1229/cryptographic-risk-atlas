@@ -111,7 +111,7 @@ export function readPublic(snapshot, input) {
     identity: { status: 'unresolved', candidates: [] }, normative: {}, branches: [], applicableDecisions: [], policy: [],
   };
   try {
-    requireValue(snapshot.schema_version === '0.6.0' && ['0.3.0', '0.3.1'].includes(snapshot.release?.methodology_revision),
+    requireValue(snapshot.schema_version === '0.6.0' && ['0.3.0', '0.3.1', '0.3.2'].includes(snapshot.release?.methodology_revision),
       'unsupported', 'unsupported public package version');
     requireValue(keysWithin(input, ['value', 'namespace', 'view', 'observations']) && nonblank(input.value) &&
       (!Object.hasOwn(input, 'namespace') || nonblank(input.namespace)) &&

@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5084-aes256-gcm-identifier
+publisher: "Internet Engineering Task Force (IETF)"
+title: "Using AES-CCM and AES-GCM Authenticated Encryption in the Cryptographic Message Syntax (CMS)"
+url: https://www.rfc-editor.org/rfc/rfc5084.html#section-3.2
+document_id: "RFC 5084"
+document_version: "November 2007 (Standards Track)"
+source_published_at: 2007-11
+locator: "§3.2, AES-GCM key-size identifiers, the id-aes256-GCM ASN.1 definition, and GCMParameters."
+accessed_at: 2026-12-16T04:56:20Z
+reviewed_at: 2026-12-16T04:56:20Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

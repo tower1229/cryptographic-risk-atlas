@@ -17,6 +17,11 @@ test('fixed external sample separates identity routes, gaps and offline risk pro
   const readme = readFileSync(new URL('../../examples/identifiers/README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes(document.join('\n')));
   assert.equal(new Set(rows.map(({ input }) => JSON.stringify(input))).size, 35);
+  for (const value of ['1.2.840.10045.3.1.7', 'HS256']) {
+    const row = rows.find(({ input }) => input.value === value);
+    assert.equal(row.route, 'snapshot', value);
+    assert.equal(row.nativeId, row.expectedId, value);
+  }
   for (const row of rows) {
     const { input, expectedId, expectedStatus, nativeId, riskStatus, queriedId } = row;
     const hint = JSON.stringify(input);

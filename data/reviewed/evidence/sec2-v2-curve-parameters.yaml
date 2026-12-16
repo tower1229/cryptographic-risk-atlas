@@ -7,6 +7,7 @@ url: https://www.secg.org/sec2-v2.pdf
 document_id: "SEC 2: Recommended Elliptic Curve Domain Parameters"
 document_version: Version 2.0
 locator: Sections 2.4.1, 2.4.2 and 2.5.1.
+source_published_at: 2010-01-27
 accessed_at: 2026-12-11T13:35:26.449Z
 reviewed_at: 2026-12-11T13:35:26.449Z
 review_status: reviewed

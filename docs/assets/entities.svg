@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="266" viewBox="0 0 350 266" role="img" aria-labelledby="title desc">
-<title id="title">236 entities</title>
-<desc id="desc">Schemes 150, Configurations 33, Registry mappings 27, Composites 26. 384 evidence records · 1059 facts.</desc>
+<title id="title">254 entities</title>
+<desc id="desc">Schemes 154, Configurations 37, Registry mappings 37, Composites 26. 405 evidence records · 1129 facts.</desc>
 <style>
 text { font-family: "Segoe UI", Arial, sans-serif; fill: #162f49; font-weight: 600 }
 .panel { fill: #f1f6fb } .track { fill: #d9e4ef } .note { fill: #415c76; font-weight: 400 }
@@ -10,34 +10,34 @@ text { font-family: "Segoe UI", Arial, sans-serif; fill: #162f49; font-weight: 6
 }
 </style>
 <rect class="panel" width="100%" height="100%" rx="12"/>
-<text x="18" y="34" font-size="22">236 entities</text>
+<text x="18" y="34" font-size="22">254 entities</text>
 <g transform="translate(18 65)">
   <text font-size="15">Schemes</text>
   <text class="note" x="256" text-anchor="end" font-size="14">ML-KEM-768</text>
-  <text x="314" text-anchor="end" font-size="17">150</text>
+  <text x="314" text-anchor="end" font-size="17">154</text>
   <rect class="track" y="9" width="314" height="6" rx="3"/>
   <rect class="bar" y="9" width="314.00" height="6" rx="3" fill="#2972c7"/>
 </g>
 <g transform="translate(18 108)">
   <text font-size="15">Configurations</text>
   <text class="note" x="256" text-anchor="end" font-size="14">Taproot</text>
-  <text x="314" text-anchor="end" font-size="17">33</text>
+  <text x="314" text-anchor="end" font-size="17">37</text>
   <rect class="track" y="9" width="314" height="6" rx="3"/>
-  <rect class="bar" y="9" width="69.08" height="6" rx="3" fill="#2972c7"/>
+  <rect class="bar" y="9" width="75.44" height="6" rx="3" fill="#2972c7"/>
 </g>
 <g transform="translate(18 151)">
   <text font-size="15">Registry mappings</text>
   <text class="note" x="256" text-anchor="end" font-size="14">RS256</text>
-  <text x="314" text-anchor="end" font-size="17">27</text>
+  <text x="314" text-anchor="end" font-size="17">37</text>
   <rect class="track" y="9" width="314" height="6" rx="3"/>
-  <rect class="bar" y="9" width="56.52" height="6" rx="3" fill="#2972c7"/>
+  <rect class="bar" y="9" width="75.44" height="6" rx="3" fill="#2972c7"/>
 </g>
 <g transform="translate(18 194)">
   <text font-size="15">Composites</text>
   <text class="note" x="256" text-anchor="end" font-size="14">Bitcoin</text>
   <text x="314" text-anchor="end" font-size="17">26</text>
   <rect class="track" y="9" width="314" height="6" rx="3"/>
-  <rect class="bar" y="9" width="54.43" height="6" rx="3" fill="#2972c7"/>
+  <rect class="bar" y="9" width="53.01" height="6" rx="3" fill="#2972c7"/>
 </g>
-<text class="note" x="18" y="249" font-size="15">384 evidence records · 1059 facts</text>
+<text class="note" x="18" y="249" font-size="15">405 evidence records · 1129 facts</text>
 </svg>

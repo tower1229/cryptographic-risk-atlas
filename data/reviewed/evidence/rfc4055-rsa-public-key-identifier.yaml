@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4055-rsa-public-key-identifier
+publisher: "Internet Engineering Task Force (IETF)"
+title: "Additional Algorithms and Identifiers for RSA Cryptography for use in the Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile"
+url: https://www.rfc-editor.org/rfc/rfc4055.html#section-1.2
+document_id: "RFC 4055"
+document_version: "June 2005 (Standards Track)"
+source_published_at: 2005-06
+locator: "§1.2, rsaEncryption subject public key algorithm and RSAPublicKey encoding; §6, pkcs-1 and rsaEncryption ASN.1 definitions."
+accessed_at: 2026-12-16T04:56:20Z
+reviewed_at: 2026-12-16T04:56:20Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

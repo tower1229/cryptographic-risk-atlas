@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc7518-jws-hs256
+publisher: "Internet Engineering Task Force (IETF)"
+title: "JSON Web Algorithms (JWA)"
+url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.2
+document_id: "RFC 7518"
+document_version: "May 2015 (Standards Track)"
+source_published_at: 2015-05
+locator: "§3.2, minimum shared-key size, HS256 alg table, and JWS Signing Input and full MAC output rules."
+accessed_at: 2026-12-16T04:56:20Z
+reviewed_at: 2026-12-16T04:56:20Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,42 @@
+schema_version: 0.6.0
+record_type: entity
+id: dns-server-cookie-v1
+name: DNS Server Cookie v1
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T05:01:13.223Z
+  reviewer: Codex primary-source and scope review
+identifiers: []
+facts:
+  - id: siphash-dns-cookie-on-path
+    kind: absence
+    scope:
+      entity: dns-server-cookie-v1
+      use: dns-server-cookie
+      property: client-request-authentication
+      when:
+        variant: RFC 9018 Server Cookie v1
+        adversary: on-path observer of plaintext DNS
+        observed_cookie_still_valid: true
+        independent_client_authentication: false
+        on_path_request_authentication_required: true
+    statement: RFC 9018 uses SipHash-2-4 to compute the v1 Server Cookie. Sections 4 and 8 explicitly state that
+      the cookie offers no protection against an on-path adversary who observed it and can impersonate that
+      client while the cookie remains valid.
+    evidence:
+      - rfc9018-dns-cookie-authentication
+    relation:
+      kind: component
+      target: siphash
+      reuse: false
+      role: SipHash in the specified DNS Server Cookie v1 configuration
+decisions:
+  - id: siphash-dns-cookie-on-path-decision
+    scope:
+      from: siphash-dns-cookie-on-path
+    status: weak
+    criteria:
+      - R16-C
+    reason: RFC 9018 expressly excludes protection against the specified on-path observer. Where this cookie is
+      the sole client check, the required on-path request authentication is absent.

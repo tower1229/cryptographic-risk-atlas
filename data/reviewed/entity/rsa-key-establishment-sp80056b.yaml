@@ -5,7 +5,8 @@ name: RSA key establishment (SP 800-56B scope)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T03:31:41Z
+  reviewed_at: 2026-12-16T05:14:15.268Z
+  reviewer: Codex primary-source review of institutional guidance
   imported_from: c16ee07
 specification_status: final
 identifiers: []
@@ -113,6 +114,18 @@ facts:
       transition to quantum-resistant key establishment by December 31, 2030.
     evidence:
       - nist-ir8547-key-establishment-transition
+  - id: rsa-key-establishment-sp80056b-nist-dec2026
+    kind: policy
+    scope: {entity: rsa-key-establishment-sp80056b}
+    statement: NIST urged faster PQC migration, prioritizing high-risk and critical systems. It plans a more aggressive deprecation timeline for encryption vulnerable to quantum attacks. No revised dates were announced.
+    evidence: [nist-dec2026-research-statement]
+  - id: rsa-key-establishment-sp80056b-nsa-nss-acceleration
+    kind: policy
+    scope: {entity: rsa-key-establishment-sp80056b, use: key-establishment}
+    statement: NSA calls on US National Security Systems owners, operators and vendors to accelerate
+      migration immediately. Its inventory covers public-key dependencies and signatures. NSS owners
+      and operators should prioritize CNSA 2.0. The advice applies to a system using this mechanism.
+    evidence: [nsa-nss-pqc-acceleration, nsa-pp-26-4956-inventory]
 decisions:
   - id: rsa-ke-qv-key-establishment-key-establishment-secrecy
     scope:
@@ -231,3 +244,19 @@ institutional_stances:
     original_status: Disallowed after 2035
     facts:
       - rsa-ke-nist-disallowed
+  - institution: NIST
+    document_version: December 3, 2026
+    scope:
+      entity: rsa-key-establishment-sp80056b
+      use: key-establishment
+      conditions: [General migration guidance for public and private organizations.]
+    original_status: Accelerate planned PQC migration
+    facts: [rsa-key-establishment-sp80056b-nist-dec2026]
+  - institution: NSA
+    document_version: December 2, 2026
+    scope:
+      entity: rsa-key-establishment-sp80056b
+      use: key-establishment
+      conditions: [Owners and operators of US National Security Systems and their vendors.]
+    original_status: Immediately accelerate the transition to PQC
+    facts: [rsa-key-establishment-sp80056b-nsa-nss-acceleration]

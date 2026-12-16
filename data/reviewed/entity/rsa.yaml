@@ -5,10 +5,26 @@ name: RSA
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:37:12.447Z
-  reviewer: Codex primary-source review of Muse collection
-identifiers: []
+  reviewed_at: 2026-12-16T05:01:13.223Z
+  reviewer: Codex primary-source and scope review
+identifiers:
+  - namespace: asn1.oid
+    value: '1.2.840.113549.1.1.1'
+    facts:
+      - rsa-public-key-identifier
+synonyms:
+  - rsaEncryption
 facts:
+  - id: rsa-public-key-identifier
+    scope:
+      entity: rsa
+    kind: definition
+    statement: >
+      In an X.509 SubjectPublicKeyInfo, rsaEncryption identifies an RSA public key without a scheme restriction
+      imposed by the algorithm identifier. The modulus is encoded separately in RSAPublicKey. The certificate
+      signature algorithm and the keyUsage extension have their own fields.
+    evidence:
+      - rfc4055-rsa-public-key-identifier
   - id: rsa-signatures
     scope:
       entity: rsa
@@ -25,4 +41,26 @@ facts:
       identify the scheme or use.
     evidence:
       - nist-sp80056br2-rsa-key-establishment-scope
+  - id: rsa-related-rsa-signatures
+    scope:
+      entity: rsa
+      use: digital-signature
+      property: signature-authenticity
+    evidence: [rfc8017-rsassa-pss, nist-ir8547-signatures]
+    relation:
+      kind: binding
+      target: rsa-signatures
+      reuse: false
+      role: RSA signature operations
+  - id: rsa-related-rsa-key-establishment-sp80056b
+    scope:
+      entity: rsa
+      use: key-establishment
+      property: key-establishment-secrecy
+    evidence: [nist-sp80056br2-rsa-key-establishment-scope]
+    relation:
+      kind: binding
+      target: rsa-key-establishment-sp80056b
+      reuse: false
+      role: SP 800-56B key establishment
 decisions: []

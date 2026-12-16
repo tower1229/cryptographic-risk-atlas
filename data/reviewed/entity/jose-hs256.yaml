@@ -1,0 +1,63 @@
+schema_version: 0.6.0
+record_type: entity
+id: jose-hs256
+name: HS256
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T04:56:20Z
+  reviewer: Codex primary-source review
+specification_status: final
+identifiers:
+  - namespace: iana.jose.alg
+    value: HS256
+    facts:
+      - jose-hs256-registration
+facts:
+  - id: jose-hs256-registration
+    scope:
+      entity: jose-hs256
+      protocol: JWS
+      use: message-authentication-code
+    kind: definition
+    statement: IANA registers HS256 as a JOSE alg value for HMAC with SHA-256.
+    evidence:
+      - iana-jose-hs256
+  - id: jose-hs256-construction
+    scope:
+      entity: jose-hs256
+      protocol: JWS
+      use: message-authentication-code
+    kind: definition
+    statement: >
+      HS256 authenticates the JWS Signing Input with shared-key HMAC-SHA-256.
+      The complete 256-bit MAC is the JWS Signature value before encoding.
+    evidence:
+      - rfc7518-jws-hs256
+    values:
+      hash_algorithm: SHA-256
+      mac_tag_length:
+        eq: 256
+        unit: bits
+    relation:
+      kind: binding
+      target: hmac-sha256
+      reuse: false
+      role: registered JWS MAC algorithm
+      fixed:
+        hash_algorithm: jose-hs256-construction
+        mac_tag_length: jose-hs256-construction
+  - id: jose-hs256-minimum-key-length
+    scope:
+      entity: jose-hs256
+      protocol: JWS
+      use: message-authentication-code
+    kind: definition
+    statement: RFC 7518 requires a shared key of at least 256 bits. This minimum is a conformance requirement.
+    evidence:
+      - rfc7518-jws-hs256
+    values:
+      required_secret_key_length:
+        ge: 256
+        unit: bits
+decisions: []

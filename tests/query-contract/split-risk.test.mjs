@@ -47,25 +47,33 @@ test('TLS 1.3 ffdhe2048 adjudicates group estimates separately from handshake se
   }
 });
 
-function splitCase(name, scope, original, pendingId, weakId, bound, namespace) {
-  const weak = snapshot.decisions.find(d => d.id === weakId);
+function splitCase(name, scope, original, pendingId, branchId, bound, namespace) {
+  const branch = snapshot.decisions.find(d => d.id === branchId);
   const pending = snapshot.decisions.find(d => d.id === pendingId);
   const old = { entity: pending.scope.entity, ...scope, when: original };
-  const parts = [weak.scope, pending.scope];
+  const parts = [branch.scope, pending.scope];
   assert.ok(parts.every(s => covers(old, s)) && coveredBy(parts, old));
   assert.ok(!overlaps(...parts));
   assert.equal(pending.status, 'to-confirm');
   assert.ok(pending.question && pending.resolution_needed);
-  assert.equal(weak.status, 'weak');
-  assert.deepEqual(weak.criteria, ['R16-A']);
-  const fact = snapshot.entities.find(e => e.id === old.entity).facts.find(f => f.id === weak.basis[0]);
+
+  const fact = snapshot.entities.find(e => e.id === old.entity).facts.find(f => f.id === branch.basis[0]);
   assert.equal(fact.valuation, 'project-inference');
-  assert.deepEqual(fact.values.classical_strength, { le: bound, unit: 'bits' });
+  if (scope.property === 'mac-unforgeability') {
+    assert.equal(branch.status, 'to-confirm');
+    assert.equal(fact.kind, 'limit');
+    assert.ok(fact.statement.includes('2^-' + bound));
+    assert.equal(fact.values?.classical_strength, undefined);
+  } else {
+    assert.equal(branch.status, 'weak');
+    assert.deepEqual(branch.criteria, ['R16-A']);
+    assert.deepEqual(fact.values.classical_strength, { le: bound, unit: 'bits' });
+  }
 
   return (when, expected, change = {}) => {
     const result = lookup(snapshot, name, namespace, 'risk', { ...scope, ...change, when });
     const entity = result.entities.find(e => e.id === old.entity);
-    const states = [weakId, pendingId].map(id => {
+    const states = [branchId, pendingId].map(id => {
       const hit = entity.decisions.find(d => d.id === id);
       if (hit) return hit.applicability;
       assert.ok(entity.excluded_decisions.some(d => d.id === id), id);
@@ -75,7 +83,7 @@ function splitCase(name, scope, original, pendingId, weakId, bound, namespace) {
     return result;
   };
 }
-const weakOnly = ['matched', 'excluded'];
+const branchOnly = ['matched', 'excluded'];
 const pendingOnly = ['excluded', 'matched'];
 const open = ['conditional', 'conditional'];
 const neither = ['excluded', 'excluded'];
@@ -91,7 +99,7 @@ for (const [entity, oid] of [['pbkdf2'], ['pbmac1', '1.2.840.113549.1.5.14'], ['
     const query = check(entity);
     const input = { ...common, derived_key_length: bytes(13), mac_verification_context_available: true };
     for (let n = 0; n <= 21; ++n) {
-      query({ ...input, derived_key_length: bytes(n) }, n < 1 || n >= 20 ? neither : n <= 13 ? weakOnly : pendingOnly);
+      query({ ...input, derived_key_length: bytes(n) }, n < 1 || n >= 20 ? neither : n <= 13 ? branchOnly : pendingOnly);
     }
     query({ ...common, derived_key_length: bytes(13) }, open);
     query({ ...common, derived_key_length: bytes(14) }, pendingOnly);
@@ -101,8 +109,8 @@ for (const [entity, oid] of [['pbkdf2'], ['pbmac1', '1.2.840.113549.1.5.14'], ['
     query({ ...input, mac: 'HMAC-SHA-1' }, neither);
     query({ ...input, derived_key_length: bits(13) }, neither);
     query(input, neither, { property: 'password-recovery' });
-    assert.deepEqual(query(input, weakOnly).unchecked_parameters, []);
-    if (oid) check(oid, 'asn1.oid')(input, weakOnly);
+    assert.deepEqual(query(input, branchOnly).unchecked_parameters, []);
+    if (oid) check(oid, 'asn1.oid')(input, branchOnly);
   });
 }
 
@@ -116,8 +124,8 @@ for (const [name, use, variant, prefix, width] of [
       prefix + '-decision', prefix + '-guessing-bound-decision', width);
     const verification_model = 'online single-tag guessing';
     const input = { ...original, verification_model, other_acceptance_checks: true };
-    assert.deepEqual(query(input, weakOnly).unchecked_parameters, []);
-    query({ ...input, other_acceptance_checks: 'satisfied' }, weakOnly);
+    assert.deepEqual(query(input, branchOnly).unchecked_parameters, []);
+    query({ ...input, other_acceptance_checks: 'satisfied' }, branchOnly);
     query(original, open);
     query({ ...original, verification_model }, open);
     query({ ...original, other_acceptance_checks: true }, open);

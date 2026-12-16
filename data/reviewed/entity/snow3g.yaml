@@ -6,8 +6,8 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T04:16:08.030Z
-  reviewer: Codex primary-source review and scoped risk reassessment
+  reviewed_at: 2026-12-16T04:58:47.621Z
+  reviewer: Codex scope review and same-agent source recheck
 facts:
   - id: snow3g-etsi-snow3g-catalog
     scope:
@@ -43,7 +43,7 @@ facts:
       - etsi-ts133401-integrity
       - etsi-sage-uia2-security
   - id: snow3g-lte-eia1-mac-guessing-bound
-    kind: strength
+    kind: limit
     valuation: project-inference
     scope:
       entity: snow3g
@@ -58,10 +58,6 @@ facts:
         other_acceptance_checks:
           - satisfied
           - true
-    values:
-      classical_strength:
-        le: 32
-        unit: bits
     statement: For one fresh, otherwise admissible 128-EIA1 signalling message, the receiver compares a
       single 32-bit MAC-I or NAS-MAC with its expected value. A uniform independent guess matches
       with probability 2^-32. This measures the tag comparison alone. COUNT, bearer and replay checks
@@ -73,13 +69,13 @@ decisions:
   - id: snow3g-lte-eia1-mac-guessing-bound-decision
     scope:
       from: snow3g-lte-eia1-mac-guessing-bound
-    status: weak
-    criteria:
-      - R16-A
-    basis:
-      - snow3g-lte-eia1-mac
-    reason: The bound measures only one online tag comparison with all other checks satisfied.
-      {{comparison}} It implies no retry budget or practical protocol compromise.
+    status: to-confirm
+    basis: [snow3g-lte-eia1-mac]
+    reason: The probability of one successful comparison is 2^-32. It does not establish an
+      achievable work factor across successive verification attempts.
+    question: What forgery strength is supported for this 32-bit tag under the receiver's actual limits?
+    resolution_needed: A security assessment or feasible attack cost accounting for
+      LTE COUNT, replay handling and the permitted number of submissions.
   - id: snow3g-lte-eia1-mac-decision
     scope:
       from: snow3g-lte-eia1-mac

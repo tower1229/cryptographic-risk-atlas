@@ -1,0 +1,40 @@
+schema_version: 0.6.0
+record_type: entity
+id: kyber768
+name: Kyber768
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T04:56:20Z
+  reviewer: Codex primary-source review
+specification_status: draft
+identifiers: []
+facts:
+  - id: kyber768-round3-parameter-set
+    scope:
+      entity: kyber768
+    kind: definition
+    statement: Kyber768 denotes the middle parameter set of the round-three CRYSTALS-Kyber submission.
+    evidence:
+      - crystals-kyber-round3-parameter-sets
+    values:
+      parameter_set: Kyber768
+    relation:
+      kind: specialization
+      target: crystals-kyber
+      reuse: false
+      role: CRYSTALS-Kyber round-three parameter set
+      fixed:
+        parameter_set: kyber768-round3-parameter-set
+  - id: kyber768-ml-kem-distinction
+    scope:
+      entity: kyber768
+    kind: definition
+    statement: >
+      FIPS 203 derives ML-KEM from round-three Kyber and changes the encapsulation and key
+      derivation procedures. The Kyber768 name identifies the submission parameter set and leaves
+      the deployed implementation revision and interoperability to separate evidence.
+    evidence:
+      - crystals-kyber-round3-parameter-sets
+      - fips203-kyber-differences
+decisions: []

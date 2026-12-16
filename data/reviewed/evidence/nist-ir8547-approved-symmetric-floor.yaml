@@ -8,7 +8,7 @@ document_id: NIST IR 8547
 document_version: October 2026 Final
 locator: §4.1.3, opening paragraphs, printed page 18. Listed KDF and DRBG standards and the Category 1
   assessment for approved symmetric primitives at 128-bit classical strength or greater.
-source_published_at: 2026-10
+source_published_at: '2026-10-27'
 accessed_at: 2026-12-11T12:27:41.099Z
 reviewed_at: 2026-12-11T12:27:41.099Z
 review_status: reviewed

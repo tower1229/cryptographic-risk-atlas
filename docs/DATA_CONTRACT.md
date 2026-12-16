@@ -99,6 +99,12 @@ When explicit `observations.when` keys are supplied in `risk` or `full`, top-lev
 
 For example, `lookup --view risk --use digital-signature --property signature-authenticity RS256 iana.jose.alg` returns a conditional short RSA branch with `when.observed_modulus_length < 2048 bits`. Add `--modulus 1024` to match that branch. Use `--modulus 2048` to exclude it and see the separate quantum branch with its threat premise. Query `ML-KEM --param parameter_set=ML-KEM-999` to inspect the applicable FIPS 203 domain.
 
+### Related assessments
+
+For a resolved entity, the risk and combined views may include `related_assessments`. Each item identifies a neighboring `entity`, its `name`, the `relation` and `role`, the connecting `fact` ID and candidate `assessment_ids` on that neighbor. Follow the fact in the public snapshot to see which entity owns the relationship. Navigation follows one non-transferring binding in either direction. The query filters out incompatible scopes. Missing observations can still leave several possibilities.
+
+For example, `rsa-2048` can lead to a signature or OAEP assessment while returning `no-decision` itself. Query the selected owner with the actual observations to evaluate applicability. Related IDs do not change `decision_coverage`, confer a status, or count toward projections.
+
 ### ML-DSA-44 signature pilot inputs
 
 These observations apply to ML-DSA-44 for `digital-signature / signature-unforgeability` under `An adversary with quantum computing capabilities.` Collect them for the same signing key and the operation being assessed. Omit any observation whose value is unknown. The pilot uses the following local inputs in `observations.when`.

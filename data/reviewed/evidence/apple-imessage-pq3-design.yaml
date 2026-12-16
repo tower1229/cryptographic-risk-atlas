@@ -7,6 +7,7 @@ url: https://security.apple.com/blog/imessage-pq3/
 document_id: iMessage with PQ3
 document_version: 2024-02-21 protocol announcement
 locator: Initial key establishment, symmetric and asymmetric ratcheting, and message authentication.
+source_published_at: 2024-02-21
 accessed_at: 2026-12-11T13:33:36.908Z
 reviewed_at: 2026-12-11T13:33:36.908Z
 review_status: reviewed

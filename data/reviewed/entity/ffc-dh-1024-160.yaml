@@ -5,7 +5,8 @@ name: Finite Field DH (L=1024, N=160)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T05:13:33Z
+  reviewed_at: 2026-12-16T05:00:58.387Z
+  reviewer: Codex primary-source and scope review
   imported_from: c16ee07
 specification_status: deprecated
 identifiers: []
@@ -70,30 +71,21 @@ facts:
       len(q)) = (1024, 160) (< 112 bits of security strength).
     evidence:
       - nist-sp800-131ar2-table4-5-key-establishment
-decisions:
-  - id: ffc-dh-1024-160-r16-a
+  - id: ffc-dh-legacy-fa
     scope:
       entity: ffc-dh-1024-160
       use: key-agreement
       property: key-establishment-secrecy
       when:
-        L:
-          eq: 1024
-          unit: bits
-        N:
-          eq: 160
-          unit: bits
-      conditions:
-        - Applies to finite-field DH with L = 1024 bits and N = 160 bits; falls outside the SP 800-56A Rev. 3
-          approved sets modeled by ffc-dh-mqv-sp80056a.
-    status: weak
-    criteria:
-      - R16-A
-    basis:
-      - ffc-dh-1024-160-classical-strength
-    reason: >-
-      The finite-field DH row in SP 800-57 Part 1 Rev. 5 Table 2 supplies the upper bound for L =
-      1024 and N = 160. {{comparison}}
+        L: {eq: 1024, unit: bits}
+        N: {eq: 160, unit: bits}
+    evidence: [nist-sp800-131ar2-table4-5-key-establishment, nist-sp800-57pt1r5-table2-asymmetric-strengths]
+    relation:
+      kind: binding
+      target: ffc-dh-mqv-sp80056a
+      reuse: true
+      role: Legacy FA parameter strength for finite-field DH only
+decisions: []
 notes:
   - scope:
       entity: ffc-dh-1024-160

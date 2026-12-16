@@ -1,0 +1,41 @@
+schema_version: 0.6.0
+record_type: entity
+id: openpgp-tag9
+name: OpenPGP Tag 9 (legacy SED)
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-16T05:01:13.223Z
+  reviewer: Codex primary-source and scope review
+identifiers: []
+facts:
+  - id: idea-openpgp-legacy-sed
+    kind: absence
+    scope:
+      entity: openpgp-tag9
+      use: legacy-openpgp-decryption
+      property: message-integrity
+      when:
+        packet_type: Symmetrically Encrypted Data (Tag 9)
+        bulk_cipher: IDEA
+        integrity_required: true
+        independent_integrity_verification: false
+    statement: RFC 9580 identifies the legacy OpenPGP SED packet as malleable and lacking integrity protection.
+      It specifies IDEA as the historical default when the SED packet has no preceding encrypted session-key
+      packet.
+    evidence:
+      - rfc9580-legacy-sed-integrity
+    relation:
+      kind: component
+      target: idea
+      reuse: false
+      role: IDEA in the specified OpenPGP Tag 9 (legacy SED) configuration
+decisions:
+  - id: idea-openpgp-legacy-sed-decision
+    scope:
+      from: idea-openpgp-legacy-sed
+    status: weak
+    criteria:
+      - R16-C
+    reason: A reader accepting the legacy IDEA-encrypted SED container without independent verification lacks
+      the required message-integrity protection.

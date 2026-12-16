@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -11,6 +11,7 @@ import { withHistoricalTree } from '../../scripts/release/git-history.mjs';
 import { rebuildSnapshot, rebuildT1, serializeSnapshot, sha256 } from '../../scripts/release/rebuild-snapshot.mjs';
 import { rebuildT3a } from '../../scripts/release/rebuild-dsa-snapshot.mjs';
 import { rebuildT3b } from '../../scripts/release/rebuild-hmac-snapshot.mjs';
+import { candidateCatalog } from './fixtures/dsa-scope-expectations.mjs';
 import catalog from './fixtures/cyclonedx.json' with { type: 'json' };
 import { scenarios } from './fixtures/scenarios.mjs';
 
@@ -73,56 +74,41 @@ function assertHistoricalScenarios(directory) {
   const rc5 = { set: 'cyclonedx', id: 'CDX-76', field: 'absence.RC5',
     expected: { identification: 'unrecognized', entities: [] },
     actual: { identification: 'matched', entities: ['rc5'] } };
-  const pbes2 = { set: 'cyclonedx', id: 'CDX-86', field: 'explicit',
-    expected: ['pbes2-des-cbc-pad-weak'], actual: ['pbes2-des-cbc-pad-weak', 'pbes2-rc5-cbc-pad-short-key-weak'] };
-  const promotions = [
-    [16, 'j-pake-p256-recorded-key-decision'],
-    [21, 'hkdf-tls13-ffdhe-handshake-decision'],
-    [22, 'hmac-sha1-short-secret-key-decision'],
-    [39, 'ike-prf-initial-modp-ike-sa-decision'],
-    [40, 'ansi-kdf-x942-cms-wrapping-decision'],
-    [41, 'ssh-kdf-initial-group14-keys-decision'],
-    [42, 'tls-prf-full-static-rsa-key-block-decision'],
-    [47, 'sm9-encryption-master-secret-decision'],
-    [57, 'blake3-unkeyed-128-bit-output-decision'],
-    [60, 'opaque-3dh-session-key-quantum-premises-decision'],
-    [62, 'spake2-p256-forward-secrecy-decision'],
-  ];
-  // Split decisions leave the original pending ID on the complementary scope.
-  const splits = [
-    [64, 'tuak-aka-f1-mac-a-64-guessing-bound-decision'],
-    [66, 'snow3g-lte-eia1-mac-guessing-bound-decision'],
-    [84, 'pbkdf2-pkcs12-short-key-search-bound-decision'],
-    [87, 'pbmac1-pkcs12-short-key-search-bound-decision'],
-    [89, 'scrypt-pkcs12-short-key-search-bound-decision'],
-  ];
-  const differences = promotions.flatMap(([number, decision]) => {
-    const { explicit, pending = [] } = catalog.families.find(row => row.number === number);
-    assert.ok(explicit.includes(decision));
-    const key = { set: 'cyclonedx', id: 'CDX-' + number };
-    return [
-      { ...key, field: 'explicit', expected: explicit.filter(id => id !== decision), actual: explicit },
-      { ...key, field: 'pending', expected: [...pending, decision].sort(), actual: pending },
-    ];
-  });
-  for (const [number, decision] of splits) {
-    differences.push({ set: 'cyclonedx', id: 'CDX-' + number, field: 'explicit',
-      expected: [], actual: [decision] });
+  // The archived runner uses its own owner list. In particular, ANSI-KDF cannot
+  // see Bitcoin ECDSA, the added ECDH owner or X9.42. RC5 is an absence probe.
+  const archive = JSON.parse(readFileSync(join(directory, 'tests/query-contract/phase1/cyclonedx.json')));
+  const differences = [], raw = [], gaps = [], historicalChanges = [];
+  for (const { number, name, note, previous, entities, ...old } of archive.families) {
+    const id = 'CDX-' + number;
+    const row = number === 12 ? candidateCatalog[id].fields
+      : [7, 13, 40, 76].includes(number) ? { explicit: old.explicit } : catalog.families.find(item => item.number === number);
+    for (const field of ['explicit', 'pending']) {
+      const original = old[field] ?? [];
+      const expected = original.filter(key => key !== 'dsa-short-sig-r16-a-subgroup');
+      const actual = row[field] ?? [];
+      if (JSON.stringify(expected) !== JSON.stringify(actual)) {
+        const diff = { set: 'cyclonedx', id, field, expected, actual };
+        differences.push(diff);
+        raw.push({ ...diff, expected: original });
+      }
+    }
+    if (number === 76) { differences.push(rc5); raw.push(rc5); }
+    const current = row.explicit?.length ? 'explicit' : row.pending?.length ? 'pending'
+      : entities.length ? 'facts' : 'missing';
+    if (current !== 'explicit') gaps.push({ number, name, coverage: current, ...(note && { note }) });
+    if (current !== previous) historicalChanges.push({ number, name, previous, current });
   }
-  differences.push(rc5, pbes2);
-  differences.sort((a, b) => a.id.localeCompare(b.id));
-  // OPAQUE already had a definite assessment for a different AKE.
-  const promoted = new Set([...promotions, ...splits].map(([n]) => n).filter(n => n !== 60));
+  const policy = scenarios.find(item => item.id === 'RSA-09').baseline.policy;
+  const acceleration = { set: 'scenarios', id: 'RSA-09', field: 'policy', expected: policy.slice(0, 4), actual: policy };
+  differences.push(acceleration);
+  assert.deepEqual(report.rawDifferences[0].id, 'CDX-12');
   assert.deepEqual(live, { ...report, baselineMatches: false, differences,
-    cyclonedx: {
-      ...report.cyclonedx,
-      counts: { explicit: 74, pending: 14, facts: 0, missing: 10 },
-      gaps: report.cyclonedx.gaps.filter(row => !promoted.has(row.number)),
-      historicalChanges: report.cyclonedx.gaps.filter(row => promoted.has(row.number))
-        .map(({ number, name }) => ({ number, name, previous: 'pending', current: 'explicit' })),
-    },
-    rawDifferences: report.rawDifferences.toSpliced(1, 0, ...differences),
-    version: { ...report.version, methodology_revision: '0.3.1', data_revision: candidate.release.data_revision } });
+    cyclonedx: { ...report.cyclonedx, counts: { explicit: 63, pending: 20, facts: 5, missing: 10 },
+      gaps, historicalChanges },
+    scenarios: { ...report.scenarios, groups: { ...report.scenarios.groups,
+      RSA: { ...report.scenarios.groups.RSA, baselineMatches: 8, targetMatches: 8 } } },
+    rawDifferences: [...raw, acceleration, ...report.rawDifferences.slice(1)],
+    version: { ...report.version, methodology_revision: '0.3.2', data_revision: candidate.release.data_revision } });
   assert.deepEqual(report.differences, []);
   const old = run('--snapshot', historical);
   assert.equal(old.status, 0, old.stdout.toString());

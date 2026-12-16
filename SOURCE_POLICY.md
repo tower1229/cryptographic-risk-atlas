@@ -55,6 +55,10 @@ Date fields are kept strictly to source traceability and review provenance:
 
 Claim edit history is tracked in Git rather than a separate claim-change timestamp. Institutional policy timelines (such as deprecation or disallowance years) are preserved verbatim in `institutional_stances[].original_status` and in cited evidence—never invent month/day bounds to populate structured policy date fields. Keep missing parameters, inequalities, uncertainty, and assumptions explicit.
 
+## Independent specialist review
+
+Distinguish a source check, a maintainer's decision on a proposed change and a specialist's independent assessment. Record only completed work under the actual reviewer's identity. The [December review queue](docs/reviews/pm-data-review.md#independent-specialist-review-queue) lists the evidence and scope to record for specialist review.
+
 ## Submit and review changes
 
 1. Search existing stable IDs first. Place new unreviewed records under [data/candidates](data/candidates/) and edit existing candidates in place. For existing reviewed records, propose a patch on a focused branch and list the affected entities, facts, decisions, bindings, use and property names, and evidence IDs requiring review.

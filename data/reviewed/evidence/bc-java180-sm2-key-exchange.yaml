@@ -8,6 +8,7 @@ document_id: bc-java SM2KeyExchange
 document_version: r1rv80
 locator: SM2KeyExchange class, init, calculateKey, calculateU, kdf and getZ. Static and ephemeral public key
   derivations and final KDF inputs.
+source_published_at: 2025-01
 accessed_at: 2026-12-11T11:09:55.321Z
 reviewed_at: 2026-12-11T11:09:55.321Z
 review_status: reviewed

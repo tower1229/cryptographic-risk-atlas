@@ -15,6 +15,8 @@ const modulusRule = 'dsa-short-sig-r16-a-modulus';
 const subgroupRule = 'dsa-short-sig-r16-a-subgroup';
 const path = 'ssh-dss-binds-dsa-fips186-2-signature';
 const projection = historicRule + '@' + path;
+const genericPath = 'dsa-historical-pairs';
+const genericProjection = historicRule + '@' + genericPath;
 const definition = 'dsa-fips186-2-parameters';
 const historicStrength = 'dsa-fips186-2-classical-strength';
 const shortStrength = 'dsa-short-sig-range-strength';
@@ -51,8 +53,10 @@ function query(snapshot, name, observations, view = 'risk') {
 }
 
 function ruling(row, id, expected, label) {
-  const branch = [...row.decisions, ...row.excluded_decisions].find((item) => item.id === id);
-  assert.equal(branch?.applicability, expected, label);
+  const branches = [...row.decisions, ...row.excluded_decisions].filter((item) => item.id === id);
+  assert.equal(branches.length, 1, label);
+  const [branch] = branches;
+  assert.equal(branch.applicability, expected, label);
   if (expected === 'excluded') {
     assert.equal(branch.applicability_details, undefined, label);
   } else {
@@ -133,12 +137,21 @@ test('T3a historical, generic and SSH queries replay both versions across the ob
       const subgroup = (L != null && L < 2048) || N >= 224
         ? 'excluded' : controlled && L != null && N != null ? 'matched' : 'conditional';
       ruling(previous, subgroupRule, subgroup, label(subgroupRule, 'T1'));
-      const expected = candidateBranch(next, modulusRule, historicPair, newOutside, L, N, context);
-      assert.ok([...next.decisions, ...next.excluded_decisions].every(({ id }) => id !== subgroupRule), context);
-      const check = next.criterion_checks.find((item) => item.fact === shortStrength);
-      if (expected === 'excluded') assert.equal(check, undefined, context);
-      else {
-        assert.deepEqual(next.decisions.find((item) => item.id === modulusRule).basis, [shortStrength], context);
+      const expected = candidateBranch(next, genericProjection, historicPair, newOutside, L, N, context);
+      assert.ok([...next.decisions, ...next.excluded_decisions].every(({ id }) =>
+        id !== modulusRule && id !== subgroupRule), context);
+      assert.deepEqual(next.decisions.filter(({ status }) => status === 'weak').map(({ id }) => id),
+        expected === 'excluded' ? [] : [genericProjection], context);
+      const check = next.criterion_checks.find(({ fact, path }) => fact === historicStrength && path === genericPath);
+      if (expected === 'excluded') {
+        assert.equal(check, undefined, context);
+        assert.ok(next.bindings.every(({ id }) => id !== genericPath), context);
+      } else {
+        const branch = next.decisions.find(({ id }) => id === genericProjection);
+        assert.equal(branch.decision, historicRule, context);
+        assert.equal(branch.path, genericPath, context);
+        assert.deepEqual(branch.basis, [definition, historicStrength], context);
+        assert.deepEqual(branch.binding_basis, [genericPath], context);
         assert.deepEqual(check.strength, { lt: 112, unit: 'bits' }, context);
         assert.equal(check.result, 'matched', context);
       }
@@ -185,12 +198,19 @@ test('T3a evidence, path scopes and policy stay with their respective claims', (
   assert.deepEqual(facts.get(exactStrength).evidence, [strengthSource, 'fips186-4-dsa-and-p192-parameters']);
   assert.deepEqual(candidate.decisions.find(({ id }) => id === historicRule).scope,
     { entity: historical, ...signature, when: historicPair });
-  assert.deepEqual(candidate.decisions.find(({ id }) => id === modulusRule).scope,
-    { entity: generic, ...signature, when: historicPair });
-  assert.deepEqual(candidate.bindings.filter(({ target }) => target === historical), [{
-    id: path, scope: { entity: 'ssh-dss', ...signature, when: exactPair }, target: historical,
-    binding_facts: [path], parameters: {}, reuse: true,
-  }]);
+  assert.ok(candidate.decisions.every(({ id }) => id !== modulusRule && id !== subgroupRule));
+  assert.deepEqual(candidate.bindings.filter(({ target }) => target === historical)
+    .toSorted((a, b) => a.id.localeCompare(b.id)), [
+    {
+      id: genericPath, scope: { entity: generic, ...signature, when: historicPair }, target: historical,
+      binding_facts: [genericPath], parameters: {}, reuse: true,
+    },
+    {
+      id: path, scope: { entity: 'ssh-dss', ...signature, when: exactPair }, target: historical,
+      binding_facts: [path], parameters: {}, reuse: true,
+    },
+  ]);
+  assert.deepEqual(facts.get(genericPath).evidence, [historicalSource, policy]);
   assert.deepEqual(facts.get(path).evidence, [formatSource, laterSsh]);
   assert.deepEqual(facts.get('ssh-dss-binding').evidence, [formatSource, historicalSource]);
   const projected = candidate.projections.find(({ id }) => id === projection);
@@ -221,7 +241,8 @@ test('T3a evidence, path scopes and policy stay with their respective claims', (
   assert.deepEqual(legacy.scope.when, historicPair);
   assert.match(legacy.scope.conditions[0], /generated prior to.*cutoff while the \(L, N\) pair was approved/);
   assert.equal(verification.definitions.find(({ fact }) => fact === 'dsa-short-sig-verify-legacy-range').applicability, 'conditional');
-  assert.ok(verification.decisions.every(({ id }) => id !== modulusRule));
+  assert.equal(verification.decision_coverage, 'no-decision');
+  assert.deepEqual(verification.decisions, []);
 });
 
 test('T3a preserves the established longer-pair strength and quantum decisions', () => {
