@@ -3,7 +3,7 @@
   "release": {
     "methodology_revision": "0.3.1",
     "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
-    "data_revision": "sha256:51166e3fb50b65b567a6bcc99d1a7c958a1f2c0f3d3c57370cf44d702d6316f4"
+    "data_revision": "sha256:3d20853d9176b65c7bf9d984ac2661c23c8ce7c8c76e359329f447cc18f6dbef"
   },
   "input": {
     "value": "ML-KEM-768",

@@ -64,7 +64,7 @@ function assertHistoricalScenarios(directory) {
   const currentPath = join(directory, 'current.json');
   writeFileSync(currentPath, bytes);
   const current = run('--expect', 't3c', '--snapshot', currentPath);
-  // Pin the IKEv2, RC5 and PBES2 changes without editing the archive.
+  // Pin the reviewed classification and catalogue changes without editing the archive.
   assert.equal(current.status, 1, current.stderr.toString());
   const live = JSON.parse(current.stdout);
   assertPublicSnapshot(candidate);
@@ -75,19 +75,37 @@ function assertHistoricalScenarios(directory) {
     actual: { identification: 'matched', entities: ['rc5'] } };
   const pbes2 = { set: 'cyclonedx', id: 'CDX-86', field: 'explicit',
     expected: ['pbes2-des-cbc-pad-weak'], actual: ['pbes2-des-cbc-pad-weak', 'pbes2-rc5-cbc-pad-short-key-weak'] };
-  const initial = 'ike-prf-initial-modp-ike-sa-decision';
-  const ppk = 'ike-prf-rfc8784-ppk-sk-d-decision';
-  const differences = [
-    { set: 'cyclonedx', id: 'CDX-39', field: 'explicit', expected: [], actual: [initial] },
-    { set: 'cyclonedx', id: 'CDX-39', field: 'pending', expected: [initial, ppk], actual: [ppk] },
-    rc5, pbes2,
+  const promotions = [
+    [16, 'j-pake-p256-recorded-key-decision'],
+    [22, 'hmac-sha1-short-secret-key-decision'],
+    [39, 'ike-prf-initial-modp-ike-sa-decision'],
+    [40, 'ansi-kdf-x942-cms-wrapping-decision'],
+    [41, 'ssh-kdf-initial-group14-keys-decision'],
+    [42, 'tls-prf-full-static-rsa-key-block-decision'],
+    [47, 'sm9-encryption-master-secret-decision'],
+    [57, 'blake3-unkeyed-128-bit-output-decision'],
+    [60, 'opaque-3dh-session-key-quantum-premises-decision'],
+    [62, 'spake2-p256-forward-secrecy-decision'],
   ];
+  const differences = promotions.flatMap(([number, decision]) => {
+    const { explicit, pending = [] } = catalog.families.find(row => row.number === number);
+    assert.ok(explicit.includes(decision));
+    const key = { set: 'cyclonedx', id: 'CDX-' + number };
+    return [
+      { ...key, field: 'explicit', expected: explicit.filter(id => id !== decision), actual: explicit },
+      { ...key, field: 'pending', expected: [...pending, decision].sort(), actual: pending },
+    ];
+  });
+  differences.push(rc5, pbes2);
+  // OPAQUE already had a definite assessment for a different AKE.
+  const promoted = new Set(promotions.map(([n]) => n).filter(n => n !== 60));
   assert.deepEqual(live, { ...report, baselineMatches: false, differences,
     cyclonedx: {
       ...report.cyclonedx,
-      counts: { explicit: 60, pending: 28, facts: 0, missing: 10 },
-      gaps: report.cyclonedx.gaps.filter(row => row.number !== 39),
-      historicalChanges: [{ number: 39, name: 'IKE-PRF', previous: 'pending', current: 'explicit' }],
+      counts: { explicit: 68, pending: 20, facts: 0, missing: 10 },
+      gaps: report.cyclonedx.gaps.filter(row => !promoted.has(row.number)),
+      historicalChanges: report.cyclonedx.gaps.filter(row => promoted.has(row.number))
+        .map(({ number, name }) => ({ number, name, previous: 'pending', current: 'explicit' })),
     },
     rawDifferences: report.rawDifferences.toSpliced(1, 0, ...differences),
     version: { ...report.version, methodology_revision: '0.3.1', data_revision: candidate.release.data_revision } });
@@ -186,12 +204,13 @@ test('Scenario matrix rejects swapping two valid parameter assignments with 18 v
 test('Scenario matrix reports a missing mapped entity in a structurally valid public snapshot', () => {
   const variant = alteredSnapshot((records, documents) => {
     documents.splice(documents.findIndex(({ record }) => record === records.get('j-pake')), 1);
-  });
+  }, candidate);
   const report = checkQueryScenarios(variant);
   detects(report, 'cyclonedx', 'CDX-16', 'entities');
-  detects(report, 'cyclonedx', 'CDX-16', 'pending');
+  detects(report, 'cyclonedx', 'CDX-16', 'explicit');
   assert.deepEqual(report.cyclonedx.historicalChanges, [
     { number: 16, name: 'J-PAKE', previous: 'pending', current: 'missing' },
+    ...checkQueryScenarios(candidate).cyclonedx.historicalChanges.filter(row => row.number !== 16),
   ]);
 });
 

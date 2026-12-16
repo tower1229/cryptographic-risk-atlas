@@ -5,8 +5,8 @@ name: TLS-PRF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:35:04.615Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T04:04:17.267Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -52,13 +52,40 @@ facts:
       - tls12-master-key-block
       - nist-ir8547-key-establishment
       - shor-quantum-discrete-logarithms
+  - id: tls-prf-static-rsa-key-block-recovery
+    kind: quantum-attack
+    scope:
+      entity: tls-prf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        key_exchange: full static RSA
+        extended_master_secret: false
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+        recorded_client_key_exchange_and_matching_rsa_public_key: true
+        both_hello_randoms_and_negotiated_suite_available: true
+      protocol: TLS 1.2
+      threat: CRQC running Shor’s algorithm
+    valuation: project-inference
+    statement: For full static RSA key transport, Shor’s factoring algorithm on a CRQC compromises the
+      recorded premaster secret. Without extended master secret, the two hello randoms and
+      negotiated suite specify the remaining inputs for the master secret and key block.
+    passage: RFC 5246 §§5, 6.3, 7.4.7.1 and 8.1 and NIST IR 8547 §2.1.2.
+    evidence:
+      - tls12-master-key-block
+      - shor-quantum-discrete-logarithms
+      - nist-ir8547-key-establishment
 decisions:
   - id: tls-prf-full-static-rsa-key-block-decision
     scope:
       from: tls-prf-full-static-rsa-key-block
-    status: to-confirm
-    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
-      this complete use and property.
-    question: What authoritative assessment establishes derived-key-secrecy for this TLS-PRF configuration?
-    resolution_needed: An authoritative quantum assessment explicitly covering recovery of this TLS 1.2 PRF key
-      block under the stated full-handshake conditions.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - tls-prf-static-rsa-key-block-recovery
+    reason: The captured RSA exchange exposes the sole secret protecting the TLS 1.2 key block under
+      this threat. This excludes RSA used only for authentication and the extended master secret
+      schedule.

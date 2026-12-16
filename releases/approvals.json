@@ -17,6 +17,12 @@
       "after_sha256": "2974e1ca895ad4dae93d9aff69296cc9214ad2b3e73038669b4ff922d2cfdc33",
       "receipt": "ikev2-initial-sa.review.json",
       "receipt_sha256": "a5b77feef646f60e7142200f31943f8894689f18baa501cfe357277ffe19b51a"
+    },
+    {
+      "before_commit": "9193066a2535479f97111bc0b389bfda830683e9172f56c835a7c4f22a48e11f",
+      "after_sha256": "82ebac5c18f909e8b56e3c027ee6c0fc894e76248e9737a635f19778fe5f98da",
+      "receipt": "scoped-risk-batch1.review.json",
+      "receipt_sha256": "d14f023cd1d4123fcfd371e259892defa9d69a36315291e61724cff3ae92267c"
     }
   ]
 }

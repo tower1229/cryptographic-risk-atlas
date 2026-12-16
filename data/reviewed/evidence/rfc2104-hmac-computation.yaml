@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc2104-hmac-computation
+publisher: RFC Editor
+title: "HMAC: Keyed-Hashing for Message Authentication"
+url: https://www.rfc-editor.org/rfc/rfc2104.html
+document_id: RFC 2104
+document_version: Informational RFC
+locator: §§2–3, HMAC computation, short-key padding and key length guidance.
+source_published_at: 1997-02
+accessed_at: 2026-12-16T04:04:17.267Z
+reviewed_at: 2026-12-16T04:04:17.267Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored summary and locator only.

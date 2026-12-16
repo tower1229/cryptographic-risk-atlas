@@ -5,8 +5,8 @@ name: HMAC-SHA1
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T12:35:04.615Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-16T04:04:17.267Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -37,13 +37,38 @@ facts:
     evidence:
       - rfc6194-risk-review
       - nist-sp800107-hash-mac-strength
+  - id: hmac-sha1-short-key-bound
+    kind: strength
+    scope:
+      entity: hmac-sha1
+      use: message-authentication-code
+      property: key-search-resistance
+      when:
+        secret_key_length:
+          ge: 8
+          le: 104
+          unit: bits
+        known_message_and_full_tag: true
+    valuation: project-inference
+    statement: The effective HMAC key strength is bounded by the strength of K. An n-bit key in this
+      range gives at most 2^n candidates, each comparable with the known message and full tag. The
+      upper bound does not assume a unique match.
+    passage: RFC 2104 §2 and NIST SP 800-107 Rev. 1 §5.3.4, including footnote 4.
+    evidence:
+      - rfc2104-hmac-computation
+      - nist-sp800107-hash-mac-strength
+    values:
+      classical_strength:
+        le: 104
+        unit: bits
 decisions:
   - id: hmac-sha1-short-secret-key-decision
     scope:
       from: hmac-sha1-short-secret-key
-    status: to-confirm
-    question: What authoritative assessment establishes key-search-resistance for this HMAC-SHA1 configuration?
-    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
-      this complete use and property.
-    resolution_needed: A published HMAC-SHA-1 key-recovery estimate for the actual short-key profile, or a
-      directly applicable tabulated strength range for those keys.
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - hmac-sha1-short-key-bound
+    reason: The 104-bit upper bound concerns key search. It does not establish fresh-message forgery
+      or rely on SHA-1 collisions. {{comparison}}

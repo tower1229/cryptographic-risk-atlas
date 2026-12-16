@@ -5,8 +5,8 @@ name: J-PAKE
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: '2026-12-11T12:33:33Z'
-  reviewer: Codex primary-source review of conditional family assessment
+  reviewed_at: 2026-12-16T04:04:17.267Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -46,15 +46,35 @@ facts:
     evidence:
       - rfc8236-jpake-definition
       - mbedtls363-ecjpake-api
+  - id: j-pake-p256-shared-point-recovery
+    kind: quantum-attack
+    scope:
+      entity: j-pake
+      use: key-establishment
+      property: key-establishment-secrecy
+      protocol: RFC 8236
+      when:
+        named_curve: P-256
+        both_rounds_of_same_exchange_recorded: true
+      threat: CRQC running Shor’s algorithm
+    valuation: project-inference
+    statement: The two P-256 rounds expose the first-round points and the password-scaled second-round
+      contributions on publicly determined bases. Under Shor’s algorithm on a CRQC the discrete
+      logarithms determine the scalar products in the RFC expression for the shared point K.
+    passage: RFC 8236 §3.2 and Proos and Zalka, elliptic curve discrete logarithms.
+    evidence:
+      - rfc8236-jpake-definition
+      - proos-zalka-ecdlp
 decisions:
   - id: j-pake-p256-recorded-key-decision
     scope:
       from: j-pake-p256-recorded-key
       narrow:
         threat: CRQC running Shor’s algorithm
-    status: to-confirm
-    question: Does recording both rounds suffice for a CRQC to recover the RFC 8236 P-256 shared point K?
-    resolution_needed: Provide an authoritative assessment directly evaluating recovery of this shared point for the
-      named profile and passive transcript model.
-    reason: The protocol describes how peers derive K. The cited material does not assess passive quantum
-      recovery of K in this profile.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - j-pake-p256-shared-point-recovery
+    reason: Both rounds of the same exchange determine K under the quantum threat. The password
+      contribution supplies no independent secret outside these recorded group relations.

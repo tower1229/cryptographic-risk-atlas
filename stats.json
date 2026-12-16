@@ -2,7 +2,7 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:51166e3fb50b65b567a6bcc99d1a7c958a1f2c0f3d3c57370cf44d702d6316f4",
+    "dataRevision": "sha256:3d20853d9176b65c7bf9d984ac2661c23c8ce7c8c76e359329f447cc18f6dbef",
     "methodologyRevision": "0.3.1",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
@@ -16,15 +16,15 @@
         "composite": 26
       }
     },
-    "evidenceRecords": 378,
-    "facts": 1042,
+    "evidenceRecords": 381,
+    "facts": 1051,
     "directAssessments": {
       "total": 276,
       "byStatus": {
-        "weak": 79,
-        "quantum-vulnerable": 70,
+        "weak": 81,
+        "quantum-vulnerable": 77,
         "quantum-safe": 56,
-        "to-confirm": 71
+        "to-confirm": 62
       }
     },
     "projections": 41,
@@ -41,8 +41,8 @@
       },
       "denominator": 98,
       "counts": {
-        "explicit": 61,
-        "pending": 28,
+        "explicit": 69,
+        "pending": 20,
         "facts": 0,
         "missing": 9
       },
@@ -54,10 +54,10 @@
         "percentage": 90.8
       },
       "definiteAssessmentCoverage": {
-        "numerator": 61,
+        "numerator": 69,
         "denominator": 98,
-        "fraction": 0.6224489795918368,
-        "percentage": 62.2
+        "fraction": 0.7040816326530612,
+        "percentage": 70.4
       },
       "missingFamilies": [
         {
@@ -99,18 +99,8 @@
       ],
       "unresolvedFamilies": [
         {
-          "number": 16,
-          "name": "J-PAKE",
-          "coverage": "pending"
-        },
-        {
           "number": 21,
           "name": "HKDF",
-          "coverage": "pending"
-        },
-        {
-          "number": 22,
-          "name": "HMAC",
           "coverage": "pending"
         },
         {
@@ -134,21 +124,6 @@
           "coverage": "pending"
         },
         {
-          "number": 40,
-          "name": "ANSI-KDF",
-          "coverage": "pending"
-        },
-        {
-          "number": 41,
-          "name": "SSH-KDF",
-          "coverage": "pending"
-        },
-        {
-          "number": 42,
-          "name": "TLS-PRF",
-          "coverage": "pending"
-        },
-        {
           "number": 45,
           "name": "SM3",
           "coverage": "pending"
@@ -159,11 +134,6 @@
           "coverage": "pending"
         },
         {
-          "number": 47,
-          "name": "SM9",
-          "coverage": "pending"
-        },
-        {
           "number": 48,
           "name": "SEED",
           "coverage": "pending"
@@ -171,16 +141,6 @@
         {
           "number": 49,
           "name": "ARIA",
-          "coverage": "pending"
-        },
-        {
-          "number": 57,
-          "name": "BLAKE3",
-          "coverage": "pending"
-        },
-        {
-          "number": 62,
-          "name": "SPAKE2",
           "coverage": "pending"
         },
         {

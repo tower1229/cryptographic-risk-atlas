@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: gmssl311-sm9-curve
+publisher: GmSSL
+title: sm9_alg.c
+url: https://raw.githubusercontent.com/guanzhi/GmSSL/v3.1.1/src/sm9_alg.c
+document_id: sm9_alg.c
+document_version: GmSSL v3.1.1
+locator: Prime-field parameters, P1 generator and sm9_point_mul_generator.
+accessed_at: 2026-12-16T04:04:17.267Z
+reviewed_at: 2026-12-16T04:04:17.267Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored summary and locator only.

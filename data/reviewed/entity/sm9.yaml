@@ -5,8 +5,8 @@ name: SM9
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: '2026-12-11T12:33:33Z'
-  reviewer: Codex primary-source review of conditional family assessment
+  reviewed_at: 2026-12-16T04:04:17.267Z
+  reviewer: Codex primary-source review and scoped risk reassessment
 specification_status: final
 identifiers: []
 facts:
@@ -42,15 +42,36 @@ facts:
       ke and the generator. The same master scalar is an input to recipient private-key extraction.
     evidence:
       - gmssl311-sm9-encryption-master-key
+  - id: sm9-encryption-master-scalar-recovery
+    kind: quantum-attack
+    scope:
+      entity: sm9
+      use: public-key-encryption
+      property: master-key-secrecy
+      when:
+        implementation: GmSSL v3.1.1
+        matching_encryption_master_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    valuation: project-inference
+    statement: GmSSL forms the encryption master public point Ppube as a scalar multiple of the
+      prime-field curve generator P1. The matching master scalar is the discrete logarithm in that
+      relation, within the scope of Shor’s algorithm on a CRQC.
+    passage: GmSSL v3.1.1 sm9_enc_master_key_generate and sm9_point_mul_generator, and Proos and Zalka
+      on prime-field curves.
+    evidence:
+      - gmssl311-sm9-encryption-master-key
+      - gmssl311-sm9-curve
+      - proos-zalka-ecdlp
 decisions:
   - id: sm9-encryption-master-secret-decision
     scope:
       from: sm9-encryption-master-secret
       narrow:
         threat: CRQC running Shor’s algorithm
-    status: to-confirm
-    question: Can a CRQC recover the SM9 encryption master scalar from its matching public point?
-    resolution_needed: Provide an authoritative assessment explicitly covering SM9 encryption master-key recovery
-      with the published encryption master parameters in this implementation.
-    reason: The reviewed implementation specifies how the public parameters and private keys are formed.
-      It provides no quantum security assessment of the master secret.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - sm9-encryption-master-scalar-recovery
+    reason: The known matching encryption master public point directly exposes the scalar under the
+      quantum threat. This judgment is specific to the encryption master key in GmSSL v3.1.1.
