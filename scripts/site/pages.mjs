@@ -1,3 +1,4 @@
+import { assessmentGroups } from './assessments.mjs';
 import { atlas, coverage } from './atlas.mjs';
 import { esc } from './escape.mjs';
 import { fixedIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
@@ -106,9 +107,9 @@ function scopeTable(scope) {
 
 function assessments(rows, prefix) {
   if (!rows.length) return '<p>No scoped assessments recorded. See the reviewed facts.</p>';
-  return list(rows, d => `<section class="decision"><span class="status ${esc(d.status)}">${esc(d.status)}</span>
+  return assessmentGroups(rows, 3, (d, title) => `<section class="decision"><span class="status ${esc(d.status)}">${esc(d.status)}</span>
     <small>${d.decision ? 'Projected' : 'Direct'} · ${esc(d.criteria?.join(', ') ?? 'Open question')}</small>
-    <h3>${esc(d.scope.property ?? d.scope.use ?? d.id)}</h3>
+    ${title ? `<h4>${esc(title)}</h4>` : `<h3>${esc(d.scope.property ?? d.scope.use ?? d.id)}</h3>`}
     ${scopeTable(d.scope)}<p>${esc(d.reason)}</p>${d.question ? `<p>${esc(d.question)}</p>${json(d.resolution_needed)}` : ''}
     <details><summary>Decision and basis</summary>${json(d)}</details>
     ${list([...new Set(d.citations.map(c => c.source))], id => `<a class="cite" href="${prefix}evidence.html#${id}">${id}</a>`)}</section>`);

@@ -46,6 +46,7 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     const evidence = read('evidence.html');
     const index = read('index.html');
     const comparison = read('compare.html');
+    const byEntity = Map.groupBy([...snapshot.decisions, ...snapshot.projections], d => d.scope.entity);
     for (const s of snapshot.evidence) assert.ok(evidence.includes(`id="${s.id}"`));
     for (const e of snapshot.entities) {
       const path = `entities/${e.id}.html`;
@@ -53,7 +54,36 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
       assert.ok(comparison.includes(`<template id="${e.id}">`));
       const html = read(path);
       for (const f of e.facts) assert.ok(html.includes(`id="${f.id}"`));
-      for (const d of [...snapshot.decisions, ...snapshot.projections].filter(d => d.scope.entity === e.id)) {
+      const rows = byEntity.get(e.id) ?? [];
+      const views = [html, comparison.split(`<template id="${e.id}">`)[1].split('</template>')[0]];
+      if (e.kind === 'composite') views.push(atlas.split(`data-profile="${e.id}"`)[1].split('</section>')[0]);
+      const properties = [...Map.groupBy(rows, d => d.scope.property).values()];
+      const groups = properties.filter(group => group.length > 1);
+      for (const [single] of properties.filter(group => group.length === 1)) {
+        for (const view of views.slice(0, 2)) assert.ok(view.includes(`<h3>${single.scope.property}</h3>`), single.id);
+      }
+      for (const view of views) {
+        const blocks = view.split('<div class="property-group">').slice(1);
+        assert.equal(blocks.length, groups.length, e.id);
+        blocks.forEach((block, i) => {
+          const titles = [...block.matchAll(/<h[45]>([^<]+)<\/h[45]>/g)].map(m => m[1]);
+          assert.equal(titles.length, groups[i].length, e.id);
+          assert.equal(new Set(titles).size, titles.length, e.id);
+          assert.ok(titles.every(t => !/^Scenario \d+$/.test(t)), e.id);
+          assert.ok(block.includes(`<small>${titles.length} scenarios</small>`), e.id);
+        });
+        if (e.id === 'pqxdh') {
+          assert.match(view, /Key establishment secrecy<small>2 scenarios/);
+          if (view === views[2]) {
+            assert.match(view, /Passive recording with the KEM secret protected<\/h5>.*To confirm/);
+            assert.match(view, /Last-resort KEM prekey compromise after recording<\/h5>.*Quantum-vulnerable/);
+          } else {
+            assert.match(view, /status to-confirm[^\n]*\n[^\n]*\n +<h4>Passive recording with the KEM secret protected/);
+            assert.match(view, /status quantum-vulnerable[^\n]*\n[^\n]*\n +<h4>Last-resort KEM prekey compromise/);
+          }
+        }
+      }
+      for (const d of rows) {
         assert.ok(html.includes(d.id) && comparison.includes(d.id));
       }
       assert.ok(html.includes('issues/new?') && html.includes(encodeURIComponent(snapshot.release.data_revision)));
