@@ -100,3 +100,11 @@ dt::first-letter { text-transform: uppercase; }
   header .brand { font-size: .85rem; gap: .25rem; width: 55%; }
   header .download { font-size: .74rem; }
 }
+
+.property-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem;
+  margin: 1.6rem 0 0; padding: .65rem .8rem; background: #e5f3ea; color: var(--green); }
+.property-title small { font-weight: 400; }
+.property-group .decision { padding: 1rem .8rem; }
+.property-title + .decision { border-top: 0; }
+.property-group .decision h4 { margin: .6rem 0; font-size: 1.05rem; }
+.property-group .scope h5 { margin: 0; font-size: inherit; }

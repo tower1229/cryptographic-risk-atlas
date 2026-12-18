@@ -1,3 +1,4 @@
+import { assessmentGroups } from './assessments.mjs';
 import { esc } from './escape.mjs';
 
 const risk = {
@@ -100,9 +101,9 @@ function wheel(sorted) {
   return radial();
 }
 
-function assessment({ scope, status }) {
+function assessment({ scope, status }, scenario) {
   const when = scope.when ?? {};
-  const title = [when.bitcoin_output_type ?? scope.protocol ?? scope.property ?? scope.use].flat().join(' · ');
+  const title = scenario ?? [when.bitcoin_output_type ?? scope.protocol ?? scope.property ?? scope.use].flat().join(' · ');
   const conditions = Object.entries(when)
     .filter(([k]) => k !== 'bitcoin_output_type')
     .map(([k, v]) =>
@@ -111,16 +112,16 @@ function assessment({ scope, status }) {
         : k.replaceAll('_', ' ') + ' · ' + (Array.isArray(v) ? v.join(', ') : JSON.stringify(v)),
     );
   const use = scope.use.replaceAll('-', ' ');
-  return `<div class="scope"><b>${esc(title)}</b> <span class="info">${dot(status)}</span>
+  return `<div class="scope">${scenario ? `<h5>${esc(title)}</h5>` : `<b>${esc(title)}</b>`} <span class="info">${dot(status)}</span>
     <div class="info">${esc([use[0].toUpperCase() + use.slice(1), ...conditions].join(' · '))}</div>
-    <details><summary>Scope</summary>${esc([scope.protocol, scope.property, scope.threat].filter(Boolean).join(' · '))}</details></div>`;
+    <details><summary>Scope</summary>${esc([scope.protocol, scope.property, scope.threat, ...(scenario ? scope.conditions ?? [] : [])].filter(Boolean).join(' · '))}</details></div>`;
 }
 
 function profile(e, i) {
   return `<section data-profile="${e.id}" ${i ? 'hidden' : ''}>
     <h2>${esc(e.name)}</h2>${badges(e)}
     <h3 class="line">Overall assessments<span>${e.ds.length}</span></h3>
-    ${e.ds.map(assessment).join('') || '<p class="note">No assessment for this composite.</p>'}
+    ${assessmentGroups(e.ds, 4, assessment) || '<p class="note">No assessment for this composite.</p>'}
     <h3 class="line">Direct components<span>${e.parts.length}</span></h3>
     ${e.parts.map(({ child }) => `<a class="line part" href="entities/${child.id}.html">${esc(child.name)}<span>${child.statuses.map(dot).join(' · ')}</span></a>`).join('')}
     <p class="note">Each component is assessed independently. Its status does not carry over to the whole system.</p>
