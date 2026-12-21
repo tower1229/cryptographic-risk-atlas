@@ -1,5 +1,6 @@
 import { paymentGuide } from '../banking/payments.mjs';
-import { declaredParameters, displayName, selections } from './topics.mjs';
+import { exchangeDetails } from './exchange.mjs';
+import { browseTerms, declaredParameters, displayName, hybridExchange, selections } from './topics.mjs';
 import { assessmentGroups } from './assessments.mjs';
 import { atlas, coverage } from './atlas.mjs';
 import { esc } from './escape.mjs';
@@ -102,16 +103,14 @@ function catalogue(entities, byId, external) {
     `<div class="row labels" aria-hidden="true"><span>Entity</span><span>Type</span><span>Assessments</span><span>Facts</span></div>` +
     list(entities, e => {
       const title = displayName(e);
-      const hybrid = e.kind === 'composite' && title !== e.name;
-      const native = [e.id, e.name, ...identifiers(e), ...(title !== e.name ? [title] : []), ...(hybrid ? ['hybrid key exchange'] : [])];
-      if (/^sha3-\d+$/.test(e.id)) native.push('SHA-3');
-      if (/^sha-(224|256|384|512)$/.test(e.id)) native.push('SHA-2');
+      const exchange = hybridExchange(e);
+      const native = [e.id, e.name, ...identifiers(e), ...(title !== e.name ? [title] : []), ...browseTerms(e)];
       const selected = topics.flatMap(([, ids], i) => ids.includes(e.id) ? [i] : []);
       const aliases = title !== e.name ? [e.name] : [...(e.synonyms ?? []), ...e.identifiers.map(i => i.value)];
-      const hint = [...new Set(aliases)].filter(a => a !== title).slice(0, 3).join(' · ');
+      const hint = exchange ? exchange.variant + ' · ' + e.name : [...new Set(aliases)].filter(a => a !== title).slice(0, 3).join(' · ');
       const extra = (external.get(e.id) ?? []).flatMap(({ input }) => [input.namespace, input.value]);
       return `<a class="row" href="entities/${e.id}.html" data-kind="${e.kind}" data-topics="${selected.join(' ')}" data-native="${search(native)}" data-search="${search([...native, ...extra])}">
-        <strong>${esc(title)}${hint ? `<small class="spelling">${hybrid ? 'Hybrid key exchange · ' : ''}${esc(hint)}</small>` : ''}${extra.length ? '<small data-crosswalk hidden> · External crosswalk</small>' : ''}</strong>
+        <strong>${esc(exchange?.title ?? title)}${hint ? `<small class="spelling">${esc(hint)}</small>` : ''}${extra.length ? '<small data-crosswalk hidden> · External crosswalk</small>' : ''}</strong>
         <span>${kinds[e.kind]}</span><span>${byId.get(e.id)?.length ?? 0}<i> ${byId.get(e.id)?.length === 1 ? 'assessment' : 'assessments'}</i></span><span>${e.facts.length}<i> ${e.facts.length === 1 ? 'fact' : 'facts'}</i></span></a>`;
     });
 }
@@ -133,7 +132,8 @@ function assessments(rows, prefix) {
 }
 
 function identity(e) {
-  return `${displayName(e) !== e.name ? `<code class="alias">${esc(e.name)}</code>` : ''}
+  const exchange = hybridExchange(e);
+  return `${exchange ? exchangeDetails(e, exchange) : displayName(e) !== e.name ? `<code class="alias">${esc(e.name)}</code>` : ''}
     <small>${kinds[e.kind]} · ${e.id}</small>
     ${list(identifiers(e), s => `<code class="alias">${esc(s)}</code>`)}`;
 }
@@ -150,7 +150,7 @@ function operationGuide(guide) {
 
 function detail(e, decisions, revision, names, guide, external = []) {
   const parts = e.facts.filter(f => f.relation?.kind === 'component');
-  return `<a href="../index.html">← Catalogue</a><h1>${esc(displayName(e))}</h1>${identity(e)}
+  return `<a href="../index.html">← Catalogue</a><h1>${esc(hybridExchange(e)?.title ?? displayName(e))}</h1>${identity(e)}
     ${operationGuide(guide)}
     ${external.length ? `<details><summary>External identifier crosswalk · ${external.length}</summary>
       <p>These search aids come from the identifier adapter, outside the approved snapshot. Names alone cannot establish installed support, runtime use or measured parameters.</p>
@@ -164,7 +164,7 @@ function detail(e, decisions, revision, names, guide, external = []) {
     <h2>Scoped assessments</h2><p>Read each scope separately. A projection applies a decision through a recorded binding. No asset observations have been evaluated.</p>
     ${assessments(decisions, '../')}
     <h2>Reviewed facts</h2>${list(e.facts, f => `<article id="${esc(f.id)}"><code>${esc(f.id)}</code>
-      ${f.relation?.target ? `<p><a href="${esc(f.relation.target)}.html">Related entity · ${esc(f.relation.target)} →</a></p>` : ''}
+      ${f.relation?.target ? `<p><a href="${esc(f.relation.target)}.html">${esc(names.get(f.relation.target) ?? f.relation.target)} →</a></p>` : ''}
       ${f.statement ? '<p>' + esc(f.statement) + '</p>' : json(f.relation)}<details><summary>Scope and structured data</summary>${json(f)}</details>
       ${list(f.evidence, id => `<a class="cite" href="../evidence.html#${id}">${id}</a>`)}</article>`)}
     <h2>Entity record</h2><details><summary>All fields, notes and institutional positions</summary>${json(e)}</details>`;
@@ -189,7 +189,7 @@ function compare(entities, byId) {
     `<noscript>Enable JavaScript to compare entities.</noscript><form class="pair" action="compare.html">
     <select aria-label="First entity" name="left">${options}</select>
     <select aria-label="Second entity" name="right">${options}</select></form><div class="pair" id="results"></div>` +
-    list(entities, e => `<template id="${e.id}"><div><h2><a href="entities/${e.id}.html">${esc(displayName(e))} →</a></h2>
+    list(entities, e => `<template id="${e.id}"><div><h2><a href="entities/${e.id}.html">${esc(hybridExchange(e)?.title ?? displayName(e))} →</a></h2>
       ${identity(e)}<p>${e.facts.length} facts · ${byId.get(e.id)?.length ?? 0} assessments</p>
       ${assessments(byId.get(e.id) ?? [], '')}</div></template>`);
 }

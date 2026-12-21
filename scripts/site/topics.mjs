@@ -23,21 +23,37 @@ const topics = {
 export const selections = new Map(Object.entries(topics).map(([name, ids]) => [name, ids.split(' ')]));
 
 const titles = {
-  'ssh-mlkem768x25519-sha256': 'SSH · ML-KEM-768 + X25519',
-  'ssh-mlkem768nistp256-sha256': 'SSH · ML-KEM-768 + P-256',
-  'ssh-mlkem1024nistp384-sha384': 'SSH · ML-KEM-1024 + P-384',
-  'ssh-sntrup761x25519-sha512': 'SSH · sntrup761 + X25519',
-  'tls-x25519mlkem768': 'TLS · X25519 + ML-KEM-768',
-  'tls-secp256r1mlkem768': 'TLS · P-256 + ML-KEM-768',
-  'tls-secp384r1mlkem1024': 'TLS · P-384 + ML-KEM-1024',
+  'aes-kw': 'AES-KW · Key wrap', 'aes-kwp': 'AES-KWP · Key wrap with padding',
+  'tdea-3des': 'Triple DES', 'tdea-2key': 'Two-key Triple DES', 'tdea-3key': 'Three-key Triple DES',
+  'tr-31': 'TR-31 key blocks', 'tr-34': 'TR-34 key distribution', 'x9-143': 'X9.143 key blocks',
+  'arqc': 'Authorization Request Cryptogram (ARQC)', 'arpc': 'Authorization Response Cryptogram (ARPC)',
+  'iso-9564': 'ISO 9564 · PIN management', 'dukpt': 'DUKPT · Per-transaction keys',
+  pbes1: 'PBES1 · Password-based encryption', pbes2: 'PBES2 · Password-based encryption',
+  pbmac1: 'PBMAC1 · Password-based MAC', spake2plus: 'SPAKE2+', srp: 'Secure Remote Password (SRP)',
+  'tls-ecdsa-secp256r1-sha256': 'TLS signature using ECDSA with P-256 and SHA-256',
+  'tls-rsa-pss-rsae-sha256': 'TLS RSA-PSS signature with SHA-256 (RSA key)',
+  'ssh-curve25519-sha256': 'SSH key exchange with X25519 and SHA-256',
+  'ssh-ed25519': 'SSH signature with Ed25519',
+  'ssh-rsa': 'SSH RSA signature with SHA-1',
+  'ssh-rsa-sha2-256': 'SSH RSA signature with SHA-256',
+  'ssh-rsa-sha2-512': 'SSH RSA signature with SHA-512',
+  'x509-sha256-with-rsa-encryption': 'X.509 RSA signature with SHA-256',
+  'tls-rsa-with-aes-256-cbc-sha': 'TLS 1.2 cipher suite with RSA and AES-256-CBC',
+  'tls-rsa-with-aes-128-cbc-sha': 'TLS 1.2 cipher suite with RSA and AES-128-CBC',
+  'tls-chacha20-poly1305-sha256': 'TLS 1.3 cipher suite with ChaCha20-Poly1305',
+  'tls-aes-128-ccm-sha256': 'TLS 1.3 cipher suite with AES-128-CCM',
+  'tls-aes-128-ccm-8-sha256': 'TLS 1.3 cipher suite with AES-128-CCM (8-byte tag)',
+  'tls-aes-128-gcm-sha256': 'TLS 1.3 cipher suite with AES-128-GCM',
+  'tls-aes-256-gcm-sha384': 'TLS 1.3 cipher suite with AES-256-GCM',
+  'jose-rsa-oaep-256': 'JWE key transport with RSA-OAEP and SHA-256',
   'rfc8032-ed25519': 'Ed25519 · RFC 8032',
   'rfc8032-ed448': 'Ed448 · RFC 8032',
   'mtls': 'Mutual TLS (mTLS)',
   'dpop': 'DPoP · Proof of possession',
   'cms': 'Cryptographic Message Syntax (CMS)',
   'jwe': 'JSON Web Encryption (JWE)',
-  'tls-sm4-gcm-sm3': 'TLS 1.3 · SM4-GCM + SM3',
-  'tls-sm4-ccm-sm3': 'TLS 1.3 · SM4-CCM + SM3',
+  'tls-sm4-gcm-sm3': 'TLS 1.3 cipher suite with SM4-GCM',
+  'tls-sm4-ccm-sm3': 'TLS 1.3 cipher suite with SM4-CCM',
   'esp-aes-gcm-16': 'ESP · AES-GCM · 16-byte tag',
   'kzg': 'KZG polynomial commitment',
   'jose-ed25519': 'Ed25519 · JOSE',
@@ -45,13 +61,71 @@ const titles = {
   'jose-eddsa': 'EdDSA · JOSE',
 };
 
-for (const bits of [256, 384, 512]) titles['ikev2-prf-sha' + bits] = 'IKEv2 · HMAC-SHA-' + bits + ' PRF';
+for (const bits of [256, 384, 512]) {
+  titles['ikev2-prf-sha' + bits] = 'IKEv2 · HMAC-SHA-' + bits + ' PRF';
+  titles['x509-ecdsa-with-sha' + bits] = 'X.509 ECDSA signature with SHA-' + bits;
+}
 for (const bits of [128, 192, 256]) {
   titles['jose-a' + bits + 'kw'] = 'JWE · AES-' + bits + ' key wrap';
   titles['jose-a' + bits + 'gcm'] = 'JWE · AES-' + bits + '-GCM';
 }
 
-export const displayName = e => titles[e.id] ?? e.name;
+// These labels are for readers. The registry spelling remains the entity name.
+const exchangeNames = {
+  x25519: 'X25519', secp256r1: 'P-256', secp384r1: 'P-384',
+  'ml-kem-768': 'ML-KEM-768', 'ml-kem-1024': 'ML-KEM-1024', sntrup761: 'sntrup761',
+  'sha-256': 'SHA-256', 'sha-384': 'SHA-384', 'sha-512': 'SHA-512',
+};
+
+// Read the actual component relationships. A composite signature must never
+// acquire a key exchange label just because it also belongs to SSH.
+export function hybridExchange(e) {
+  if (e.kind !== 'composite' || !/^(?:tls-|ssh-)(?:mlkem|sntrup|x25519mlkem|secp\d+r1mlkem)/.test(e.id)) return;
+  const parts = e.facts.filter(f => f.relation?.kind === 'component').map(f => f.relation.target);
+  const part = pattern => exchangeNames[parts.find(id => pattern.test(id))];
+  const classical = part(/^(?:x25519|secp)/);
+  const kem = part(/^(?:ml-kem-|sntrup)/);
+  const ssh = e.id.startsWith('ssh-');
+  const hash = part(/^sha-/);
+  const code = e.identifiers.find(i => i.namespace === 'iana.tls-supported-groups' && /^\d+$/.test(i.value));
+  if (!classical || !kem || (ssh ? !hash : !code)) throw Error('Incomplete hybrid exchange ' + e.id);
+  const protocol = ssh ? 'SSH' : 'TLS 1.3';
+  return {
+    protocol, title: protocol + ' hybrid key exchange', variant: classical + ' with ' + kem,
+    classical, kem, ...(ssh ? { hash } : { groupNumber: code.value,
+      groupHex: '0x' + Number(code.value).toString(16).padStart(4, '0').toUpperCase() }),
+  };
+}
+
+export const exchangeSummary = x =>
+  'The ' + (x.hash ? 'SSH' : 'TLS') + ' client and server combine two shared secrets to establish keys for the connection.';
+
+export function displayName(e) {
+  const exchange = hybridExchange(e);
+  if (exchange) return exchange.title + ' (' + exchange.classical + ', ' + exchange.kem + ')';
+  const suite = /^TLS_ECDHE_(RSA|ECDSA)_WITH_AES_(128|256)_GCM_SHA(256|384)$/.exec(e.name);
+  if (suite) return 'TLS 1.2 cipher suite with ECDHE, ' + suite[1] + ' and AES-' + suite[2] + '-GCM';
+  return titles[e.id] ?? e.name;
+}
+
+// Navigation only. No match here supplies a protocol, an operation or a risk decision.
+export function browseTerms(e) {
+  const x = hybridExchange(e);
+  if (x) return [x.title, x.variant, 'Hybrid key exchange', x.protocol + ' key exchange',
+    x.hash ? 'SSH · ' + x.kem + ' + ' + x.classical : 'TLS · ' + x.classical + ' + ' + x.kem];
+  const terms = [];
+  for (const [bits, digest] of [[256, 256], [384, 384], [521, 512]]) {
+    if (e.id === 'secp' + bits + 'r1') terms.push('nistp' + bits);
+    if (['secp' + bits + 'r1', 'ecdsa-signature-fips186', 'tls-ecdsa-secp' + bits + 'r1-sha' + digest].includes(e.id))
+      terms.push('ECDSA P-' + bits, 'ECDSA with P-' + bits);
+  }
+  if (/^sha3-/.test(e.id)) terms.push('SHA-3');
+  if (/^sha-(224|256|384|512)$/.test(e.id)) terms.push('SHA-2');
+  for (const [family, fips] of [['ml-kem', '203'], ['ml-dsa', '204'], ['slh-dsa', '205']]) {
+    if (e.id === family || e.id.startsWith(family + '-')) terms.push('FIPS ' + fips);
+  }
+  return terms;
+}
 
 const declarations = {
   digestAlgorithm: 'Digest', modulusBits: 'Declared modulus (bits)', wrappingKeyBits: 'Wrapping key (bits)',

@@ -119,3 +119,19 @@ dt::first-letter { text-transform: uppercase; }
   select[name="topic"] { flex-basis: 100%; }
   nav { gap: .85rem; flex-wrap: wrap; }
 }
+
+.exchange p { color: var(--dim); margin: .65rem 0; font-size: .95rem; }
+.exchange dl {
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: .45rem 1rem;
+  background: #eff4ee;
+  max-width: 38rem;
+  border-radius: 6px;
+  padding: .9rem;
+}
+.exchange dt, .exchange dd { padding: 0; border: none; background: none; }
+.exchange dd { font-weight: 600; }
+.exchange .alias, .exchange code { color: inherit; margin: 0; font-size: .92em; }
+@media (max-width: 480px) {
+  .exchange dl { grid-template-columns: 44% 1fr; font-size: .83rem; padding: .7rem; column-gap: .5rem; }
+}

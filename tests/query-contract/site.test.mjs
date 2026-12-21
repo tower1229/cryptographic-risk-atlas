@@ -31,7 +31,15 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     assert.equal(readdirSync(join(out, 'entities')).length, snapshot.entities.length);
     const atlas = read('atlas.html');
     assert.match(atlas, /<section data-profile="tls-x25519mlkem768"\s*>/);
-    assert.match(atlas, /<h2>SSH · ML-KEM-768 \+ X25519<\/h2>/);
+    assert.match(atlas, /<h2>SSH hybrid key exchange<\/h2>/);
+    assert.match(atlas, /<h2>TLS 1\.3 hybrid key exchange<\/h2>/);
+    assert.match(atlas, /<dt>Group ID<\/dt><dd><code>4588 · 0x11EC<\/code>/);
+    assert.doesNotMatch(atlas, /<h2>(TLS|SSH) ·/);
+    assert.match(atlas, /<tspan class="variant" [^>]*>X25519 · ML-KEM-768<\/tspan>/);
+    assert.match(atlas, /<small class="variant">P-256 with ML-KEM-768<\/small>/);
+    assert.equal(atlas.match(/<div class="exchange">/g).length, 7);
+    assert.equal(atlas.match(/<dt>Combining hash<\/dt>/g).length, 4);
+    assert.match(read('entities/tls-x25519mlkem768.html'), /<h1>TLS 1\.3 hybrid key exchange<\/h1>/);
     const ssh = read('entities/ssh-mlkem768x25519-sha256.html');
     assert.match(ssh, /<code class="alias">mlkem768x25519-sha256<\/code>/);
     assert.match(ssh, /href="x25519.html">X25519<\/a><\/dt><dd>Ephemeral ECDH contribution/);
@@ -172,6 +180,13 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(java[0].hint.hidden, false);
   assert.match(java[0].dataset.native, /^rsassa-pkcs1-v1-5 /);
   assert.equal(browse(catalogue, 'SSH hybrid').length, 4);
+  assert.equal(browse(catalogue, 'TLS 1.3 hybrid key exchange').length, 3);
+  assert.equal(browse(catalogue, 'TLS · X25519 + ML-KEM-768').length, 1);
+  for (const id of ['secp256r1', 'ecdsa-signature-fips186', 'tls-ecdsa-secp256r1-sha256']) {
+    assert.ok(browse(catalogue, 'ECDSA P-256').some(r => r.dataset.native.startsWith(id + ' ')), id);
+  }
+  assert.ok(browse(catalogue, 'FIPS 204').every(row => row.dataset.native.startsWith('ml-dsa')));
+  assert.equal(browse(catalogue, 'FIPS 204').length, 4);
   assert.equal(browse(catalogue, 'mlkem768x25519-sha256').length, 1);
   assert.match(catalogue, /Ed25519 · RFC 8032/);
   assert.match(catalogue, /Ed25519 · JOSE/);
