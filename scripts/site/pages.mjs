@@ -141,9 +141,26 @@ function assessments(rows, prefix) {
 
 function identity(e) {
   const exchange = hybridExchange(e);
-  return `${exchange ? exchangeDetails(e, exchange) : displayName(e) !== e.name ? `<code class="alias">${esc(e.name)}</code>` : ''}
-    <small>${kinds[e.kind]} · ${e.id}${e.specification_status === 'draft' ? ' · Draft specification' : e.specification_status === 'deprecated' ? ' · Deprecated' : ''}</small>
-    ${list(e.synonyms ?? [], s => `<code class="alias">${esc(s)}</code>`)}
+  const state = e.specification_status === 'draft' ? ' · Draft specification'
+    : e.specification_status === 'deprecated' ? ' · Deprecated' : '';
+  const status = `<small>${kinds[e.kind]}${state}</small>`;
+  const aliases = e.synonyms ?? [];
+  if (exchange) {
+    // The contribution panel already contains the registered name and code.
+    const namespaces = [...new Set(e.identifiers.map(i => i.namespace))];
+    return `${exchangeDetails(e, exchange)}${status}
+      <details><summary>Record ID and lookup fields</summary>
+      ${list([e.id, ...namespaces, ...aliases], v => `<code class="alias">${esc(v)}</code>`)}</details>`;
+  }
+  const method = e.kind === 'registry_mapping' || e.id.startsWith('ssh-mldsa');
+  const definition = e.id === 'ssh-rsa' ? 'ssh-rsa-public-key-format' : method ? e.id + '-definition' : undefined;
+  const summary = definition && e.facts.find(f => f.id === definition)?.statement;
+  const spellings = new Set(e.identifiers.map(i => i.value));
+  const title = displayName(e);
+  const other = [...new Set([e.name, ...aliases])].filter(v => v !== title && !spellings.has(v));
+  return `${summary ? `<p class="definition">${esc(summary)}</p>` : ''}
+    ${status} <small>· ${e.id}</small>
+    ${list(other, s => `<code class="alias">${esc(s)}</code>`)}
     ${list([...Map.groupBy(e.identifiers, i => i.namespace)], ([ns, group]) =>
       `<div class="field"><b>${esc(fieldLabel(ns))}</b> ${list(group, i => `<code>${esc(i.value)}</code>`)}<small>${esc(ns)}</small></div>`)}`;
 }
@@ -169,7 +186,7 @@ function detail(e, decisions, revision, names, guide, external = []) {
       ${e.kind === 'composite' ? ` · <a href="../atlas.html#${e.id}">Explore in Atlas →</a>` : ''}</p>
     ${links(e, 'entity', revision)}
     ${parts.length ? `<section class="components"><h2>Component roles</h2>
-      <p>Some components are alternatives. Each assessment applies only within its own scope.</p>
+      <p>Check each role separately. A component assessment applies only within its stated scope.</p>
       <dl>${list(parts, ({ relation: r }) => `<dt><a href="${r.target}.html">${esc(names.get(r.target))}</a></dt><dd>${esc(r.role ?? "Component")}</dd>`)}</dl></section>` : ''}
     <h2>Scoped assessments</h2><p>Read each scope separately. A projection applies a decision through a recorded binding. No asset observations have been evaluated.</p>
     ${assessments(decisions, '../')}

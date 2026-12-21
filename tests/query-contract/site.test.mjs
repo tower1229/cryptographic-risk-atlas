@@ -42,6 +42,12 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     assert.match(read('entities/tls-x25519mlkem768.html'), /<h1>TLS 1\.3 hybrid key exchange<\/h1>/);
     const ssh = read('entities/ssh-mlkem768x25519-sha256.html');
     assert.match(ssh, /<code class="alias">mlkem768x25519-sha256<\/code>/);
+    const overview = ssh.split('<h2>Component roles</h2>')[0];
+    assert.equal(overview.match(/>mlkem768x25519-sha256</g).length, 1);
+    assert.match(overview, /<summary>Record ID and lookup fields<\/summary>/);
+    assert.doesNotMatch(ssh, /Some components are alternatives/);
+    assert.match(read('entities/ikev2-ke-20.html'), /<p class="definition">Key exchange method 20 identifies P-384/);
+    assert.match(read('entities/ssh-rsa.html'), /<p class="definition">An ssh-rsa public key can also be used with rsa-sha2-256/);
     assert.match(ssh, /href="x25519.html">X25519<\/a><\/dt><dd>Ephemeral ECDH contribution/);
     assert.match(ssh, /href="sha-256.html">SHA-256<\/a><\/dt>/);
     const coverage = read('coverage.html');

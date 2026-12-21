@@ -76,13 +76,13 @@ function wheel(sorted) {
         const colored = e.parts
           .map(({ child }, j) => {
             const r = R - 23 - j * pitch;
-            return `<g data-part="${j}" class="cell"><title>${esc(child.name)} · ${label(child)}</title>${bands(child, a, step * 0.89, r - pitch * 0.8, r)}</g>`;
+            return `<g data-part="${j}" class="cell"><title>${esc(displayName(child))} · ${label(child)}</title>${bands(child, a, step * 0.89, r - pitch * 0.8, r)}</g>`;
           })
           .join('');
         return `<g class="sector" data-pick="${i}" tabindex="0" role="button" aria-label="${esc(displayName(e) + ' · ' + label(e) + ' · ' + e.parts.length + ' components')}" style="--tone:${palette(e.statuses[0])}">
    <path class="slice" fill="transparent" d="${wedge(a - step * 0.49, a + step * 0.49, inner - 2, R + 8)}"/>
    <path class="ray" d="M${pt(a - step * 0.5, inner - 2)}L${pt(a - step * 0.5, R + 4)}"/>
-   <g class="crown"><title>${esc(e.name)} · ${label(e)}</title>${bands(e, a, step * 0.94, R - 16, R)}</g>
+   <g class="crown"><title>${esc(displayName(e))} · ${label(e)}</title>${bands(e, a, step * 0.94, R - 16, R)}</g>
    ${colored}
    <path class="selector" d="${wedge(a - step * 0.48, a + step * 0.48, R + 4, R + 7)}"/>
    ${
@@ -137,7 +137,7 @@ function matrixRow(e, i) {
   const tiles = e.parts
     .map(
       ({ child }) =>
-        `<span title="${esc(child.name)} · ${label(child)}">${child.statuses
+        `<span title="${esc(displayName(child))} · ${label(child)}">${child.statuses
           .map((k) => `<i style="background:${palette(k)}"></i>`)
           .join('')}</span>`,
     )
