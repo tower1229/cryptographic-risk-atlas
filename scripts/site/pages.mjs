@@ -83,7 +83,7 @@ function filters(label, count, topics) {
 }
 
 function crosswalks(snapshot) {
-  const candidates = [...fixedIdentifiers()].map(input => resolveIdentifier(snapshot, input));
+  const candidates = [...fixedIdentifiers(snapshot)].map(input => resolveIdentifier(snapshot, input));
   const examples = benchmark(snapshot).rows.filter(row => row.input.namespace === 'cyclonedx');
   return Map.groupBy([...candidates, ...examples].filter(row =>
     row.status === 'matched' && row.route === 'adapter' && row.scope === 'entity'), row => row.entityId);
@@ -103,6 +103,8 @@ function catalogue(entities, byId, external) {
       const title = displayName(e);
       const hybrid = e.kind === 'composite' && title !== e.name;
       const native = [e.id, e.name, ...identifiers(e), ...(title !== e.name ? [title] : []), ...(hybrid ? ['hybrid key exchange'] : [])];
+      if (/^sha3-\d+$/.test(e.id)) native.push('SHA-3');
+      if (/^sha-(224|256|384|512)$/.test(e.id)) native.push('SHA-2');
       const selected = topics.flatMap(([, ids], i) => ids.includes(e.id) ? [i] : []);
       const aliases = title !== e.name ? [e.name] : [...(e.synonyms ?? []), ...e.identifiers.map(i => i.value)];
       const hint = [...new Set(aliases)].filter(a => a !== title).slice(0, 3).join(' · ');

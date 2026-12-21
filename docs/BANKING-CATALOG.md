@@ -29,6 +29,20 @@ const rows = selected.components.map(link => ({
 - `sources` is a dictionary. Use item and component `sourceIds` and assessment `citations[].source` for links. `definitionFact`, `factIds`, `basis`, `path` and binding IDs are provenance handles into the pinned full snapshot. They are not links to additional catalogue items. Supplemental references have their own URLs and locators.
 - The file includes only permitted records and selected fields. Keep search, counts, deep links and recommendations within the file. Reject unknown IDs. Do not enrich the view from arbitrary records in the general Atlas. Source websites are outside the scope of the filter.
 
+## Search and selection
+
+The optional [browser search helper](../scripts/banking/search.mjs) accepts the JSON and a query. Results contain the item and the matching field. An exact match has score 0. Results for implementation labels put the algorithm or method first and keep the library accessible. Present all candidates when an unqualified name such as Ed25519 has more than one meaning.
+
+```js
+import { searchCatalog } from '../scripts/banking/search.mjs'
+const results = searchCatalog(catalog, 'iana.tls-cipher-suites:0x1302')
+const selected = results[0]?.item
+```
+
+Reset the selected search result whenever the query changes. Keep a manual choice only within the same query. Use an empty state when there are no matches. OIDs, group numbers, hex codes and qualified values require complete tokens. For example, `23` resolves to P-256 and `oid:1.3.132.0.34` to P-384. A family term such as SHA-3 can return multiple variants.
+
+The optional `identifiers[].origin` value `adapter` marks a search crosswalk. Its `sourceIds` identify the reference material. A compact TLS code can refer to a registration fact for its original two-byte spelling. Local inventory labels use the `inventory.rsa-modulus` and `inventory.signature` namespaces. A result for RSA-3072 opens RSA with `declared.modulusBits` set to 3072. Show that declaration next to the match. It leaves key use and actual key measurements open. Similarly, `wrappingKeyBits` denotes the wrapping key, and `digestAlgorithm` alone leaves other signature parameters unspecified.
+
 ## Relationship semantics
 
 | selection | Display meaning |
@@ -54,6 +68,8 @@ For TLS 1.3, a suite selects record protection and the HKDF hash. A key exchange
 | scoped | At least one outcome within a particular scope. Other questions may remain open |
 
 `outcomes` lists distinct statuses for the item. Show separate results when they differ. Never rank a parent by its children. Preserve the complete `assessments[].scope`, including protocol, use, property, threat, when, conditions and exceptions where present. A projection has a `decision` and `path`. A to-confirm record carries its question and missing evidence. No customer observations have been evaluated.
+
+When several assessments have the same use and property, show `item.scenarioLabels?.[assessment.id]` in the collapsed row. This optional field is keyed by the full assessment ID, including projection paths. For older exports, derive a short distinction from the scope. Keep the full scope and citations available on expansion. Use an outline for navigation entries and reserve solid gray for unassessed entities.
 
 ## Rebuilding
 

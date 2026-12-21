@@ -14,6 +14,34 @@ function identity(value, expected, namespace) {
   assert.ok(r.evidence.length);
 }
 
+test('key wrap OIDs and X.509 signatures distinguish wrapping mode and certificate role', () => {
+  identity('AES-KW', 'aes-kw');
+  identity('AES-KWP', 'aes-kwp');
+  for (const [n, bits] of [128, 192, 256].entries()) {
+    const oid = '2.16.840.1.101.3.4.1.';
+    identity(oid + (5 + n * 20), 'aes-kw', 'asn1.oid');
+    identity(oid + (8 + n * 20), 'aes-kwp', 'asn1.oid');
+    identity('id-aes' + bits + '-wrap-pad', 'aes-kwp');
+  }
+  for (const [n, bits] of [256, 384, 512].entries()) {
+    const id = 'x509-ecdsa-with-sha' + bits;
+    identity('ecdsa-with-SHA' + bits, id);
+    identity('1.2.840.10045.4.3.' + (2 + n), id, 'asn1.oid');
+  }
+  assert.equal(lookup(snapshot, 'RSA-3072').identification, 'unrecognized');
+  assert.equal(lookup(snapshot, '1.2.840.10045.4.3.2', 'iana.tls-supported-groups').identification, 'unrecognized');
+});
+
+test('the five RFC 9846 suite registrations resolve separately from key exchange and authentication', () => {
+  const names = ['TLS_AES_128_GCM_SHA256', 'TLS_AES_256_GCM_SHA384', 'TLS_CHACHA20_POLY1305_SHA256',
+    'TLS_AES_128_CCM_SHA256', 'TLS_AES_128_CCM_8_SHA256'];
+  for (const [n, name] of names.entries()) {
+    const id = name.toLowerCase().replaceAll('_', '-');
+    identity(name, id);
+    identity('0x13,0x0' + (n + 1), id, 'iana.tls-cipher-suites');
+  }
+});
+
 test('payment labels distinguish formats, editions, key management and response direction', () => {
   for (const [name, id] of [
     ['TR-31', 'tr-31'], ['X9.143', 'x9-143'], ['TR-34', 'tr-34'], ['DUKPT', 'dukpt'],

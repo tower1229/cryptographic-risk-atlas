@@ -13,7 +13,8 @@ const samples = {
   ],
   'iana.tls-cipher-suites': [
     ['0x13,0x01', 'tls-aes-128-gcm-sha256'], ['TLS_AES_128_GCM_SHA256', 'tls-aes-128-gcm-sha256'],
-    ['0x13,0x02', null], ['0x13,0x03', null], ['0x13,0x04', null], ['0x13,0x05', null],
+    ['0x13,0x02', 'tls-aes-256-gcm-sha384'], ['0x13,0x03', 'tls-chacha20-poly1305-sha256'],
+    ['0x13,0x04', 'tls-aes-128-ccm-sha256'], ['0x13,0x05', 'tls-aes-128-ccm-8-sha256'],
   ],
   'iana.tls-supported-groups': [
     ['23', 'secp256r1'], ['secp256r1', 'secp256r1'], ['24', 'secp384r1'], ['25', 'secp521r1'],

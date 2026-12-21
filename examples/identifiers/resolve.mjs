@@ -5,9 +5,16 @@ const curves = new Map([
   ['1.3.132.0.35', 'secp521r1'],
 ]);
 const groups = new Map([
-  ['23', 'secp256r1'], ['24', 'secp384r1'], ['25', 'secp521r1'],
-  ['29', 'x25519'], ['30', 'x448'],
+  ['23', ['secp256r1', 'secp256r1']], ['24', ['secp384r1', 'secp384r1']],
+  ['25', ['secp521r1', 'secp521r1']], ['29', ['x25519', 'x25519']], ['30', ['x448', 'x448']],
+  ['31', ['brainpoolP256r1tls13', 'brainpoolp256r1']],
+  ['32', ['brainpoolP384r1tls13', 'brainpoolp384r1']],
+  ['33', ['brainpoolP512r1tls13', 'brainpoolp512r1']],
 ]);
+const suites = 'iana.tls-cipher-suites';
+const suiteValue = /^0x([0-9A-F]{2}),0x([0-9A-F]{2})$/;
+const compactSuite = value => value.replace(suiteValue, '0x$1$2');
+const rsaSizes = new Map([['RSA-3072', 3072], ['RSA-4096', 4096]]);
 const oids = new Map([
   ['2.16.840.1.101.3.4.2.1', 'sha-256'],
   ['2.16.840.1.101.3.4.2.2', 'sha-384'],
@@ -55,24 +62,52 @@ function parseCycloneDX(value, primitive) {
 // Exact engineering labels only. Sources define spellings, never runtime support.
 const java = 'https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html';
 const tokenGuide = 'https://docs.oracle.com/en/java/javase/21/security/pkcs11-reference-guide1.html';
+const tokenWrap = 'https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/os/pkcs11-spec-v3.1-os.html';
 const bc = 'https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/';
-const gcm = 'https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/';
+const evpAES = 'https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/';
 const engineering = [
   ['jca.signature', 'SHA256withRSA', 'rsassa-pkcs1-v1-5', java, { digestAlgorithm: 'SHA-256' }],
   ['jca.signature', 'RSASSA-PSS', 'rsassa-pss', java],
   ['jca.mac', 'HmacSHA256', 'hmac-sha256', java],
   ['jca.cipher', 'AES/GCM/NoPadding', 'aes-gcm', java],
+  ['jca.cipher', 'AESWrap', 'aes-kw', java],
+  ['jca.cipher', 'AES/KW/NoPadding', 'aes-kw', java],
+  ['jca.cipher', 'AESWrapPad', 'aes-kwp', java],
+  ['jca.cipher', 'AES/KWP/NoPadding', 'aes-kwp', java],
   ['pkcs11.mechanism', 'CKM_RSA_PKCS_PSS', 'rsassa-pss', tokenGuide],
   ['pkcs11.mechanism', 'CKM_SHA256_RSA_PKCS', 'rsassa-pkcs1-v1-5', tokenGuide, { digestAlgorithm: 'SHA-256' }],
   ['pkcs11.mechanism', 'CKM_SHA256_HMAC', 'hmac-sha256', tokenGuide],
   ['pkcs11.mechanism', 'CKM_AES_GCM', 'aes-gcm', tokenGuide],
-  ['openssl.evp.cipher', 'AES-128-GCM', 'aes-128-gcm', gcm],
-  ['openssl.evp.cipher', 'AES-192-GCM', 'aes-192-gcm', gcm],
-  ['openssl.evp.cipher', 'AES-256-GCM', 'aes-256-gcm', gcm],
+  ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP', 'aes-kw', tokenWrap],
+  ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP_KWP', 'aes-kwp', tokenWrap],
   ['go.package', 'crypto/ecdsa', 'ecdsa-signature-fips186', 'https://pkg.go.dev/crypto/ecdsa@go1.24.0'],
   ['go.symbol', 'crypto/sha256.Sum256', 'sha-256', 'https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256'],
+  ['go.symbol', 'crypto/sha512.Sum384', 'sha-384', 'https://pkg.go.dev/crypto/sha512@go1.24.0#Sum384'],
+  ['go.symbol', 'crypto/sha512.Sum512', 'sha-512', 'https://pkg.go.dev/crypto/sha512@go1.24.0#Sum512'],
   ['bc.class', 'org.bouncycastle.crypto.digests.SHA256Digest', 'sha-256', bc + 'digests/SHA256Digest.html'],
+  ['bc.class', 'org.bouncycastle.crypto.engines.AESWrapEngine', 'aes-kw', bc + 'engines/AESWrapEngine.html'],
+  ['bc.class', 'org.bouncycastle.crypto.engines.AESWrapPadEngine', 'aes-kwp', bc + 'engines/AESWrapPadEngine.html'],
 ];
+for (const bits of [128, 192, 256]) {
+  engineering.push(
+    ['openssl.evp.cipher', 'AES-' + bits + '-GCM', 'aes-' + bits + '-gcm', evpAES],
+    ['openssl.evp.cipher', 'AES-' + bits + '-WRAP', 'aes-kw', evpAES, { wrappingKeyBits: bits }],
+    ['openssl.evp.cipher', 'AES-' + bits + '-WRAP-PAD', 'aes-kwp', evpAES, { wrappingKeyBits: bits }],
+  );
+}
+for (const bits of [256, 384, 512]) {
+  const hash = 'SHA' + bits;
+  const declared = { digestAlgorithm: 'SHA-' + bits };
+  engineering.push(
+    ['jca.signature', hash + 'withECDSA', 'ecdsa-signature-fips186', java, declared],
+    ['pkcs11.mechanism', 'CKM_ECDSA_' + hash, 'ecdsa-signature-fips186', tokenGuide, declared],
+    ['pkcs11.mechanism', 'CKM_' + hash + '_RSA_PKCS_PSS', 'rsassa-pss', tokenGuide, declared],
+  );
+  if (bits !== 256) engineering.push(
+    ['jca.signature', hash + 'withRSA', 'rsassa-pkcs1-v1-5', java, declared],
+    ['pkcs11.mechanism', 'CKM_' + hash + '_RSA_PKCS', 'rsassa-pkcs1-v1-5', tokenGuide, declared],
+  );
+}
 
 export function* engineeringIdentifiers() {
   for (const [namespace, value] of engineering) yield { namespace, value };
@@ -82,7 +117,7 @@ function crosswalk({ namespace, value, primitive }) {
   const entry = engineering.find(([ns, spelling]) => ns === namespace && spelling === value);
   if (entry) {
     const [, , id, url, declared] = entry;
-    return { id, url, declared };
+    return { id, url, declared: declared && { ...declared } };
   }
   if (namespace === 'cyclonedx') return { ...parseCycloneDX(value, primitive), url: registry };
   if (namespace === 'asn1.oid') {
@@ -91,11 +126,15 @@ function crosswalk({ namespace, value, primitive }) {
     if (oids.has(value)) return { id: oids.get(value), url: 'https://csrc.nist.gov/projects/computer-security-objects-register/algorithm-registration' };
   }
   if (namespace === 'iana.tls-supported-groups') {
-    const id = groups.get(value) ?? [...groups.values()].find((name) => name === value);
+    const id = (groups.get(value) ?? [...groups.values()].find(([name]) => name === value))?.[1];
     if (id) return { id, url: 'https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8' };
   }
-  if (namespace === 'iana.tls-cipher-suites' && value === 'TLS_AES_128_GCM_SHA256') {
-    return { id: 'tls-aes-128-gcm-sha256', url: 'https://www.rfc-editor.org/rfc/rfc8446#appendix-B.4' };
+  // Local inventory spellings describe a key label, never a measured modulus or use.
+  if (namespace === 'inventory.rsa-modulus' && rsaSizes.has(value)) {
+    return { id: 'rsa', declared: { modulusBits: rsaSizes.get(value) }, url: 'https://www.rfc-editor.org/rfc/rfc8017.html#section-3.1' };
+  }
+  if (namespace === 'inventory.signature' && value === 'RSA-PSS') {
+    return { id: 'rsassa-pss', url: 'https://www.rfc-editor.org/rfc/rfc8017.html#section-8.1' };
   }
   return {};
 }
@@ -113,8 +152,9 @@ export function resolveIdentifier(snapshot, input) {
   if (mapped.url) result.sources.push(mapped.url);
   if (mapped.declared) result.declared = mapped.declared;
   const registered = snapshot.entities.flatMap((entity) => entity.identifiers
-    .filter(({ namespace, value }) => namespace === input.namespace && value === input.value)
-    .map(({ facts }) => ({ id: entity.id, facts })));
+    .filter(({ namespace, value }) => namespace === input.namespace && (value === input.value ||
+      (namespace === suites && suiteValue.test(value) && (entity.name === input.value || compactSuite(value) === input.value))))
+    .map(({ facts, value }) => ({ id: entity.id, facts, exact: value === input.value })));
   if (registered.length > 1 || (registered.length && mapped.id && registered[0].id !== mapped.id)) {
     return { ...result, status: 'ambiguous' };
   }
@@ -127,18 +167,27 @@ export function resolveIdentifier(snapshot, input) {
     result.sources.push(...snapshot.evidence.filter((e) => refs.includes(e.id)).map((e) => e.url));
     result.factIds = registered[0].facts;
   }
-  return { ...result, status: 'matched', entityId, route: registered.length ? 'snapshot' : 'adapter',
+  return { ...result, status: 'matched', entityId, route: registered[0]?.exact ? 'snapshot' : 'adapter',
     scope: mapped.scope ?? 'entity' };
 }
 
 // Candidates for catalogue search. Resolve against the snapshot before indexing.
-export function* fixedIdentifiers() {
-  yield* engineeringIdentifiers();
+export function* registryIdentifiers(snapshot) {
   for (const table of [curves, signatures, oids]) {
     for (const value of table.keys()) yield { namespace: 'asn1.oid', value };
   }
-  for (const value of [...groups.keys(), ...groups.values()]) {
-    yield { namespace: 'iana.tls-supported-groups', value };
+  for (const [code, [name]] of groups) {
+    for (const value of [code, name]) yield { namespace: 'iana.tls-supported-groups', value };
   }
-  yield { namespace: 'iana.tls-cipher-suites', value: 'TLS_AES_128_GCM_SHA256' };
+  for (const e of snapshot.entities) for (const i of e.identifiers) {
+    if (i.namespace !== suites || !suiteValue.test(i.value)) continue;
+    for (const value of [e.name, compactSuite(i.value)]) yield { namespace: suites, value };
+  }
+  for (const value of rsaSizes.keys()) yield { namespace: 'inventory.rsa-modulus', value };
+  yield { namespace: 'inventory.signature', value: 'RSA-PSS' };
+}
+
+export function* fixedIdentifiers(snapshot = { entities: [] }) {
+  yield* engineeringIdentifiers();
+  yield* registryIdentifiers(snapshot);
 }

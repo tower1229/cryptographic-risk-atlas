@@ -157,6 +157,16 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(browse(catalogue, '', String(selections.size)).length, 5);
   assert.equal(browse(catalogue, 'DUKPT', '1').length, 2);
   assert.equal(browse(catalogue, 'bn254', '0').length, 1);
+  for (const [term, id] of [
+    ['23', 'secp256r1'], ['0x1302', 'tls-aes-256-gcm-sha384'], ['0x13, 0x03', 'tls-chacha20-poly1305-sha256'],
+    ['ES256', 'jose-es256'], ['RSA-3072', 'rsa'], ['brainpoolP256r1tls13', 'brainpoolp256r1'],
+  ]) {
+    assert.deepEqual(browse(catalogue, term).map(row => row.dataset.native.split(' ')[0]), [id], term);
+  }
+  assert.equal(browse(catalogue, '1.3.132.0.3').length, 0);
+  const sha3 = browse(catalogue, 'SHA-3');
+  assert.ok(sha3.some(row => row.dataset.native.startsWith('sha3-256 ')));
+  assert.ok(!sha3.some(row => row.dataset.native.startsWith('sha-384 ')));
   const java = browse(catalogue, 'jca.signature SHA256withRSA', String(selections.size + 1));
   assert.equal(java.length, 1);
   assert.equal(java[0].hint.hidden, false);

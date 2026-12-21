@@ -11,6 +11,37 @@ const snapshot = publicDataset(buildDataset());
 const resolve = (value, primitive) => resolveIdentifier(snapshot,
   { namespace: 'cyclonedx', value, ...(primitive && { primitive }) });
 
+test('inventory labels and wrapping mechanisms preserve declarations without supplying observations', () => {
+  for (const [namespace, value, id, declared = {}] of [
+    ['inventory.rsa-modulus', 'RSA-3072', 'rsa', { modulusBits: 3072 }],
+    ['inventory.rsa-modulus', 'RSA-4096', 'rsa', { modulusBits: 4096 }],
+    ['inventory.signature', 'RSA-PSS', 'rsassa-pss'],
+    ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP', 'aes-kw'],
+    ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP_KWP', 'aes-kwp'],
+    ['pkcs11.mechanism', 'CKM_SHA384_RSA_PKCS_PSS', 'rsassa-pss', { digestAlgorithm: 'SHA-384' }],
+    ['jca.cipher', 'AES/KW/NoPadding', 'aes-kw'],
+    ['jca.cipher', 'AESWrapPad', 'aes-kwp'],
+    ['openssl.evp.cipher', 'AES-192-WRAP', 'aes-kw', { wrappingKeyBits: 192 }],
+    ['openssl.evp.cipher', 'AES-256-WRAP-PAD', 'aes-kwp', { wrappingKeyBits: 256 }],
+    ['bc.class', 'org.bouncycastle.crypto.engines.AESWrapPadEngine', 'aes-kwp'],
+    ['go.symbol', 'crypto/sha512.Sum384', 'sha-384'],
+    ['iana.tls-supported-groups', 'brainpoolP512r1tls13', 'brainpoolp512r1'],
+    ['iana.tls-cipher-suites', '0x1305', 'tls-aes-128-ccm-8-sha256'],
+  ]) {
+    const r = resolveIdentifier(snapshot, { namespace, value });
+    assert.equal(r.entityId, id, value);
+    assert.equal(r.route, 'adapter');
+    assert.ok(r.sources.length);
+    assert.deepEqual(r.declared, declared);
+    assert.equal(r.observations, undefined);
+  }
+  for (const [namespace, value] of [
+    ['inventory.rsa-modulus', 'RSA-3073'], ['inventory.rsa-modulus', 'RSA-03072'],
+    ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP_PAD'], ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP_PKCS7'],
+    ['iana.tls-supported-groups', '0x1302'], ['iana.tls-cipher-suites', '0x130'],
+  ]) assert.equal(resolveIdentifier(snapshot, { namespace, value }).status, 'unrecognized', value);
+});
+
 test('fixed external sample separates identity routes, gaps and offline risk profiles', () => {
   const { summary, rows } = benchmark(snapshot);
   const document = Object.entries(summary).map(([id, totals]) => '| ' + [id, ...Object.values(totals)].join(' | ') + ' |');

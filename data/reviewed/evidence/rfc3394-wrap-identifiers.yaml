@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc3394-wrap-identifiers
+publisher: RFC Editor
+title: Advanced Encryption Standard (AES) Key Wrap Algorithm
+url: https://www.rfc-editor.org/rfc/rfc3394.html#section-3
+document_id: RFC 3394
+document_version: September 2002, Informational
+locator: §3, default initial value and id-aes128-wrap, id-aes192-wrap and id-aes256-wrap identifiers.
+source_published_at: 2002-09
+accessed_at: 2026-12-21T04:57:45Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary. Refer to the original publication for terms.
+reviewed_at: 2026-12-21T05:01:17.835Z

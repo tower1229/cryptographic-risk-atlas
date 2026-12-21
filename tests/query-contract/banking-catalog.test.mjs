@@ -51,7 +51,9 @@ test('protocol choices, methods, issuer fields and payment examples retain their
     assert.ok(targets('tls-1-3').includes(id));
   }
   assert.deepEqual(targets('tls-aes-256-gcm-sha384'), ['aes-256-gcm', 'hkdf', 'sha-384']);
-  assert.equal(items['tls-chacha20-poly1305-sha256'].entityId, null);
+  assert.equal(items['tls-chacha20-poly1305-sha256'].entityId, 'tls-chacha20-poly1305-sha256');
+  assert.deepEqual(targets('tls-chacha20-poly1305-sha256'), ['chacha20-poly1305', 'hkdf', 'sha-256']);
+  assert.deepEqual(targets('chacha20-poly1305'), ['chacha20', 'poly1305']);
   assert.equal(items['tls-1-3'].assessmentState, 'navigation');
   assert.equal(items['tls-x25519mlkem768'].assessmentState, 'open');
   assert.deepEqual(targets('ssh-mlkem768x25519-sha256'), ['ml-kem-768', 'x25519', 'sha-256']);

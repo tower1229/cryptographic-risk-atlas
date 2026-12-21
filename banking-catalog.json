@@ -3,11 +3,11 @@
   "audience": "banking",
   "language": "en",
   "snapshot": {
-    "sha256": "9c84f884637c7fd0fd9921e8df9d6d2086fc1dea67d528a4e18651eb0e054860",
+    "sha256": "52dfde4c07a8c09e5327ee6904b9c7d476a94887c3045a13d5725639cd09da36",
     "schema": "0.6.0",
     "methodology_revision": "0.3.2",
     "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
-    "data_revision": "sha256:832b0edc41f70c773cb16cf05670f5e8029e55143cb726f35c5ed97780fd9c3b"
+    "data_revision": "sha256:3f0c08ebf60529afc98dfe430cb2ea0405e4ab8839a01a73efbc61a9f1b3a962"
   },
   "dimensions": [
     {
@@ -57,7 +57,12 @@
             "aes-128-gcm",
             "aes-192-gcm",
             "aes-256-gcm",
+            "aes-128-ccm",
+            "aes-128-ccm-8",
+            "aes-kw",
+            "aes-kwp",
             "chacha20",
+            "chacha20-poly1305",
             "des-single",
             "tdea-3des",
             "tdea-2key",
@@ -129,7 +134,7 @@
           ]
         }
       ],
-      "count": 79
+      "count": 84
     },
     {
       "id": "curves",
@@ -268,14 +273,16 @@
             "tls-ecdhe-ecdsa-with-aes-128-gcm-sha256",
             "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384",
             "tls-aes-128-gcm-sha256",
+            "tls-aes-256-gcm-sha384",
+            "tls-chacha20-poly1305-sha256",
+            "tls-aes-128-ccm-sha256",
+            "tls-aes-128-ccm-8-sha256",
             "tls-rsa-with-aes-256-cbc-sha",
             "tls-ecdsa-secp256r1-sha256",
             "tls-rsa-pss-rsae-sha256",
             "tls-x25519mlkem768",
             "tls-secp256r1mlkem768",
-            "tls-secp384r1mlkem1024",
-            "tls-aes-256-gcm-sha384",
-            "tls-chacha20-poly1305-sha256"
+            "tls-secp384r1mlkem1024"
           ]
         },
         {
@@ -296,6 +303,9 @@
           "title": "Certificate and JWS identifiers",
           "items": [
             "x509-sha256-with-rsa-encryption",
+            "x509-ecdsa-with-sha256",
+            "x509-ecdsa-with-sha384",
+            "x509-ecdsa-with-sha512",
             "jose-rs256",
             "jose-ps256",
             "jose-es256",
@@ -306,7 +316,7 @@
           ]
         }
       ],
-      "count": 61
+      "count": 66
     }
   ],
   "items": {
@@ -328,6 +338,30 @@
           "facts": [
             "rsa-public-key-identifier"
           ]
+        },
+        {
+          "namespace": "inventory.rsa-modulus",
+          "value": "RSA-3072",
+          "origin": "adapter",
+          "declared": {
+            "modulusBits": 3072
+          },
+          "facts": [],
+          "sourceIds": [
+            "adapter-inventory.rsa-modulus"
+          ]
+        },
+        {
+          "namespace": "inventory.rsa-modulus",
+          "value": "RSA-4096",
+          "origin": "adapter",
+          "declared": {
+            "modulusBits": 4096
+          },
+          "facts": [],
+          "sourceIds": [
+            "adapter-inventory.rsa-modulus"
+          ]
         }
       ],
       "components": [],
@@ -336,7 +370,8 @@
         "tr-34"
       ],
       "sourceIds": [
-        "rfc4055-rsa-public-key-identifier"
+        "rfc4055-rsa-public-key-identifier",
+        "adapter-inventory.rsa-modulus"
       ],
       "assessments": [],
       "outcomes": [],
@@ -347,7 +382,10 @@
         "RSA",
         "rsaEncryption",
         "asn1.oid",
-        "1.2.840.113549.1.1.1"
+        "1.2.840.113549.1.1.1",
+        "inventory.rsa-modulus",
+        "RSA-3072",
+        "RSA-4096"
       ]
     },
     "rsa-1024-signature": {
@@ -670,6 +708,11 @@
       ],
       "summary": "RSA signatures. Check the encoding, digest and actual modulus length.",
       "definitionFact": "rsa-signatures",
+      "scenarioLabels": {
+        "rsa-short-sig-r16-a": "Observed modulus length < 2048 bits",
+        "rsa-2048-signature-authenticity": "Observed modulus length = 2048 bits",
+        "rsa-long-signature-authenticity": "Observed modulus length > 2048 bits"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "RSA digital signatures",
@@ -685,7 +728,18 @@
       "name": "RSASSA-PSS",
       "displayName": "RSASSA-PSS",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "inventory.signature",
+          "value": "RSA-PSS",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "adapter-inventory.signature"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [
         "tls-rsa-pss-rsae-sha256",
@@ -694,7 +748,8 @@
         "pkcs11"
       ],
       "sourceIds": [
-        "rfc8017-rsassa-pss"
+        "rfc8017-rsassa-pss",
+        "adapter-inventory.signature"
       ],
       "assessments": [
         {
@@ -837,12 +892,22 @@
       ],
       "summary": "RFC 8017 defines RSASSA-PSS using RSA signing and verification primitives with EMSA-PSS encoding. Its signature security argument relies on the hardness of RSA inversion and the stated hash and mask generation function assumptions.",
       "definitionFact": "rsassa-pss-definition",
+      "scenarioLabels": {
+        "rsa-short-sig-r16-a@rsassa-pss-rsa-binding": "Observed modulus length < 2048 bits",
+        "rsa-2048-signature-authenticity@rsassa-pss-rsa-binding": "Observed modulus length = 2048 bits",
+        "rsa-long-signature-authenticity@rsassa-pss-rsa-binding": "Observed modulus length > 2048 bits"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "RSASSA-PSS",
         "jca.signature",
         "pkcs11.mechanism",
-        "CKM_RSA_PKCS_PSS"
+        "CKM_RSA_PKCS_PSS",
+        "CKM_SHA256_RSA_PKCS_PSS",
+        "CKM_SHA384_RSA_PKCS_PSS",
+        "CKM_SHA512_RSA_PKCS_PSS",
+        "inventory.signature",
+        "RSA-PSS"
       ]
     },
     "rsassa-pkcs1-v1-5": {
@@ -1044,13 +1109,22 @@
       ],
       "summary": "RFC 8017 §8.2 ties same-signature collisions to the particular hash selected for EMSA-PKCS1-v1_5. Appendix A.2.4 includes SHA-1 among the supported hash choices.",
       "definitionFact": "rsassa-pkcs1-v1-5-sha1-collision-binding",
+      "scenarioLabels": {
+        "rsa-short-sig-r16-a@rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length < 2048 bits",
+        "rsa-2048-signature-authenticity@rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length = 2048 bits",
+        "rsa-long-signature-authenticity@rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length > 2048 bits"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "RSASSA-PKCS1-v1_5",
         "jca.signature",
         "SHA256withRSA",
+        "SHA384withRSA",
+        "SHA512withRSA",
         "pkcs11.mechanism",
-        "CKM_SHA256_RSA_PKCS"
+        "CKM_SHA256_RSA_PKCS",
+        "CKM_SHA384_RSA_PKCS",
+        "CKM_SHA512_RSA_PKCS"
       ]
     },
     "ecdsa-signature-fips186": {
@@ -1070,9 +1144,14 @@
         "tls-ecdsa-secp256r1-sha256",
         "tls-ecdhe-ecdsa-with-aes-128-gcm-sha256",
         "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384",
+        "x509-ecdsa-with-sha256",
+        "x509-ecdsa-with-sha384",
+        "x509-ecdsa-with-sha512",
         "jose-es256",
         "jose-es384",
-        "go"
+        "go",
+        "jca",
+        "pkcs11"
       ],
       "sourceIds": [
         "nist-ir8547-signatures"
@@ -1115,7 +1194,15 @@
         "ECDSA (FIPS 186 scope)",
         "ECDSA",
         "go.package",
-        "crypto/ecdsa"
+        "crypto/ecdsa",
+        "jca.signature",
+        "SHA256withECDSA",
+        "SHA384withECDSA",
+        "SHA512withECDSA",
+        "pkcs11.mechanism",
+        "CKM_ECDSA_SHA256",
+        "CKM_ECDSA_SHA384",
+        "CKM_ECDSA_SHA512"
       ]
     },
     "eddsa-signature-fips186": {
@@ -1497,7 +1584,28 @@
       "name": "X25519",
       "displayName": "X25519",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "29",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "x25519",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        }
+      ],
       "components": [
         {
           "target": "curve25519",
@@ -1522,7 +1630,8 @@
         "ssh-curve25519-sha256"
       ],
       "sourceIds": [
-        "rfc7748-risk-review"
+        "rfc7748-risk-review",
+        "iana-group-labels"
       ],
       "assessments": [
         {
@@ -1560,7 +1669,10 @@
       "definitionFact": "curve25519-definition",
       "assessmentState": "scoped",
       "searchTerms": [
-        "X25519"
+        "X25519",
+        "iana.tls-supported-groups",
+        "29",
+        "x25519"
       ]
     },
     "x448": {
@@ -1572,7 +1684,28 @@
       "name": "X448",
       "displayName": "X448",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "30",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "x448",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        }
+      ],
       "components": [
         {
           "target": "curve448",
@@ -1592,7 +1725,8 @@
         "tls-1-3"
       ],
       "sourceIds": [
-        "rfc7748-x448-dh"
+        "rfc7748-x448-dh",
+        "iana-group-labels"
       ],
       "assessments": [
         {
@@ -1633,7 +1767,10 @@
       "definitionFact": "x448-definition",
       "assessmentState": "scoped",
       "searchTerms": [
-        "X448"
+        "X448",
+        "iana.tls-supported-groups",
+        "30",
+        "x448"
       ]
     },
     "rsa-2048": {
@@ -1861,6 +1998,11 @@
       ],
       "summary": "RSAES-OAEP combines an RSA encryption primitive with OAEP encoding. Its hash function, mask generation function and label are scheme parameters.",
       "definitionFact": "rsaes-oaep-definition",
+      "scenarioLabels": {
+        "rsaes-oaep-rsa2048-decision": "Observed modulus length = 2048 bits",
+        "rsaes-oaep-rsa3072-decision": "Observed modulus length = 3072 bits",
+        "rsa-1024-key-establishment-strength@rsaes-oaep-1024-transport": "Observed modulus length = 1024 bits"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "RSAES-OAEP"
@@ -2006,6 +2148,10 @@
       ],
       "summary": "RFC 5054 Appendix A defines safe-prime groups and generators for TLS-SRP. Support for the first two groups is required by this specification, whereas selection is a separate observation.",
       "definitionFact": "srp-finite-field-groups-definition",
+      "scenarioLabels": {
+        "srp-field-1024-estimate-decision": "RFC 5054 Appendix A 1024-bit group",
+        "srp-field-1536-estimate-decision": "RFC 5054 Appendix A 1536-bit group"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "TLS-SRP finite-field groups"
@@ -2150,6 +2296,10 @@
       ],
       "summary": "Static RSA transport of the TLS premaster secret.",
       "definitionFact": "tls-rsa-kt-pkcs1v15-definition",
+      "scenarioLabels": {
+        "tls-rsa-kt-crqc-premaster-decision": "Recorded TLS 1.2 static RSA exchange · quantum attack",
+        "tls-rsa-kt-robot-r16-b-tls-rsa-key-transport-key-transport-confidentiality": "Static RSA server exposing a padding oracle (ROBOT)"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "TLS RSA key transport (static RSA, PKCS#1 v1.5)",
@@ -2232,6 +2382,10 @@
         "pbes2",
         "spake2plus",
         "aes",
+        "aes-kw",
+        "aes-kwp",
+        "aes-128-ccm",
+        "aes-128-ccm-8",
         "aes-128-gcm",
         "dukpt"
       ],
@@ -2285,6 +2439,8 @@
       "usedBy": [
         "pbes2",
         "aes",
+        "aes-kw",
+        "aes-kwp",
         "aes-192-gcm",
         "dukpt"
       ],
@@ -2339,6 +2495,8 @@
         "hpke",
         "pbes2",
         "aes",
+        "aes-kw",
+        "aes-kwp",
         "aes-256-gcm",
         "tls-rsa-with-aes-256-cbc-sha",
         "dukpt"
@@ -2618,6 +2776,318 @@
         "2.16.840.1.101.3.4.1.46"
       ]
     },
+    "aes-128-ccm": {
+      "id": "aes-128-ccm",
+      "dimension": "algorithms",
+      "group": "Encryption",
+      "entityId": "aes-128-ccm",
+      "kind": "scheme",
+      "name": "AES-128-CCM",
+      "displayName": "AES-128-CCM",
+      "aliases": [
+        "AEAD_AES_128_CCM"
+      ],
+      "identifiers": [],
+      "components": [
+        {
+          "target": "aes-128",
+          "role": "Block cipher",
+          "selection": "fixed",
+          "factIds": [
+            "aes-128-ccm-definition"
+          ],
+          "sourceIds": [
+            "rfc5116-aead-aes-128-ccm"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "tls-aes-128-ccm-sha256"
+      ],
+      "sourceIds": [
+        "rfc5116-aead-aes-128-ccm"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "The RFC 5116 AEAD profile uses AES-CCM with a 128-bit key and a 16-byte authentication tag.",
+      "definitionFact": "aes-128-ccm-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "AES-128-CCM",
+        "AEAD_AES_128_CCM"
+      ]
+    },
+    "aes-128-ccm-8": {
+      "id": "aes-128-ccm-8",
+      "dimension": "algorithms",
+      "group": "Encryption",
+      "entityId": "aes-128-ccm-8",
+      "kind": "scheme",
+      "name": "AES-128-CCM-8",
+      "displayName": "AES-128-CCM-8",
+      "aliases": [
+        "AEAD_AES_128_CCM_8"
+      ],
+      "identifiers": [],
+      "components": [
+        {
+          "target": "aes-128",
+          "role": "Block cipher",
+          "selection": "fixed",
+          "factIds": [
+            "aes-128-ccm-8-definition"
+          ],
+          "sourceIds": [
+            "rfc6655-aead-aes-128-ccm-8"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "tls-aes-128-ccm-8-sha256"
+      ],
+      "sourceIds": [
+        "rfc6655-aead-aes-128-ccm-8"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "The RFC 6655 AEAD profile uses AES-CCM with a 128-bit key and an 8-byte authentication tag.",
+      "definitionFact": "aes-128-ccm-8-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "AES-128-CCM-8",
+        "AEAD_AES_128_CCM_8"
+      ]
+    },
+    "aes-kw": {
+      "id": "aes-kw",
+      "dimension": "algorithms",
+      "group": "Encryption",
+      "entityId": "aes-kw",
+      "kind": "scheme",
+      "name": "AES-KW",
+      "displayName": "AES-KW · Key wrap",
+      "aliases": [
+        "AES Key Wrap",
+        "id-aes128-wrap",
+        "id-aes192-wrap",
+        "id-aes256-wrap"
+      ],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.1.5",
+          "facts": [
+            "aes-kw-128-identifier"
+          ]
+        },
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.1.25",
+          "facts": [
+            "aes-kw-192-identifier"
+          ]
+        },
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.1.45",
+          "facts": [
+            "aes-kw-256-identifier"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "aes-128",
+          "role": "Wrapping key size",
+          "selection": "option",
+          "factIds": [
+            "aes-kw-128-identifier"
+          ],
+          "sourceIds": [
+            "rfc3394-wrap-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "aes-192",
+          "role": "Wrapping key size",
+          "selection": "option",
+          "factIds": [
+            "aes-kw-192-identifier"
+          ],
+          "sourceIds": [
+            "rfc3394-wrap-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "aes-256",
+          "role": "Wrapping key size",
+          "selection": "option",
+          "factIds": [
+            "aes-kw-256-identifier"
+          ],
+          "sourceIds": [
+            "rfc3394-wrap-identifiers"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "jca",
+        "pkcs11",
+        "bc",
+        "openssl"
+      ],
+      "sourceIds": [
+        "nist-sp800-38f-kw-kwp",
+        "rfc3394-wrap-identifiers"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "AES Key Wrap protects cryptographic keys. The size in a wrap identifier describes the wrapping key and leaves the wrapped key length unspecified.",
+      "definitionFact": "aes-kw-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "AES-KW",
+        "AES-KW · Key wrap",
+        "AES Key Wrap",
+        "id-aes128-wrap",
+        "id-aes192-wrap",
+        "id-aes256-wrap",
+        "jca.cipher",
+        "AESWrap",
+        "AES/KW/NoPadding",
+        "pkcs11.mechanism",
+        "CKM_AES_KEY_WRAP",
+        "bc.class",
+        "org.bouncycastle.crypto.engines.AESWrapEngine",
+        "openssl.evp.cipher",
+        "AES-128-WRAP",
+        "AES-192-WRAP",
+        "AES-256-WRAP",
+        "asn1.oid",
+        "2.16.840.1.101.3.4.1.5",
+        "2.16.840.1.101.3.4.1.25",
+        "2.16.840.1.101.3.4.1.45"
+      ]
+    },
+    "aes-kwp": {
+      "id": "aes-kwp",
+      "dimension": "algorithms",
+      "group": "Encryption",
+      "entityId": "aes-kwp",
+      "kind": "scheme",
+      "name": "AES-KWP",
+      "displayName": "AES-KWP · Key wrap with padding",
+      "aliases": [
+        "AES Key Wrap with Padding",
+        "id-aes128-wrap-pad",
+        "id-aes192-wrap-pad",
+        "id-aes256-wrap-pad"
+      ],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.1.8",
+          "facts": [
+            "aes-kwp-128-identifier"
+          ]
+        },
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.1.28",
+          "facts": [
+            "aes-kwp-192-identifier"
+          ]
+        },
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.1.48",
+          "facts": [
+            "aes-kwp-256-identifier"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "aes-128",
+          "role": "Wrapping key size",
+          "selection": "option",
+          "factIds": [
+            "aes-kwp-128-identifier"
+          ],
+          "sourceIds": [
+            "rfc5649-padded-wrap-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "aes-192",
+          "role": "Wrapping key size",
+          "selection": "option",
+          "factIds": [
+            "aes-kwp-192-identifier"
+          ],
+          "sourceIds": [
+            "rfc5649-padded-wrap-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "aes-256",
+          "role": "Wrapping key size",
+          "selection": "option",
+          "factIds": [
+            "aes-kwp-256-identifier"
+          ],
+          "sourceIds": [
+            "rfc5649-padded-wrap-identifiers"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "jca",
+        "pkcs11",
+        "bc",
+        "openssl"
+      ],
+      "sourceIds": [
+        "nist-sp800-38f-kw-kwp",
+        "rfc5649-padded-wrap-identifiers"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "AES Key Wrap with Padding protects cryptographic keys. The size in a wrap identifier describes the wrapping key and leaves the wrapped key length unspecified.",
+      "definitionFact": "aes-kwp-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "AES-KWP",
+        "AES-KWP · Key wrap with padding",
+        "AES Key Wrap with Padding",
+        "id-aes128-wrap-pad",
+        "id-aes192-wrap-pad",
+        "id-aes256-wrap-pad",
+        "jca.cipher",
+        "AESWrapPad",
+        "AES/KWP/NoPadding",
+        "pkcs11.mechanism",
+        "CKM_AES_KEY_WRAP_KWP",
+        "bc.class",
+        "org.bouncycastle.crypto.engines.AESWrapPadEngine",
+        "openssl.evp.cipher",
+        "AES-128-WRAP-PAD",
+        "AES-192-WRAP-PAD",
+        "AES-256-WRAP-PAD",
+        "asn1.oid",
+        "2.16.840.1.101.3.4.1.8",
+        "2.16.840.1.101.3.4.1.28",
+        "2.16.840.1.101.3.4.1.48"
+      ]
+    },
     "chacha20": {
       "id": "chacha20",
       "dimension": "algorithms",
@@ -2631,7 +3101,7 @@
       "components": [],
       "usedBy": [
         "hpke",
-        "tls-chacha20-poly1305-sha256"
+        "chacha20-poly1305"
       ],
       "sourceIds": [
         "rfc8439-chacha20-definition"
@@ -2695,6 +3165,60 @@
       "assessmentState": "open",
       "searchTerms": [
         "ChaCha20"
+      ]
+    },
+    "chacha20-poly1305": {
+      "id": "chacha20-poly1305",
+      "dimension": "algorithms",
+      "group": "Encryption",
+      "entityId": "chacha20-poly1305",
+      "kind": "scheme",
+      "name": "ChaCha20-Poly1305",
+      "displayName": "ChaCha20-Poly1305",
+      "aliases": [
+        "AEAD_CHACHA20_POLY1305"
+      ],
+      "identifiers": [],
+      "components": [
+        {
+          "target": "chacha20",
+          "role": "Encryption",
+          "selection": "fixed",
+          "factIds": [
+            "chacha20-poly1305-definition"
+          ],
+          "sourceIds": [
+            "rfc8439-aead-chacha20-poly1305"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "poly1305",
+          "role": "Authentication",
+          "selection": "fixed",
+          "factIds": [
+            "chacha20-poly1305-definition"
+          ],
+          "sourceIds": [
+            "rfc8439-aead-chacha20-poly1305"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "tls-chacha20-poly1305-sha256"
+      ],
+      "sourceIds": [
+        "rfc8439-aead-chacha20-poly1305"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "RFC 8439 combines the ChaCha20 stream cipher with Poly1305 for authenticated encryption with associated data.",
+      "definitionFact": "chacha20-poly1305-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "ChaCha20-Poly1305",
+        "AEAD_CHACHA20_POLY1305"
       ]
     },
     "des-single": {
@@ -3477,7 +4001,18 @@
       "name": "SHA-256",
       "displayName": "SHA-256",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.2.1",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "sha2-oids"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [
         "hpke",
@@ -3486,6 +4021,8 @@
         "ssh-mlkem768x25519-sha256",
         "ssh-mlkem768nistp256-sha256",
         "tls-chacha20-poly1305-sha256",
+        "tls-aes-128-ccm-sha256",
+        "tls-aes-128-ccm-8-sha256",
         "tls-ecdsa-secp256r1-sha256",
         "tls-rsa-pss-rsae-sha256",
         "tls-aes-128-gcm-sha256",
@@ -3494,6 +4031,7 @@
         "ssh-curve25519-sha256",
         "ssh-rsa-sha2-256",
         "x509-sha256-with-rsa-encryption",
+        "x509-ecdsa-with-sha256",
         "jose-rs256",
         "jose-ps256",
         "jose-es256",
@@ -3501,7 +4039,8 @@
         "bc"
       ],
       "sourceIds": [
-        "nist-ir8547-symmetric-strengths"
+        "nist-ir8547-symmetric-strengths",
+        "sha2-oids"
       ],
       "assessments": [
         {
@@ -3560,7 +4099,10 @@
         "go.symbol",
         "crypto/sha256.Sum256",
         "bc.class",
-        "org.bouncycastle.crypto.digests.SHA256Digest"
+        "org.bouncycastle.crypto.digests.SHA256Digest",
+        "SHA-2",
+        "asn1.oid",
+        "2.16.840.1.101.3.4.2.1"
       ]
     },
     "sha-384": {
@@ -3572,7 +4114,18 @@
       "name": "SHA-384",
       "displayName": "SHA-384",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.2.2",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "sha2-oids"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [
         "hpke",
@@ -3580,10 +4133,13 @@
         "tls-aes-256-gcm-sha384",
         "tls-ecdhe-rsa-with-aes-256-gcm-sha384",
         "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384",
-        "jose-es384"
+        "x509-ecdsa-with-sha384",
+        "jose-es384",
+        "go"
       ],
       "sourceIds": [
-        "nist-ir8547-symmetric-strengths"
+        "nist-ir8547-symmetric-strengths",
+        "sha2-oids"
       ],
       "assessments": [
         {
@@ -3638,7 +4194,12 @@
       "definitionFact": "sha-384-collision-resistance",
       "assessmentState": "scoped",
       "searchTerms": [
-        "SHA-384"
+        "SHA-384",
+        "go.symbol",
+        "crypto/sha512.Sum384",
+        "SHA-2",
+        "asn1.oid",
+        "2.16.840.1.101.3.4.2.2"
       ]
     },
     "sha-512": {
@@ -3650,16 +4211,30 @@
       "name": "SHA-512",
       "displayName": "SHA-512",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.2.3",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "sha2-oids"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [
         "hpke",
         "spake2plus",
         "ssh-sntrup761x25519-sha512",
-        "ssh-rsa-sha2-512"
+        "ssh-rsa-sha2-512",
+        "x509-ecdsa-with-sha512",
+        "go"
       ],
       "sourceIds": [
-        "nist-ir8547-symmetric-strengths"
+        "nist-ir8547-symmetric-strengths",
+        "sha2-oids"
       ],
       "assessments": [
         {
@@ -3714,7 +4289,12 @@
       "definitionFact": "sha-512-collision-resistance",
       "assessmentState": "scoped",
       "searchTerms": [
-        "SHA-512"
+        "SHA-512",
+        "go.symbol",
+        "crypto/sha512.Sum512",
+        "SHA-2",
+        "asn1.oid",
+        "2.16.840.1.101.3.4.2.3"
       ]
     },
     "sha3-256": {
@@ -3785,7 +4365,8 @@
       "definitionFact": "sha3-256-collision-resistance",
       "assessmentState": "scoped",
       "searchTerms": [
-        "SHA3-256"
+        "SHA3-256",
+        "SHA-3"
       ]
     },
     "sha3-384": {
@@ -3877,6 +4458,7 @@
       "searchTerms": [
         "SHA3-384",
         "id-sha3-384",
+        "SHA-3",
         "asn1.oid",
         "2.16.840.1.101.3.4.2.9"
       ]
@@ -3970,6 +4552,7 @@
       "searchTerms": [
         "SHA3-512",
         "id-sha3-512",
+        "SHA-3",
         "asn1.oid",
         "2.16.840.1.101.3.4.2.10"
       ]
@@ -4385,7 +4968,7 @@
       "components": [],
       "usedBy": [
         "hpke",
-        "tls-chacha20-poly1305-sha256"
+        "chacha20-poly1305"
       ],
       "sourceIds": [
         "rfc8439-poly1305-definition"
@@ -4595,6 +5178,8 @@
         "spake2plus",
         "tls-aes-256-gcm-sha384",
         "tls-chacha20-poly1305-sha256",
+        "tls-aes-128-ccm-sha256",
+        "tls-aes-128-ccm-8-sha256",
         "tls-aes-128-gcm-sha256"
       ],
       "sourceIds": [
@@ -4924,6 +5509,10 @@
       ],
       "summary": "RFC 8018 §5.2 parameterizes PBKDF2 by password, salt, iteration count, output length and PRF. Appendix A.2 specifies HMAC-SHA-1 as the default PRF for its ASN.1 parameters.",
       "definitionFact": "pbkdf2-definition",
+      "scenarioLabels": {
+        "pbkdf2-pkcs12-short-key-search-bound-decision": "1–13 byte MAC key with verification context",
+        "pbkdf2-pkcs12-short-key-review": "1–19 byte MAC key excluding 1–13 bytes with verification context"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "PBKDF2"
@@ -5340,6 +5929,10 @@
       ],
       "summary": "scrypt derives a key from a password and salt using cost N, block size r, parallelization p and an output length in octets.",
       "definitionFact": "scrypt-definition",
+      "scenarioLabels": {
+        "scrypt-pkcs12-short-key-search-bound-decision": "1–13 byte MAC key with verification context",
+        "scrypt-pkcs12-short-key-review": "1–19 byte MAC key excluding 1–13 bytes with verification context"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "scrypt",
@@ -6208,11 +6801,23 @@
       "name": "ML-DSA-44",
       "displayName": "ML-DSA-44",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.3.17",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "ml-dsa-oids"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [],
       "sourceIds": [
-        "fips204-signature-parameter-sets"
+        "fips204-signature-parameter-sets",
+        "ml-dsa-oids"
       ],
       "assessments": [
         {
@@ -6258,7 +6863,9 @@
       "definitionFact": "ml-dsa-44-family-parameter",
       "assessmentState": "scoped",
       "searchTerms": [
-        "ML-DSA-44"
+        "ML-DSA-44",
+        "asn1.oid",
+        "2.16.840.1.101.3.4.3.17"
       ]
     },
     "ml-dsa-65": {
@@ -6270,11 +6877,23 @@
       "name": "ML-DSA-65",
       "displayName": "ML-DSA-65",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.3.18",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "ml-dsa-oids"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [],
       "sourceIds": [
-        "fips204-signature-parameter-sets"
+        "fips204-signature-parameter-sets",
+        "ml-dsa-oids"
       ],
       "assessments": [
         {
@@ -6322,7 +6941,9 @@
       "definitionFact": "ml-dsa-65-family-parameter",
       "assessmentState": "scoped",
       "searchTerms": [
-        "ML-DSA-65"
+        "ML-DSA-65",
+        "asn1.oid",
+        "2.16.840.1.101.3.4.3.18"
       ]
     },
     "ml-dsa-87": {
@@ -6334,11 +6955,23 @@
       "name": "ML-DSA-87",
       "displayName": "ML-DSA-87",
       "aliases": [],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "2.16.840.1.101.3.4.3.19",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "ml-dsa-oids"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [],
       "sourceIds": [
-        "fips204-signature-parameter-sets"
+        "fips204-signature-parameter-sets",
+        "ml-dsa-oids"
       ],
       "assessments": [
         {
@@ -6386,7 +7019,9 @@
       "definitionFact": "ml-dsa-87-family-parameter",
       "assessmentState": "scoped",
       "searchTerms": [
-        "ML-DSA-87"
+        "ML-DSA-87",
+        "asn1.oid",
+        "2.16.840.1.101.3.4.3.19"
       ]
     },
     "slh-dsa": {
@@ -6916,6 +7551,26 @@
           "facts": [
             "secp256r1-curve-identifier"
           ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "23",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "secp256r1",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
         }
       ],
       "components": [],
@@ -6931,7 +7586,8 @@
         "jose-es256"
       ],
       "sourceIds": [
-        "rfc5480-p256-curve-identifier"
+        "rfc5480-p256-curve-identifier",
+        "iana-group-labels"
       ],
       "assessments": [
         {
@@ -6977,7 +7633,9 @@
         "secp256r1",
         "prime256v1",
         "asn1.oid",
-        "1.2.840.10045.3.1.7"
+        "1.2.840.10045.3.1.7",
+        "iana.tls-supported-groups",
+        "23"
       ]
     },
     "secp384r1": {
@@ -6991,7 +7649,38 @@
       "aliases": [
         "secp384r1"
       ],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "1.3.132.0.34",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "curve-oids"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "24",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "secp384r1",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [
         "hpke",
@@ -7003,7 +7692,9 @@
         "jose-es384"
       ],
       "sourceIds": [
-        "sec2-v2-curve-parameters"
+        "sec2-v2-curve-parameters",
+        "curve-oids",
+        "iana-group-labels"
       ],
       "assessments": [
         {
@@ -7046,7 +7737,11 @@
       "assessmentState": "scoped",
       "searchTerms": [
         "P-384",
-        "secp384r1"
+        "secp384r1",
+        "asn1.oid",
+        "1.3.132.0.34",
+        "iana.tls-supported-groups",
+        "24"
       ]
     },
     "secp521r1": {
@@ -7060,7 +7755,38 @@
       "aliases": [
         "secp521r1"
       ],
-      "identifiers": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "1.3.132.0.35",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "curve-oids"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "25",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "secp521r1",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        }
+      ],
       "components": [],
       "usedBy": [
         "hpke",
@@ -7069,7 +7795,9 @@
         "x509"
       ],
       "sourceIds": [
-        "sec2-p521"
+        "sec2-p521",
+        "curve-oids",
+        "iana-group-labels"
       ],
       "assessments": [],
       "outcomes": [],
@@ -7078,7 +7806,11 @@
       "assessmentState": "unassessed",
       "searchTerms": [
         "P-521",
-        "secp521r1"
+        "secp521r1",
+        "asn1.oid",
+        "1.3.132.0.35",
+        "iana.tls-supported-groups",
+        "25"
       ]
     },
     "curve25519": {
@@ -7203,6 +7935,26 @@
           "facts": [
             "brainpoolp256r1-definition"
           ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "31",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "brainpoolP256r1tls13",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
         }
       ],
       "components": [],
@@ -7210,7 +7962,8 @@
         "tls-1-3"
       ],
       "sourceIds": [
-        "rfc5639-brainpool-curves"
+        "rfc5639-brainpool-curves",
+        "iana-group-labels"
       ],
       "assessments": [],
       "outcomes": [],
@@ -7220,7 +7973,10 @@
       "searchTerms": [
         "brainpoolP256r1",
         "asn1.oid",
-        "1.3.36.3.3.2.8.1.1.7"
+        "1.3.36.3.3.2.8.1.1.7",
+        "iana.tls-supported-groups",
+        "31",
+        "brainpoolP256r1tls13"
       ]
     },
     "brainpoolp384r1": {
@@ -7239,6 +7995,26 @@
           "facts": [
             "brainpoolp384r1-definition"
           ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "32",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "brainpoolP384r1tls13",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
         }
       ],
       "components": [],
@@ -7246,7 +8022,8 @@
         "tls-1-3"
       ],
       "sourceIds": [
-        "rfc5639-brainpool-curves"
+        "rfc5639-brainpool-curves",
+        "iana-group-labels"
       ],
       "assessments": [],
       "outcomes": [],
@@ -7256,7 +8033,10 @@
       "searchTerms": [
         "brainpoolP384r1",
         "asn1.oid",
-        "1.3.36.3.3.2.8.1.1.11"
+        "1.3.36.3.3.2.8.1.1.11",
+        "iana.tls-supported-groups",
+        "32",
+        "brainpoolP384r1tls13"
       ]
     },
     "brainpoolp512r1": {
@@ -7275,6 +8055,26 @@
           "facts": [
             "brainpoolp512r1-definition"
           ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "33",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
+        },
+        {
+          "namespace": "iana.tls-supported-groups",
+          "value": "brainpoolP512r1tls13",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [],
+          "sourceIds": [
+            "iana-group-labels"
+          ]
         }
       ],
       "components": [],
@@ -7282,7 +8082,8 @@
         "tls-1-3"
       ],
       "sourceIds": [
-        "rfc5639-brainpool-curves"
+        "rfc5639-brainpool-curves",
+        "iana-group-labels"
       ],
       "assessments": [],
       "outcomes": [],
@@ -7292,7 +8093,10 @@
       "searchTerms": [
         "brainpoolP512r1",
         "asn1.oid",
-        "1.3.36.3.3.2.8.1.1.13"
+        "1.3.36.3.3.2.8.1.1.13",
+        "iana.tls-supported-groups",
+        "33",
+        "brainpoolP512r1tls13"
       ]
     },
     "bn254": {
@@ -7496,9 +8300,37 @@
           "namespace": "openssl.evp.cipher",
           "value": "AES-128-GCM",
           "sourceIds": [
-            "adapter-openssl-evp"
+            "adapter-openssl-evp-05a642b945"
           ],
           "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kw",
+          "selection": "identifier",
+          "role": "evp",
+          "namespace": "openssl.evp.cipher",
+          "value": "AES-128-WRAP",
+          "sourceIds": [
+            "adapter-openssl-evp-05a642b945"
+          ],
+          "declared": {
+            "wrappingKeyBits": 128
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kwp",
+          "selection": "identifier",
+          "role": "evp",
+          "namespace": "openssl.evp.cipher",
+          "value": "AES-128-WRAP-PAD",
+          "sourceIds": [
+            "adapter-openssl-evp-05a642b945"
+          ],
+          "declared": {
+            "wrappingKeyBits": 128
+          },
           "origin": "adapter"
         },
         {
@@ -7508,9 +8340,37 @@
           "namespace": "openssl.evp.cipher",
           "value": "AES-192-GCM",
           "sourceIds": [
-            "adapter-openssl-evp"
+            "adapter-openssl-evp-05a642b945"
           ],
           "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kw",
+          "selection": "identifier",
+          "role": "evp",
+          "namespace": "openssl.evp.cipher",
+          "value": "AES-192-WRAP",
+          "sourceIds": [
+            "adapter-openssl-evp-05a642b945"
+          ],
+          "declared": {
+            "wrappingKeyBits": 192
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kwp",
+          "selection": "identifier",
+          "role": "evp",
+          "namespace": "openssl.evp.cipher",
+          "value": "AES-192-WRAP-PAD",
+          "sourceIds": [
+            "adapter-openssl-evp-05a642b945"
+          ],
+          "declared": {
+            "wrappingKeyBits": 192
+          },
           "origin": "adapter"
         },
         {
@@ -7520,9 +8380,37 @@
           "namespace": "openssl.evp.cipher",
           "value": "AES-256-GCM",
           "sourceIds": [
-            "adapter-openssl-evp"
+            "adapter-openssl-evp-05a642b945"
           ],
           "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kw",
+          "selection": "identifier",
+          "role": "evp",
+          "namespace": "openssl.evp.cipher",
+          "value": "AES-256-WRAP",
+          "sourceIds": [
+            "adapter-openssl-evp-05a642b945"
+          ],
+          "declared": {
+            "wrappingKeyBits": 256
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kwp",
+          "selection": "identifier",
+          "role": "evp",
+          "namespace": "openssl.evp.cipher",
+          "value": "AES-256-WRAP-PAD",
+          "sourceIds": [
+            "adapter-openssl-evp-05a642b945"
+          ],
+          "declared": {
+            "wrappingKeyBits": 256
+          },
           "origin": "adapter"
         }
       ],
@@ -7531,7 +8419,7 @@
         "openssl-ciphers-ecdhe-aes-gcm",
         "openssl-ciphers-static-rsa-names",
         "rfc5246-tls12-rsa-null-anon",
-        "adapter-openssl-evp"
+        "adapter-openssl-evp-05a642b945"
       ],
       "assessments": [],
       "outcomes": [],
@@ -7547,8 +8435,14 @@
         "AES256-SHA",
         "openssl.evp.cipher",
         "AES-128-GCM",
+        "AES-128-WRAP",
+        "AES-128-WRAP-PAD",
         "AES-192-GCM",
-        "AES-256-GCM"
+        "AES-192-WRAP",
+        "AES-192-WRAP-PAD",
+        "AES-256-GCM",
+        "AES-256-WRAP",
+        "AES-256-WRAP-PAD"
       ]
     },
     "bc": {
@@ -7569,7 +8463,31 @@
           "namespace": "bc.class",
           "value": "org.bouncycastle.crypto.digests.SHA256Digest",
           "sourceIds": [
-            "adapter-bc-class"
+            "adapter-bc-class-e240180719"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kw",
+          "selection": "identifier",
+          "role": "class",
+          "namespace": "bc.class",
+          "value": "org.bouncycastle.crypto.engines.AESWrapEngine",
+          "sourceIds": [
+            "adapter-bc-class-f12295108d"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kwp",
+          "selection": "identifier",
+          "role": "class",
+          "namespace": "bc.class",
+          "value": "org.bouncycastle.crypto.engines.AESWrapPadEngine",
+          "sourceIds": [
+            "adapter-bc-class-e2e210c400"
           ],
           "declared": {},
           "origin": "adapter"
@@ -7577,7 +8495,9 @@
       ],
       "usedBy": [],
       "sourceIds": [
-        "adapter-bc-class"
+        "adapter-bc-class-e240180719",
+        "adapter-bc-class-f12295108d",
+        "adapter-bc-class-e2e210c400"
       ],
       "assessments": [],
       "outcomes": [],
@@ -7586,7 +8506,9 @@
       "searchTerms": [
         "Bouncy Castle",
         "bc.class",
-        "org.bouncycastle.crypto.digests.SHA256Digest"
+        "org.bouncycastle.crypto.digests.SHA256Digest",
+        "org.bouncycastle.crypto.engines.AESWrapEngine",
+        "org.bouncycastle.crypto.engines.AESWrapPadEngine"
       ]
     },
     "go": {
@@ -7607,7 +8529,7 @@
           "namespace": "go.package",
           "value": "crypto/ecdsa",
           "sourceIds": [
-            "adapter-go-package"
+            "adapter-go-package-29887dd94e"
           ],
           "declared": {},
           "origin": "adapter"
@@ -7619,7 +8541,31 @@
           "namespace": "go.symbol",
           "value": "crypto/sha256.Sum256",
           "sourceIds": [
-            "adapter-go-symbol"
+            "adapter-go-symbol-8ffad9be53"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "sha-384",
+          "selection": "identifier",
+          "role": "symbol",
+          "namespace": "go.symbol",
+          "value": "crypto/sha512.Sum384",
+          "sourceIds": [
+            "adapter-go-symbol-aa44f56a32"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "sha-512",
+          "selection": "identifier",
+          "role": "symbol",
+          "namespace": "go.symbol",
+          "value": "crypto/sha512.Sum512",
+          "sourceIds": [
+            "adapter-go-symbol-0df05176a1"
           ],
           "declared": {},
           "origin": "adapter"
@@ -7627,8 +8573,10 @@
       ],
       "usedBy": [],
       "sourceIds": [
-        "adapter-go-package",
-        "adapter-go-symbol"
+        "adapter-go-package-29887dd94e",
+        "adapter-go-symbol-8ffad9be53",
+        "adapter-go-symbol-aa44f56a32",
+        "adapter-go-symbol-0df05176a1"
       ],
       "assessments": [],
       "outcomes": [],
@@ -7639,7 +8587,9 @@
         "go.package",
         "crypto/ecdsa",
         "go.symbol",
-        "crypto/sha256.Sum256"
+        "crypto/sha256.Sum256",
+        "crypto/sha512.Sum384",
+        "crypto/sha512.Sum512"
       ]
     },
     "gnark": {
@@ -7700,7 +8650,7 @@
           "namespace": "jca.signature",
           "value": "SHA256withRSA",
           "sourceIds": [
-            "adapter-jca-signature"
+            "adapter-jca-signature-94deb11a63"
           ],
           "declared": {
             "digestAlgorithm": "SHA-256"
@@ -7714,7 +8664,7 @@
           "namespace": "jca.signature",
           "value": "RSASSA-PSS",
           "sourceIds": [
-            "adapter-jca-signature"
+            "adapter-jca-signature-94deb11a63"
           ],
           "declared": {},
           "origin": "adapter"
@@ -7726,7 +8676,7 @@
           "namespace": "jca.mac",
           "value": "HmacSHA256",
           "sourceIds": [
-            "adapter-jca-mac"
+            "adapter-jca-mac-94deb11a63"
           ],
           "declared": {},
           "origin": "adapter"
@@ -7738,17 +8688,135 @@
           "namespace": "jca.cipher",
           "value": "AES/GCM/NoPadding",
           "sourceIds": [
-            "adapter-jca-cipher"
+            "adapter-jca-cipher-94deb11a63"
           ],
           "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kw",
+          "selection": "identifier",
+          "role": "cipher",
+          "namespace": "jca.cipher",
+          "value": "AESWrap",
+          "sourceIds": [
+            "adapter-jca-cipher-94deb11a63"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kw",
+          "selection": "identifier",
+          "role": "cipher",
+          "namespace": "jca.cipher",
+          "value": "AES/KW/NoPadding",
+          "sourceIds": [
+            "adapter-jca-cipher-94deb11a63"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kwp",
+          "selection": "identifier",
+          "role": "cipher",
+          "namespace": "jca.cipher",
+          "value": "AESWrapPad",
+          "sourceIds": [
+            "adapter-jca-cipher-94deb11a63"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kwp",
+          "selection": "identifier",
+          "role": "cipher",
+          "namespace": "jca.cipher",
+          "value": "AES/KWP/NoPadding",
+          "sourceIds": [
+            "adapter-jca-cipher-94deb11a63"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "ecdsa-signature-fips186",
+          "selection": "identifier",
+          "role": "signature",
+          "namespace": "jca.signature",
+          "value": "SHA256withECDSA",
+          "sourceIds": [
+            "adapter-jca-signature-94deb11a63"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-256"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "ecdsa-signature-fips186",
+          "selection": "identifier",
+          "role": "signature",
+          "namespace": "jca.signature",
+          "value": "SHA384withECDSA",
+          "sourceIds": [
+            "adapter-jca-signature-94deb11a63"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-384"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "rsassa-pkcs1-v1-5",
+          "selection": "identifier",
+          "role": "signature",
+          "namespace": "jca.signature",
+          "value": "SHA384withRSA",
+          "sourceIds": [
+            "adapter-jca-signature-94deb11a63"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-384"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "ecdsa-signature-fips186",
+          "selection": "identifier",
+          "role": "signature",
+          "namespace": "jca.signature",
+          "value": "SHA512withECDSA",
+          "sourceIds": [
+            "adapter-jca-signature-94deb11a63"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-512"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "rsassa-pkcs1-v1-5",
+          "selection": "identifier",
+          "role": "signature",
+          "namespace": "jca.signature",
+          "value": "SHA512withRSA",
+          "sourceIds": [
+            "adapter-jca-signature-94deb11a63"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-512"
+          },
           "origin": "adapter"
         }
       ],
       "usedBy": [],
       "sourceIds": [
-        "adapter-jca-signature",
-        "adapter-jca-mac",
-        "adapter-jca-cipher"
+        "adapter-jca-signature-94deb11a63",
+        "adapter-jca-mac-94deb11a63",
+        "adapter-jca-cipher-94deb11a63"
       ],
       "assessments": [],
       "outcomes": [],
@@ -7762,7 +8830,16 @@
         "jca.mac",
         "HmacSHA256",
         "jca.cipher",
-        "AES/GCM/NoPadding"
+        "AES/GCM/NoPadding",
+        "AESWrap",
+        "AES/KW/NoPadding",
+        "AESWrapPad",
+        "AES/KWP/NoPadding",
+        "SHA256withECDSA",
+        "SHA384withECDSA",
+        "SHA384withRSA",
+        "SHA512withECDSA",
+        "SHA512withRSA"
       ]
     },
     "pkcs11": {
@@ -7783,7 +8860,7 @@
           "namespace": "pkcs11.mechanism",
           "value": "CKM_RSA_PKCS_PSS",
           "sourceIds": [
-            "adapter-pkcs11-mechanism"
+            "adapter-pkcs11-mechanism-73e45d1b6a"
           ],
           "declared": {},
           "origin": "adapter"
@@ -7795,7 +8872,7 @@
           "namespace": "pkcs11.mechanism",
           "value": "CKM_SHA256_RSA_PKCS",
           "sourceIds": [
-            "adapter-pkcs11-mechanism"
+            "adapter-pkcs11-mechanism-73e45d1b6a"
           ],
           "declared": {
             "digestAlgorithm": "SHA-256"
@@ -7809,7 +8886,7 @@
           "namespace": "pkcs11.mechanism",
           "value": "CKM_SHA256_HMAC",
           "sourceIds": [
-            "adapter-pkcs11-mechanism"
+            "adapter-pkcs11-mechanism-73e45d1b6a"
           ],
           "declared": {},
           "origin": "adapter"
@@ -7821,19 +8898,156 @@
           "namespace": "pkcs11.mechanism",
           "value": "CKM_AES_GCM",
           "sourceIds": [
-            "adapter-pkcs11-mechanism"
+            "adapter-pkcs11-mechanism-73e45d1b6a"
           ],
           "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kw",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_AES_KEY_WRAP",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-ccb01eab7b"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "aes-kwp",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_AES_KEY_WRAP_KWP",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-ccb01eab7b"
+          ],
+          "declared": {},
+          "origin": "adapter"
+        },
+        {
+          "target": "ecdsa-signature-fips186",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_ECDSA_SHA256",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-73e45d1b6a"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-256"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "rsassa-pss",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_SHA256_RSA_PKCS_PSS",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-73e45d1b6a"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-256"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "ecdsa-signature-fips186",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_ECDSA_SHA384",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-73e45d1b6a"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-384"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "rsassa-pss",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_SHA384_RSA_PKCS_PSS",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-73e45d1b6a"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-384"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "rsassa-pkcs1-v1-5",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_SHA384_RSA_PKCS",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-73e45d1b6a"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-384"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "ecdsa-signature-fips186",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_ECDSA_SHA512",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-73e45d1b6a"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-512"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "rsassa-pss",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_SHA512_RSA_PKCS_PSS",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-73e45d1b6a"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-512"
+          },
+          "origin": "adapter"
+        },
+        {
+          "target": "rsassa-pkcs1-v1-5",
+          "selection": "identifier",
+          "role": "mechanism",
+          "namespace": "pkcs11.mechanism",
+          "value": "CKM_SHA512_RSA_PKCS",
+          "sourceIds": [
+            "adapter-pkcs11-mechanism-73e45d1b6a"
+          ],
+          "declared": {
+            "digestAlgorithm": "SHA-512"
+          },
           "origin": "adapter"
         }
       ],
       "usedBy": [],
       "sourceIds": [
-        "adapter-pkcs11-mechanism"
+        "adapter-pkcs11-mechanism-73e45d1b6a",
+        "adapter-pkcs11-mechanism-ccb01eab7b"
       ],
       "assessments": [],
       "outcomes": [],
-      "summary": "Selected token mechanisms from the Java 21 SunPKCS11 mapping table.",
+      "summary": "Selected Java 21 SunPKCS11 mappings and OASIS PKCS #11 v3.1 key wrap mechanisms.",
       "assessmentState": "navigation",
       "searchTerms": [
         "PKCS #11",
@@ -7841,7 +9055,17 @@
         "CKM_RSA_PKCS_PSS",
         "CKM_SHA256_RSA_PKCS",
         "CKM_SHA256_HMAC",
-        "CKM_AES_GCM"
+        "CKM_AES_GCM",
+        "CKM_AES_KEY_WRAP",
+        "CKM_AES_KEY_WRAP_KWP",
+        "CKM_ECDSA_SHA256",
+        "CKM_SHA256_RSA_PKCS_PSS",
+        "CKM_ECDSA_SHA384",
+        "CKM_SHA384_RSA_PKCS_PSS",
+        "CKM_SHA384_RSA_PKCS",
+        "CKM_ECDSA_SHA512",
+        "CKM_SHA512_RSA_PKCS_PSS",
+        "CKM_SHA512_RSA_PKCS"
       ]
     },
     "tls-1-3": {
@@ -7902,9 +9126,11 @@
           "target": "tls-aes-256-gcm-sha384",
           "role": "Cipher suite",
           "selection": "option",
-          "factIds": [],
+          "factIds": [
+            "tls-aes-256-gcm-sha384-definition"
+          ],
           "sourceIds": [
-            "tls13-parameters"
+            "rfc9846-tls13-suite-parameters"
           ],
           "origin": "catalogue"
         },
@@ -7912,9 +9138,35 @@
           "target": "tls-chacha20-poly1305-sha256",
           "role": "Cipher suite",
           "selection": "option",
-          "factIds": [],
+          "factIds": [
+            "tls-chacha20-poly1305-sha256-definition"
+          ],
           "sourceIds": [
-            "tls13-parameters"
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "tls-aes-128-ccm-sha256",
+          "role": "Cipher suite",
+          "selection": "option",
+          "factIds": [
+            "tls-aes-128-ccm-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "tls-aes-128-ccm-8-sha256",
+          "role": "Cipher suite",
+          "selection": "option",
+          "factIds": [
+            "tls-aes-128-ccm-8-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
           ],
           "origin": "catalogue"
         },
@@ -8054,6 +9306,7 @@
       "sourceIds": [
         "rfc9846-cipher-suite",
         "tls13-parameters",
+        "rfc9846-tls13-suite-parameters",
         "rfc10024-x25519mlkem768",
         "rfc10024-nist-curve-hybrids",
         "rfc9846-secp256r1-group",
@@ -8505,6 +9758,45 @@
             "pki-curves"
           ],
           "origin": "catalogue"
+        },
+        {
+          "target": "x509-ecdsa-with-sha256",
+          "role": "Issuer signature",
+          "selection": "option",
+          "factIds": [
+            "x509-ecdsa-with-sha256-definition"
+          ],
+          "sourceIds": [
+            "pki-fields",
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "x509-ecdsa-with-sha384",
+          "role": "Issuer signature",
+          "selection": "option",
+          "factIds": [
+            "x509-ecdsa-with-sha384-definition"
+          ],
+          "sourceIds": [
+            "pki-fields",
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "x509-ecdsa-with-sha512",
+          "role": "Issuer signature",
+          "selection": "option",
+          "factIds": [
+            "x509-ecdsa-with-sha512-definition"
+          ],
+          "sourceIds": [
+            "pki-fields",
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
         }
       ],
       "usedBy": [],
@@ -8512,7 +9804,8 @@
         "pki-fields",
         "rfc4055-rsa-sha256-signature-identifier",
         "rfc4055-rsa-public-key-identifier",
-        "pki-curves"
+        "pki-curves",
+        "rfc5758-ecdsa-sha2-identifiers"
       ],
       "assessments": [],
       "outcomes": [],
@@ -9892,6 +11185,10 @@
       ],
       "summary": "SEC 1 ECIES combines ephemeral elliptic-curve key agreement with key derivation, symmetric encryption and a MAC. Its setup selects algorithms and the parties may use shared information.",
       "definitionFact": "ecies-definition",
+      "scenarioLabels": {
+        "ecies-prime-curve-decision": "SEC 1 v2 ECIES · secp256r1",
+        "ecies-suci-profiles-decision": "5G SUCI · Profile A or B"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "ECIES",
@@ -10116,6 +11413,10 @@
       ],
       "summary": "PBES2 first derives a key from the password, then uses the derived key with the selected encryption scheme. Its ASN.1 parameters identify the KDF and encryption scheme separately.",
       "definitionFact": "pbes2-definition",
+      "scenarioLabels": {
+        "pbes2-des-cbc-pad-weak": "DES-CBC-Pad with known plaintext",
+        "pbes2-rc5-cbc-pad-short-key-weak": "RC5-CBC-Pad · 1–13 byte key with known plaintext"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "PBES2",
@@ -10313,6 +11614,10 @@
       ],
       "summary": "PBMAC1 derives a key from a password and applies the specified message authentication scheme. Its ASN.1 parameters identify the KDF and the MAC scheme separately.",
       "definitionFact": "pbmac1-definition",
+      "scenarioLabels": {
+        "pbmac1-pkcs12-short-key-search-bound-decision": "1–13 byte MAC key with verification context",
+        "pbmac1-pkcs12-short-key-review": "1–19 byte MAC key excluding 1–13 bytes with verification context"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "PBMAC1",
@@ -10962,6 +12267,30 @@
           "facts": [
             "tls-ecdhe-rsa-with-aes-128-gcm-sha256-openssl-name"
           ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-ecdhe-rsa-with-aes-128-gcm-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-ecdhe-aes-gcm"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0xC02F",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-ecdhe-rsa-with-aes-128-gcm-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-ecdhe-aes-gcm"
+          ]
         }
       ],
       "components": [
@@ -11037,7 +12366,8 @@
         "openssl.cipher",
         "ECDHE-RSA-AES128-GCM-SHA256",
         "iana.tls-cipher-suites",
-        "0xC0,0x2F"
+        "0xC0,0x2F",
+        "0xC02F"
       ]
     },
     "tls-ecdhe-rsa-with-aes-256-gcm-sha384": {
@@ -11062,6 +12392,30 @@
           "value": "ECDHE-RSA-AES256-GCM-SHA384",
           "facts": [
             "tls-ecdhe-rsa-with-aes-256-gcm-sha384-openssl-name"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-ecdhe-rsa-with-aes-256-gcm-sha384-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-ecdhe-aes-gcm"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0xC030",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-ecdhe-rsa-with-aes-256-gcm-sha384-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-ecdhe-aes-gcm"
           ]
         }
       ],
@@ -11138,7 +12492,8 @@
         "openssl.cipher",
         "ECDHE-RSA-AES256-GCM-SHA384",
         "iana.tls-cipher-suites",
-        "0xC0,0x30"
+        "0xC0,0x30",
+        "0xC030"
       ]
     },
     "tls-ecdhe-ecdsa-with-aes-128-gcm-sha256": {
@@ -11163,6 +12518,30 @@
           "value": "ECDHE-ECDSA-AES128-GCM-SHA256",
           "facts": [
             "tls-ecdhe-ecdsa-with-aes-128-gcm-sha256-openssl-name"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-ecdhe-ecdsa-with-aes-128-gcm-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-ecdhe-aes-gcm"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0xC02B",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-ecdhe-ecdsa-with-aes-128-gcm-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-ecdhe-aes-gcm"
           ]
         }
       ],
@@ -11239,7 +12618,8 @@
         "openssl.cipher",
         "ECDHE-ECDSA-AES128-GCM-SHA256",
         "iana.tls-cipher-suites",
-        "0xC0,0x2B"
+        "0xC0,0x2B",
+        "0xC02B"
       ]
     },
     "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384": {
@@ -11264,6 +12644,30 @@
           "value": "ECDHE-ECDSA-AES256-GCM-SHA384",
           "facts": [
             "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384-openssl-name"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-ecdhe-aes-gcm"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0xC02C",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-ecdhe-aes-gcm"
           ]
         }
       ],
@@ -11340,7 +12744,8 @@
         "openssl.cipher",
         "ECDHE-ECDSA-AES256-GCM-SHA384",
         "iana.tls-cipher-suites",
-        "0xC0,0x2C"
+        "0xC0,0x2C",
+        "0xC02C"
       ]
     },
     "tls-aes-128-gcm-sha256": {
@@ -11358,6 +12763,30 @@
           "value": "0x13,0x01",
           "facts": [
             "tls-1301-registration"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_AES_128_GCM_SHA256",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-1301-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1301"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x1301",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-1301-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1301"
           ]
         }
       ],
@@ -11415,7 +12844,408 @@
         "TLS_AES_128_GCM_SHA256",
         "TLS 1.3 · AES-128-GCM + SHA-256",
         "iana.tls-cipher-suites",
-        "0x13,0x01"
+        "0x13,0x01",
+        "0x1301"
+      ]
+    },
+    "tls-aes-256-gcm-sha384": {
+      "id": "tls-aes-256-gcm-sha384",
+      "dimension": "protocols",
+      "group": "TLS methods and legacy versions",
+      "entityId": "tls-aes-256-gcm-sha384",
+      "kind": "registry_mapping",
+      "name": "TLS_AES_256_GCM_SHA384",
+      "displayName": "TLS 1.3 · AES-256-GCM + SHA-384",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x13,0x02",
+          "facts": [
+            "tls-aes-256-gcm-sha384-registration"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_AES_256_GCM_SHA384",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-aes-256-gcm-sha384-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1302-1305"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x1302",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-aes-256-gcm-sha384-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1302-1305"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "aes-256-gcm",
+          "role": "Record protection",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-256-gcm-sha384-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "hkdf",
+          "role": "Key derivation",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-256-gcm-sha384-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "sha-384",
+          "role": "HKDF and transcript hash",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-256-gcm-sha384-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "tls-1-3"
+      ],
+      "sourceIds": [
+        "rfc9846-tls13-suite-parameters",
+        "iana-tls-cipher-suites-1302-1305"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "TLS 1.3 uses AES-256-GCM for record protection and SHA-384 for HKDF and the transcript hash. Key exchange and authentication are selected separately.",
+      "definitionFact": "tls-aes-256-gcm-sha384-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS 1.3 · AES-256-GCM + SHA-384",
+        "iana.tls-cipher-suites",
+        "0x13,0x02",
+        "0x1302"
+      ]
+    },
+    "tls-chacha20-poly1305-sha256": {
+      "id": "tls-chacha20-poly1305-sha256",
+      "dimension": "protocols",
+      "group": "TLS methods and legacy versions",
+      "entityId": "tls-chacha20-poly1305-sha256",
+      "kind": "registry_mapping",
+      "name": "TLS_CHACHA20_POLY1305_SHA256",
+      "displayName": "TLS 1.3 · ChaCha20-Poly1305 + SHA-256",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x13,0x03",
+          "facts": [
+            "tls-chacha20-poly1305-sha256-registration"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_CHACHA20_POLY1305_SHA256",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-chacha20-poly1305-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1302-1305"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x1303",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-chacha20-poly1305-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1302-1305"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "chacha20-poly1305",
+          "role": "Record protection",
+          "selection": "fixed",
+          "factIds": [
+            "tls-chacha20-poly1305-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "hkdf",
+          "role": "Key derivation",
+          "selection": "fixed",
+          "factIds": [
+            "tls-chacha20-poly1305-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "sha-256",
+          "role": "HKDF and transcript hash",
+          "selection": "fixed",
+          "factIds": [
+            "tls-chacha20-poly1305-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "tls-1-3"
+      ],
+      "sourceIds": [
+        "rfc9846-tls13-suite-parameters",
+        "iana-tls-cipher-suites-1302-1305"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "TLS 1.3 uses ChaCha20-Poly1305 for record protection and SHA-256 for HKDF and the transcript hash. Key exchange and authentication are selected separately.",
+      "definitionFact": "tls-chacha20-poly1305-sha256-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "TLS_CHACHA20_POLY1305_SHA256",
+        "TLS 1.3 · ChaCha20-Poly1305 + SHA-256",
+        "iana.tls-cipher-suites",
+        "0x13,0x03",
+        "0x1303"
+      ]
+    },
+    "tls-aes-128-ccm-sha256": {
+      "id": "tls-aes-128-ccm-sha256",
+      "dimension": "protocols",
+      "group": "TLS methods and legacy versions",
+      "entityId": "tls-aes-128-ccm-sha256",
+      "kind": "registry_mapping",
+      "name": "TLS_AES_128_CCM_SHA256",
+      "displayName": "TLS 1.3 · AES-128-CCM + SHA-256",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x13,0x04",
+          "facts": [
+            "tls-aes-128-ccm-sha256-registration"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_AES_128_CCM_SHA256",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-aes-128-ccm-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1302-1305"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x1304",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-aes-128-ccm-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1302-1305"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "aes-128-ccm",
+          "role": "Record protection",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-128-ccm-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "hkdf",
+          "role": "Key derivation",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-128-ccm-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "sha-256",
+          "role": "HKDF and transcript hash",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-128-ccm-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "tls-1-3"
+      ],
+      "sourceIds": [
+        "rfc9846-tls13-suite-parameters",
+        "iana-tls-cipher-suites-1302-1305"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "TLS 1.3 uses AES-128-CCM for record protection and SHA-256 for HKDF and the transcript hash. Key exchange and authentication are selected separately.",
+      "definitionFact": "tls-aes-128-ccm-sha256-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "TLS_AES_128_CCM_SHA256",
+        "TLS 1.3 · AES-128-CCM + SHA-256",
+        "iana.tls-cipher-suites",
+        "0x13,0x04",
+        "0x1304"
+      ]
+    },
+    "tls-aes-128-ccm-8-sha256": {
+      "id": "tls-aes-128-ccm-8-sha256",
+      "dimension": "protocols",
+      "group": "TLS methods and legacy versions",
+      "entityId": "tls-aes-128-ccm-8-sha256",
+      "kind": "registry_mapping",
+      "name": "TLS_AES_128_CCM_8_SHA256",
+      "displayName": "TLS 1.3 · AES-128-CCM-8 + SHA-256",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x13,0x05",
+          "facts": [
+            "tls-aes-128-ccm-8-sha256-registration"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_AES_128_CCM_8_SHA256",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-aes-128-ccm-8-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1302-1305"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x1305",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-aes-128-ccm-8-sha256-registration"
+          ],
+          "sourceIds": [
+            "iana-tls-cipher-suites-1302-1305"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "aes-128-ccm-8",
+          "role": "Record protection",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-128-ccm-8-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "hkdf",
+          "role": "Key derivation",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-128-ccm-8-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "sha-256",
+          "role": "HKDF and transcript hash",
+          "selection": "fixed",
+          "factIds": [
+            "tls-aes-128-ccm-8-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc9846-tls13-suite-parameters"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "tls-1-3"
+      ],
+      "sourceIds": [
+        "rfc9846-tls13-suite-parameters",
+        "iana-tls-cipher-suites-1302-1305"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "TLS 1.3 uses AES-128-CCM-8 for record protection and SHA-256 for HKDF and the transcript hash. Key exchange and authentication are selected separately.",
+      "definitionFact": "tls-aes-128-ccm-8-sha256-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "TLS_AES_128_CCM_8_SHA256",
+        "TLS 1.3 · AES-128-CCM-8 + SHA-256",
+        "iana.tls-cipher-suites",
+        "0x13,0x05",
+        "0x1305"
       ]
     },
     "tls-rsa-with-aes-256-cbc-sha": {
@@ -11442,6 +13272,32 @@
           "value": "AES256-SHA",
           "facts": [
             "tls-rsa-with-aes-256-cbc-sha-definition"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "TLS_RSA_WITH_AES_256_CBC_SHA",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-rsa-with-aes-256-cbc-sha-definition"
+          ],
+          "sourceIds": [
+            "openssl-ciphers-static-rsa-names",
+            "rfc5246-tls12-rsa-null-anon"
+          ]
+        },
+        {
+          "namespace": "iana.tls-cipher-suites",
+          "value": "0x0035",
+          "origin": "adapter",
+          "declared": {},
+          "facts": [
+            "tls-rsa-with-aes-256-cbc-sha-definition"
+          ],
+          "sourceIds": [
+            "openssl-ciphers-static-rsa-names",
+            "rfc5246-tls12-rsa-null-anon"
           ]
         }
       ],
@@ -11572,7 +13428,8 @@
         "AES256-SHA",
         "openssl.cipher",
         "iana.tls-cipher-suites",
-        "0x00,0x35"
+        "0x00,0x35",
+        "0x0035"
       ]
     },
     "tls-ecdsa-secp256r1-sha256": {
@@ -12114,133 +13971,6 @@
         "iana.tls-supported-groups",
         "4589",
         "Hybrid key exchange"
-      ]
-    },
-    "tls-aes-256-gcm-sha384": {
-      "id": "tls-aes-256-gcm-sha384",
-      "dimension": "protocols",
-      "group": "TLS methods and legacy versions",
-      "entityId": null,
-      "kind": "profile",
-      "name": "TLS_AES_256_GCM_SHA384",
-      "displayName": "TLS 1.3 · AES-256-GCM + SHA-384",
-      "aliases": [],
-      "identifiers": [],
-      "components": [
-        {
-          "target": "aes-256-gcm",
-          "role": "Record protection",
-          "selection": "fixed",
-          "context": "AES-256-GCM",
-          "factIds": [],
-          "sourceIds": [
-            "tls13-parameters"
-          ],
-          "origin": "catalogue"
-        },
-        {
-          "target": "hkdf",
-          "role": "Key derivation",
-          "selection": "fixed",
-          "factIds": [],
-          "sourceIds": [
-            "tls13-parameters"
-          ],
-          "origin": "catalogue"
-        },
-        {
-          "target": "sha-384",
-          "role": "HKDF and transcript hash",
-          "selection": "fixed",
-          "factIds": [],
-          "sourceIds": [
-            "tls13-parameters"
-          ],
-          "origin": "catalogue"
-        }
-      ],
-      "usedBy": [
-        "tls-1-3"
-      ],
-      "sourceIds": [
-        "tls13-parameters"
-      ],
-      "assessments": [],
-      "outcomes": [],
-      "summary": "TLS 1.3 suite 0x1302. AES-256-GCM protects records. SHA-384 is used for HKDF and the transcript.",
-      "assessmentState": "navigation",
-      "searchTerms": [
-        "TLS_AES_256_GCM_SHA384",
-        "TLS 1.3 · AES-256-GCM + SHA-384"
-      ]
-    },
-    "tls-chacha20-poly1305-sha256": {
-      "id": "tls-chacha20-poly1305-sha256",
-      "dimension": "protocols",
-      "group": "TLS methods and legacy versions",
-      "entityId": null,
-      "kind": "profile",
-      "name": "TLS_CHACHA20_POLY1305_SHA256",
-      "displayName": "TLS 1.3 · ChaCha20-Poly1305 + SHA-256",
-      "aliases": [],
-      "identifiers": [],
-      "components": [
-        {
-          "target": "chacha20",
-          "role": "Record protection",
-          "selection": "fixed",
-          "context": "ChaCha20-Poly1305",
-          "factIds": [],
-          "sourceIds": [
-            "tls13-parameters"
-          ],
-          "origin": "catalogue"
-        },
-        {
-          "target": "poly1305",
-          "role": "Record protection",
-          "selection": "fixed",
-          "context": "ChaCha20-Poly1305",
-          "factIds": [],
-          "sourceIds": [
-            "tls13-parameters"
-          ],
-          "origin": "catalogue"
-        },
-        {
-          "target": "hkdf",
-          "role": "Key derivation",
-          "selection": "fixed",
-          "factIds": [],
-          "sourceIds": [
-            "tls13-parameters"
-          ],
-          "origin": "catalogue"
-        },
-        {
-          "target": "sha-256",
-          "role": "HKDF and transcript hash",
-          "selection": "fixed",
-          "factIds": [],
-          "sourceIds": [
-            "tls13-parameters"
-          ],
-          "origin": "catalogue"
-        }
-      ],
-      "usedBy": [
-        "tls-1-3"
-      ],
-      "sourceIds": [
-        "tls13-parameters"
-      ],
-      "assessments": [],
-      "outcomes": [],
-      "summary": "TLS 1.3 suite 0x1303. ChaCha20-Poly1305 protects records. SHA-256 is used for HKDF and the transcript.",
-      "assessmentState": "navigation",
-      "searchTerms": [
-        "TLS_CHACHA20_POLY1305_SHA256",
-        "TLS 1.3 · ChaCha20-Poly1305 + SHA-256"
       ]
     },
     "ssh-curve25519-sha256": {
@@ -13192,12 +14922,203 @@
       ],
       "summary": "sha256WithRSAEncryption identifies an RSASSA-PKCS1-v1_5 signature with SHA-256. The modulus bit length is obtained from the signing key independently of this identifier.",
       "definitionFact": "x509-sha256-with-rsa-encryption-signature",
+      "scenarioLabels": {
+        "rsa-short-sig-r16-a@x509-sha256-with-rsa-encryption-signature/rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length < 2048 bits",
+        "rsa-2048-signature-authenticity@x509-sha256-with-rsa-encryption-signature/rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length = 2048 bits",
+        "rsa-long-signature-authenticity@x509-sha256-with-rsa-encryption-signature/rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length > 2048 bits"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "sha256WithRSAEncryption",
         "X.509 · RSA PKCS #1 v1.5 + SHA-256",
         "asn1.oid",
         "1.2.840.113549.1.1.11"
+      ]
+    },
+    "x509-ecdsa-with-sha256": {
+      "id": "x509-ecdsa-with-sha256",
+      "dimension": "protocols",
+      "group": "Certificate and JWS identifiers",
+      "entityId": "x509-ecdsa-with-sha256",
+      "kind": "registry_mapping",
+      "name": "ecdsa-with-SHA256",
+      "displayName": "X.509 · ECDSA + SHA-256",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "1.2.840.10045.4.3.2",
+          "facts": [
+            "x509-ecdsa-with-sha256-definition"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "ecdsa-signature-fips186",
+          "role": "Signature algorithm",
+          "selection": "fixed",
+          "factIds": [
+            "x509-ecdsa-with-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "sha-256",
+          "role": "Signature hash",
+          "selection": "fixed",
+          "factIds": [
+            "x509-ecdsa-with-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "x509"
+      ],
+      "sourceIds": [
+        "rfc5758-ecdsa-sha2-identifiers"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "This X.509 signature identifier specifies ECDSA with SHA-256. The signing curve must be established separately.",
+      "definitionFact": "x509-ecdsa-with-sha256-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "ecdsa-with-SHA256",
+        "X.509 · ECDSA + SHA-256",
+        "asn1.oid",
+        "1.2.840.10045.4.3.2"
+      ]
+    },
+    "x509-ecdsa-with-sha384": {
+      "id": "x509-ecdsa-with-sha384",
+      "dimension": "protocols",
+      "group": "Certificate and JWS identifiers",
+      "entityId": "x509-ecdsa-with-sha384",
+      "kind": "registry_mapping",
+      "name": "ecdsa-with-SHA384",
+      "displayName": "X.509 · ECDSA + SHA-384",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "1.2.840.10045.4.3.3",
+          "facts": [
+            "x509-ecdsa-with-sha384-definition"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "ecdsa-signature-fips186",
+          "role": "Signature algorithm",
+          "selection": "fixed",
+          "factIds": [
+            "x509-ecdsa-with-sha384-definition"
+          ],
+          "sourceIds": [
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "sha-384",
+          "role": "Signature hash",
+          "selection": "fixed",
+          "factIds": [
+            "x509-ecdsa-with-sha384-definition"
+          ],
+          "sourceIds": [
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "x509"
+      ],
+      "sourceIds": [
+        "rfc5758-ecdsa-sha2-identifiers"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "This X.509 signature identifier specifies ECDSA with SHA-384. The signing curve must be established separately.",
+      "definitionFact": "x509-ecdsa-with-sha384-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "ecdsa-with-SHA384",
+        "X.509 · ECDSA + SHA-384",
+        "asn1.oid",
+        "1.2.840.10045.4.3.3"
+      ]
+    },
+    "x509-ecdsa-with-sha512": {
+      "id": "x509-ecdsa-with-sha512",
+      "dimension": "protocols",
+      "group": "Certificate and JWS identifiers",
+      "entityId": "x509-ecdsa-with-sha512",
+      "kind": "registry_mapping",
+      "name": "ecdsa-with-SHA512",
+      "displayName": "X.509 · ECDSA + SHA-512",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "asn1.oid",
+          "value": "1.2.840.10045.4.3.4",
+          "facts": [
+            "x509-ecdsa-with-sha512-definition"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "target": "ecdsa-signature-fips186",
+          "role": "Signature algorithm",
+          "selection": "fixed",
+          "factIds": [
+            "x509-ecdsa-with-sha512-definition"
+          ],
+          "sourceIds": [
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "sha-512",
+          "role": "Signature hash",
+          "selection": "fixed",
+          "factIds": [
+            "x509-ecdsa-with-sha512-definition"
+          ],
+          "sourceIds": [
+            "rfc5758-ecdsa-sha2-identifiers"
+          ],
+          "origin": "catalogue"
+        }
+      ],
+      "usedBy": [
+        "x509"
+      ],
+      "sourceIds": [
+        "rfc5758-ecdsa-sha2-identifiers"
+      ],
+      "assessments": [],
+      "outcomes": [],
+      "summary": "This X.509 signature identifier specifies ECDSA with SHA-512. The signing curve must be established separately.",
+      "definitionFact": "x509-ecdsa-with-sha512-definition",
+      "assessmentState": "unassessed",
+      "searchTerms": [
+        "ecdsa-with-SHA512",
+        "X.509 · ECDSA + SHA-512",
+        "asn1.oid",
+        "1.2.840.10045.4.3.4"
       ]
     },
     "jose-rs256": {
@@ -13428,6 +15349,11 @@
       ],
       "summary": "RS256 signs and verifies the JWS Signing Input using RSASSA-PKCS1-v1_5 with SHA-256.",
       "definitionFact": "jose-rs256-settings",
+      "scenarioLabels": {
+        "rsa-short-sig-r16-a@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length < 2048 bits",
+        "rsa-2048-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length = 2048 bits",
+        "rsa-long-signature-authenticity@jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding": "Observed modulus length > 2048 bits"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "RS256",
@@ -13740,6 +15666,11 @@
       ],
       "summary": "PS256 specifies RSASSA-PSS with SHA-256 for both the signature hash and MGF1. The salt length equals the hash output length of 32 bytes.",
       "definitionFact": "jose-ps256-settings",
+      "scenarioLabels": {
+        "rsa-short-sig-r16-a@jose-ps256-settings/rsassa-pss-rsa-binding": "Observed modulus length < 2048 bits",
+        "rsa-2048-signature-authenticity@jose-ps256-settings/rsassa-pss-rsa-binding": "Observed modulus length = 2048 bits",
+        "rsa-long-signature-authenticity@jose-ps256-settings/rsassa-pss-rsa-binding": "Observed modulus length > 2048 bits"
+      },
       "assessmentState": "scoped",
       "searchTerms": [
         "PS256",
@@ -14367,6 +16298,41 @@
       "version": "November 2007 (Standards Track)",
       "locator": "§3.2, AES-GCM key-size identifiers, the id-aes256-GCM ASN.1 definition, and GCMParameters."
     },
+    "rfc5116-aead-aes-128-ccm": {
+      "publisher": "RFC Editor",
+      "title": "An Interface and Algorithms for Authenticated Encryption",
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-5.3",
+      "version": "January 2008, Standards Track",
+      "locator": "§5.3, AEAD_AES_128_CCM key and authentication tag lengths."
+    },
+    "rfc6655-aead-aes-128-ccm-8": {
+      "publisher": "RFC Editor",
+      "title": "AES-CCM Cipher Suites for Transport Layer Security (TLS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc6655.html#section-6.1",
+      "version": "July 2012, Standards Track",
+      "locator": "§6.1, AEAD_AES_128_CCM_8 and the length of the integrity check value."
+    },
+    "nist-sp800-38f-kw-kwp": {
+      "publisher": "NIST",
+      "title": "Recommendation for Block Cipher Modes of Operation: Methods for Key Wrapping",
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/f/final",
+      "version": "December 2012, final",
+      "locator": "Abstract, AES Key Wrap (KW) and AES Key Wrap With Padding (KWP) modes."
+    },
+    "rfc3394-wrap-identifiers": {
+      "publisher": "RFC Editor",
+      "title": "Advanced Encryption Standard (AES) Key Wrap Algorithm",
+      "url": "https://www.rfc-editor.org/rfc/rfc3394.html#section-3",
+      "version": "September 2002, Informational",
+      "locator": "§3, default initial value and id-aes128-wrap, id-aes192-wrap and id-aes256-wrap identifiers."
+    },
+    "rfc5649-padded-wrap-identifiers": {
+      "publisher": "RFC Editor",
+      "title": "Advanced Encryption Standard (AES) Key Wrap with Padding Algorithm",
+      "url": "https://www.rfc-editor.org/rfc/rfc5649.html#section-5",
+      "version": "August 2009, Informational",
+      "locator": "§5, separate wrap and wrap-pad object identifiers for each key-encryption key size."
+    },
     "rfc8439-chacha20-definition": {
       "publisher": "RFC Editor",
       "title": "ChaCha20 and Poly1305 for IETF Protocols",
@@ -14401,6 +16367,13 @@
       "url": "https://english.aivd.nl/site/binaries/site-content/collections/documents/2024/12/3/the-pqc-migration-handbook/The%2BPQC%2BMigration%2BHandbook%2B.pdf",
       "version": "2nd edition",
       "locator": "§4.2 Table 4.1, MAC and stream cipher recommendations, and §6.3.1 ChaCha20 entry on p. 91."
+    },
+    "rfc8439-aead-chacha20-poly1305": {
+      "publisher": "RFC Editor",
+      "title": "ChaCha20 and Poly1305 for IETF Protocols",
+      "url": "https://www.rfc-editor.org/rfc/rfc8439.html#section-2.8",
+      "version": "June 2018, Informational",
+      "locator": "§2.8, AEAD_CHACHA20_POLY1305 construction and inputs."
     },
     "fips46-3-des-specification": {
       "publisher": "National Institute of Standards and Technology",
@@ -15074,6 +17047,20 @@
       "version": null,
       "locator": "TLS Cipher Suites table, row with Value 0x13,0x01. In the official XML, registry[@id=\"tls-parameters-4\"]/record[value=\"0x13,0x01\"] has date=\"2018-05-29\" and updated=\"2025-08-12\". The earlier snapshot recorded the root registry Last Updated value of 2026-11-05."
     },
+    "rfc9846-tls13-suite-parameters": {
+      "publisher": "RFC Editor",
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#appendix-B.4",
+      "version": "July 2026, Standards Track",
+      "locator": "Appendix B.4, Tables 4 and 5, AEAD and HKDF / transcript hash for 0x1302 through 0x1305. §1.3 separates authentication and key exchange."
+    },
+    "iana-tls-cipher-suites-1302-1305": {
+      "publisher": "Internet Assigned Numbers Authority (IANA)",
+      "title": "Transport Layer Security (TLS) Parameters",
+      "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4",
+      "version": null,
+      "locator": "registry[@id=\"tls-parameters-4\"]/record[value=\"0x13,0x02\" or value=\"0x13,0x03\" or value=\"0x13,0x04\" or value=\"0x13,0x05\"], Value and Description columns only."
+    },
     "openssl-ciphers-static-rsa-names": {
       "publisher": "OpenSSL Project",
       "title": "openssl-ciphers",
@@ -15150,6 +17137,13 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4055.html#section-5",
       "version": "June 2005 (Standards Track)",
       "locator": "§5, sha256WithRSAEncryption algorithm identifier and signature encoding; §6, pkcs-1 and sha256WithRSAEncryption ASN.1 definitions."
+    },
+    "rfc5758-ecdsa-sha2-identifiers": {
+      "publisher": "RFC Editor",
+      "title": "Internet X.509 Public Key Infrastructure: Additional Algorithms and Identifiers for DSA and ECDSA",
+      "url": "https://www.rfc-editor.org/rfc/rfc5758.html#section-3.2",
+      "version": "January 2010, Standards Track",
+      "locator": "§3.2, ecdsa-with-SHA256, ecdsa-with-SHA384 and ecdsa-with-SHA512 signature identifiers."
     },
     "rfc7518-jose-rs": {
       "publisher": "Internet Engineering Task Force (IETF)",
@@ -15403,45 +17397,138 @@
       "locator": "Request verification and response methods 1 and 2",
       "url": "https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_CryptogramAuthResponse.html"
     },
-    "adapter-jca-signature": {
+    "curve-oids": {
+      "title": "Elliptic Curve Cryptography Subject Public Key Information",
+      "publisher": "RFC Editor",
+      "version": "RFC 5480",
+      "locator": "§2.1.1.1, secp384r1 and secp521r1",
+      "url": "https://www.rfc-editor.org/rfc/rfc5480#section-2.1.1.1"
+    },
+    "ml-dsa-oids": {
+      "title": "ML-DSA identifiers in X.509",
+      "publisher": "RFC Editor",
+      "version": "RFC 9881",
+      "locator": "§2, id-ml-dsa-44, id-ml-dsa-65 and id-ml-dsa-87",
+      "url": "https://www.rfc-editor.org/rfc/rfc9881#section-2"
+    },
+    "sha2-oids": {
+      "title": "Cryptographic Algorithm Object Registration",
+      "publisher": "NIST",
+      "version": "Registry checked 2026-12-21",
+      "locator": "Hash algorithms, id-sha256, id-sha384 and id-sha512",
+      "url": "https://csrc.nist.gov/projects/computer-security-objects-register/algorithm-registration"
+    },
+    "iana-group-labels": {
+      "title": "TLS Supported Groups",
+      "publisher": "IANA",
+      "version": "Registry checked 2026-12-21",
+      "locator": "NamedGroup values 23–25, 29–33 including the TLS 1.3 Brainpool names",
+      "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8"
+    },
+    "adapter-inventory.rsa-modulus": {
+      "title": "PKCS #1: RSA Cryptography Specifications Version 2.2",
+      "publisher": "RFC Editor",
+      "version": "RFC 8017",
+      "locator": "§3.1, modulus n. RSA-3072 and RSA-4096 are local size labels.",
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-3.1"
+    },
+    "adapter-inventory.signature": {
+      "title": "PKCS #1: RSA Cryptography Specifications Version 2.2",
+      "publisher": "RFC Editor",
+      "version": "RFC 8017",
+      "locator": "§8.1, RSASSA-PSS. RSA-PSS is a search alias.",
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-8.1"
+    },
+    "adapter-jca-signature-94deb11a63": {
+      "publisher": "Oracle",
+      "version": "Java SE 21",
       "title": "Java JCA / JCE · signature",
-      "locator": "Java SE 21 standard algorithm names and cipher transformations.",
+      "locator": "Standard Algorithm Names, signature names",
       "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html"
     },
-    "adapter-jca-mac": {
+    "adapter-jca-mac-94deb11a63": {
+      "publisher": "Oracle",
+      "version": "Java SE 21",
       "title": "Java JCA / JCE · mac",
-      "locator": "Java SE 21 standard algorithm names and cipher transformations.",
+      "locator": "Standard Algorithm Names, mac names",
       "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html"
     },
-    "adapter-jca-cipher": {
+    "adapter-jca-cipher-94deb11a63": {
+      "publisher": "Oracle",
+      "version": "Java SE 21",
       "title": "Java JCA / JCE · cipher",
-      "locator": "Java SE 21 standard algorithm names and cipher transformations.",
+      "locator": "Standard Algorithm Names, cipher names",
       "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html"
     },
-    "adapter-pkcs11-mechanism": {
+    "adapter-pkcs11-mechanism-73e45d1b6a": {
+      "publisher": "Oracle",
+      "version": "Java SE 21",
       "title": "PKCS #11 · mechanism",
-      "locator": "Selected token mechanisms from the Java 21 SunPKCS11 mapping table.",
+      "locator": "SunPKCS11 provider mapping table, Cipher, Mac and Signature mechanisms",
       "url": "https://docs.oracle.com/en/java/javase/21/security/pkcs11-reference-guide1.html"
     },
-    "adapter-openssl-evp": {
-      "title": "OpenSSL · evp",
-      "locator": "TLS cipher strings and OpenSSL 3.5 EVP cipher names.",
-      "url": "https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/"
+    "adapter-pkcs11-mechanism-ccb01eab7b": {
+      "publisher": "OASIS",
+      "version": "3.1",
+      "title": "PKCS #11 Specification Version 3.1",
+      "locator": "§§6.16.1–6.16.3, CKM_AES_KEY_WRAP and CKM_AES_KEY_WRAP_KWP. Check IV and input formatting separately.",
+      "url": "https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/os/pkcs11-spec-v3.1-os.html"
     },
-    "adapter-go-package": {
+    "adapter-go-package-29887dd94e": {
+      "publisher": "Go",
+      "version": "go1.24.0",
       "title": "Go cryptography · package",
-      "locator": "Package and symbol names from the Go 1.24.0 standard library.",
+      "locator": "crypto/ecdsa",
       "url": "https://pkg.go.dev/crypto/ecdsa@go1.24.0"
     },
-    "adapter-go-symbol": {
+    "adapter-go-symbol-8ffad9be53": {
+      "publisher": "Go",
+      "version": "go1.24.0",
       "title": "Go cryptography · symbol",
-      "locator": "Package and symbol names from the Go 1.24.0 standard library.",
+      "locator": "crypto/sha256.Sum256",
       "url": "https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256"
     },
-    "adapter-bc-class": {
+    "adapter-go-symbol-aa44f56a32": {
+      "publisher": "Go",
+      "version": "go1.24.0",
+      "title": "Go cryptography · symbol",
+      "locator": "crypto/sha512.Sum384",
+      "url": "https://pkg.go.dev/crypto/sha512@go1.24.0#Sum384"
+    },
+    "adapter-go-symbol-0df05176a1": {
+      "publisher": "Go",
+      "version": "go1.24.0",
+      "title": "Go cryptography · symbol",
+      "locator": "crypto/sha512.Sum512",
+      "url": "https://pkg.go.dev/crypto/sha512@go1.24.0#Sum512"
+    },
+    "adapter-bc-class-e240180719": {
+      "publisher": "Bouncy Castle",
+      "version": "prov 1.87",
       "title": "Bouncy Castle · class",
-      "locator": "Selected Java class names from the prov 1.87 API.",
+      "locator": "org.bouncycastle.crypto.digests.SHA256Digest",
       "url": "https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/digests/SHA256Digest.html"
+    },
+    "adapter-bc-class-f12295108d": {
+      "publisher": "Bouncy Castle",
+      "version": "prov 1.87",
+      "title": "Bouncy Castle · class",
+      "locator": "org.bouncycastle.crypto.engines.AESWrapEngine",
+      "url": "https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/engines/AESWrapEngine.html"
+    },
+    "adapter-bc-class-e2e210c400": {
+      "publisher": "Bouncy Castle",
+      "version": "prov 1.87",
+      "title": "Bouncy Castle · class",
+      "locator": "org.bouncycastle.crypto.engines.AESWrapPadEngine",
+      "url": "https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/engines/AESWrapPadEngine.html"
+    },
+    "adapter-openssl-evp-05a642b945": {
+      "publisher": "OpenSSL",
+      "version": "3.5",
+      "title": "OpenSSL · evp",
+      "locator": "EVP_CIPHER-AES, GCM, WRAP and WRAP-PAD names",
+      "url": "https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/"
     }
   }
 }

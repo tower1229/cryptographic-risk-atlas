@@ -41,6 +41,12 @@
       "after_sha256": "9c84f884637c7fd0fd9921e8df9d6d2086fc1dea67d528a4e18651eb0e054860",
       "receipt": "banking-identities.review.json",
       "receipt_sha256": "4a797b844e81de358b2d2ad334d839f50d52c460542a0f74b155b26d489e4a5a"
+    },
+    {
+      "before_commit": "ea6ff90de7bceaaa983a5354ed557782929c5ac86fd205ab9b70d68e9e8c64e1",
+      "after_sha256": "52dfde4c07a8c09e5327ee6904b9c7d476a94887c3045a13d5725639cd09da36",
+      "receipt": "banking-core-identifiers.review.json",
+      "receipt_sha256": "12be366edd618a4c93828a3491ad11fd78c99ff1aa04e9535c3955332daa49bf"
     }
   ]
 }

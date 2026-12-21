@@ -2,22 +2,22 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:832b0edc41f70c773cb16cf05670f5e8029e55143cb726f35c5ed97780fd9c3b",
+    "dataRevision": "sha256:3f0c08ebf60529afc98dfe430cb2ea0405e4ab8839a01a73efbc61a9f1b3a962",
     "methodologyRevision": "0.3.2",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
   "database": {
     "entities": {
-      "total": 277,
+      "total": 289,
       "byKind": {
-        "scheme": 164,
+        "scheme": 169,
         "configuration": 50,
-        "registry_mapping": 37,
+        "registry_mapping": 44,
         "composite": 26
       }
     },
-    "evidenceRecords": 415,
-    "facts": 1154,
+    "evidenceRecords": 424,
+    "facts": 1176,
     "directAssessments": {
       "total": 278,
       "byStatus": {

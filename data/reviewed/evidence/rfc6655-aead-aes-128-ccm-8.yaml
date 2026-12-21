@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc6655-aead-aes-128-ccm-8
+publisher: RFC Editor
+title: AES-CCM Cipher Suites for Transport Layer Security (TLS)
+url: https://www.rfc-editor.org/rfc/rfc6655.html#section-6.1
+document_id: RFC 6655
+document_version: July 2012, Standards Track
+locator: §6.1, AEAD_AES_128_CCM_8 and the length of the integrity check value.
+source_published_at: 2012-07
+accessed_at: 2026-12-21T04:58:53Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary. Refer to the original publication for terms.
+reviewed_at: 2026-12-21T05:01:17.835Z

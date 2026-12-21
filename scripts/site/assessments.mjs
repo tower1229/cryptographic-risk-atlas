@@ -49,7 +49,7 @@ function specialTitle({ id, scope }) {
   }
 }
 
-function titles(group) {
+export function scenarioTitles(group) {
   const scopes = group.map(d => d.scope);
   const unique = values => values.every(v => typeof v === 'string' && v.length) && new Set(values).size === group.length;
   const special = group.map(specialTitle);
@@ -76,7 +76,7 @@ function titles(group) {
 export function assessmentGroups(rows, level, render) {
   return [...Map.groupBy(rows, d => d.scope.property)].map(([property, group]) => {
     if (group.length === 1) return render(group[0]);
-    const names = titles(group);
+    const names = scenarioTitles(group);
     const heading = property[0].toUpperCase() + property.slice(1).replaceAll('-', ' ');
     return `<div class="property-group"><h${level} class="property-title">${esc(heading)}<small>${group.length} scenarios</small></h${level}>
       ${group.map((d, i) => render(d, names[i])).join('')}</div>`;

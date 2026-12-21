@@ -40,8 +40,6 @@ export const references = {
 export const profiles = {
   'aes': ['AES', 'Block cipher family. The suffix identifies the key length in bits.'],
   'tls-1-3': ['TLS 1.3', 'Check the selected cipher suite, key exchange group and signature separately. A suite does not identify a complete connection.'],
-  'tls-aes-256-gcm-sha384': ['TLS_AES_256_GCM_SHA384', 'TLS 1.3 suite 0x1302. AES-256-GCM protects records. SHA-384 is used for HKDF and the transcript.'],
-  'tls-chacha20-poly1305-sha256': ['TLS_CHACHA20_POLY1305_SHA256', 'TLS 1.3 suite 0x1303. ChaCha20-Poly1305 protects records. SHA-256 is used for HKDF and the transcript.'],
   'tls-1-2': ['TLS 1.2', 'Selected cipher suites for full handshakes. Inspect each suite for its authentication and key exchange.'],
   ssh: ['SSH', 'Key exchange and host authentication are separate choices. A key format alone cannot identify the negotiated signature.'],
   x509: ['X.509 certificates', 'The issuer signature and the subject public key occupy different fields. An EC subject key can have an RSA issuer.'],
@@ -82,6 +80,12 @@ export function relationships(entities) {
 
   add('aes', 'option', 'Key size', 'aes-128 aes-192 aes-256', '@aes-standard');
   add('aes-gcm', 'option', 'CMS key size', 'aes-128-gcm aes-192-gcm aes-256-gcm', 'aes-gcm-definition');
+  for (const mode of ['aes-kw', 'aes-kwp']) for (const bits of [128, 192, 256]) {
+    add(mode, 'option', 'Wrapping key size', 'aes-' + bits, mode + '-' + bits + '-identifier');
+  }
+  for (const ccm of ['aes-128-ccm', 'aes-128-ccm-8']) add(ccm, 'fixed', 'Block cipher', 'aes-128', ccm + '-definition');
+  add('chacha20-poly1305', 'fixed', 'Encryption', 'chacha20', 'chacha20-poly1305-definition');
+  add('chacha20-poly1305', 'fixed', 'Authentication', 'poly1305', 'chacha20-poly1305-definition');
   for (const bits of [128, 192, 256]) {
     const id = 'aes-' + bits + '-gcm';
     add(id, 'fixed', 'Block cipher', 'aes-' + bits, id + (bits === 256 ? '-identifier' : '-definition'));
@@ -94,12 +98,13 @@ export function relationships(entities) {
 
   add('tls-1-3', 'option', 'Cipher suite', 'tls-aes-128-gcm-sha256', 'tls-1301-algorithms tls-1301-kex-boundary');
   add('tls-1-3', 'option', 'ECDHE group', 'x25519 x448 secp521r1', '@tls13-parameters');
-  for (const suite of ['tls-aes-256-gcm-sha384', 'tls-chacha20-poly1305-sha256']) {
-    const aes = suite === 'tls-aes-256-gcm-sha384';
-    add('tls-1-3', 'option', 'Cipher suite', suite, '@tls13-parameters');
-    add(suite, 'fixed', 'Record protection', aes ? 'aes-256-gcm' : 'chacha20 poly1305', '@tls13-parameters', aes ? 'AES-256-GCM' : 'ChaCha20-Poly1305');
-    add(suite, 'fixed', 'Key derivation', 'hkdf', '@tls13-parameters');
-    add(suite, 'fixed', 'HKDF and transcript hash', aes ? 'sha-384' : 'sha-256', '@tls13-parameters');
+  for (const [cipher, hash] of [['aes-256-gcm', 384], ['chacha20-poly1305', 256], ['aes-128-ccm', 256], ['aes-128-ccm-8', 256]]) {
+    const suite = 'tls-' + cipher + '-sha' + hash;
+    const ref = suite + '-definition';
+    add('tls-1-3', 'option', 'Cipher suite', suite, ref);
+    add(suite, 'fixed', 'Record protection', cipher, ref);
+    add(suite, 'fixed', 'Key derivation', 'hkdf', ref);
+    add(suite, 'fixed', 'HKDF and transcript hash', 'sha-' + hash, ref);
   }
   for (const id of ['tls-x25519mlkem768', 'tls-secp256r1mlkem768', 'tls-secp384r1mlkem1024']) {
     add('tls-1-3', 'option', 'Hybrid key exchange group', id, id + '-definition');
@@ -154,6 +159,12 @@ export function relationships(entities) {
   add('x509', 'option', 'EC subject key parameters', 'secp256r1 secp384r1 secp521r1', '@pki-fields @pki-curves');
   add(cert, 'fixed', 'Signature algorithm', 'rsassa-pkcs1-v1-5', cert + '-signature');
   add(cert, 'fixed', 'Signature hash', 'sha-256', cert + '-signature');
+  for (const bits of [256, 384, 512]) {
+    const id = 'x509-ecdsa-with-sha' + bits;
+    add('x509', 'option', 'Issuer signature', id, '@pki-fields ' + id + '-definition');
+    add(id, 'fixed', 'Signature algorithm', 'ecdsa-signature-fips186', id + '-definition');
+    add(id, 'fixed', 'Signature hash', 'sha-' + bits, id + '-definition');
+  }
   for (const [alg, fact, scheme, hash, curve] of [
     ['rs256', 'settings', 'rsassa-pkcs1-v1-5', 'sha-256'],
     ['ps256', 'settings', 'rsassa-pss', 'sha-256'],
