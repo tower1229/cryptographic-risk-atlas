@@ -74,7 +74,7 @@ Use `registryIdentifiers(snapshot)` for the registry and local inventory inputs,
 
 The local `inventory.rsa-modulus` spellings RSA-3072 and RSA-4096 describe the size in bits of the [RSA modulus](https://www.rfc-editor.org/rfc/rfc8017.html#section-3.1). The adapter stores the number in `declared.modulusBits` and navigates to RSA. `inventory.signature` maps RSA-PSS to [RSASSA-PSS](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.1). Keep an actual measurement and the operation separate.
 
-The [protocol sample](../../docs/reviews/banking-protocol-identifiers.md) covers additional field/value pairs. Pass the namespace and value as separate strings. Keep leading zeros on hex inputs.
+The [protocol sample](https://github.com/tower1229/cryptographic-risk-atlas/blob/master/docs/reviews/banking-protocol-identifiers.md) covers additional field/value pairs. Pass the namespace and value as separate strings. Keep leading zeros on hex inputs.
 
 - The adapter accepts a four-digit hexadecimal TLS group such as `0x11ec` only if the snapshot lists the corresponding decimal group. The two historical Kyber groups retain their original identities. Hex digits may use either case. A TLS signature scheme such as `0x080A` belongs to `iana.tls-signature-schemes`.
 - `iana.ssh.kex` handles the registered method name. Only `curve25519-sha256@libssh.org` and `sntrup761x25519-sha512@openssh.com` have explicit historical spellings. The adapter checks the corresponding record and evidence. `iana.ssh.pubkey` describes another field.
