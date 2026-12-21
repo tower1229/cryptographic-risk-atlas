@@ -64,8 +64,8 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-size: .9r
   nav { order: 3; width: 100%; justify-content: center; }
   .download { font-size: .8rem; }
   .hero { position: relative; }
-  .hero h1 { max-width: 78%; font-size: clamp(1.9rem, 7vw, 2.7rem); }
-  .engraving { position: absolute; top: .6rem; right: 0; width: 20%; }
+  .hero h1 { max-width: 100%; font-size: clamp(1.9rem, 7vw, 2.7rem); }
+  .engraving { display: none; }
   form { flex-wrap: wrap; }
   input { flex-basis: 100%; }
   select { flex: 1; }
@@ -108,3 +108,14 @@ dt::first-letter { text-transform: uppercase; }
 .property-title + .decision { border-top: 0; }
 .property-group .decision h4 { margin: .6rem 0; font-size: 1.05rem; }
 .property-group .scope h5 { margin: 0; font-size: inherit; }
+.spelling { display: block; margin-top: .15rem; }
+.scope-note { font-size: .9rem; color: var(--dim); max-width: none; }
+.components h2 { margin-top: 1em; }
+@media (max-width: 950px) {
+  form[role="search"] { flex-wrap: wrap; }
+  input[type="search"] { flex-basis: 100%; }
+}
+@media (max-width: 540px) {
+  select[name="topic"] { flex-basis: 100%; }
+  nav { gap: .85rem; flex-wrap: wrap; }
+}

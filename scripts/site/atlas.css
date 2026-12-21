@@ -391,9 +391,10 @@ figure {
   .sector rect {
     display: none;
   }
+  #matrix { max-height: 42vh; }
   .matrix-row {
     font-size: 12px;
-    grid-template-columns: 32% 34% 34%;
+    grid-template-columns: 42% 36% 22%;
   }
   .matrix-row i {
     display: none;
@@ -411,3 +412,5 @@ figure {
 #matrix {
   position: relative;
 }
+aside .spelling { margin-bottom: .75rem; }
+.part small { flex: 1 0 100%; font: 13px/1.45 system-ui, sans-serif; }

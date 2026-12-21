@@ -1,3 +1,4 @@
+import { displayName, selections } from './topics.mjs';
 import { assessmentGroups } from './assessments.mjs';
 import { esc } from './escape.mjs';
 
@@ -38,6 +39,10 @@ function wheel(sorted) {
   }
   function titleLines(name, width) {
     if (name.length <= width) return [name];
+    if (name.includes(' + ')) {
+      const [first, last] = name.split(' + ');
+      return [first, '+ ' + last];
+    }
     const words = name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').split(/(?<=-)|\s+/);
     let lines = [''];
     for (const word of words) {
@@ -69,7 +74,7 @@ function wheel(sorted) {
         const base = xy(a, 248),
           x = side * Math.max(Math.abs(base[0]) + 13, Math.sqrt(Math.max(0, 259 ** 2 - y * y)) + 14);
         const start = pt(a, R + 5);
-        const lines = titleLines(e.name, Math.floor((445 - Math.abs(x)) / 8));
+        const lines = titleLines(displayName(e), Math.floor((445 - Math.abs(x)) / 8));
         const name = `<text x="${x + side * 9}" y="${y}" text-anchor="${side > 0 ? 'start' : 'end'}" dominant-baseline="central">${lines.map((t, j) => `<tspan x="${x + side * 9}" y="${y + (j - (lines.length - 1) / 2) * 15}">${esc(t)}</tspan>`).join('')}</text>`;
         const colored = e.parts
           .map(({ child }, j) => {
@@ -77,7 +82,7 @@ function wheel(sorted) {
             return `<g data-part="${j}" class="cell"><title>${esc(child.name)} · ${label(child)}</title>${bands(child, a, step * 0.89, r - pitch * 0.8, r)}</g>`;
           })
           .join('');
-        return `<g class="sector" data-pick="${i}" tabindex="0" role="button" aria-label="${esc(e.name + ' · ' + label(e) + ' · ' + e.parts.length + ' components')}" style="--tone:${palette(e.statuses[0])}">
+        return `<g class="sector" data-pick="${i}" tabindex="0" role="button" aria-label="${esc(displayName(e) + ' · ' + label(e) + ' · ' + e.parts.length + ' components')}" style="--tone:${palette(e.statuses[0])}">
    <path class="slice" fill="transparent" d="${wedge(a - step * 0.49, a + step * 0.49, inner - 2, R + 8)}"/>
    <path class="ray" d="M${pt(a - step * 0.5, inner - 2)}L${pt(a - step * 0.5, R + 4)}"/>
    <g class="crown"><title>${esc(e.name)} · ${label(e)}</title>${bands(e, a, step * 0.94, R - 16, R)}</g>
@@ -114,16 +119,17 @@ function assessment({ scope, status }, scenario) {
   const use = scope.use.replaceAll('-', ' ');
   return `<div class="scope">${scenario ? `<h5>${esc(title)}</h5>` : `<b>${esc(title)}</b>`} <span class="info">${dot(status)}</span>
     <div class="info">${esc([use[0].toUpperCase() + use.slice(1), ...conditions].join(' · '))}</div>
-    <details><summary>Scope</summary>${esc([scope.protocol, scope.property, scope.threat, ...(scenario ? scope.conditions ?? [] : [])].filter(Boolean).join(' · '))}</details></div>`;
+    <details><summary>Scope</summary>${esc([scope.protocol, scope.property, scope.threat, ...(scope.conditions ?? [])].filter(Boolean).join(' · '))}</details></div>`;
 }
 
 function profile(e, i) {
   return `<section data-profile="${e.id}" ${i ? 'hidden' : ''}>
-    <h2>${esc(e.name)}</h2>${badges(e)}
+    <h2>${esc(displayName(e))}</h2>
+    ${displayName(e) !== e.name ? `<small class="spelling">Hybrid key exchange<br>${esc(e.name)}</small>` : ''}${badges(e)}
     <h3 class="line">Overall assessments<span>${e.ds.length}</span></h3>
     ${assessmentGroups(e.ds, 4, assessment) || '<p class="note">No assessment for this composite.</p>'}
     <h3 class="line">Direct components<span>${e.parts.length}</span></h3>
-    ${e.parts.map(({ child }) => `<a class="line part" href="entities/${child.id}.html">${esc(child.name)}<span>${child.statuses.map(dot).join(' · ')}</span></a>`).join('')}
+    ${e.parts.map(({ child, roles }) => `<a class="line part" href="entities/${child.id}.html"><b>${esc(displayName(child))}</b><span>${child.statuses.map(dot).join(' · ')}</span><small>${esc(roles.join(' · '))}</small></a>`).join('')}
     <p class="note">Each component is assessed independently. Its status does not carry over to the whole system.</p>
     <a class="line cta" href="entities/${e.id}.html">View assessments and evidence <span>→</span></a></section>`;
 }
@@ -137,7 +143,7 @@ function matrixRow(e, i) {
           .join('')}</span>`,
     )
     .join('');
-  return `<button class="matrix-row" data-pick="${i}"><strong>${esc(e.name)}</strong>
+  return `<button class="matrix-row" data-pick="${i}"><strong>${esc(displayName(e))}</strong>
     <span>${e.statuses.map(dot).join('<br>')}</span><span class="tiles">${tiles || '—'}</span></button>`;
 }
 
@@ -152,17 +158,18 @@ export function atlas(entities, byId) {
   const sorted = [...index.values()].filter((e) => e.kind === 'composite');
   if (!sorted.length) return '<h1>No composite systems</h1>';
   for (const e of sorted) {
-    const targets = e.facts.filter((f) => f.relation?.kind === 'component').map((f) => f.relation.target);
-    e.parts = [...new Set(targets)].map((id) => ({ child: index.get(id) }));
+    const links = e.facts.filter(f => f.relation?.kind === 'component');
+    const targets = Map.groupBy(links, f => f.relation.target);
+    e.parts = [...targets].map(([id, facts]) => ({
+      child: index.get(id), roles: [...new Set(facts.map(f => f.relation.role).filter(Boolean))],
+    }));
   }
-  // Group by the first matching legend entry without collapsing mixed assessments.
-  const order = (e) => Math.min(...e.statuses.map((k) => keys.indexOf(k)));
-  sorted.sort(
-    (a, b) =>
-      order(a) - order(b) ||
-      Number(!a.synonyms?.length) - Number(!b.synonyms?.length) ||
-      a.name.localeCompare(b.name, 'en'),
-  );
+  // Keep related negotiation methods together regardless of assessment status.
+  const featured = [...selections.get('TLS'), ...selections.get('SSH')];
+  const rank = new Map(featured.map((id, i) => [id, i]));
+  sorted.sort((a, b) =>
+    (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size) ||
+    displayName(a).localeCompare(displayName(b), 'en'));
   return `<div class="top"><div><h1>Composite risk atlas</h1>
     <p>Explore how composite systems and their individual components are assessed.</p></div>
     <div class="switch"><button data-mode="radial" aria-pressed="true">◉ Radial</button><button data-mode="matrix" aria-pressed="false">▦ Matrix</button></div></div>
@@ -170,7 +177,7 @@ export function atlas(entities, byId) {
     <div class="atlas"><figure>
     <div class="line"><div class="cap">Composite systems</div><div class="info" id="guide"><span><b>Outer ring</b> · Overall assessments</span><span><b>Inner rings</b> · Direct components</span></div></div>
     ${wheel(sorted)}
-    <div id="matrix" hidden><div class="matrix-row"><b>Composite</b><b>Overall</b><b>Components</b></div>${sorted.map(matrixRow).join('')}</div>
+    <div id="matrix" hidden><div class="matrix-row"><b>Composite</b><b>Overall</b><b>Parts</b></div>${sorted.map(matrixRow).join('')}</div>
     <div class="legend">${keys.map((k) => `<span>${dot(k)}</span>`).join('')}</div></figure>
     <aside><div class="line"><div class="cap">Selected composite</div>
     <div><button data-step="-1" aria-label="Previous composite">←</button> <small id="position">1 / ${sorted.length}</small> <button data-step="1" aria-label="Next composite">→</button></div></div>

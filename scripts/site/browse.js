@@ -1,7 +1,8 @@
 const form = document.querySelector('form[role="search"]');
 if (form) {
   const input = form.querySelector('input');
-  const type = form.querySelector('select');
+  const type = form.querySelector('[name="kind"]');
+  const topic = form.querySelector('[name="topic"]');
   const rows = [...document.querySelectorAll('[data-search]')];
   const count = document.querySelector('.count');
   function filter() {
@@ -15,6 +16,7 @@ if (form) {
     let total = 0;
     for (const row of rows) {
       row.hidden = Boolean(type?.value && row.dataset.kind !== type.value) ||
+        Boolean(topic?.value && !row.dataset.topics.split(' ').includes(topic.value)) ||
         !matches.every(test => test(row.dataset.search));
       const hint = row.querySelector('[data-crosswalk]');
       if (hint) hint.hidden = matches.every(test => test(row.dataset.native));
@@ -24,7 +26,7 @@ if (form) {
   }
   form.addEventListener('input', filter);
   form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('reset', () => queueMicrotask(filter));
+  form.addEventListener('reset', () => setTimeout(filter, 0));
   window.addEventListener('pageshow', filter);
 }
 

@@ -9,6 +9,7 @@ import { buildDataset } from '../../scripts/export-data.mjs';
 import { publicDataset } from '../../scripts/export-public.mjs';
 import { jsonBytes, withTemporaryDirectory } from '../../scripts/cli-files.mjs';
 import { buildSite } from '../../scripts/site/build.mjs';
+import { selections } from '../../scripts/site/topics.mjs';
 import { pages } from '../../scripts/site/pages.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -28,6 +29,12 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     assert.deepEqual(readFileSync(join(out, 'public.json')), bytes);
     assert.equal(readdirSync(join(out, 'entities')).length, snapshot.entities.length);
     const atlas = read('atlas.html');
+    assert.match(atlas, /<section data-profile="tls-x25519mlkem768"\s*>/);
+    assert.match(atlas, /<h2>SSH · ML-KEM-768 \+ X25519<\/h2>/);
+    const ssh = read('entities/ssh-mlkem768x25519-sha256.html');
+    assert.match(ssh, /<code class="alias">mlkem768x25519-sha256<\/code>/);
+    assert.match(ssh, /href="x25519.html">X25519<\/a><\/dt><dd>Ephemeral ECDH contribution/);
+    assert.match(ssh, /href="sha-256.html">SHA-256<\/a><\/dt>/);
     const coverage = read('coverage.html');
     const composites = snapshot.entities.filter(e => e.kind === 'composite');
     assert.equal(atlas.match(/class="sector"/g).length, composites.length);
@@ -126,18 +133,31 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   const [, catalogue] = generator.next().value;
   const [, evidence] = generator.next().value;
   const source = readFileSync(join(root, 'scripts/site/browse.js'), 'utf8');
-  function browse(html, value) {
+  function browse(html, value, topic = '', kind = '') {
     const rows = [...html.matchAll(/<(?:article|a) [^>]*data-search="([^"]+)"[^>]*>/g)].map(([tag, search]) => {
       const native = tag.match(/data-native="([^"]+)"/)?.[1];
       const hint = native && { hidden: true };
-      return { dataset: { search, native }, hint, querySelector: () => hint };
+      const topics = tag.match(/data-topics="([^"]*)"/)?.[1];
+      const kind = tag.match(/data-kind="([^"]*)"/)?.[1];
+      return { dataset: { search, native, topics, kind }, hint, querySelector: () => hint };
     });
-    const form = { querySelector: s => s === 'input' ? { value } : null, addEventListener() {} };
+    const form = { querySelector: s => s === 'input' ? { value } : { value: s.includes('topic') ? topic : kind }, addEventListener() {} };
     const document = { querySelector: s => s === 'form.pair' ? null : s === '.count' ? {} : form,
       querySelectorAll: () => rows };
     runInNewContext(source, { document, window: { addEventListener: (_, fn) => fn() } });
     return rows.filter(row => !row.hidden);
   }
+  for (const [i, ids] of [...selections.values()].entries()) {
+    const visible = browse(catalogue, '', String(i)).map(row => row.dataset.native.split(' ')[0]);
+    assert.deepEqual(visible.sort(), [...ids].sort());
+  }
+  assert.equal(browse(catalogue, 'prime256v1', '0', 'configuration').length, 1);
+  assert.equal(browse(catalogue, 'prime256v1', '0', 'scheme').length, 0);
+  assert.equal(browse(catalogue, '', String(selections.size)).length, 5);
+  assert.equal(browse(catalogue, 'SSH hybrid').length, 4);
+  assert.equal(browse(catalogue, 'mlkem768x25519-sha256').length, 1);
+  assert.match(catalogue, /Ed25519 · RFC 8032/);
+  assert.match(catalogue, /Ed25519 · JOSE/);
   const hits = browse(evidence, 'FIPS 204');
   assert.ok(hits.some(row => row.dataset.search.includes('fips204-signature-parameter-sets')));
   assert.ok(!hits.some(row => row.dataset.search.includes('fips186')));

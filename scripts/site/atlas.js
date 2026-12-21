@@ -56,5 +56,5 @@ if (wheel) {
   });
   const linked = profiles.findIndex((p) => p.dataset.profile === location.hash.slice(1));
   if (linked >= 0) selected = linked;
-  mode(profiles.length <= 32);
+  mode(!narrow.matches && profiles.length <= 32);
 }
