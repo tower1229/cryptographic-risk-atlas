@@ -64,7 +64,9 @@ function wheel(sorted) {
         const sideIndex = side > 0 ? i : total - 1 - i,
           count = side > 0 ? Math.ceil(total / 2) : Math.floor(total / 2);
         const y = (sideIndex - (count - 1) / 2) * (count > 1 ? 506 / (count - 1) : 0);
-        const base = xy(a, 248),
+        // Round the bend before using it for both the path and the label offset.
+        // The last digits of sin and cos can vary between build platforms.
+        const base = xy(a, 248).map(n => Number(n.toFixed(2))),
           x = side * Math.max(Math.abs(base[0]) + 13, Math.sqrt(Math.max(0, 259 ** 2 - y * y)) + 14);
         const start = pt(a, R + 5);
         let lines;

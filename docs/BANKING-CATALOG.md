@@ -43,6 +43,8 @@ const results = searchCatalog(catalog, 'iana.tls-cipher-suites:0x1302')
 const selected = results[0]?.item
 ```
 
+People can paste earlier headings from reports into either search box. Keep `searchTerms` in the search index only. Use `displayName` for a result label. A query for `RSA` returns both the algorithm and the JWK key type. The qualified query `iana.jose.kty:RSA` returns only the JWK key type.
+
 Reset the selected search result whenever the query changes. Keep a manual choice only within the same query. Use an empty state when there are no matches. OIDs, group numbers, hex codes and qualified values require complete tokens. For example, `23` resolves to P-256 and `oid:1.3.132.0.34` to P-384. A family term such as SHA-3 can return multiple variants. Show all candidates for bare codes such as `20` or `31`. Require the field before picking one for an inventory record. The Pages catalogue also accepts `namespace:value`. Browser search is case-insensitive. For an exact machine match use the [offline resolver](../examples/identifiers/README.md).
 
 The optional `identifiers[].origin` value `adapter` marks a search crosswalk. Its `sourceIds` identify the reference material. A compact TLS code can refer to a registration fact for its original two-byte spelling. Local inventory labels use the `inventory.rsa-modulus` and `inventory.signature` namespaces. A result for RSA-3072 opens RSA with `declared.modulusBits` set to 3072. Show that declaration next to the match. It leaves key use and actual key measurements open. Similarly, `wrappingKeyBits` denotes the wrapping key, and `digestAlgorithm` alone leaves other signature parameters unspecified.

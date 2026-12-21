@@ -91,11 +91,14 @@ function crosswalks(snapshot) {
     row.status === 'matched' && row.route === 'adapter' && row.scope === 'entity'), row => row.entityId);
 }
 
+function exactKeys(values) {
+  return values.map(s => encodeURIComponent(s.toLowerCase().replace(/\s*,\s*/g, ','))).join(' ');
+}
+
 // Keep each namespace/value pair together. Combining separate tokens on a
 // multi-field record would accept a real value in the wrong field.
 function searchKeys(fields) {
-  return fields.flatMap(({ namespace, value }) => [value, namespace + ':' + value])
-    .map(s => encodeURIComponent(s.toLowerCase().replace(/\s*,\s*/g, ','))).join(' ');
+  return exactKeys(fields.flatMap(({ namespace, value }) => [value, namespace + ':' + value]));
 }
 
 function catalogue(entities, byId, external) {
@@ -117,7 +120,8 @@ function catalogue(entities, byId, external) {
       const hint = exchange ? exchange.variant + ' · ' + e.name : [...new Set(aliases)].filter(a => a !== title).slice(0, 3).join(' · ');
       const fields = (external.get(e.id) ?? []).map(row => row.input);
       const extra = fields.flatMap(({ namespace, value }) => [namespace, value]);
-      return `<a class="row" href="entities/${e.id}.html" data-kind="${e.kind}" data-topics="${selected.join(' ')}" data-keys="${searchKeys(e.identifiers)}" data-adapter="${searchKeys(fields)}" data-native="${search(native)}" data-search="${search([...native, ...extra])}">
+      const names = exactKeys(title === e.name ? [e.name] : [e.name, title]);
+      return `<a class="row" href="entities/${e.id}.html" data-kind="${e.kind}" data-topics="${selected.join(' ')}" data-names="${names}" data-keys="${searchKeys(e.identifiers)}" data-adapter="${searchKeys(fields)}" data-native="${search(native)}" data-search="${search([...native, ...extra])}">
         <strong>${esc(exchange?.title ?? title)}${e.specification_status === 'draft' ? ' <small>Draft</small>' : ''}${hint ? `<small class="spelling">${esc(hint)}</small>` : ''}${extra.length ? '<small data-crosswalk hidden> · External crosswalk</small>' : ''}</strong>
         <span>${kinds[e.kind]}</span><span>${byId.get(e.id)?.length ?? 0}<i> ${byId.get(e.id)?.length === 1 ? 'assessment' : 'assessments'}</i></span><span>${e.facts.length}<i> ${e.facts.length === 1 ? 'fact' : 'facts'}</i></span></a>`;
     });

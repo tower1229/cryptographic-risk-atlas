@@ -169,13 +169,42 @@ const fieldLabels = new Map([
 
 export const fieldLabel = namespace => fieldLabels.get(namespace) ?? namespace;
 
+const ecdheSuite = /^TLS_ECDHE_(RSA|ECDSA)_WITH_AES_(128|256)_GCM_SHA(256|384)$/;
+
 export function displayName(e) {
   const exchange = hybridExchange(e);
   if (exchange) return exchange.title + ' (' + exchange.classical + ', ' + exchange.kem + ')';
-  const suite = /^TLS_ECDHE_(RSA|ECDSA)_WITH_AES_(128|256)_GCM_SHA(256|384)$/.exec(e.name);
+  const suite = ecdheSuite.exec(e.name);
   if (suite) return 'TLS 1.2 cipher suite with ECDHE, ' + suite[1] + ' and AES-' + suite[2] + '-GCM';
   return titles[e.id] ?? e.name;
 }
+
+// Old catalogue headings remain searchable when pasted from earlier reports.
+// Keep them out of display names, protocol fields and the identifier resolver.
+const previousHeadings = {
+  'tls-aes-128-gcm-sha256': 'TLS 1.3 · AES-128-GCM + SHA-256',
+  'tls-aes-256-gcm-sha384': 'TLS 1.3 · AES-256-GCM + SHA-384',
+  'tls-chacha20-poly1305-sha256': 'TLS 1.3 · ChaCha20-Poly1305 + SHA-256',
+  'tls-aes-128-ccm-sha256': 'TLS 1.3 · AES-128-CCM + SHA-256',
+  'tls-aes-128-ccm-8-sha256': 'TLS 1.3 · AES-128-CCM-8 + SHA-256',
+  'tls-sm4-gcm-sm3': 'TLS 1.3 · SM4-GCM + SM3',
+  'tls-sm4-ccm-sm3': 'TLS 1.3 · SM4-CCM + SM3',
+  'tls-rsa-with-aes-256-cbc-sha': 'TLS 1.2 · RSA + AES-256-CBC + SHA-1',
+  'tls-ecdsa-secp256r1-sha256': 'TLS · ECDSA with P-256 and SHA-256',
+  // The old heading did not distinguish the public key types.
+  'tls-rsa-pss-rsae-sha256': 'TLS · RSA-PSS with SHA-256',
+  'tls-rsa-pss-pss-sha256': 'TLS · RSA-PSS with SHA-256',
+  'ssh-curve25519-sha256': 'SSH · X25519 + SHA-256',
+  'ssh-rsa-sha2-256': 'SSH · RSA signature with SHA-256',
+  'ssh-rsa-sha2-512': 'SSH · RSA signature with SHA-512',
+  'ssh-ed25519': 'SSH · Ed25519 signature',
+  'ssh-rsa': 'SSH · RSA signature with SHA-1',
+  'x509-sha256-with-rsa-encryption': 'X.509 · RSA PKCS #1 v1.5 + SHA-256',
+  'jose-eddsa': 'EdDSA · JOSE',
+  'jose-ed25519': 'Ed25519 · JOSE',
+  'jose-ed448': 'Ed448 · JOSE',
+};
+for (const bits of [256, 384, 512]) previousHeadings['x509-ecdsa-with-sha' + bits] = 'X.509 · ECDSA + SHA-' + bits;
 
 // Navigation only. No match here supplies a protocol, an operation or a risk decision.
 export function browseTerms(e) {
@@ -183,6 +212,9 @@ export function browseTerms(e) {
   if (x) return [x.title, x.variant, 'Hybrid key exchange', x.protocol + ' key exchange',
     x.hash ? 'SSH · ' + x.kem + ' + ' + x.classical : 'TLS · ' + x.classical + ' + ' + x.kem];
   const terms = [];
+  if (previousHeadings[e.id]) terms.push(previousHeadings[e.id]);
+  const suite = ecdheSuite.exec(e.name);
+  if (suite) terms.push('TLS 1.2 · ECDHE + ' + suite[1] + ' · AES-' + suite[2] + '-GCM + SHA-' + suite[3]);
   for (const [bits, digest] of [[256, 256], [384, 384], [521, 512]]) {
     if (e.id === 'secp' + bits + 'r1') terms.push('nistp' + bits);
     if (['secp' + bits + 'r1', 'ecdsa-signature-fips186', 'tls-ecdsa-secp' + bits + 'r1-sha' + digest].includes(e.id))

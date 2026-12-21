@@ -56,6 +56,25 @@ test('search keeps numeric codes, OIDs and algorithm families distinct across di
   }
 });
 
+test('previous headings are browse terms only and cannot select a protocol field', () => {
+  for (const [heading, id] of [
+    ['TLS 1.2 · ECDHE + RSA · AES-128-GCM + SHA-256', 'tls-ecdhe-rsa-with-aes-128-gcm-sha256'],
+    ['TLS 1.3 · SM4-GCM + SM3', 'tls-sm4-gcm-sm3'],
+    ['X.509 · ECDSA + SHA-384', 'x509-ecdsa-with-sha384'],
+    ['SSH · X25519 + SHA-256', 'ssh-curve25519-sha256'],
+    ['Ed25519 · JOSE', 'jose-ed25519'],
+  ]) {
+    assert.deepEqual(ids(heading), [id]);
+    const item = catalog.items[id];
+    assert.notEqual(item.displayName, heading);
+    assert.ok(!item.aliases.includes(heading));
+    for (const { namespace } of item.identifiers) assert.deepEqual(ids(namespace + ':' + heading), []);
+  }
+  assert.deepEqual(ids('TLS · RSA-PSS with SHA-256').sort(), ['tls-rsa-pss-pss-sha256', 'tls-rsa-pss-rsae-sha256']);
+  assert.deepEqual(ids('RSA').sort(), ['jwk-rsa', 'rsa']);
+  assert.deepEqual(ids('iana.jose.kty:RSA'), ['jwk-rsa']);
+});
+
 test('product shortcuts and full labels take precedence over matching implementation namespaces', () => {
   for (const [term, id] of [
     ['Go', 'go'], ['BC', 'bc'], ['JCA', 'jca'], ['JCE', 'jca'], ['Java', 'jca'],
