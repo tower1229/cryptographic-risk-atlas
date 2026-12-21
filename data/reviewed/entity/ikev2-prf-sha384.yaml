@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: ikev2-prf-sha384
+name: PRF_HMAC_SHA2_384
+kind: registry_mapping
+review_status: reviewed
+identifiers:
+  - namespace: iana.ikev2.prf
+    value: "6"
+    facts:
+      - ikev2-prf-sha384-definition
+facts:
+  - id: ikev2-prf-sha384-definition
+    scope:
+      entity: ikev2-prf-sha384
+      protocol: IKEv2
+    kind: definition
+    statement: IKEv2 transform type 2 number 6 identifies PRF_HMAC_SHA2_384, the HMAC-SHA-384 pseudorandom
+      function. The truncated authentication transform uses a different registry.
+    evidence:
+      - iana-ikev2-prf-selection
+      - rfc4868-ike-prf-names
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

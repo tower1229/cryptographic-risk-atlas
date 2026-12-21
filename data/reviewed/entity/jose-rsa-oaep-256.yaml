@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: jose-rsa-oaep-256
+name: RSA-OAEP-256
+kind: registry_mapping
+review_status: reviewed
+identifiers:
+  - namespace: iana.jose.alg
+    value: RSA-OAEP-256
+    facts:
+      - jose-rsa-oaep-256-definition
+facts:
+  - id: jose-rsa-oaep-256-definition
+    scope:
+      entity: jose-rsa-oaep-256
+      protocol: JWE
+    kind: definition
+    statement: The JWE alg value RSA-OAEP-256 selects RSAES-OAEP key management with SHA-256 for the digest and
+      for MGF1. The enc value must be read separately.
+    evidence:
+      - iana-jose-jwe-oaep
+      - rfc7518-jwe-algorithms
+      - rfc7516-header-fields
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

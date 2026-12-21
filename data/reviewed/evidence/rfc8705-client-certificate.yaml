@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8705-client-certificate
+publisher: RFC Editor
+title: OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens
+url: https://www.rfc-editor.org/rfc/rfc8705.html
+document_id: RFC 8705
+document_version: RFC 8705
+locator: §§1, 2, 2.1, 2.2 and 3. Client authentication and certificate-bound token use can be deployed separately.
+source_published_at: 2020-02
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

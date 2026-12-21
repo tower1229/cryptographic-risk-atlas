@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: gnark-backend-groth16-013
+publisher: Consensys gnark project
+title: groth16 package
+url: https://pkg.go.dev/github.com/consensys/gnark@v0.13.0/backend/groth16
+document_id: github.com/consensys/gnark/backend/groth16
+document_version: v0.13.0
+locator: Package overview and Directories for bn254 and bls12-381.
+source_published_at: 2025-06-12
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

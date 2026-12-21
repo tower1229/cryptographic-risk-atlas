@@ -19,6 +19,7 @@ const JOSE_CITATION = /https:\/\/www\.iana\.org\/assignments\/jose\/jose\.(?:xml
 // Derive the expected subregistry from the identifier namespace.
 const EXPECTED_SUBTABLE = Object.freeze({
   'iana.jose.alg': 'web-signature-encryption-algorithms',
+  'iana.jose.enc': 'web-signature-encryption-algorithms',
 });
 
 const parser = new XMLParser({
@@ -117,6 +118,7 @@ function indexFixture(xml) {
       rows.set(key, {
         registryId,
         value: record.value,
+        usage: record.usage,
         date: attribute(record, 'date'),
         updated: attribute(record, 'updated'),
       });
@@ -241,7 +243,7 @@ export function verifyJoseRows({ entities, evidence, xml }) {
           assert.ok(record, `${entity.id} ${claimId}: Missing evidence ${evidenceId}`);
           if (!citesJose(record)) continue;
           joseIds.push(evidenceId);
-          addRow(evidenceId, { registryId, value: identifier.value });
+          addRow(evidenceId, { registryId, value: identifier.value, usage: identifier.namespace.split('.').at(-1) });
         }
       }
       if (joseIds.length === 0) {
@@ -275,6 +277,7 @@ export function verifyJoseRows({ entities, evidence, xml }) {
     const parsed = rows.map((place) => {
       const row = index.rows.get(`${place.registryId}\0${place.value}`);
       assert.ok(row, `${record.id}: Fixture is missing ${place.registryId} ${place.value}`);
+      assert.equal(row.usage, place.usage, `${record.id}: wrong usage for ${place.value}`);
       return row;
     });
     assertRowsShareOneDate(record, parsed);
@@ -363,6 +366,12 @@ test('reviewed JOSE rows match the official fixture', () => {
     .map((name) => readYaml(join(evidenceDir, name)).id)
     .sort();
   assert.deepEqual(result.coverage.map((item) => item.id), namedIds);
+  for (const [id, values] of [
+    ['iana-jose-hs384-hs512', ['HS384', 'HS512']],
+    ['iana-jose-jwe-kw', ['A128KW', 'A192KW', 'A256KW']],
+    ['iana-jose-jwe-gcm', ['A128GCM', 'A192GCM', 'A256GCM']],
+    ['iana-jose-jwe-oaep', ['RSA-OAEP-256']],
+  ]) assert.deepEqual(byCoverage.get(id), values.map(v => 'web-signature-encryption-algorithms ' + v));
   assert.deepEqual(byCoverage.get('iana-jose-ps-algorithms'), [
     'web-signature-encryption-algorithms PS256',
     'web-signature-encryption-algorithms PS384',
@@ -473,6 +482,20 @@ test('a locator that names the curve subtable fails before comparing dates', () 
     assert.doesNotMatch(error.message, /source_published_at|row date|row updated|subregistry date mixup/);
     return true;
   });
+  assertUntouched();
+});
+
+test('the row usage distinguishes JWE key management from content encryption in the same table', () => {
+  const inputs = cloneInputs();
+  const kw = byId(inputs.entities, 'jose-a128kw').identifiers[0];
+  const gcm = byId(inputs.entities, 'jose-a128gcm').identifiers[0];
+  assert.equal(kw.namespace, 'iana.jose.alg');
+  assert.equal(gcm.namespace, 'iana.jose.enc');
+  gcm.namespace = 'iana.jose.alg';
+  assert.throws(() => verifyJoseRows(inputs), /wrong usage for A128GCM/);
+  gcm.namespace = 'iana.jose.enc';
+  kw.namespace = 'iana.jose.enc';
+  assert.throws(() => verifyJoseRows(inputs), /wrong usage for A128KW/);
   assertUntouched();
 });
 

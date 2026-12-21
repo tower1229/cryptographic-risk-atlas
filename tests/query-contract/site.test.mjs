@@ -189,6 +189,11 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(browse(catalogue, 'secp256r1').find(row => row.dataset.native.startsWith('secp256r1 ')).hint.hidden, true);
   assert.equal(browse(catalogue, '1x2x840x10045x3x1x7').length, 0);
   const details = new Map(generator);
+  assert.match(details.get('entities/tr-34.html'), /KDH signing certificate[\s\S]+KRD encryption certificate/);
+  assert.match(details.get('entities/tr-34.html'), /Operation sources/);
+  assert.match(details.get('entities/arpc.html'), /Response selector · ArpcMethod2/);
+  assert.match(details.get('entities/iso-pin-block-2.html'), /offline IC card use/);
+  assert.match(details.get('entities/aes-xts.html'), /Per AES key \(bits\) · 256/);
   assert.match(details.get('entities/secp256r1.html'), /class="alias">asn1.oid · 1\.2\.840\.10045\.3\.1\.7/);
   assert.match(details.get('entities/secp384r1.html'), /rfc5480#section-2.1.1.1">asn1.oid · 1\.3\.132\.0\.34/);
 });

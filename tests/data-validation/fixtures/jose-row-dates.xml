@@ -2,6 +2,7 @@
 <!--
 Source: https://www.iana.org/assignments/jose/jose.xml
 Retrieved: 2026-12-08T12:06:48Z
+Rechecked the same source and added the HS384, HS512 and JWE rows: 2026-12-21T06:22:43Z
 Full source SHA-256: c232e2f8ff039ab7f8013f0e0a8baf2e39886df3582c6904dc668aa030f45d2f
 This fixture contains the official rows needed for row-date checks, the group-level updated element, and a same-name comparison row from another subregistry.
 -->
@@ -115,6 +116,87 @@ This fixture contains the official rows needed for row-date checks, the group-le
       <controller><xref type="person" data="IETF"/></controller>
       <xref type="rfc" data="rfc9864" section="2.2"/>
       <analysis><xref type="rfc" data="rfc8032"/></analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>HS384</value>
+      <description>HMAC using SHA-384</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.2"/>
+      <analysis>n/a</analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>HS512</value>
+      <description>HMAC using SHA-512</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.2"/>
+      <analysis>n/a</analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>RSA-OAEP-256</value>
+      <description>RSAES OAEP using SHA-256 and MGF1 with SHA-256</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="4.3"/>
+      <analysis>n/a</analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>A128KW</value>
+      <description>AES Key Wrap using 128-bit key</description>
+      <usage>alg</usage>
+      <requirements>Recommended</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="4.4"/>
+      <analysis>n/a</analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>A192KW</value>
+      <description>AES Key Wrap using 192-bit key</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="4.4"/>
+      <analysis>n/a</analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>A256KW</value>
+      <description>AES Key Wrap using 256-bit key</description>
+      <usage>alg</usage>
+      <requirements>Recommended</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="4.4"/>
+      <analysis>n/a</analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-05-06">
+      <value>A128GCM</value>
+      <description>AES GCM using 128-bit key</description>
+      <usage>enc</usage>
+      <requirements>Recommended</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="5.3"/>
+      <analysis>n/a</analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-05-06">
+      <value>A192GCM</value>
+      <description>AES GCM using 192-bit key</description>
+      <usage>enc</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="5.3"/>
+      <analysis>n/a</analysis>
+    </record>
+    <record date="2015-01-23" updated="2015-05-06">
+      <value>A256GCM</value>
+      <description>AES GCM using 256-bit key</description>
+      <usage>enc</usage>
+      <requirements>Recommended</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="5.3"/>
+      <analysis>n/a</analysis>
     </record>
   </registry>
   <registry id="web-key-elliptic-curve">

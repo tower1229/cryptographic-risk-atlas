@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp800-38e-xts
+publisher: National Institute of Standards and Technology
+title: "Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage
+  Devices"
+url: https://csrc.nist.gov/pubs/sp/800/38/e/final
+document_id: NIST SP 800-38E
+document_version: January 2010
+locator: Abstract, storage data confidentiality and the explicit exclusion of authentication.
+source_published_at: 2010-01
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

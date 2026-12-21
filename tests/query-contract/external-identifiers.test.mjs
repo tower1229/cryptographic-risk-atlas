@@ -47,6 +47,48 @@ test('inventory labels and wrapping mechanisms preserve declarations without sup
   ]) assert.equal(resolveIdentifier(snapshot, { namespace, value }).status, 'unrecognized', value);
 });
 
+test('banking implementations retain case-sensitive symbols, package roles and declared parameters', () => {
+  const curves = 'github.com/consensys/gnark-crypto/ecc/';
+  for (const [namespace, value, id, declared = {}] of [
+    ['boringssl.symbol', 'EVP_aead_aes_128_gcm', 'aes-128-gcm'],
+    ['boringssl.symbol', 'EVP_aead_chacha20_poly1305', 'chacha20-poly1305'],
+    ['liboqs.symbol', 'OQS_KEM_alg_ml_kem_768', 'ml-kem-768'],
+    ['liboqs.symbol', 'OQS_SIG_alg_ml_dsa_65', 'ml-dsa-65'],
+    ['gmssl.symbol', 'sm2_sign', 'sm2'],
+    ['gmssl.symbol', 'sm4_encrypt', 'sm4'],
+    ['cng.algorithm', 'BCRYPT_AES_CMAC_ALGORITHM', 'cmac', { blockCipher: 'AES' }],
+    ['cng.algorithm', 'BCRYPT_SHA384_ALGORITHM', 'sha-384'],
+    ['openbsd.crypt-pref', 'bcrypt,12', 'bcrypt', { logCost: 12 }],
+    ['openssl.evp.cipher', 'AES-128-XTS', 'aes-xts', { aesKeyBits: 128 }],
+    ['openssl.evp.kdf', 'KBKDF', 'sp800-108'],
+    ['openssl.evp.rand', 'CTR-DRBG', 'ctr-drbg'],
+    ['openssl.evp.kem', 'ML-KEM-1024', 'ml-kem-1024'],
+    ['openssl.evp.signature', 'ML-DSA-44', 'ml-dsa-44'],
+    ['jca.digest', 'SHA3-384', 'sha3-384'],
+    ['jca.signature', 'SHA512withRSA', 'rsassa-pkcs1-v1-5', { digestAlgorithm: 'SHA-512' }],
+    ['pkcs11.mechanism', 'CKM_SHA384_HMAC', 'hmac-sha384'],
+    ['go.symbol', 'crypto/mlkem.GenerateKey768', 'ml-kem-768'],
+    ['go.package', 'github.com/consensys/gnark/backend/plonk', 'plonk'],
+    ['go.package', curves + 'bn254/kzg', 'kzg', { curve: 'bn254' }],
+    ['go.package', curves + 'bls12-381/kzg', 'kzg', { curve: 'bls12-381' }],
+  ]) {
+    const r = resolveIdentifier(snapshot, { namespace, value });
+    assert.equal(r.entityId, id, value);
+    assert.equal(r.route, 'adapter', value);
+    assert.deepEqual(r.declared, declared, value);
+    assert.ok(r.sources.some(url => url.startsWith('https://')), value);
+    assert.equal(r.observations, undefined);
+  }
+  for (const [namespace, value] of [
+    ['boringssl.symbol', 'evp_aead_aes_128_gcm'], ['liboqs.symbol', 'OQS_SIG_alg_ml_kem_768'],
+    ['openssl.evp.signature', 'ML-KEM-768'], ['openssl.evp.kem', 'ML-DSA-65'],
+    ['openssl.evp.cipher', 'AES-192-XTS'], ['openssl.evp.kdf', 'CTR-DRBG'],
+    ['cng.algorithm', 'bcrypt,12'], ['openbsd.crypt-pref', 'BCRYPT_RSA_ALGORITHM'],
+    ['go.package', 'crypto/mlkem.GenerateKey768'], ['go.symbol', curves + 'bn254/kzg'],
+    ['go.package', curves + 'bn254/KZG'], ['gmssl.symbol', 'SM2_SIGN'],
+  ]) assert.equal(resolveIdentifier(snapshot, { namespace, value }).status, 'unrecognized', value);
+});
+
 test('fixed external sample separates identity routes, gaps and offline risk profiles', () => {
   const { summary, rows } = benchmark(snapshot);
   const document = Object.entries(summary).map(([id, totals]) => '| ' + [id, ...Object.values(totals)].join(' | ') + ' |');

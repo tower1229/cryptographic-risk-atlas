@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: mtls
+name: mTLS
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - Mutual TLS
+  - Mutual-TLS
+  - OAuth mTLS
+  - RFC 8705
+facts:
+  - id: mtls-definition
+    scope:
+      entity: mtls
+    kind: definition
+    statement: Mutual TLS uses client and server certificates. In OAuth, client authentication and restricting
+      token use to a holder of the client certificate key are separate choices. Check the certificate role
+      at each endpoint.
+    evidence:
+      - rfc8705-client-certificate
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

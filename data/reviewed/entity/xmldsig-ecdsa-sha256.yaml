@@ -1,0 +1,25 @@
+schema_version: 0.6.0
+record_type: entity
+id: xmldsig-ecdsa-sha256
+name: XMLDSig ECDSA-SHA256
+kind: registry_mapping
+review_status: reviewed
+identifiers:
+  - namespace: xml.signature-method
+    value: http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256
+    facts:
+      - xmldsig-ecdsa-sha256-definition
+facts:
+  - id: xmldsig-ecdsa-sha256-definition
+    scope:
+      entity: xmldsig-ecdsa-sha256
+      protocol: XML Signature 1.1
+    kind: definition
+    statement: The XML SignatureMethod URI http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256 specifies ECDSA
+      with SHA-256. It does not identify the signing key parameters.
+    evidence:
+      - w3c-xmldsig-11-methods
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

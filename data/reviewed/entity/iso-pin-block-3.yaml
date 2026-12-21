@@ -5,8 +5,8 @@ name: ISO 9564 PIN block format 3
 kind: configuration
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 synonyms:
   - ISO PIN block 3
@@ -20,4 +20,41 @@ facts:
       identifies a format in this API only.
     evidence:
       - aws-payment-translate-pin
-decisions: []
+  - id: iso-pin-block-3-translation
+    scope:
+      entity: iso-pin-block-3
+      use: pin-block-protection
+      property: pin-confidentiality
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: TranslatePinData
+        pin_block_format: ISO-3
+        block_direction: outgoing
+    kind: definition
+    statement: Format 3 uses the account-number construction of format 0 with a different fill rule. AWS
+      identifies this format as IsoFormat3 in its translation API. The operation can change both the key and
+      the output format.
+    evidence:
+      - aws-pin-formats
+      - aws-payment-translate-pin
+      - pci-pin-block-formats-2021
+decisions:
+  - id: iso-pin-block-3-translation-review
+    scope:
+      entity: iso-pin-block-3
+      use: pin-block-protection
+      property: pin-confidentiality
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: TranslatePinData
+        pin_block_format: ISO-3
+        block_direction: outgoing
+    status: to-confirm
+    basis:
+      - iso-pin-block-3-translation
+    question: What confidentiality guarantee applies to the outgoing format 3 block after this translation?
+    resolution_needed: An assessment of the outgoing construction covering the fill rule and the account number
+      association, with the conditions for the receiving endpoint.
+    reason: The API documents a translation inside the HSM. The format description establishes the fill rule and
+      the account number association as relevant scope. Neither source rates the resulting encrypted PIN
+      block at the receiving endpoint.

@@ -1,0 +1,18 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-ikev2-encr-selection
+publisher: Internet Assigned Numbers Authority (IANA)
+title: Internet Key Exchange Version 2 (IKEv2) Parameters
+url: https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters.xhtml#ikev2-parameters-5
+document_id: IKEv2 Transform Type 1 – Encryption Algorithm
+document_version: null
+locator: IANA XML registry[@id="ikev2-parameters-5"], Encryption Algorithm transform values 20. No per-row
+  dates are assigned.
+accessed_at: 2026-12-21T05:48:26Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.
+gaps:
+  - The live registry assigns no individual version to these rows. No row-level publication or update date
+    is available.

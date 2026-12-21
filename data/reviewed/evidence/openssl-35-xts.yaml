@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl-35-xts
+publisher: OpenSSL Project
+title: EVP_CIPHER-AES
+url: https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/
+document_id: OpenSSL manual
+document_version: "3.5"
+locator: Algorithm Names, AES-128-XTS and AES-256-XTS. See the XTS section on data units.
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

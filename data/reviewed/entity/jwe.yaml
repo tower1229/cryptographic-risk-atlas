@@ -1,0 +1,24 @@
+schema_version: 0.6.0
+record_type: entity
+id: jwe
+name: JWE
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - JSON Web Encryption
+  - RFC 7516
+facts:
+  - id: jwe-definition
+    scope:
+      entity: jwe
+    kind: definition
+    statement: JSON Web Encryption has separate header fields for managing the content encryption key (alg) and
+      for encrypting the content (enc). Neither field can substitute for the other.
+    evidence:
+      - rfc7516-header-fields
+      - rfc7518-jwe-algorithms
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

@@ -6,11 +6,11 @@ import { lookup } from '../../scripts/query.mjs';
 
 const snapshot = publicDataset(buildDataset());
 
-function identity(value, expected, namespace) {
+function identity(value, expected, namespace, coverage = 'no-decision') {
   const r = lookup(snapshot, value, namespace);
   assert.equal(r.identification, 'matched', value);
   assert.deepEqual(r.entities.map(e => e.id), [expected]);
-  assert.equal(r.entities[0].decision_coverage, 'no-decision');
+  assert.equal(r.entities[0].decision_coverage, coverage, value);
   assert.ok(r.evidence.length);
 }
 
@@ -47,9 +47,13 @@ test('payment labels distinguish formats, editions, key management and response 
     ['TR-31', 'tr-31'], ['X9.143', 'x9-143'], ['TR-34', 'tr-34'], ['DUKPT', 'dukpt'],
     ['AES DUKPT', 'aes-dukpt'], ['ISO 9564', 'iso-9564'], ['ISO 9564-1:2017', 'iso-9564-1'],
     ['ARQC', 'arqc'], ['ARPC', 'arpc'],
-  ]) identity(name, id);
-  for (const i of [0, 1, 3, 4]) identity('ISO PIN block ' + i, 'iso-pin-block-' + i);
-  assert.equal(lookup(snapshot, 'ISO PIN block 2').identification, 'unrecognized');
+  ]) identity(name, id, undefined, 'conditional');
+  for (const i of [0, 1, 3, 4]) {
+    identity('ISO PIN block ' + i, 'iso-pin-block-' + i, undefined, 'conditional');
+    assert.equal(lookup(snapshot, 'IsoFormat' + i, 'aws.payment.pin-format').identification, 'unrecognized');
+  }
+  identity('ISO PIN block 2', 'iso-pin-block-2');
+  assert.equal(lookup(snapshot, 'IsoFormat2', 'aws.payment.pin-format').identification, 'unrecognized');
 });
 
 test('named curves and AES-GCM parameters are separate identities with no implicit operation', () => {

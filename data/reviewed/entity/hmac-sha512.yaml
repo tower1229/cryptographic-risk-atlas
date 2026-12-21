@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: hmac-sha512
+name: HMAC-SHA-512
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - HMAC-SHA512
+  - HMAC SHA512
+facts:
+  - id: hmac-sha512-definition
+    scope:
+      entity: hmac-sha512
+    kind: definition
+    statement: HMAC with SHA-512 is the message authentication construction used by HS512 in JWS. Its name does
+      not establish the key length or how a protocol uses its output.
+    evidence:
+      - rfc7518-hmac-sha2
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

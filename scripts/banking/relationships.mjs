@@ -13,6 +13,11 @@ export const references = {
     publisher: 'NIST', version: 'FIPS 197, 2023 update', title: 'Advanced Encryption Standard (AES)',
     locator: 'Abstract, three key lengths', url: 'https://csrc.nist.gov/pubs/fips/197/final',
   },
+  'bls-suites': {
+    publisher: 'CFRG draft authors', title: 'BLS Signatures', version: 'Internet-Draft 06',
+    locator: '§4.2 and Appendix A, ciphersuites for BLS12-381. Draft example only.',
+    url: 'https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bls-signature-06',
+  },
   'bls-curves': rfc(9380, 'Hashing to Elliptic Curves', '§8.8, BLS12-381 G1 and G2'),
   'ed-curves': rfc(8032, 'Edwards-Curve Digital Signature Algorithm (EdDSA)', '§§5.1–5.2, parameter tables'),
   'tls13-parameters': rfc(9846, 'The Transport Layer Security (TLS) Protocol Version 1.3', '§4.3.7 and Appendix B.4, NamedGroup and Tables 4–5'),
@@ -23,6 +28,7 @@ export const references = {
   'jwt-jws': rfc(7519, 'JSON Web Token (JWT)', '§3, JWS and JWE representations'),
   'ike-groups': rfc(8247, 'Algorithm Implementation Requirements and Usage Guidance for the Internet Key Exchange Protocol Version 2 (IKEv2)', '§2.4, group 14'),
   'esp-gcm': rfc(4106, 'The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP)', '§§1, 8.1 and 8.4, ESP and key lengths'),
+  'cms-oaep': rfc(3560, 'Use of the RSAES-OAEP Key Transport Algorithm in CMS', '§2.2, KeyTransRecipientInfo and the keyEncryptionAlgorithm field'),
   'esp-mac': rfc(4868, 'Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec', '§2 and IANA considerations, AUTH_HMAC_SHA2_256_128'),
   'key-export': aws('userguide/keys-export', 'Export keys', 'TR-34 asymmetric export and TR-31 header table, Version ID'),
   'derived-keys': aws('DataAPIReference/API_DukptAttributes', 'DukptAttributes', 'DukptDerivationType, valid values'),
@@ -38,12 +44,14 @@ export const references = {
 
 // These are navigation entries, never entities or security ratings.
 export const profiles = {
+  'zero-knowledge': ['Zero-knowledge proofs', 'Browse proof systems, a commitment scheme and a hash used in proof circuits. Each implementation has its own parameters.'],
+  'bls-signatures': ['BLS signatures', 'Selected BLS signature suites in draft 06. The curve name alone cannot identify a signature scheme.'],
   'aes': ['AES', 'Block cipher family. The suffix identifies the key length in bits.'],
   'tls-1-3': ['TLS 1.3', 'Check the selected cipher suite, key exchange group and signature separately. A suite does not identify a complete connection.'],
   'tls-1-2': ['TLS 1.2', 'Selected cipher suites for full handshakes. Inspect each suite for its authentication and key exchange.'],
   ssh: ['SSH', 'Key exchange and host authentication are separate choices. A key format alone cannot identify the negotiated signature.'],
   x509: ['X.509 certificates', 'The issuer signature and the subject public key occupy different fields. An EC subject key can have an RSA issuer.'],
-  jose: ['JOSE · JWS / JWT', 'Selected JWS algorithms for signed or MAC-protected tokens. Encrypted tokens have separate JWE parameters.'],
+  jose: ['JOSE · JWS, JWT and JWE', 'A signed or MAC-protected token uses JWS. An encrypted token uses JWE with separate key management and content encryption fields.'],
   ikev2: ['IKEv2', 'Selected inputs to initial IKE security association key derivation. Inspect the selected transforms.'],
   'ipsec-esp': ['IPsec · ESP', 'Selected record protection options. An authenticated encryption transform already provides authentication.'],
   'pin-translation': ['PIN translation', 'AWS example of an incoming ISO format 4 PIN block and outgoing ISO format 0 block. The client selects both formats and keys.'],
@@ -78,6 +86,23 @@ export function relationships(entities) {
     }
   }
 
+  add('rsa', 'reference', 'Signature use', 'rsa-signatures', 'rsa-signatures');
+  add('rsa', 'reference', 'Key establishment use', 'rsa-key-establishment', 'rsa-establishment');
+  add('rsa', 'reference', 'Example key size', 'rsa-2048', 'rsa-2048-strength');
+  add('rsa-2048', 'reference', 'Signature use', 'rsa-2048-signature', 'rsa-2048-related-rsa-2048-signature');
+  add('rsa-2048', 'reference', 'Encryption scheme', 'rsaes-oaep', 'rsa-2048-related-rsaes-oaep');
+  add('rsa-signatures', 'reference', 'Modulus size', 'rsa-1024-signature', 'rsa-1024-signature-rsa-binding');
+  add('rsa-signatures', 'reference', 'Modulus size', 'rsa-2048-signature', 'rsa-2048-config-binding');
+  add('dh', 'reference', 'Finite field group example', 'ffc-dh-modp-2048', 'dh-family ffc-dh-modp-2048-specialization');
+  add('dh', 'reference', 'Elliptic curve group', 'ecdh', 'dh-family ecdh-family');
+  add('eddsa-signature-fips186', 'reference', 'RFC 8032 method', 'rfc8032-ed25519 rfc8032-ed448', 'eddsa-signature-crqc @ed-curves');
+  add('sha1-signature-hash', 'fixed', 'Signature digest', 'sha-1', 'sha1-signature-collision-strength');
+  for (const [family, sets] of [['ml-kem', [512, 768, 1024]], ['ml-dsa', [44, 65, 87]], ['slh-dsa', ['sha2-128s', 'shake-128s']]]) {
+    for (const set of sets) {
+      const variant = family + '-' + set;
+      add(family, 'option', 'Named parameter set', variant, variant + (family === 'ml-kem' ? '-parameter-set' : '-family-parameter'));
+    }
+  }
   add('aes', 'option', 'Key size', 'aes-128 aes-192 aes-256', '@aes-standard');
   add('aes-gcm', 'option', 'CMS key size', 'aes-128-gcm aes-192-gcm aes-256-gcm', 'aes-gcm-definition');
   for (const mode of ['aes-kw', 'aes-kwp']) for (const bits of [128, 192, 256]) {
@@ -168,6 +193,13 @@ export function relationships(entities) {
   for (const [alg, fact, scheme, hash, curve] of [
     ['rs256', 'settings', 'rsassa-pkcs1-v1-5', 'sha-256'],
     ['ps256', 'settings', 'rsassa-pss', 'sha-256'],
+    ['rs384', 'binding', 'rsassa-pkcs1-v1-5', 'sha-384'],
+    ['rs512', 'binding', 'rsassa-pkcs1-v1-5', 'sha-512'],
+    ['ps384', 'settings', 'rsassa-pss', 'sha-384'],
+    ['ps512', 'settings', 'rsassa-pss', 'sha-512'],
+    ['hs384', 'definition', 'hmac-sha384'],
+    ['hs512', 'definition', 'hmac-sha512'],
+    ['ed448', 'parameter-set', 'rfc8032-ed448'],
     ['es256', 'definition', 'ecdsa-signature-fips186', 'sha-256', 'secp256r1'],
     ['es384', 'binding', 'ecdsa-signature-fips186', 'sha-384', 'secp384r1'],
     ['hs256', 'construction', 'hmac-sha256'],
@@ -176,7 +208,7 @@ export function relationships(entities) {
   ]) {
     const id = 'jose-' + alg, ref = id + '-' + fact;
     add('jose', 'option', 'JWS alg', id, '@jwt-jws ' + ref);
-    add(id, alg === 'eddsa' ? 'option' : 'fixed', alg === 'hs256' ? 'MAC' : 'Signature', scheme, ref);
+    add(id, alg === 'eddsa' ? 'option' : 'fixed', alg.startsWith('hs') ? 'MAC' : 'Signature', scheme, ref);
     if (hash) add(id, 'fixed', 'Signature hash', hash, ref);
     if (curve) add(id, 'fixed', 'Signing curve', curve, ref);
   }
@@ -185,11 +217,79 @@ export function relationships(entities) {
   add('ipsec-esp', 'option', 'AEAD transform', 'aes-128-gcm aes-192-gcm aes-256-gcm', '@esp-gcm');
   add('ipsec-esp', 'option', 'Separate integrity transform', 'hmac-sha256', '@esp-mac', 'AUTH_HMAC_SHA2_256_128, separate from the GCM choices');
 
+  add('fapi-2-0', 'option', 'Sender-constrained access token', 'mtls dpop', 'fapi-2-0-definition',
+    'FAPI 2.0 Final · verify client authentication separately');
+  add('mtls', 'fixed', 'Client certificate', 'x509', 'mtls-definition', 'OAuth 2.0 · RFC 8705');
+  add('mtls', 'optional', 'Certificate-bound token', 'x509', 'mtls-definition', 'OAuth 2.0 · distinct proof of key possession');
+  add('dpop', 'fixed', 'Signed proof JWT', 'jose', 'dpop-definition', 'RFC 9449 · asymmetric signatures only');
+  add('jose', 'option', 'Encrypted token', 'jwe', '@jwt-jws jwe-definition', 'JWT represented as a JWE');
+  for (const bits of [128, 192, 256]) {
+    const kw = 'jose-a' + bits + 'kw', enc = 'jose-a' + bits + 'gcm';
+    add('jwe', 'option', 'Key management · alg', kw, kw + '-definition');
+    add(kw, 'fixed', 'AES key wrap', 'aes-kw', kw + '-definition', bits + '-bit wrapping key');
+    add('jwe', 'option', 'Content encryption · enc', enc, enc + '-definition');
+    add(enc, 'fixed', 'Authenticated encryption', 'aes-' + bits + '-gcm', enc + '-definition');
+  }
+  add('jwe', 'option', 'Key management · alg', 'jose-rsa-oaep-256', 'jose-rsa-oaep-256-definition');
+  add('jose-rsa-oaep-256', 'fixed', 'Key transport', 'rsaes-oaep', 'jose-rsa-oaep-256-definition');
+  add('jose-rsa-oaep-256', 'fixed', 'Digest and MGF1 hash', 'sha-256', 'jose-rsa-oaep-256-definition');
+  add('pkcs-12', 'fixed', 'ContentInfo syntax', 'cms', 'pkcs-12-definition cms-definition', 'PFX authSafe');
+  for (const name of ['signed', 'enveloped']) {
+    const id = 'cms-' + name + '-data';
+    add('cms', 'option', 'Content type', id, id + '-definition');
+  }
+  add('cms-enveloped-data', 'option', 'Recipient key transport', 'rsaes-oaep', 'cms-enveloped-data-definition @cms-oaep',
+    'RFC 3560 · KeyTransRecipientInfo with RSAES-OAEP');
+  add('cms-signed-data', 'optional', 'Signer certificate', 'x509', 'cms-signed-data-definition', 'CertificateSet may be absent');
+  for (const method of ['rsa', 'ecdsa']) {
+    const id = 'xmldsig-' + method + '-sha256', fact = id + '-definition';
+    add('xml-dsig', 'option', 'SignatureMethod', id, fact);
+    add(id, 'fixed', 'Signature', method === 'rsa' ? 'rsassa-pkcs1-v1-5' : 'ecdsa-signature-fips186', fact);
+    add(id, 'fixed', 'Signature hash', 'sha-256', fact);
+  }
+  for (const bits of [128, 256]) add('aes-xts', 'option', 'AES component key size', 'aes-' + bits,
+    'aes-xts-definition', 'OpenSSL AES-' + bits + '-XTS · per AES key');
+  add('argon2id', 'reference', 'Password hashing family', 'argon2', 'argon2id-definition');
+  for (const bits of [384, 512]) {
+    const id = 'hmac-sha' + bits;
+    add(id, 'fixed', 'MAC construction', 'hmac', id + '-definition');
+    add(id, 'fixed', 'Underlying hash', 'sha-' + bits, id + '-definition');
+  }
+  for (const bits of [256, 384, 512]) {
+    const id = 'ikev2-prf-sha' + bits;
+    add('ike-prf', 'option', 'PRF transform', id, id + '-definition', 'IKEv2 · transform type 2');
+    add(id, 'fixed', 'PRF construction', 'hmac-sha' + bits, id + '-definition');
+  }
+  add('ipsec-esp', 'option', 'AES-GCM with 16-byte tag', 'esp-aes-gcm-16', 'esp-aes-gcm-16-definition');
+  add('esp-aes-gcm-16', 'option', 'AES key size', 'aes-128-gcm aes-192-gcm aes-256-gcm', 'esp-aes-gcm-16-definition');
+  for (const mode of ['gcm', 'ccm']) {
+    const id = 'tls-sm4-' + mode + '-sm3', fact = id + '-definition';
+    add('tls-1-3', 'option', 'Cipher suite', id, fact, 'RFC 8998');
+    add(id, 'fixed', mode.toUpperCase() + ' record cipher', 'sm4', fact);
+    add(id, 'fixed', 'Key derivation', 'hkdf', fact + ' @tls13-parameters');
+    add(id, 'fixed', 'HKDF and transcript hash', 'sm3', fact);
+  }
+  for (const proof of ['groth16', 'plonk', 'zk-stark', 'bulletproofs']) {
+    add('zero-knowledge', 'reference', 'Proof system', proof, proof + '-definition');
+  }
+  add('zero-knowledge', 'example', 'Polynomial commitment', 'kzg', 'kzg-polynomial-commitment plonk-definition', 'gnark v0.13.0 PLONK');
+  add('zero-knowledge', 'example', 'Circuit hash', 'poseidon', 'poseidon-definition', 'Prime field circuits');
+  add('bls-signatures', 'example', 'Signature curve', 'bls12-381', '@bls-suites', 'CFRG draft 06 · §4.2');
+  add('plonk', 'example', 'Polynomial commitment', 'kzg', 'plonk-definition', 'gnark v0.13.0 backend');
+  add('kzg', 'example', 'Curve implementation', 'bn254 bls12-381', 'kzg-polynomial-commitment', 'gnark-crypto v0.18.0');
+  add('groth16', 'example', 'Curve backend', 'bn254 bls12-381', 'groth16-definition', 'gnark v0.13.0');
+
   const aws = 'AWS Payment Cryptography';
+  add('iso-9564-1', 'reference', 'Offline IC card only', 'iso-pin-block-2', 'iso-pin-block-2-definition',
+    'PCI SSC · excluded from online PIN verification');
+  for (const n of [1, 3]) {
+    const id = 'iso-9797-1-mac-' + n;
+    add('iso-9797-1', 'option', 'MAC algorithm selector', id, id + '-definition', aws + ' · selected API examples');
+  }
   add('tr-31', 'option', 'Version B wrapping key', 'tdea-3des', '@key-export', aws + ' export');
   add('tr-31', 'option', 'Version D wrapping key', 'aes', '@key-export', aws + ' export');
-  add('tr-34', 'fixed', 'Key transport', 'rsa', '@key-export', aws + ' TR-34 export');
-  add('tr-34', 'fixed', 'Signature', 'rsa-signatures', '@key-export', aws + ' TR-34 export');
+  add('tr-34', 'fixed', 'Recipient key transport', 'rsa', 'tr-34-aws-transport', aws + ' · KRD encryption certificate');
+  add('tr-34', 'fixed', 'Sender signature', 'rsa-signatures', 'tr-34-aws-signature', aws + ' · KDH signing certificate, RSA-2048');
   add('dukpt', 'option', 'AES variant', 'aes-dukpt', 'dukpt-definition aes-dukpt-definition');
   add('dukpt', 'option', 'Derived key type', 'tdea-2key tdea-3key aes-128 aes-192 aes-256', '@derived-keys', aws + ' DukptDerivationType, subject to base key constraints');
   add('aes-dukpt', 'fixed', 'Derivation cipher', 'aes', 'aes-dukpt-definition', 'ANSI X9.24-3-2017');

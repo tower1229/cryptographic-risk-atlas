@@ -1,11 +1,12 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { engineeringIdentifiers, registryIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
+import { boringRevision, engineeringIdentifiers, registryIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
 import { approvedDigest } from '../candidate/approved.mjs';
 import { isMain, jsonBytes, writeNewFile } from '../cli-files.mjs';
 import { assertPublicSnapshot } from '../export-public.mjs';
 import { displayName, selections } from '../site/topics.mjs';
 import { scenarioTitles } from '../site/assessments.mjs';
+import { paymentGuide } from './payments.mjs';
 import { profiles, references, relationships } from './relationships.mjs';
 
 const unique = values => [...new Set(values)];
@@ -46,6 +47,9 @@ const descriptions = {
   x25519: ['Diffie-Hellman function using Curve25519.', 'curve25519-definition'],
   'ssh-rsa': ['The SSH signature method uses SHA-1. The same RSA key format also appears with SHA-2 methods.', 'ssh-rsa-signature-collision'],
   'jose-eddsa': ['The OKP key subtype selects the EdDSA variant.', 'jose-eddsa-key-subtype'],
+  'jose-ed448': ['The fully specified Ed448 signature identifier for JWS.', 'jose-ed448-parameter-set'],
+  'jose-rs384': ['JWS with RSASSA-PKCS1-v1_5 and SHA-384.', 'jose-rs384-binding'],
+  'jose-rs512': ['JWS with RSASSA-PKCS1-v1_5 and SHA-512.', 'jose-rs512-binding'],
   'jose-ed25519': ['The fully specified Ed25519 signature identifier for JWS.', 'jose-ed25519-parameter-set'],
   'jose-es384': ['JWS signature using ECDSA on P-384 with SHA-384.', 'jose-es384-binding'],
   'md5': ['Hash function with a 128-bit digest.', 'md5-rfc1321-digest-length'],
@@ -61,15 +65,26 @@ for (const id of ['sha-256', 'sha-384', 'sha-512', 'sha3-256', 'sha3-384', 'sha3
     id === 'sha3-384' || id === 'sha3-512' ? id + '-definition' : id + '-collision-resistance'];
 }
 const libraries = {
-  openssl: ['OpenSSL', 'TLS cipher strings and OpenSSL 3.5 EVP cipher names.'],
+  openssl: ['OpenSSL', 'TLS cipher strings and OpenSSL 3.5 EVP names for ciphers, signatures, key encapsulation, key derivation and random generation.'],
+  boringssl: ['BoringSSL', 'Selected AEAD functions from the pinned aead.h header.'],
+  liboqs: ['liboqs', 'ML-KEM and ML-DSA identifier macros from liboqs 0.14.0.'],
+  gmssl: ['GmSSL', 'Selected SM2, SM3, SM4 and SM9 function names in the GmSSL 3.1.1 headers.'],
+  openbsd: ['OpenBSD crypt', 'A bcrypt preference example for the OpenBSD 7.7 crypt_newhash API. A function name alone is insufficient.'],
+  cng: ['Windows CNG', 'Selected algorithm constants from the Microsoft CNG Bcrypt.h reference.'],
   jca: ['Java JCA / JCE', 'Java SE 21 standard algorithm names and cipher transformations.'],
   pkcs11: ['PKCS #11', 'Selected Java 21 SunPKCS11 mappings and OASIS PKCS #11 v3.1 key wrap mechanisms.'],
   go: ['Go cryptography', 'Package and symbol names from the Go 1.24.0 standard library.'],
   bc: ['Bouncy Castle', 'Selected Java class names from the prov 1.87 API.'],
-  gnark: ['gnark-crypto', 'Go package name from gnark-crypto v0.18.0.'],
+  gnark: ['gnark-crypto', 'Curve and polynomial commitment packages from gnark-crypto v0.18.0.'],
+  'gnark-backend': ['gnark', 'Groth16 and PLONK proof backends in gnark v0.13.0.'],
 };
 // Short browse queries identify a section, not a provider or product version.
 const navigationTerms = {
+  'zero-knowledge': ['Zero-knowledge proofs', 'ZKP', 'ZK proofs'], 'emv-issuer': ['EMV'],
+  secp256r1: ['P256'], secp384r1: ['P384'], secp521r1: ['P521'],
+  'sha-256': ['SHA256'], 'sha-384': ['SHA384'], 'sha-512': ['SHA512'],
+  cng: ['CNG'], 'bls-signatures': ['BLS'], 'zk-stark': ['STARK'], 'ipsec-esp': ['IPsec', 'ESP'],
+  'xml-dsig': ['XMLDSIG'], jose: ['JOSE', 'JWS', 'JWT'], 'pkcs-12': ['PKCS #12'],
   bc: ['BC'], go: ['Go'], jca: ['Java', 'JCA', 'JCE'], pkcs11: ['PKCS11', 'PKCS#11'], x509: ['X.509', 'X509'],
 };
 
@@ -79,10 +94,21 @@ function softwareSource(lib, role, value, url) {
     return { publisher: 'OASIS', version: '3.1', title: 'PKCS #11 Specification Version 3.1',
       locator: '§§6.16.1–6.16.3, CKM_AES_KEY_WRAP and CKM_AES_KEY_WRAP_KWP. Check IV and input formatting separately.', url };
   }
+  if (lib === 'openssl') {
+    const page = url.split('/').at(-2);
+    return { publisher: 'OpenSSL', version: '3.5', title: page, locator: page === 'EVP_CIPHER-AES'
+      ? 'Algorithm names · GCM, WRAP, WRAP-PAD and XTS' : 'Name and description · ' + page, url };
+  }
   const [publisher, version, locator] = {
     jca: ['Oracle', 'Java SE 21', 'Standard Algorithm Names, ' + role + ' names'],
     pkcs11: ['Oracle', 'Java SE 21', 'SunPKCS11 provider mapping table, Cipher, Mac and Signature mechanisms'],
-    openssl: ['OpenSSL', '3.5', 'EVP_CIPHER-AES, GCM, WRAP and WRAP-PAD names'],
+    gmssl: ['GmSSL', '3.1.1', value + ' declaration in ' + url.split('/').at(-1)],
+    openbsd: ['OpenBSD', '7.7', 'crypt_newhash(3) · explicit bcrypt preference and base-2 cost'],
+    cng: ['Microsoft', 'Documentation checked 2026-12-21', 'CNG Algorithm Identifiers · Bcrypt.h constants'],
+    boringssl: ['BoringSSL', boringRevision, 'include/openssl/aead.h · AES-GCM and ChaCha20-Poly1305 AEAD declarations'],
+    liboqs: ['Open Quantum Safe', '0.14.0', url.includes('/kem/') ? 'src/kem/kem.h · ML-KEM macros' : 'src/sig/sig.h · ML-DSA macros'],
+    gnark: ['Consensys gnark-crypto', 'v0.18.0', value],
+    'gnark-backend': ['Consensys gnark', 'v0.13.0', value],
     go: ['Go', 'go1.24.0', value],
     bc: ['Bouncy Castle', 'prov 1.87', value],
   }[lib];
@@ -99,6 +125,8 @@ function registrySource({ namespace }, url) {
     return ['adapter-' + namespace, 'PKCS #1: RSA Cryptography Specifications Version 2.2', 'RFC Editor', 'RFC 8017',
       key ? '§3.1, modulus n. RSA-3072 and RSA-4096 are local size labels.' : '§8.1, RSASSA-PSS. RSA-PSS is a search alias.'];
   }
+  if (url.endsWith('SECObjectIdentifiers.html#secp256k1')) return ['bc-secp256k1-oid', 'SECObjectIdentifiers',
+    'Bouncy Castle', 'prov 1.87', 'secp256k1 · ASN.1 object identifier'];
   if (url.includes('/rfc5480#')) return ['curve-oids', 'Elliptic Curve Cryptography Subject Public Key Information',
     'RFC Editor', 'RFC 5480', '§2.1.1.1, secp384r1 and secp521r1'];
   if (url.includes('/rfc9881#')) return ['ml-dsa-oids', 'ML-DSA identifiers in X.509', 'RFC Editor', 'RFC 9881',
@@ -110,11 +138,12 @@ function registrySource({ namespace }, url) {
 
 function navigation() {
   const algorithms = [
-    group('Signatures', topic('Signatures & certificates').filter(id => !id.startsWith('x509-'))),
+    group('Signatures', [...topic('Signatures & certificates').filter(id => !id.startsWith('x509-')), 'bls-signatures']),
     group('Key exchange and transport', [...topic('Key exchange & transport').filter(id => id !== 'hpke'), 'sntrup761', 'srp-finite-field-groups', 'tls-rsa-key-transport']),
     group('Encryption', ['aes', ...topic('Encryption'), 'rc2', 'rc5']),
     group('Hashes and MACs', [...topic('Hashes & MACs'), 'hmac-sha1', 'md2']),
     group('Key derivation and randomness', [...topic('Key derivation & randomness').filter(id => id !== 'pbes2'), 'ansi-x963-kdf', 'pbkdf1', 'ike-prf']),
+    group('Proof systems and commitments', ['zero-knowledge', ...topic('Proof systems and commitments')]),
     group('Post-quantum', topic('Post-quantum')), group('ShangMi', topic('ShangMi')),
   ];
   const curves = [
@@ -124,11 +153,14 @@ function navigation() {
     group('Pairing-friendly curves', 'bn254 bls12-381'), group('Other named curves', 'curve-sm2 secp256k1'),
   ];
   const implementations = [
-    group('Libraries', 'openssl bc go gnark'), group('APIs and mechanisms', 'jca pkcs11'),
+    group('Libraries', 'openssl boringssl bc go gmssl liboqs gnark gnark-backend'), group('APIs and mechanisms', 'jca pkcs11 cng openbsd'),
   ];
   const protocols = [
     group('Network security', 'tls-1-3 tls-1-2 ssh ikev2 ipsec-esp'),
-    group('Certificates and tokens', 'x509 jose'),
+    group('Certificates and API access', ['x509', 'jose', ...topic('API access')]),
+    group('Message and key formats', topic('Message and key formats')),
+    group('JSON Web Encryption', topic('JWE')),
+    group('IPsec transforms', topic('IPsec transforms')),
     group('Payments and PINs', ['emv-issuer', 'pin-translation', ...topic('Card payments')]),
     group('Encryption and password schemes', 'hpke ecies pbes2 pbmac1 spake2plus srp pbes1'),
     group('TLS methods and legacy versions', topic('TLS')),
@@ -165,6 +197,11 @@ export function validateCatalog(catalog) {
       const edge = JSON.stringify([link.target, link.selection, link.role, link.context, link.namespace, link.value]);
       if (edges.has(edge)) throw Error('Duplicate relationship for ' + id);
       edges.add(edge);
+    }
+    if (item.group === 'Payments and PINs' && item.entityId) {
+      const g = item.paymentGuide;
+      if (!g?.operation || !g.checks?.length || !g.boundary || !g.factIds?.length || !g.sourceIds?.length ||
+          g.sourceIds.some(ref => !item.sourceIds.includes(ref))) throw Error('Incomplete payment guide ' + id);
     }
     const refs = [...item.sourceIds, ...item.components.flatMap(c => c.sourceIds),
       ...item.identifiers.flatMap(i => i.sourceIds ?? []),
@@ -211,7 +248,9 @@ export function buildCatalog(snapshot, digest) {
       const row = evidence.get(id);
       if (row) {
         const { publisher, title, url, document_version: version, locator } = row;
-        sources[id] = { publisher, title, url, version, locator };
+        const reviewedAt = row.reviewed_at;
+        sources[id] = { publisher, title, url, version: version ?? 'Registry reviewed ' + reviewedAt.slice(0, 10),
+          ...(version == null && { versionKind: 'review-date', reviewedAt }), locator };
       } else if (references[id]) sources[id] = references[id];
       else throw Error('Unknown reference ' + id);
     }
@@ -237,7 +276,18 @@ export function buildCatalog(snapshot, digest) {
       item.summary = synthetic[1];
       continue;
     }
-    if (descriptions[id]) {
+    const guide = paymentGuide(id, factSources);
+    if (guide) {
+      item.paymentGuide = guide;
+      item.sourceIds.push(...guide.sourceIds);
+    }
+    if (id === 'kzg') {
+      // Only the two versioned package examples belong in this view.
+      const fact = facts.get('kzg-polynomial-commitment');
+      item.summary = fact.statement;
+      item.definitionFact = fact.id;
+      item.sourceIds.push(...factSources(fact.id));
+    } else if (descriptions[id]) {
       const [text, ref] = descriptions[id];
       item.summary = text;
       if (ref.startsWith('@')) item.sourceIds.push(cite(ref.slice(1)));
@@ -311,15 +361,24 @@ export function buildCatalog(snapshot, digest) {
   for (const input of engineeringIdentifiers()) {
     const result = resolveIdentifier(snapshot, input);
     if (result.status !== 'matched' || result.scope !== 'entity' || result.route !== 'adapter') throw Error('Unresolved mapping ' + input.value);
-    // Third-party Go packages belong to their own library. Reuse the reviewed package citation.
-    if (input.namespace === 'go.package' && result.entityId === 'bn254') {
-      const factIds = ['bn254-definition'];
-      const sourceIds = factIds.flatMap(factSources);
-      if (!sourceIds.some(id => result.sources.includes(sources[id].url))) throw Error('Mismatched package reference');
-      link('gnark', result.entityId, { selection: 'identifier', role: 'Go package', ...input, origin: 'adapter', factIds, sourceIds });
-      continue;
+    // A Go import path identifies its owning module, including third-party packages.
+    const [platform, ...parts] = input.namespace.split('.');
+    const role = parts.join('.');
+    const lib = input.value.startsWith('github.com/consensys/gnark-crypto/') ? 'gnark'
+      : input.value.startsWith('github.com/consensys/gnark/') ? 'gnark-backend' : platform;
+    const factIds = [];
+    if (lib === 'gnark' || lib === 'gnark-backend') {
+      // Match the exact versioned URL, including the curve-specific KZG package.
+      const fact = facts.get(items[result.entityId].definitionFact);
+      const refs = fact?.evidence.filter(id => result.sources.includes(evidence.get(id).url)) ?? [];
+      if (refs.length) {
+        factIds.push(fact.id);
+        link(lib, result.entityId, { selection: 'identifier', role: 'Go package', ...input, origin: 'adapter',
+          factIds, sourceIds: refs.map(cite), declared: result.declared });
+        continue;
+      }
+      if (result.entityId !== 'bls12-381') throw Error('Mismatched package reference ' + input.value);
     }
-    const [lib, role] = input.namespace.split('.');
     const sourceIds = result.sources.map(url => {
       // One API namespace may draw on several classes or specifications.
       const ref = 'adapter-' + lib + '-' + role + '-' + createHash('sha256').update(url).digest('hex').slice(0, 10);
@@ -327,7 +386,8 @@ export function buildCatalog(snapshot, digest) {
       sources[ref] = softwareSource(lib, role, input.value, url);
       return ref;
     });
-    link(lib, result.entityId, { selection: 'identifier', role, ...input, sourceIds, declared: result.declared, origin: 'adapter' });
+    link(lib, result.entityId, { selection: 'identifier', role: lib === 'gnark' ? 'Go package' : role,
+      ...input, sourceIds, declared: result.declared, origin: 'adapter' });
   }
 
   for (const item of Object.values(items)) {

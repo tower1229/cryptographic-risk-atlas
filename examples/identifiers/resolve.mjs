@@ -1,6 +1,7 @@
 // Additional crosswalks belong to this adapter, outside the reviewed snapshot.
 const curves = new Map([
   ['1.2.840.10045.3.1.7', 'secp256r1'],
+  ['1.3.132.0.10', 'secp256k1'],
   ['1.3.132.0.34', 'secp384r1'],
   ['1.3.132.0.35', 'secp521r1'],
 ]);
@@ -19,6 +20,14 @@ function suiteCode(value) {
   if (pair) return ('0x' + pair[1] + pair[2]).toLowerCase();
   if (/^0x[a-f0-9]{4}$/i.test(value)) return value.toLowerCase();
 }
+// AWS request members name API fields. Treat them as declarations even when the
+// matching entity has an assessment. They cannot establish an observed operation.
+const paymentFields = [
+  ...[0, 1, 3, 4].map(n => ['aws.payment.pin-format', 'IsoFormat' + n, 'iso-pin-block-' + n,
+    'iso-pin-block-' + n + '-translation', { pinBlockFormat: 'ISO-' + n }]),
+  ...[1, 2].map(n => ['aws.payment.arpc-method', 'ArpcMethod' + n, 'arpc',
+    'arpc-method-' + n, { responseMethod: 'ArpcMethod' + n }]),
+];
 const rsaSizes = new Map([['RSA-3072', 3072], ['RSA-4096', 4096]]);
 const oids = new Map([
   ['2.16.840.1.101.3.4.2.1', 'sha-256'],
@@ -69,8 +78,20 @@ const java = 'https://docs.oracle.com/en/java/javase/21/docs/specs/security/stan
 const tokenGuide = 'https://docs.oracle.com/en/java/javase/21/security/pkcs11-reference-guide1.html';
 const tokenWrap = 'https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/os/pkcs11-spec-v3.1-os.html';
 const bc = 'https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/';
+const bcSec = 'https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/asn1/sec/SECObjectIdentifiers.html#secp256k1';
 const evpAES = 'https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/';
+export const boringRevision = 'f825229291043d674fffa6bad2086ebdc2a0b936';
+const boringAead = 'https://raw.githubusercontent.com/google/boringssl/' + boringRevision + '/include/openssl/aead.h';
+const oqs = 'https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.14.0/src/';
+const cng = 'https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers';
+const gnarkCrypto = 'https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/';
 const engineering = [
+  ['bc.field', 'org.bouncycastle.asn1.sec.SECObjectIdentifiers.secp256k1', 'secp256k1', bcSec],
+  ['openbsd.crypt-pref', 'bcrypt,12', 'bcrypt', 'https://man.openbsd.org/OpenBSD-7.7/crypt_newhash.3', { logCost: 12 }],
+  ['cng.algorithm', 'BCRYPT_RSA_ALGORITHM', 'rsa', cng],
+  ['cng.algorithm', 'BCRYPT_AES_CMAC_ALGORITHM', 'cmac', cng, { blockCipher: 'AES' }],
+  ['cng.algorithm', 'BCRYPT_CHACHA20_POLY1305_ALGORITHM', 'chacha20-poly1305', cng],
+  ['boringssl.symbol', 'EVP_aead_chacha20_poly1305', 'chacha20-poly1305', boringAead],
   ['jca.signature', 'SHA256withRSA', 'rsassa-pkcs1-v1-5', java, { digestAlgorithm: 'SHA-256' }],
   ['jca.signature', 'RSASSA-PSS', 'rsassa-pss', java],
   ['jca.mac', 'HmacSHA256', 'hmac-sha256', java],
@@ -86,7 +107,7 @@ const engineering = [
   ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP', 'aes-kw', tokenWrap],
   ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP_KWP', 'aes-kwp', tokenWrap],
   ['go.package', 'crypto/ecdsa', 'ecdsa-signature-fips186', 'https://pkg.go.dev/crypto/ecdsa@go1.24.0'],
-  ['go.package', 'github.com/consensys/gnark-crypto/ecc/bn254', 'bn254', 'https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bn254'],
+  ['go.package', 'crypto/mlkem', 'ml-kem', 'https://pkg.go.dev/crypto/mlkem@go1.24.0'],
   ['go.symbol', 'crypto/sha256.Sum256', 'sha-256', 'https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256'],
   ['go.symbol', 'crypto/sha512.Sum384', 'sha-384', 'https://pkg.go.dev/crypto/sha512@go1.24.0#Sum384'],
   ['go.symbol', 'crypto/sha512.Sum512', 'sha-512', 'https://pkg.go.dev/crypto/sha512@go1.24.0#Sum512'],
@@ -94,6 +115,45 @@ const engineering = [
   ['bc.class', 'org.bouncycastle.crypto.engines.AESWrapEngine', 'aes-kw', bc + 'engines/AESWrapEngine.html'],
   ['bc.class', 'org.bouncycastle.crypto.engines.AESWrapPadEngine', 'aes-kwp', bc + 'engines/AESWrapPadEngine.html'],
 ];
+for (const [algorithm, suffix] of [['sm2', 'sign'], ['sm3', 'digest'], ['sm4', 'encrypt'], ['sm9', 'encrypt']]) {
+  engineering.push(['gmssl.symbol', algorithm + '_' + suffix, algorithm,
+    'https://raw.githubusercontent.com/guanzhi/GmSSL/v3.1.1/include/gmssl/' + algorithm + '.h']);
+}
+for (const [value, id, page] of [
+  ['KBKDF', 'sp800-108', 'KB'], ['SSKDF', 'sp800-56c', 'SS'], ['SCRYPT', 'scrypt', 'SCRYPT'],
+]) engineering.push(['openssl.evp.kdf', value, id, 'https://docs.openssl.org/3.5/man7/EVP_KDF-' + page + '/']);
+for (const type of ['CTR', 'HMAC', 'HASH']) {
+  const value = type + '-DRBG';
+  engineering.push(['openssl.evp.rand', value, value.toLowerCase(), 'https://docs.openssl.org/3.5/man7/EVP_RAND-' + value + '/']);
+}
+for (const curve of ['bn254', 'bls12-381']) {
+  const path = 'github.com/consensys/gnark-crypto/ecc/' + curve;
+  engineering.push(['go.package', path, curve, gnarkCrypto + curve],
+    ['go.package', path + '/kzg', 'kzg', gnarkCrypto + curve + '/kzg', { curve }]);
+}
+for (const id of ['groth16', 'plonk']) {
+  engineering.push(['go.package', 'github.com/consensys/gnark/backend/' + id, id,
+    'https://pkg.go.dev/github.com/consensys/gnark@v0.13.0/backend/' + id]);
+}
+for (const bits of [128, 256]) {
+  engineering.push(
+    ['boringssl.symbol', 'EVP_aead_aes_' + bits + '_gcm', 'aes-' + bits + '-gcm', boringAead],
+    ['openssl.evp.cipher', 'AES-' + bits + '-XTS', 'aes-xts', evpAES, { aesKeyBits: bits }],
+  );
+}
+for (const n of [768, 1024]) engineering.push(['go.symbol', 'crypto/mlkem.GenerateKey' + n, 'ml-kem-' + n,
+  'https://pkg.go.dev/crypto/mlkem@go1.24.0#GenerateKey' + n]);
+for (const [kind, family, variants, method] of [
+  ['kem', 'ml_kem', [512, 768, 1024], 'kem'],
+  ['sig', 'ml_dsa', [44, 65, 87], 'signature'],
+]) {
+  const id = family.replace('_', '-');
+  for (const n of variants) engineering.push(
+    ['liboqs.symbol', 'OQS_' + kind.toUpperCase() + '_alg_' + family + '_' + n, id + '-' + n, oqs + kind + '/' + kind + '.h'],
+    ['openssl.evp.' + method, id.toUpperCase() + '-' + n, id + '-' + n,
+      'https://docs.openssl.org/3.5/man7/EVP_' + method.toUpperCase() + '-' + id.toUpperCase() + '/'],
+  );
+}
 for (const bits of [128, 192, 256]) {
   engineering.push(
     ['openssl.evp.cipher', 'AES-' + bits + '-GCM', 'aes-' + bits + '-gcm', evpAES],
@@ -103,6 +163,8 @@ for (const bits of [128, 192, 256]) {
 }
 for (const bits of [256, 384, 512]) {
   const hash = 'SHA' + bits;
+  engineering.push(['jca.digest', 'SHA3-' + bits, 'sha3-' + bits, java]);
+  engineering.push(['cng.algorithm', 'BCRYPT_' + hash + '_ALGORITHM', 'sha-' + bits, cng]);
   const declared = { digestAlgorithm: 'SHA-' + bits };
   engineering.push(
     ['jca.signature', hash + 'withECDSA', 'ecdsa-signature-fips186', java, declared],
@@ -110,6 +172,8 @@ for (const bits of [256, 384, 512]) {
     ['pkcs11.mechanism', 'CKM_' + hash + '_RSA_PKCS_PSS', 'rsassa-pss', tokenGuide, declared],
   );
   if (bits !== 256) engineering.push(
+    ['jca.mac', 'Hmac' + hash, 'hmac-sha' + bits, java],
+    ['pkcs11.mechanism', 'CKM_' + hash + '_HMAC', 'hmac-sha' + bits, tokenGuide],
     ['jca.signature', hash + 'withRSA', 'rsassa-pkcs1-v1-5', java, declared],
     ['pkcs11.mechanism', 'CKM_' + hash + '_RSA_PKCS', 'rsassa-pkcs1-v1-5', tokenGuide, declared],
   );
@@ -120,6 +184,8 @@ export function* engineeringIdentifiers() {
 }
 
 function crosswalk({ namespace, value, primitive }) {
+  const field = paymentFields.find(([ns, spelling]) => ns === namespace && spelling === value);
+  if (field) return { id: field[2], fact: field[3], declared: { ...field[4] } };
   const entry = engineering.find(([ns, spelling]) => ns === namespace && spelling === value);
   if (entry) {
     const [, , id, url, declared] = entry;
@@ -127,7 +193,8 @@ function crosswalk({ namespace, value, primitive }) {
   }
   if (namespace === 'cyclonedx') return { ...parseCycloneDX(value, primitive), url: registry };
   if (namespace === 'asn1.oid') {
-    if (curves.has(value)) return { id: curves.get(value), url: 'https://www.rfc-editor.org/rfc/rfc5480#section-2.1.1.1' };
+    if (curves.has(value)) return { id: curves.get(value), url: value === '1.3.132.0.10'
+      ? bcSec : 'https://www.rfc-editor.org/rfc/rfc5480#section-2.1.1.1' };
     if (signatures.has(value)) return { id: signatures.get(value), url: 'https://www.rfc-editor.org/rfc/rfc9881#section-2' };
     if (oids.has(value)) return { id: oids.get(value), url: 'https://csrc.nist.gov/projects/computer-security-objects-register/algorithm-registration' };
   }
@@ -168,11 +235,13 @@ export function resolveIdentifier(snapshot, input) {
   if (mapped.status) return { ...result, status: mapped.status };
   const entityId = registered[0]?.id ?? mapped.id;
   if (!entityId || !snapshot.entities.some((e) => e.id === entityId)) return { ...result, status: 'unrecognized' };
-  if (registered.length) {
+  const factIds = registered[0]?.facts ?? (mapped.fact && [mapped.fact]);
+  if (factIds) {
     const facts = snapshot.entities.find((e) => e.id === entityId).facts;
-    const refs = facts.filter((f) => registered[0].facts.includes(f.id)).flatMap((f) => f.evidence);
+    const refs = facts.filter((f) => factIds.includes(f.id)).flatMap((f) => f.evidence);
+    if (!refs.length) return { ...result, status: 'unrecognized' };
     result.sources.push(...snapshot.evidence.filter((e) => refs.includes(e.id)).map((e) => e.url));
-    result.factIds = registered[0].facts;
+    result.factIds = factIds;
   }
   return { ...result, status: 'matched', entityId, route: registered[0]?.exact ? 'snapshot' : 'adapter',
     scope: mapped.scope ?? 'entity' };
@@ -190,6 +259,7 @@ export function* registryIdentifiers(snapshot) {
     if (i.namespace !== suites || !suiteValue.test(i.value)) continue;
     for (const value of [e.name, compactSuite(i.value)]) yield { namespace: suites, value };
   }
+  for (const [namespace, value] of paymentFields) yield { namespace, value };
   for (const value of rsaSizes.keys()) yield { namespace: 'inventory.rsa-modulus', value };
   yield { namespace: 'inventory.signature', value: 'RSA-PSS' };
 }

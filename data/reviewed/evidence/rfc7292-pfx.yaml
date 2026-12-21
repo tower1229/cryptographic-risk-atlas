@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc7292-pfx
+publisher: RFC Editor
+title: "PKCS #12: Personal Information Exchange Syntax v1.1"
+url: https://www.rfc-editor.org/rfc/rfc7292.html
+document_id: RFC 7292
+document_version: RFC 7292
+locator: §§4, 4.1 and 4.2, PFX, authSafe and AuthenticatedSafe. Check the content types and the optional
+  MacData separately.
+source_published_at: 2014-07
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

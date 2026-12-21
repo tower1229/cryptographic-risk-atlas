@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-tr34-kdh-signing
+publisher: Amazon Web Services
+title: GetParametersForExport
+url: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html
+document_id: AWS Payment Cryptography / GetParametersForExport
+document_version: Live documentation consulted 2026-12-21
+locator: Operation summary and request and response SigningKeyAlgorithm descriptions. The TR-34 restriction
+  is narrower than the generic KeyAlgorithm enum.
+accessed_at: 2026-12-21T05:49:13Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

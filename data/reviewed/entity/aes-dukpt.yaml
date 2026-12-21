@@ -5,8 +5,8 @@ name: AES DUKPT
 kind: configuration
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 synonyms:
   - ANSI X9.24-3-2017
@@ -19,4 +19,41 @@ facts:
       transaction. The algorithm name does not specify which transaction operation uses the key.
     evidence:
       - asc-x9-24-3-2017
-decisions: []
+  - id: aes-dukpt-working-key
+    scope:
+      entity: aes-dukpt
+      use: key-derivation
+      property: transaction-key-isolation
+      protocol: ANSI X9.24-3-2017
+      when:
+        payment_operation: Transaction working key derivation
+        base_key_type: AES_256
+        working_key_type: AES_128
+    kind: definition
+    statement: AES DUKPT separates the device initial key from per-transaction working keys. The standard
+      abstract lists both AES and TDEA outputs, so the selected working-key algorithm must be checked
+      independently.
+    evidence:
+      - asc-x9-24-3-2017-working-types
+      - asc-x9-24-3-2017
+      - aws-dukpt-working-key
+decisions:
+  - id: aes-dukpt-working-key-review
+    scope:
+      entity: aes-dukpt
+      use: key-derivation
+      property: transaction-key-isolation
+      protocol: ANSI X9.24-3-2017
+      when:
+        payment_operation: Transaction working key derivation
+        base_key_type: AES_256
+        working_key_type: AES_128
+    status: to-confirm
+    basis:
+      - aes-dukpt-working-key
+    question: Does the specified transaction derivation provide separation between distinct transactions on one
+      device for these key types?
+    resolution_needed: A version-specific assessment of transaction-key separation for this base and output
+      type, including transaction number management and key state assumptions.
+    reason: The public abstract describes the two derivation stages and available key types. A primitive rating
+      does not establish transaction-key isolation.

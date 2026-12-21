@@ -40,6 +40,9 @@ function lengthText({ in: values, unit, ...bounds }) {
 
 function specialTitle({ id, scope }) {
   if (labels.has(id)) return labels.get(id);
+  if (scope.entity === 'tr-31' && scope.when?.key_block_version) return 'Export · Version ' + scope.when.key_block_version;
+  if (scope.entity === 'arpc' && scope.when?.response_method) return scope.when.response_method === 'ArpcMethod1'
+    ? 'Method 1 · Response code' : 'Method 2 · Card status update';
   if (id.endsWith('-pkcs12-short-key-search-bound-decision')) return '1–13 byte MAC key with verification context';
   if (id.endsWith('-pkcs12-short-key-review')) return '1–19 byte MAC key excluding 1–13 bytes with verification context';
   if (!['snow3g', 'tuak'].includes(scope.entity)) return;

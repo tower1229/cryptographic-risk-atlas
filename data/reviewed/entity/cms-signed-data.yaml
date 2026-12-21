@@ -1,0 +1,28 @@
+schema_version: 0.6.0
+record_type: entity
+id: cms-signed-data
+name: CMS SignedData
+kind: registry_mapping
+review_status: reviewed
+identifiers:
+  - namespace: asn1.oid
+    value: 1.2.840.113549.1.7.2
+    facts:
+      - cms-signed-data-definition
+synonyms:
+  - SignedData
+facts:
+  - id: cms-signed-data-definition
+    scope:
+      entity: cms-signed-data
+      protocol: CMS
+    kind: definition
+    statement: CMS assigns 1.2.840.113549.1.7.2 to SignedData. This type can carry one or more signatures and
+      associated digest algorithms, or a certificate-only structure with no signers. The content type alone
+      selects no algorithm.
+    evidence:
+      - rfc5652-content-types
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

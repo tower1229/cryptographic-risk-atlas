@@ -3,12 +3,12 @@
 export function searchCatalog(catalog, query) {
   const fold = text => text.trim().toLowerCase().replace(/\s*,\s*/g, ',');
   const raw = fold(query);
-  const qualified = /^([a-z][a-z0-9.-]*)\s*:\s*(.+)$/.exec(raw)
+  const qualified = /^https?:\/\//.test(raw) ? null : /^([a-z][a-z0-9.-]*)\s*:\s*(.+)$/.exec(raw)
     || /^((?:[a-z]+\.)+[a-z][a-z0-9.-]*|oid)\s+(.+)$/.exec(raw);
   const ns = qualified?.[1] === 'oid' ? 'asn1.oid' : qualified?.[1];
   const q = qualified ? qualified[2] : raw;
   if (!q || !/[a-z0-9]/.test(q)) return [];
-  const strict = Boolean(ns) || /^(?:\d+(?:\.|$)|0x|ckm_)/.test(q);
+  const strict = Boolean(ns) || /^(?:\d+(?:\.|$)|0x|ckm_|https?:\/\/|bcrypt_|evp_aead_|oqs_)/.test(q);
   const compact = s => s.replace(/[-_ ]+/g, '');
   const key = compact(q);
   const parts = q.split(/\s+/);

@@ -1,4 +1,5 @@
-import { displayName, selections } from './topics.mjs';
+import { paymentGuide } from '../banking/payments.mjs';
+import { declaredParameters, displayName, selections } from './topics.mjs';
 import { assessmentGroups } from './assessments.mjs';
 import { atlas, coverage } from './atlas.mjs';
 import { esc } from './escape.mjs';
@@ -137,12 +138,23 @@ function identity(e) {
     ${list(identifiers(e), s => `<code class="alias">${esc(s)}</code>`)}`;
 }
 
-function detail(e, decisions, revision, names, external = []) {
+function operationGuide(guide) {
+  if (!guide) return '';
+  return `<section class="components"><h2>${esc(guide.operation)}</h2>
+    <p>${esc(guide.boundary)}</p>
+    <h3>Fields to verify</h3><ul>${list(guide.checks, check => `<li>${esc(check)}</li>`)}</ul>
+    <details><summary>Operation sources</summary>
+      ${list(guide.sourceIds, id => `<a class="cite" href="../evidence.html#${esc(id)}">${esc(id)}</a>`)}
+    </details></section>`;
+}
+
+function detail(e, decisions, revision, names, guide, external = []) {
   const parts = e.facts.filter(f => f.relation?.kind === 'component');
   return `<a href="../index.html">← Catalogue</a><h1>${esc(displayName(e))}</h1>${identity(e)}
+    ${operationGuide(guide)}
     ${external.length ? `<details><summary>External identifier crosswalk · ${external.length}</summary>
       <p>These search aids come from the identifier adapter, outside the approved snapshot. Names alone cannot establish installed support, runtime use or measured parameters.</p>
-      ${list(external, ({ input, sources, declared }) => `<a class="cite" href="${esc(sources[0])}">${esc(input.namespace)} · ${esc(input.value)}${declared.digestAlgorithm ? ' · ' + esc(declared.digestAlgorithm) : ''} ↗</a>`)}</details>` : ''}
+      ${list(external, ({ input, sources, declared }) => `<a class="cite" href="${esc(sources[0])}">${esc(input.namespace)} · ${esc(input.value)}${Object.keys(declared).length ? ' · ' + esc(declaredParameters(declared)) : ''} ↗</a>`)}</details>` : ''}
     <p><a href="../compare.html#left=${e.id}">Compare this entity →</a>
       ${e.kind === 'composite' ? ` · <a href="../atlas.html#${e.id}">Explore in Atlas →</a>` : ''}</p>
     ${links(e, 'entity', revision)}
@@ -187,6 +199,7 @@ export function* pages(data, digest, coverageStats) {
     if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid page identifier ' + id);
   }
   const external = crosswalks(data);
+  const sources = new Map(data.entities.flatMap(e => e.facts.map(f => [f.id, f.evidence])));
   const byId = Map.groupBy([...data.decisions, ...data.projections], d => d.scope.entity);
   const entities = data.entities.toSorted((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   const names = new Map(entities.map(e => [e.id, displayName(e)]));
@@ -197,6 +210,7 @@ export function* pages(data, digest, coverageStats) {
   yield ['coverage.html', page('Coverage', 'coverage', data, digest, coverage(coverageStats))];
   for (const e of entities) {
     yield [`entities/${e.id}.html`, page(displayName(e), 'index', data, digest,
-      detail(e, byId.get(e.id) ?? [], data.release.data_revision, names, external.get(e.id)), '../', e.id)];
+      detail(e, byId.get(e.id) ?? [], data.release.data_revision, names,
+        paymentGuide(e.id, id => sources.get(id)), external.get(e.id)), '../', e.id)];
   }
 }

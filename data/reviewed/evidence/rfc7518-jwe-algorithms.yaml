@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc7518-jwe-algorithms
+publisher: RFC Editor
+title: JSON Web Algorithms (JWA)
+url: https://www.rfc-editor.org/rfc/rfc7518.html
+document_id: RFC 7518
+document_version: RFC 7518
+locator: §§4.3, 4.4 and 5.3, AES Key Wrap, RSAES OAEP and AES GCM content encryption.
+source_published_at: 2015-05
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

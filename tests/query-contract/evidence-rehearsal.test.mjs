@@ -82,6 +82,14 @@ test('the 96-bit erratum supersedes the active estimate across the reviewed sign
     const binding = byId(proposed.bindings, pathId);
     const selectors = ['--modulus', '2048', '--use', 'digital-signature', '--property', 'signature-authenticity'];
     if (binding.scope.protocol) selectors.push('--protocol', binding.scope.protocol);
+    if (pathId === 'tr-34-aws-signature') {
+      selectors.push('--param', 'payment_operation=TR34_KEY_BLOCK export', '--param', 'key_role=KDH signing certificate');
+      const recipient = lookup(scenario.after, '--protocol', 'AWS Payment Cryptography', '--use', 'key-transport',
+        '--property', 'key-transport-confidentiality', '--param', 'payment_operation=TR34_KEY_BLOCK export',
+        '--param', 'key_role=KRD encryption certificate', 'TR-34');
+      assert.deepEqual(recipient.entities[0].decisions.map(row => row.id), ['tr-34-aws-transport-review']);
+      assert.ok(!byId(recipient.evidence, erratumId));
+    }
     for (const premise of binding.scope.conditions ?? []) selectors.push('--condition', premise);
     const result = lookup(scenario.after, ...selectors, binding.scope.entity);
     const match = result.entities[0].decisions.find((row) => row.decision === rsaDecision && row.path === pathId);

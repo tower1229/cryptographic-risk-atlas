@@ -5,8 +5,8 @@ name: ISO 9564
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 facts:
   - id: iso-9564-definition
@@ -17,4 +17,23 @@ facts:
       the part, PIN block format and encryption mechanism open.
     evidence:
       - iso-9564-1-2017
+  - id: iso-9564-part-1-atm
+    scope:
+      entity: iso-9564
+      use: pin-block-protection
+      property: pin-confidentiality
+      protocol: ISO 9564-1:2017
+      when:
+        payment_operation: ATM PIN interchange
+        pin_block_format: ISO-4
+    statement: For an explicitly identified ISO 9564-1:2017 ATM interchange using format 4, the relevant part of
+      the family is Part 1. This link does not select an edition from a bare family name.
+    evidence:
+      - iso-9564-1-2017
+      - pci-pin-block-formats-2021
+    relation:
+      kind: binding
+      target: iso-9564-1
+      role: Part 1 ATM interchange only
+      reuse: true
 decisions: []

@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: aes-xts
+name: AES-XTS
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - XTS-AES
+facts:
+  - id: aes-xts-definition
+    scope:
+      entity: aes-xts
+    kind: definition
+    statement: XTS-AES is a mode for data confidentiality on storage devices. The mode does not authenticate
+      data or its source. OpenSSL exposes AES-128-XTS and AES-256-XTS separately.
+    evidence:
+      - nist-sp800-38e-xts
+      - openssl-35-xts
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

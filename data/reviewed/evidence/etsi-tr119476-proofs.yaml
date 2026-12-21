@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-tr119476-proofs
+publisher: ETSI
+title: Electronic Signatures and Infrastructures (ESI). Analysis of selective disclosure and zero-knowledge
+  proofs applied to Electronic Attestation of Attributes
+url: https://www.etsi.org/deliver/etsi_tr/119400_119499/119476/01.01.01_60/tr_119476v010101p.pdf
+document_id: ETSI TR 119 476
+document_version: V1.1.1
+locator: §4.5.1 on Bulletproofs and range proofs, §§4.5.4.1–4.5.4.2 on zk-STARK and its setup. Technical
+  report, no deployment endorsement.
+source_published_at: 2023-08
+accessed_at: 2026-12-21T05:57:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.
