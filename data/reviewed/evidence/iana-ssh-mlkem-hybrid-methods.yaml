@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-ssh-mlkem-hybrid-methods
+publisher: IANA
+title: Key Exchange Method Names
+url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xml
+document_id: Key Exchange Method Names
+document_version: Registry last updated 2026-09-08
+locator: registry[@id="ssh-parameters-16"]/record[value="mlkem768nistp256-sha256" or
+  value="mlkem1024nistp384-sha384" or value="mlkem768x25519-sha256"]
+source_published_at: 2024-09-05
+source_updated_at: 2026-03-02
+accessed_at: 2026-12-21T07:36:01Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

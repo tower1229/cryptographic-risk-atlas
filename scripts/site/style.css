@@ -135,3 +135,6 @@ dt::first-letter { text-transform: uppercase; }
 @media (max-width: 480px) {
   .exchange dl { grid-template-columns: 44% 1fr; font-size: .83rem; padding: .7rem; column-gap: .5rem; }
 }
+.field { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; margin-block: .6rem; font-size: .92rem; }
+.field code { color: inherit; padding: .05rem .35rem; background: var(--rule); border-radius: .2rem; }
+.field code, .field small { overflow-wrap: anywhere; min-width: 0; }

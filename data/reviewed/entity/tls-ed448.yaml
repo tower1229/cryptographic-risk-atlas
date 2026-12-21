@@ -1,0 +1,51 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-ed448
+name: TLS signature with Ed448
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.tls-signature-schemes
+    value: ed448
+    facts:
+      - tls-ed448-definition
+  - namespace: iana.tls-signature-schemes
+    value: "0x0808"
+    facts:
+      - tls-ed448-definition
+facts:
+  - id: tls-ed448-definition
+    scope:
+      entity: tls-ed448
+      protocol: TLS 1.3
+    kind: definition
+    statement: Ed448 is a TLS signature choice. Its presence in the offered list alone does not
+      establish a handshake or certificate signature.
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+  - id: tls-ed448-component-rfc8032-ed448
+    scope:
+      entity: tls-ed448
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+    relation:
+      kind: component
+      target: rfc8032-ed448
+      reuse: false
+      role: Signature
+  - id: tls-ed448-registry
+    scope:
+      entity: tls-ed448
+      protocol: TLS 1.3
+    kind: definition
+    statement: IANA lists ed448 as SignatureScheme 0x0808 with Recommended set to Y. The registry flag
+      is independent of actual use and risk assessments.
+    evidence:
+      - iana-tls-signature-schemes
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

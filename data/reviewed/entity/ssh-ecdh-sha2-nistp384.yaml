@@ -1,0 +1,64 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-ecdh-sha2-nistp384
+name: SSH key exchange with P-384 and SHA-384
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.ssh.kex
+    value: ecdh-sha2-nistp384
+    facts:
+      - ssh-ecdh-sha2-nistp384-definition
+facts:
+  - id: ssh-ecdh-sha2-nistp384-definition
+    scope:
+      entity: ssh-ecdh-sha2-nistp384
+      protocol: SSH
+    kind: definition
+    statement: This SSH method uses ECDH on P-384 and SHA-384 for the exchange hash. Inspect the
+      negotiated method separately from authentication.
+    evidence:
+      - iana-ssh-ecdh-methods
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+  - id: ssh-ecdh-sha2-nistp384-component-ecdh
+    scope:
+      entity: ssh-ecdh-sha2-nistp384
+    evidence:
+      - iana-ssh-ecdh-methods
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: ecdh
+      reuse: false
+      role: Key agreement
+  - id: ssh-ecdh-sha2-nistp384-component-secp384r1
+    scope:
+      entity: ssh-ecdh-sha2-nistp384
+    evidence:
+      - iana-ssh-ecdh-methods
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: secp384r1
+      reuse: false
+      role: Key exchange curve
+  - id: ssh-ecdh-sha2-nistp384-component-sha-384
+    scope:
+      entity: ssh-ecdh-sha2-nistp384
+    evidence:
+      - iana-ssh-ecdh-methods
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: sha-384
+      reuse: false
+      role: Exchange hash
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

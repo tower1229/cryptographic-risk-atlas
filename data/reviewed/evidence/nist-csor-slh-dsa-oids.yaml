@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-csor-slh-dsa-oids
+publisher: National Institute of Standards and Technology
+title: Computer Security Objects Register (CSOR), Algorithm Registration
+url: https://csrc.nist.gov/projects/computer-security-objects-register/algorithm-registration
+document_id: NIST CSOR
+document_version: Page updated September 9, 2026
+locator: nistAlgorithms, sigAlgs branch 3, SLH-DSA algorithm identifiers 20–31.
+gaps:
+  - The page was created on May 24, 2016 and updated on September 9, 2026. Individual registration
+    dates are unavailable.
+accessed_at: 2026-12-21T07:45:04Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

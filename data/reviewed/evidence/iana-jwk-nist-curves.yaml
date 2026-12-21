@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-jwk-nist-curves
+publisher: IANA
+title: JSON Web Key Elliptic Curve
+url: https://www.iana.org/assignments/jose/jose.xml
+document_id: JSON Web Key Elliptic Curve
+document_version: Registry last updated 2026-11-16
+locator: registry[@id="web-key-elliptic-curve"]/record[value="P-256" or value="P-384" or value="P-521"]
+source_published_at: 2015-01-23
+source_updated_at: 2015-04-22
+accessed_at: 2026-12-21T07:36:01Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

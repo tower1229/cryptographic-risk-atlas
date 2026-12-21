@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-tls-slhdsa-schemes
+publisher: IANA
+title: TLS SignatureScheme
+url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xml
+document_id: TLS SignatureScheme
+document_version: Registry last updated 2026-11-05
+locator: registry[@id="tls-signaturescheme"]/record[value="0x0911" or value="0x0912" or
+  value="0x0913" or value="0x0914" or value="0x0915" or value="0x0916" or value="0x0917" or
+  value="0x0918" or value="0x0919" or value="0x091A" or value="0x091B" or value="0x091C"]
+source_published_at: 2025-11-13
+accessed_at: 2026-12-21T07:36:01Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

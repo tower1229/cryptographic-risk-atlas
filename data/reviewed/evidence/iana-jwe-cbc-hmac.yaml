@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-jwe-cbc-hmac
+publisher: IANA
+title: JSON Web Signature and Encryption Algorithms
+url: https://www.iana.org/assignments/jose/jose.xml
+document_id: JSON Web Signature and Encryption Algorithms
+document_version: Registry last updated 2026-11-16
+locator: registry[@id="web-signature-encryption-algorithms"]/record[value="A128CBC-HS256" or
+  value="A192CBC-HS384" or value="A256CBC-HS512"]
+source_published_at: 2015-01-23
+source_updated_at: 2015-04-22
+accessed_at: 2026-12-21T07:36:01Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

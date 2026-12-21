@@ -1,0 +1,44 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-ed448
+name: SSH signature with Ed448
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.ssh.pubkey
+    value: ssh-ed448
+    facts:
+      - ssh-ed448-definition
+facts:
+  - id: ssh-ed448-definition
+    scope:
+      entity: ssh-ed448
+      protocol: SSH
+    kind: definition
+    statement: The SSH public key algorithm identifies Ed448. Keep host authentication, user
+      authentication and the CA signature on a certificate separate.
+    evidence:
+      - iana-ssh-ed448
+      - rfc8709-ed448-signature
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - openssh-keygen-certificates
+  - id: ssh-ed448-component-rfc8032-ed448
+    scope:
+      entity: ssh-ed448
+    evidence:
+      - iana-ssh-ed448
+      - rfc8709-ed448-signature
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - openssh-keygen-certificates
+    relation:
+      kind: component
+      target: rfc8032-ed448
+      reuse: false
+      role: Signature
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

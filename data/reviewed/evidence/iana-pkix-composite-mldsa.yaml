@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-pkix-composite-mldsa
+publisher: IANA
+title: PKIX Algorithms
+url: https://www.iana.org/assignments/smi-numbers/smi-numbers.xml
+document_id: SMI Numbers, id-alg
+document_version: Registry last updated 2026-12-18
+locator: registry[@id="smi-numbers-1.3.6.1.5.5.7.6"], records 37–54 under 1.3.6.1.5.5.7.6, composite
+  ML-DSA algorithm identifiers.
+source_published_at: 2025-10-20
+accessed_at: 2026-12-21T07:45:05Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

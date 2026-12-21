@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9881-ml-dsa-key-signature-oids
+publisher: RFC Editor
+title: Internet X.509 Public Key Infrastructure -- Algorithm Identifiers for the
+  Module-Lattice-Based Digital Signature Algorithm (ML-DSA)
+url: https://www.rfc-editor.org/rfc/rfc9881.html
+document_id: RFC 9881
+document_version: RFC 9881
+locator: §§2–5, ML-DSA parameter set identifiers, public keys, signatures and key usage.
+source_published_at: 2025-10
+accessed_at: 2026-12-21T07:43:19Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

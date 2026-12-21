@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9370-additional-exchanges
+publisher: RFC Editor
+title: Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 (IKEv2)
+url: https://www.rfc-editor.org/rfc/rfc9370.html
+document_id: RFC 9370
+document_version: RFC 9370
+locator: §§2.2.1–2.2.4 and 3, Transform Type 4 and additional key exchange slots 1–7.
+source_published_at: 2023-05
+accessed_at: 2026-12-21T07:43:18Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

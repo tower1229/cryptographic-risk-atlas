@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: draft-ssh-composite-sigs-00
+publisher: IETF Datatracker
+title: Post-Quantum Composite Signatures in SSH
+url: https://www.ietf.org/archive/id/draft-ietf-sshm-composite-sigs-00.html
+document_id: draft-ietf-sshm-composite-sigs
+document_version: draft-ietf-sshm-composite-sigs-00
+locator: §§4.1–4.2, composite keys, signature components and contexts.
+source_published_at: 2026-08-21
+accessed_at: 2026-12-21T07:43:23Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: draft
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

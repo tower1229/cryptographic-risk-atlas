@@ -6,11 +6,21 @@ if (form) {
   const rows = [...document.querySelectorAll('[data-search]')];
   const count = document.querySelector('.count');
   function filter() {
-    const words = input.value.trim().toLowerCase().replace(/\s*,\s*/g, ',').split(/\s+/);
+    const raw = input.value.trim().toLowerCase().replace(/\s*,\s*/g, ',');
+    const words = raw.split(/\s+/);
+    const catalogue = rows[0]?.dataset.native !== undefined;
+    const field = catalogue && !/^https?:\/\//.test(raw) && (
+      /^([a-z][a-z0-9.-]*)\s*:\s*(.+)$/.exec(raw) ||
+      /^((?:[a-z]+\.)+[a-z][a-z0-9.-]*|oid)\s+(.+)$/.exec(raw)
+    );
+    const key = encodeURIComponent(field ? (field[1] === 'oid' ? 'asn1.oid' : field[1]) + ':' + field[2] : raw);
+    const includes = keys => keys?.split(' ').includes(key);
+    // Prefer a literal inventory field over words embedded in a longer name.
+    const exact = field || (catalogue && key && rows.some(row => includes(row.dataset.keys) || includes(row.dataset.adapter)));
     // Keep "FIPS 204" distinct from 2048-bit references. OIDs and other
     // punctuation remain literal, never user-provided regular expressions.
     const matches = words.map(word => {
-      if (rows[0]?.dataset.native !== undefined) {
+      if (catalogue) {
         if (!word) return () => true;
         // A number embedded in an OID or curve name is not a group code.
         if (/^(?:\d+(?:\.|$)|0x|ckm_)/.test(word)) return text => text.split(' ').includes(word);
@@ -30,11 +40,13 @@ if (form) {
     });
     let total = 0;
     for (const row of rows) {
+      const native = exact ? includes(row.dataset.keys) : undefined;
+      const hit = exact ? native || includes(row.dataset.adapter) : matches.every(test => test(row.dataset.search));
       row.hidden = Boolean(type?.value && row.dataset.kind !== type.value) ||
         Boolean(topic?.value && !row.dataset.topics.split(' ').includes(topic.value)) ||
-        !matches.every(test => test(row.dataset.search));
+        !hit;
       const hint = row.querySelector('[data-crosswalk]');
-      if (hint) hint.hidden = matches.every(test => test(row.dataset.native));
+      if (hint) hint.hidden = exact ? Boolean(native) : matches.every(test => test(row.dataset.native));
       if (!row.hidden) total++;
     }
     count.textContent = total ? total + (total === 1 ? ' record' : ' records') : 'No matches. Try fewer terms or reset the filters.';

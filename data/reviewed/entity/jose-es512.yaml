@@ -1,0 +1,64 @@
+schema_version: 0.6.0
+record_type: entity
+id: jose-es512
+name: JWS signature with ECDSA on P-521
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.jose.alg
+    value: ES512
+    facts:
+      - jose-es512-definition
+facts:
+  - id: jose-es512-definition
+    scope:
+      entity: jose-es512
+      protocol: JWS
+    kind: definition
+    statement: The JWS alg value ES512 pairs ECDSA on P-521 with SHA-512. The number 512 refers to the
+      hash output size.
+    evidence:
+      - iana-jose-es512
+      - rfc7518-jws-es512
+      - rfc9864-jose-ecdsa-fully-specified
+  - id: jose-es512-component-ecdsa-signature-fips186
+    scope:
+      entity: jose-es512
+    evidence:
+      - iana-jose-es512
+      - rfc7518-jws-es512
+      - rfc9864-jose-ecdsa-fully-specified
+    relation:
+      kind: component
+      target: ecdsa-signature-fips186
+      reuse: false
+      role: Signature
+  - id: jose-es512-component-secp521r1
+    scope:
+      entity: jose-es512
+    evidence:
+      - iana-jose-es512
+      - rfc7518-jws-es512
+      - rfc9864-jose-ecdsa-fully-specified
+    relation:
+      kind: component
+      target: secp521r1
+      reuse: false
+      role: Signing curve
+  - id: jose-es512-component-sha-512
+    scope:
+      entity: jose-es512
+    evidence:
+      - iana-jose-es512
+      - rfc7518-jws-es512
+      - rfc9864-jose-ecdsa-fully-specified
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Signature hash
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

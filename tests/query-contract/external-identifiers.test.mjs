@@ -26,7 +26,8 @@ test('inventory labels and wrapping mechanisms preserve declarations without sup
     ['bc.class', 'org.bouncycastle.crypto.engines.AESWrapPadEngine', 'aes-kwp'],
     ['go.symbol', 'crypto/sha512.Sum384', 'sha-384'],
     ['go.package', 'github.com/consensys/gnark-crypto/ecc/bn254', 'bn254'],
-    ['iana.tls-supported-groups', 'brainpoolP512r1tls13', 'brainpoolp512r1'],
+    ['iana.tls-supported-groups', '0x0021', 'brainpoolp512r1'],
+    ['iana.tls-supported-groups', '0x11ec', 'tls-x25519mlkem768'],
     ['iana.tls-cipher-suites', '0x1305', 'tls-aes-128-ccm-8-sha256'],
     ['iana.tls-cipher-suites', '0x13, 0x02', 'tls-aes-256-gcm-sha384'],
     ['iana.tls-cipher-suites', '0xc02f', 'tls-ecdhe-rsa-with-aes-128-gcm-sha256'],
@@ -95,7 +96,7 @@ test('fixed external sample separates identity routes, gaps and offline risk pro
   const readme = readFileSync(new URL('../../examples/identifiers/README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes(document.join('\n')));
   assert.equal(new Set(rows.map(({ input }) => JSON.stringify(input))).size, 35);
-  for (const value of ['1.2.840.10045.3.1.7', 'HS256']) {
+  for (const value of ['1.2.840.10045.3.1.7', 'HS256', '23']) {
     const row = rows.find(({ input }) => input.value === value);
     assert.equal(row.route, 'snapshot', value);
     assert.equal(row.nativeId, row.expectedId, value);

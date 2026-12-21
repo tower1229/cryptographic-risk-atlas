@@ -7,7 +7,11 @@ review_status: reviewed
 review:
   reviewed_at: 2026-12-11T13:33:36.908Z
   reviewer: Codex primary-source review of Muse collection
-identifiers: []
+identifiers:
+  - namespace: iana.ssh.kex
+    value: sntrup761x25519-sha512
+    facts:
+      - ssh-sntrup761x25519-sha512-method-name
 facts:
   - id: ssh-sntrup761x25519-sha512-construction
     scope:
@@ -97,6 +101,25 @@ facts:
       target: sha-512
       reuse: false
       role: Hash of the KEM secret followed by the ECDH secret
+  - id: ssh-sntrup761x25519-sha512-method-name
+    scope:
+      entity: ssh-sntrup761x25519-sha512
+    kind: definition
+    statement: IANA lists sntrup761x25519-sha512 as an SSH key exchange method. Check which method was
+      selected independently of the host key algorithm.
+    evidence:
+      - iana-ssh-sntrup-hybrid-method
+      - rfc9941-sntrup761
+      - rfc4253-kex-host-negotiation
+  - id: ssh-sntrup761x25519-sha512-implementation-name
+    scope:
+      entity: ssh-sntrup761x25519-sha512
+      protocol: SSH
+    kind: definition
+    statement: The historical spelling sntrup761x25519-sha512@openssh.com refers to the same SSH
+      exchange as sntrup761x25519-sha512. This is an implementation name outside the IANA list.
+    evidence:
+      - rfc9941-sntrup761
 decisions:
   - id: ssh-sntrup761x25519-sha512-hybrid-floor
     scope:

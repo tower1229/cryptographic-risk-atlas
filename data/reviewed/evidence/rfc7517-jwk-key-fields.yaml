@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc7517-jwk-key-fields
+publisher: RFC Editor
+title: JSON Web Key (JWK)
+url: https://www.rfc-editor.org/rfc/rfc7517.html
+document_id: RFC 7517
+document_version: RFC 7517
+locator: §§4.1–4.4 and 6, key type, use, operations, algorithm and string comparison.
+source_published_at: 2015-05
+accessed_at: 2026-12-21T07:43:52Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

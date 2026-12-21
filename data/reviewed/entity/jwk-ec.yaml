@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: jwk-ec
+name: JWK key type for elliptic curve keys
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.jose.kty
+    value: EC
+    facts:
+      - jwk-ec-definition
+facts:
+  - id: jwk-ec-definition
+    scope:
+      entity: jwk-ec
+      protocol: JWK
+    kind: definition
+    statement: The kty field is EC. Read crv for the curve and inspect the operation separately.
+    evidence:
+      - iana-jwk-initial-key-types
+      - rfc7517-jwk-key-fields
+      - rfc7518-jwk-key-types
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

@@ -27,7 +27,7 @@ test('the banking sample resolves all 48 core spellings and all six research inp
     assert.equal(hits[0]?.item.id, primary[n], term);
     assert.ok(hits.every(hit => !hit.score), term);
   }
-  assert.deepEqual(ids('Ed25519'), ['rfc8032-ed25519', 'jose-ed25519']);
+  assert.deepEqual(ids('Ed25519'), ['rfc8032-ed25519', 'tls-ed25519', 'jose-ed25519']);
   assert.deepEqual(ids('iana.jose.alg:Ed25519'), ['jose-ed25519']);
 });
 
@@ -124,8 +124,8 @@ test('content types, URI values, JOSE header fields and transform types require 
 
 test('hybrid methods have readable, distinct labels and keep the registry and former spellings', () => {
   const exchanges = Object.values(catalog.items).filter(i => i.exchange);
-  assert.equal(exchanges.length, 7);
-  assert.equal(new Set(exchanges.map(i => i.displayName)).size, 7);
+  assert.equal(exchanges.length, 8);
+  assert.equal(new Set(exchanges.map(i => i.displayName)).size, 8);
   for (const item of exchanges) {
     const { title, classical, kem, variant, hash } = item.exchange;
     assert.ok(item.displayName.startsWith(title));
@@ -140,7 +140,7 @@ test('hybrid methods have readable, distinct labels and keep the registry and fo
     protocol: 'TLS 1.3', title: 'TLS 1.3 hybrid key exchange', variant: 'X25519 with ML-KEM-768',
     classical: 'X25519', kem: 'ML-KEM-768', groupNumber: '4588', groupHex: '0x11EC',
   });
-  assert.equal(ids('TLS 1.3 hybrid key exchange').length, 3);
+  assert.equal(ids('TLS 1.3 hybrid key exchange').length, 4);
   assert.equal(ids('SSH hybrid key exchange').length, 4);
   assert.deepEqual(new Set(ids('ECDSA P-256')), new Set(['secp256r1', 'ecdsa-signature-fips186', 'tls-ecdsa-secp256r1-sha256']));
   assert.deepEqual(ids('nistp256'), ['secp256r1']);

@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8422-named-curves
+publisher: RFC Editor
+title: Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS) Versions
+  1.2 and Earlier
+url: https://www.rfc-editor.org/rfc/rfc8422.html
+document_id: RFC 8422
+document_version: RFC 8422
+locator: §5.1.1, named curves in the supported elliptic curves extension.
+source_published_at: 2018-08
+accessed_at: 2026-12-21T07:45:04Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

@@ -12,6 +12,15 @@ const groups = new Map([
   ['32', ['brainpoolP384r1tls13', 'brainpoolp384r1']],
   ['33', ['brainpoolP512r1tls13', 'brainpoolp512r1']],
 ]);
+const tlsGroups = 'iana.tls-supported-groups';
+const tlsSignatures = 'iana.tls-signature-schemes';
+const sshKex = 'iana.ssh.kex';
+// These two spellings have explicit implementation history. A suffix alone
+// does not imply equivalence with an IANA name.
+const sshAliases = new Map([
+  ['curve25519-sha256@libssh.org', 'curve25519-sha256'],
+  ['sntrup761x25519-sha512@openssh.com', 'sntrup761x25519-sha512'],
+]);
 const suites = 'iana.tls-cipher-suites';
 const suiteValue = /^0x([0-9A-F]{2}),0x([0-9A-F]{2})$/;
 const compactSuite = value => value.replace(suiteValue, '0x$1$2');
@@ -221,14 +230,25 @@ export function resolveIdentifier(snapshot, input) {
     return { ...result, status: 'invalid-input' };
   }
   if (snapshot?.schema_version !== '0.6.0') return { ...result, status: 'unsupported' };
+  // Translate a complete two-octet value inside its own field only. The
+  // resulting decimal group or SignatureScheme must exist in the snapshot.
+  const hex = /^0x[0-9a-f]{4}$/i.test(input.value);
+  const group = hex && input.namespace === tlsGroups ? String(parseInt(input.value.slice(2), 16)) : undefined;
+  const signature = hex && input.namespace === tlsSignatures ? '0x' + input.value.slice(2).toUpperCase() : undefined;
+  const alias = input.namespace === sshKex && sshAliases.get(input.value);
   const mapped = crosswalk(input);
   const code = input.namespace === suites && suiteCode(input.value);
   if (mapped.url) result.sources.push(mapped.url);
   if (mapped.declared) result.declared = mapped.declared;
   const registered = snapshot.entities.flatMap((entity) => entity.identifiers
     .filter(({ namespace, value }) => namespace === input.namespace && (value === input.value ||
+      value === group || value === signature ||
+      (alias === value && entity.synonyms?.includes(input.value)) ||
       (namespace === suites && suiteValue.test(value) && (entity.name === input.value || compactSuite(value).toLowerCase() === code))))
-    .map(({ facts, value }) => ({ id: entity.id, facts, exact: value === input.value })));
+    .map(({ facts, value }) => ({
+      id: entity.id, exact: value === input.value,
+      facts: alias === value ? [...facts, entity.id + '-implementation-name'] : facts,
+    })));
   if (registered.length > 1 || (registered.length && mapped.id && registered[0].id !== mapped.id)) {
     return { ...result, status: 'ambiguous' };
   }
@@ -238,6 +258,7 @@ export function resolveIdentifier(snapshot, input) {
   const factIds = registered[0]?.facts ?? (mapped.fact && [mapped.fact]);
   if (factIds) {
     const facts = snapshot.entities.find((e) => e.id === entityId).facts;
+    if (!factIds.every(id => facts.some(f => f.id === id))) return { ...result, status: 'unrecognized' };
     const refs = facts.filter((f) => factIds.includes(f.id)).flatMap((f) => f.evidence);
     if (!refs.length) return { ...result, status: 'unrecognized' };
     result.sources.push(...snapshot.evidence.filter((e) => refs.includes(e.id)).map((e) => e.url));
@@ -256,6 +277,14 @@ export function* registryIdentifiers(snapshot) {
     for (const value of [code, name]) yield { namespace: 'iana.tls-supported-groups', value };
   }
   for (const e of snapshot.entities) for (const i of e.identifiers) {
+    if (i.namespace === tlsGroups && /^\d+$/.test(i.value) && Number(i.value) <= 65535) {
+      yield { namespace: tlsGroups, value: '0x' + Number(i.value).toString(16).padStart(4, '0').toUpperCase() };
+    }
+    if (i.namespace === sshKex) for (const value of e.synonyms ?? []) {
+      if (sshAliases.get(value) === i.value && e.facts.some(f => f.id === e.id + '-implementation-name')) {
+        yield { namespace: sshKex, value };
+      }
+    }
     if (i.namespace !== suites || !suiteValue.test(i.value)) continue;
     for (const value of [e.name, compactSuite(i.value)]) yield { namespace: suites, value };
   }

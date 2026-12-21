@@ -37,7 +37,7 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     assert.doesNotMatch(atlas, /<h2>(TLS|SSH) ·/);
     assert.match(atlas, /<tspan class="variant" [^>]*>X25519 · ML-KEM-768<\/tspan>/);
     assert.match(atlas, /<small class="variant">P-256 with ML-KEM-768<\/small>/);
-    assert.equal(atlas.match(/<div class="exchange">/g).length, 7);
+    assert.equal(atlas.match(/<div class="exchange">/g).length, 8);
     assert.equal(atlas.match(/<dt>Combining hash<\/dt>/g).length, 4);
     assert.match(read('entities/tls-x25519mlkem768.html'), /<h1>TLS 1\.3 hybrid key exchange<\/h1>/);
     const ssh = read('entities/ssh-mlkem768x25519-sha256.html');
@@ -148,7 +148,9 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
       const hint = native && { hidden: true };
       const topics = tag.match(/data-topics="([^"]*)"/)?.[1];
       const kind = tag.match(/data-kind="([^"]*)"/)?.[1];
-      return { dataset: { search, native, topics, kind }, hint, querySelector: () => hint };
+      const keys = tag.match(/data-keys="([^"]*)"/)?.[1];
+      const adapter = tag.match(/data-adapter="([^"]*)"/)?.[1];
+      return { dataset: { search, native, topics, kind, keys, adapter }, hint, querySelector: () => hint };
     });
     const form = { querySelector: s => s === 'input' ? { value } : { value: s.includes('topic') ? topic : kind }, addEventListener() {} };
     const document = { querySelector: s => s === 'form.pair' ? null : s === '.count' ? {} : form,
@@ -167,11 +169,21 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(browse(catalogue, 'bn254', '0').length, 1);
   for (const [term, id] of [
     ['23', 'secp256r1'], ['0x1302', 'tls-aes-256-gcm-sha384'], ['0x13, 0x03', 'tls-chacha20-poly1305-sha256'],
+    ['iana.ikev2.ke:20', 'ikev2-ke-20'], ['iana.ikev2.encr:20', 'esp-aes-gcm-16'],
+    ['iana.ikev2.ke:31', 'ikev2-ke-31'], ['iana.tls-supported-groups 31', 'brainpoolp256r1'],
+    ['iana.tls-supported-groups:0x11ec', 'tls-x25519mlkem768'], ['iana.ssh.kex:curve25519-sha256@libssh.org', 'ssh-curve25519-sha256'],
+    ['iana.jose.crv:Ed25519', 'rfc8032-ed25519'], ['iana.jose.alg:Ed25519', 'jose-ed25519'],
+    ['iana.tls-signature-schemes:ed25519', 'tls-ed25519'], ['oid:1.3.6.1.5.5.7.6.37', 'x509-mldsa44-rsa2048-pss-sha256'],
     ['ES256', 'jose-es256'], ['RSA-3072', 'rsa'], ['brainpoolP256r1tls13', 'brainpoolp256r1'],
   ]) {
     assert.deepEqual(browse(catalogue, term).map(row => row.dataset.native.split(' ')[0]), [id], term);
   }
-  assert.equal(browse(catalogue, '1.3.132.0.3').length, 0);
+  for (const bad of ['1.3.132.0.3', 'iana.jose.crv:29', 'iana.jose.enc:RSA-OAEP', 'iana.tls-supported-groups:0x1301',
+    'iana.ssh.kex:curve25519-sha256@other.org', 'iana.ikev2.ke:200', 'iana.jose.alg:ML-DSA']) {
+    assert.equal(browse(catalogue, bad).length, 0, bad);
+  }
+  assert.equal(browse(catalogue, '20').length, 2);
+  assert.equal(browse(catalogue, '31').length, 2);
   const sha3 = browse(catalogue, 'SHA-3');
   assert.ok(sha3.some(row => row.dataset.native.startsWith('sha3-256 ')));
   assert.ok(!sha3.some(row => row.dataset.native.startsWith('sha-384 ')));
@@ -180,7 +192,7 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(java[0].hint.hidden, false);
   assert.match(java[0].dataset.native, /^rsassa-pkcs1-v1-5 /);
   assert.equal(browse(catalogue, 'SSH hybrid').length, 4);
-  assert.equal(browse(catalogue, 'TLS 1.3 hybrid key exchange').length, 3);
+  assert.equal(browse(catalogue, 'TLS 1.3 hybrid key exchange').length, 4);
   assert.equal(browse(catalogue, 'TLS · X25519 + ML-KEM-768').length, 1);
   for (const id of ['secp256r1', 'ecdsa-signature-fips186', 'tls-ecdsa-secp256r1-sha256']) {
     assert.ok(browse(catalogue, 'ECDSA P-256').some(r => r.dataset.native.startsWith(id + ' ')), id);
@@ -189,7 +201,7 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(browse(catalogue, 'FIPS 204').length, 4);
   assert.equal(browse(catalogue, 'mlkem768x25519-sha256').length, 1);
   assert.match(catalogue, /Ed25519 · RFC 8032/);
-  assert.match(catalogue, /Ed25519 · JOSE/);
+  assert.match(catalogue, /JWS signature with Ed25519/);
   const hits = browse(evidence, 'FIPS 204');
   assert.ok(hits.some(row => row.dataset.search.includes('fips204-signature-parameter-sets')));
   assert.ok(!hits.some(row => row.dataset.search.includes('fips186')));
@@ -197,9 +209,10 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(oid.length, 1);
   assert.match(oid[0].dataset.native, /^secp256r1 .*1\.2\.840\.10045\.3\.1\.7/);
   assert.equal(oid[0].hint.hidden, true);
-  const external = browse(catalogue, '1.3.132.0.34');
+  assert.equal(browse(catalogue, '1.3.132.0.34')[0].hint.hidden, true);
+  const external = browse(catalogue, '1.3.132.0.10');
   assert.equal(external.length, 1);
-  assert.match(external[0].dataset.native, /^secp384r1 /);
+  assert.match(external[0].dataset.native, /^secp256k1 /);
   assert.equal(external[0].hint.hidden, false);
   assert.equal(browse(catalogue, 'secp256r1').find(row => row.dataset.native.startsWith('secp256r1 ')).hint.hidden, true);
   assert.equal(browse(catalogue, '1x2x840x10045x3x1x7').length, 0);
@@ -209,6 +222,8 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.match(details.get('entities/arpc.html'), /Response selector · ArpcMethod2/);
   assert.match(details.get('entities/iso-pin-block-2.html'), /offline IC card use/);
   assert.match(details.get('entities/aes-xts.html'), /Per AES key \(bits\) · 256/);
-  assert.match(details.get('entities/secp256r1.html'), /class="alias">asn1.oid · 1\.2\.840\.10045\.3\.1\.7/);
-  assert.match(details.get('entities/secp384r1.html'), /rfc5480#section-2.1.1.1">asn1.oid · 1\.3\.132\.0\.34/);
+  assert.match(details.get('entities/secp256r1.html'), /Object identifier \(OID\)<\/b> <code>1\.2\.840\.10045\.3\.1\.7<\/code><small>asn1\.oid/);
+  assert.match(details.get('entities/secp384r1.html'), /<code>1\.3\.132\.0\.34<\/code><small>asn1\.oid/);
+  assert.match(details.get('entities/secp256k1.html'), /asn1.oid · 1\.3\.132\.0\.10/);
+  assert.match(details.get('entities/ssh-rsa.html'), /SSH public key algorithm/);
 });

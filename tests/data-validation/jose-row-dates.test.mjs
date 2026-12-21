@@ -20,6 +20,8 @@ const JOSE_CITATION = /https:\/\/www\.iana\.org\/assignments\/jose\/jose\.(?:xml
 const EXPECTED_SUBTABLE = Object.freeze({
   'iana.jose.alg': 'web-signature-encryption-algorithms',
   'iana.jose.enc': 'web-signature-encryption-algorithms',
+  'iana.jose.kty': 'web-key-types',
+  'iana.jose.crv': 'web-key-elliptic-curve',
 });
 
 const parser = new XMLParser({
@@ -243,7 +245,9 @@ export function verifyJoseRows({ entities, evidence, xml }) {
           assert.ok(record, `${entity.id} ${claimId}: Missing evidence ${evidenceId}`);
           if (!citesJose(record)) continue;
           joseIds.push(evidenceId);
-          addRow(evidenceId, { registryId, value: identifier.value, usage: identifier.namespace.split('.').at(-1) });
+          const usage = registryId === 'web-signature-encryption-algorithms'
+            ? identifier.namespace.split('.').at(-1) : undefined;
+          addRow(evidenceId, { registryId, value: identifier.value, usage });
         }
       }
       if (joseIds.length === 0) {
@@ -359,12 +363,11 @@ test('a missing updated attribute stays absent and an empty one stays empty', ()
 });
 
 test('reviewed JOSE rows match the official fixture', () => {
-  const result = verifyJoseRows(diskInputs());
+  const inputs = diskInputs();
+  const result = verifyJoseRows(inputs);
   const byCoverage = new Map(result.coverage.map((item) => [item.id, item.rows]));
-  const namedIds = readdirSync(evidenceDir)
-    .filter((name) => name.startsWith('iana-jose-') && (name.endsWith('.yaml') || name.endsWith('.yml')))
-    .map((name) => readYaml(join(evidenceDir, name)).id)
-    .sort();
+  const namedIds = inputs.evidence.filter(record => citesJose(record) || /^iana-(jose|jwk|jwe)-/.test(record.id))
+    .map(record => record.id).sort();
   assert.deepEqual(result.coverage.map((item) => item.id), namedIds);
   for (const [id, values] of [
     ['iana-jose-hs384-hs512', ['HS384', 'HS512']],
@@ -382,6 +385,10 @@ test('reviewed JOSE rows match the official fixture', () => {
     'web-signature-encryption-algorithms Ed448',
   ]);
   assert.deepEqual(byCoverage.get('iana-jose-eddsa'), ['web-signature-encryption-algorithms EdDSA']);
+  assert.deepEqual(byCoverage.get('iana-jwk-edwards-names'), [
+    'web-key-elliptic-curve Ed25519', 'web-key-elliptic-curve Ed448',
+  ]);
+  assert.deepEqual(byCoverage.get('iana-jwk-initial-key-types'), ['web-key-types EC', 'web-key-types RSA', 'web-key-types oct']);
   assert.deepEqual(byCoverage.get('iana-jose-hs256'), ['web-signature-encryption-algorithms HS256']);
   assert.deepEqual(byCoverage.get('iana-jose-rs256'), ['web-signature-encryption-algorithms RS256']);
   assert.deepEqual(byCoverage.get('iana-jose-rs384'), ['web-signature-encryption-algorithms RS384']);
@@ -435,6 +442,16 @@ test('swapped RS256 and RS512 locators fail even when the dates match', () => {
   assertUntouched();
 });
 
+// Keep the algorithm-only control, and also check that the full inventory
+// catches a changed date on the independently documented JWK curve row.
+function checkCurveMutation(inputs, xml) {
+  assert.throws(() => verifyJoseRows({ ...inputs, xml }), /iana-jwk-edwards-names.*different row dates/);
+  const entities = inputs.entities.map(e => ({
+    ...e, identifiers: e.identifiers.filter(i => i.namespace !== 'iana.jose.crv'),
+  }));
+  return verifyJoseRows({ ...inputs, entities, xml });
+}
+
 test('the same curve registration date does not reject the algorithm row', () => {
   const inputs = cloneInputs();
   const evidence = byId(inputs.evidence, 'iana-jose-eddsa-algorithms');
@@ -445,7 +462,7 @@ test('the same curve registration date does not reject the algorithm row', () =>
     sliceRegistry(xml, 'web-key-elliptic-curve'),
     /<record date="2025-05-12" updated="2017-02-23">\s*<value>Ed25519<\/value>/,
   );
-  const result = verifyJoseRows({ ...inputs, xml });
+  const result = checkCurveMutation(inputs, xml);
   assert.deepEqual(
     result.coverage.find((item) => item.id === 'iana-jose-eddsa-algorithms').rows,
     ['web-signature-encryption-algorithms Ed25519', 'web-signature-encryption-algorithms Ed448'],
@@ -461,7 +478,7 @@ test('a curve row with the same date and no updated still passes', () => {
   assert.match(curve, /<record date="2025-05-12">\s*<value>Ed25519<\/value>/);
   assert.doesNotMatch(curve, /<record date="2025-05-12"[^>]*updated=/);
   assert.match(algorithms, /<record date="2025-05-12">\s*<value>Ed25519<\/value>/);
-  verifyJoseRows({ ...inputs, xml });
+  checkCurveMutation(inputs, xml);
   assertUntouched();
 });
 

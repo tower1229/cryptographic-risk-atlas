@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: draft-tls-slhdsa-01
+publisher: IETF Datatracker
+title: Use of SLH-DSA in TLS 1.3
+url: https://www.ietf.org/archive/id/draft-reddy-tls-slhdsa-01.html
+document_id: draft-reddy-tls-slhdsa
+document_version: draft-reddy-tls-slhdsa-01
+locator: §§2 and 4, SLH-DSA SignatureScheme values. This version expired in October 2025.
+source_published_at: 2025-04-13
+accessed_at: 2026-12-21T07:43:22Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: draft
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

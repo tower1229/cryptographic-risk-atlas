@@ -4,7 +4,8 @@ Source: https://www.iana.org/assignments/jose/jose.xml
 Retrieved: 2026-12-08T12:06:48Z
 Rechecked the same source and added the HS384, HS512 and JWE rows: 2026-12-21T06:22:43Z
 Full source SHA-256: c232e2f8ff039ab7f8013f0e0a8baf2e39886df3582c6904dc668aa030f45d2f
-This fixture contains the official rows needed for row-date checks, the group-level updated element, and a same-name comparison row from another subregistry.
+Rechecked 2026-12-21T07:52:44Z. Added the values, usage fields and row dates for the remaining selected JWS, JWE and JWK entries.
+The fixture retains the group-level updated element for comparison with individual row dates.
 -->
 <registry xmlns="http://www.iana.org/assignments" id="jose">
   <updated>2026-11-16</updated>
@@ -198,6 +199,58 @@ This fixture contains the official rows needed for row-date checks, the group-le
       <xref type="rfc" data="rfc7518" section="5.3"/>
       <analysis>n/a</analysis>
     </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>ES512</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2015-01-23" updated="2026-11-16">
+      <value>RSA1_5</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>RSA-OAEP</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>ECDH-ES</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>ECDH-ES+A128KW</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>ECDH-ES+A192KW</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2015-01-23" updated="2015-01-30">
+      <value>ECDH-ES+A256KW</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>A128CBC-HS256</value>
+      <usage>enc</usage>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>A192CBC-HS384</value>
+      <usage>enc</usage>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>A256CBC-HS512</value>
+      <usage>enc</usage>
+    </record>
+    <record date="2025-04-24" updated="2025-10-24">
+      <value>ML-DSA-44</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2025-04-24" updated="2025-10-24">
+      <value>ML-DSA-65</value>
+      <usage>alg</usage>
+    </record>
+    <record date="2025-04-24" updated="2025-10-24">
+      <value>ML-DSA-87</value>
+      <usage>alg</usage>
+    </record>
   </registry>
   <registry id="web-key-elliptic-curve">
 <record date="2016-08-22" updated="2017-02-23">
@@ -213,6 +266,41 @@ This fixture contains the official rows needed for row-date checks, the group-le
       <requirements>Optional</requirements>
       <controller><xref type="person" data="IESG"/></controller>
       <xref type="rfc" data="rfc8037" section="3.1"/>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>P-256</value>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>P-384</value>
+    </record>
+    <record date="2015-01-23" updated="2015-04-22">
+      <value>P-521</value>
+    </record>
+    <record date="2016-08-22">
+      <value>X25519</value>
+    </record>
+    <record date="2016-08-22">
+      <value>X448</value>
+    </record>
+    <record date="2020-05-26">
+      <value>secp256k1</value>
+    </record>
+  </registry>
+  <registry id="web-key-types">
+    <record date="2015-01-23">
+      <value>EC</value>
+    </record>
+    <record date="2015-01-23">
+      <value>RSA</value>
+    </record>
+    <record date="2015-01-23">
+      <value>oct</value>
+    </record>
+    <record date="2016-08-22">
+      <value>OKP</value>
+    </record>
+    <record date="2025-04-24" updated="2025-10-24">
+      <value>AKP</value>
     </record>
   </registry>
 </registry>

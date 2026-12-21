@@ -2,22 +2,22 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:4a14691ffc2b47e86db1a97c2433ce3895c31eb5160ca05939e768f61a7a2624",
+    "dataRevision": "sha256:1b89ea5e9fc2ff1b69e520b769e650d6b8c4a52b42f5f4e473d434c85af03bbb",
     "methodologyRevision": "0.3.2",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
   "database": {
     "entities": {
-      "total": 328,
+      "total": 422,
       "byKind": {
         "scheme": 185,
         "configuration": 52,
-        "registry_mapping": 65,
-        "composite": 26
+        "registry_mapping": 156,
+        "composite": 29
       }
     },
-    "evidenceRecords": 467,
-    "facts": 1232,
+    "evidenceRecords": 544,
+    "facts": 1579,
     "directAssessments": {
       "total": 292,
       "byStatus": {
@@ -29,7 +29,7 @@
     },
     "projections": 50,
     "criteria": 6,
-    "bindings": 241
+    "bindings": 416
   },
   "coverage": {
     "cyclonedx": {

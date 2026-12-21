@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: jwk-okp
+name: JWK key type for octet key pairs
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.jose.kty
+    value: OKP
+    facts:
+      - jwk-okp-definition
+facts:
+  - id: jwk-okp-definition
+    scope:
+      entity: jwk-okp
+      protocol: JWK
+    kind: definition
+    statement: The kty field is OKP. Read crv to distinguish Ed25519 and Ed448 from X25519 and X448.
+    evidence:
+      - iana-jwk-okp
+      - rfc7517-jwk-key-fields
+      - rfc8037-okp-subtypes
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4252-public-key-auth
+publisher: RFC Editor
+title: The Secure Shell (SSH) Authentication Protocol
+url: https://www.rfc-editor.org/rfc/rfc4252.html
+document_id: RFC 4252
+document_version: RFC 4252
+locator: §7, public key query versus a signed user authentication request.
+source_published_at: 2006-01
+accessed_at: 2026-12-21T07:43:50Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

@@ -12,6 +12,10 @@ identifiers:
     value: "41"
     facts:
       - curve-sm2-definition
+  - namespace: iana.tls-supported-groups
+    value: curveSM2
+    facts:
+      - curve-sm2-tls-name
 facts:
   - id: curve-sm2-definition
     scope:
@@ -21,5 +25,14 @@ facts:
     statement: RFC 8998 assigns TLS supported group 41 to the curveSM2 parameter set. The group does not identify
       a signature scheme.
     evidence:
+      - rfc8998-tls13-sm2-signature
+  - id: curve-sm2-tls-name
+    scope:
+      entity: curve-sm2
+      protocol: TLS 1.3
+    kind: definition
+    statement: The TLS group name curveSM2 corresponds to value 41 in the ShangMi profile.
+    evidence:
+      - iana-tls-sm2-name
       - rfc8998-tls13-sm2-signature
 decisions: []

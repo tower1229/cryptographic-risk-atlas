@@ -1,0 +1,86 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-mldsa87-p384
+name: SSH composite signature with ML-DSA-87 and ECDSA on P-384
+kind: composite
+review_status: reviewed
+specification_status: draft
+identifiers:
+  - namespace: iana.ssh.pubkey
+    value: ssh-mldsa87-p384
+    facts:
+      - ssh-mldsa87-p384-definition
+facts:
+  - id: ssh-mldsa87-p384-definition
+    scope:
+      entity: ssh-mldsa87-p384
+      protocol: SSH
+    kind: definition
+    statement: This draft SSH format pairs ML-DSA-87 with ECDSA on P-384. Keep host authentication, user
+      authentication and the CA signature on a certificate separate.
+    evidence:
+      - iana-ssh-composite-signatures
+      - draft-ssh-composite-sigs-00
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - openssh-keygen-certificates
+  - id: ssh-mldsa87-p384-component-ml-dsa-87
+    scope:
+      entity: ssh-mldsa87-p384
+    evidence:
+      - iana-ssh-composite-signatures
+      - draft-ssh-composite-sigs-00
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - openssh-keygen-certificates
+    relation:
+      kind: component
+      target: ml-dsa-87
+      reuse: false
+      role: ML-DSA signature
+  - id: ssh-mldsa87-p384-component-ecdsa-signature-fips186
+    scope:
+      entity: ssh-mldsa87-p384
+    evidence:
+      - iana-ssh-composite-signatures
+      - draft-ssh-composite-sigs-00
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - openssh-keygen-certificates
+    relation:
+      kind: component
+      target: ecdsa-signature-fips186
+      reuse: false
+      role: ECDSA signature
+  - id: ssh-mldsa87-p384-component-secp384r1
+    scope:
+      entity: ssh-mldsa87-p384
+    evidence:
+      - iana-ssh-composite-signatures
+      - draft-ssh-composite-sigs-00
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - openssh-keygen-certificates
+    relation:
+      kind: component
+      target: secp384r1
+      reuse: false
+      role: Signing curve
+  - id: ssh-mldsa87-p384-component-sha-512
+    scope:
+      entity: ssh-mldsa87-p384
+    evidence:
+      - iana-ssh-composite-signatures
+      - draft-ssh-composite-sigs-00
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - openssh-keygen-certificates
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Composite prehash
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

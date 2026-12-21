@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: draft-ssh-mlkem-01
+publisher: IETF Datatracker
+title: Module-Lattice Key Exchange in SSH
+url: https://www.ietf.org/archive/id/draft-harrison-mlkem-ssh-01.html
+document_id: draft-harrison-mlkem-ssh
+document_version: draft-harrison-mlkem-ssh-01
+locator: §§3.2 and 5, parameter sets and the registration request. Section 3.2 uses additional
+  hyphens. Section 5 matches the IANA names. The draft expired in August 2025.
+source_published_at: 2025-02-18
+accessed_at: 2026-12-21T07:43:23Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: draft
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

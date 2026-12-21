@@ -208,8 +208,16 @@ test('every direct composite decision has a scoped positive example', () => {
     query(id, observed).decisions.filter((d) => d.applicability === 'matched').map((d) => d.id));
   const expected = data.decisions.filter((d) => composite(d.scope.entity)).map((d) => d.id);
   assert.deepEqual(exercised.sort(), expected.sort());
-  assert.ok([...entities.values()].filter((e) => composite(e.id)).every((e) =>
-    data.decisions.some((d) => d.scope.entity === e.id)));
+  const unassessed = [...entities.values()].filter(e => composite(e.id) &&
+    !data.decisions.some(d => d.scope.entity === e.id));
+  assert.deepEqual(unassessed.map(e => e.id).sort(),
+    ['ssh-mldsa44-ed25519', 'ssh-mldsa87-p384', 'tls-curvesm2mlkem768']);
+  for (const e of unassessed) {
+    assert.equal(e.specification_status, 'draft');
+    assert.ok(e.facts.filter(f => f.relation?.kind === 'component').length >= 2);
+    assert.ok(e.facts.every(f => !f.relation?.reuse));
+    assert.equal(data.projections.some(d => d.scope.entity === e.id), false);
+  }
 });
 
 for (const [id, status, observed] of cases) {

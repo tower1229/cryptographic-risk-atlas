@@ -1,0 +1,49 @@
+schema_version: 0.6.0
+record_type: entity
+id: jose-a192cbc-hs384
+name: JWE content encryption with AES-192-CBC and HMAC-SHA-384
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.jose.enc
+    value: A192CBC-HS384
+    facts:
+      - jose-a192cbc-hs384-definition
+facts:
+  - id: jose-a192cbc-hs384-definition
+    scope:
+      entity: jose-a192cbc-hs384
+      protocol: JWE
+    kind: definition
+    statement: The JWE enc value combines AES-192-CBC with HMAC-SHA-384. The 384-bit content key is
+      split into two 192-bit keys. Check key management in alg.
+    evidence:
+      - iana-jwe-cbc-hmac
+      - rfc7518-jwe-cbc-hmac
+  - id: jose-a192cbc-hs384-component-aes-192
+    scope:
+      entity: jose-a192cbc-hs384
+    evidence:
+      - iana-jwe-cbc-hmac
+      - rfc7518-jwe-cbc-hmac
+    relation:
+      kind: component
+      target: aes-192
+      reuse: false
+      role: CBC encryption
+  - id: jose-a192cbc-hs384-component-hmac-sha384
+    scope:
+      entity: jose-a192cbc-hs384
+    evidence:
+      - iana-jwe-cbc-hmac
+      - rfc7518-jwe-cbc-hmac
+    relation:
+      kind: component
+      target: hmac-sha384
+      reuse: false
+      role: Authentication
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

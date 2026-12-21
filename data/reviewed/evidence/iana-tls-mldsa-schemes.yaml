@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-tls-mldsa-schemes
+publisher: IANA
+title: TLS SignatureScheme
+url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xml
+document_id: TLS SignatureScheme
+document_version: Registry last updated 2026-11-05
+locator: registry[@id="tls-signaturescheme"]/record[value="0x0904" or value="0x0905" or value="0x0906"]
+source_published_at: 2025-05-08
+accessed_at: 2026-12-21T07:36:01Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

@@ -1,0 +1,53 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-mlkem512-sha256
+name: SSH key exchange with ML-KEM-512
+kind: registry_mapping
+review_status: reviewed
+specification_status: draft
+identifiers:
+  - namespace: iana.ssh.kex
+    value: mlkem512-sha256
+    facts:
+      - ssh-mlkem512-sha256-definition
+facts:
+  - id: ssh-mlkem512-sha256-definition
+    scope:
+      entity: ssh-mlkem512-sha256
+      protocol: SSH
+    kind: definition
+    statement: The IANA method uses ML-KEM-512 and SHA-256 without a classical key exchange. The
+      registry cites an expired draft. Its registration request and section headings differ in
+      hyphenation.
+    evidence:
+      - iana-ssh-mlkem-methods
+      - draft-ssh-mlkem-01
+      - rfc4253-kex-host-negotiation
+  - id: ssh-mlkem512-sha256-component-ml-kem-512
+    scope:
+      entity: ssh-mlkem512-sha256
+    evidence:
+      - iana-ssh-mlkem-methods
+      - draft-ssh-mlkem-01
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: ml-kem-512
+      reuse: false
+      role: Key encapsulation
+  - id: ssh-mlkem512-sha256-component-sha-256
+    scope:
+      entity: ssh-mlkem512-sha256
+    evidence:
+      - iana-ssh-mlkem-methods
+      - draft-ssh-mlkem-01
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Exchange hash
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

@@ -1,0 +1,28 @@
+schema_version: 0.6.0
+record_type: entity
+id: jwk-oct
+name: JWK key type for symmetric keys
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.jose.kty
+    value: oct
+    facts:
+      - jwk-oct-definition
+facts:
+  - id: jwk-oct-definition
+    scope:
+      entity: jwk-oct
+      protocol: JWK
+    kind: definition
+    statement: The kty field is oct. This type holds a symmetric key. The algorithm and key length are
+      separate properties.
+    evidence:
+      - iana-jwk-initial-key-types
+      - rfc7517-jwk-key-fields
+      - rfc7518-jwk-key-types
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

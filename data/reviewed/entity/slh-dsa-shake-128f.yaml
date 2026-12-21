@@ -9,7 +9,11 @@ review:
   reviewer: Codex primary-source review of Muse collection
   imported_from: c16ee07
 specification_status: final
-identifiers: []
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.3.27
+    facts:
+      - slh-dsa-shake-128f-algorithm-identifier
 facts:
   - id: slh-dsa-shake-128f-sizes
     scope:
@@ -121,6 +125,17 @@ facts:
       private_key_size:
         eq: 64
         unit: bytes
+  - id: slh-dsa-shake-128f-algorithm-identifier
+    scope:
+      entity: slh-dsa-shake-128f
+    kind: definition
+    statement: The OID 2.16.840.1.101.3.4.3.27 identifies pure SLH-DSA-SHAKE-128f. Check whether this
+      field describes a subject key or an issuer signature. Prehash variants have distinct
+      identifiers.
+    evidence:
+      - nist-csor-slh-dsa-oids
+      - rfc9909-slh-dsa-key-signature-oids
+      - rfc5280-certificate-fields
 decisions:
   - id: slh-dsa-shake-128f-qs
     scope:

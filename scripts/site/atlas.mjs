@@ -67,9 +67,12 @@ function wheel(sorted) {
         const base = xy(a, 248),
           x = side * Math.max(Math.abs(base[0]) + 13, Math.sqrt(Math.max(0, 259 ** 2 - y * y)) + 14);
         const start = pt(a, R + 5);
-        const lines = e.exchange ? [e.exchange.protocol + ' key exchange', e.exchange.classical + ' · ' + e.exchange.kem]
-          : titleLines(displayName(e), Math.floor((438 - Math.abs(x)) / 9.5));
-        const name = `<text x="${x + side * 9}" y="${y}" text-anchor="${side > 0 ? 'start' : 'end'}" dominant-baseline="central">${lines.map((t, j) => `<tspan${e.exchange && j ? ' class="variant"' : ''} x="${x + side * 9}" y="${y + (j - (lines.length - 1) / 2) * 15}">${esc(t)}</tspan>`).join('')}</text>`;
+        let lines;
+        if (e.exchange) lines = [e.exchange.protocol + ' key exchange', e.exchange.classical + ' · ' + e.exchange.kem];
+        else if (e.id === 'ssh-mldsa44-ed25519') lines = ['SSH signature', 'ML-DSA-44 · Ed25519'];
+        else if (e.id === 'ssh-mldsa87-p384') lines = ['SSH signature', 'ML-DSA-87 · P-384'];
+        else lines = titleLines(displayName(e), Math.floor((438 - Math.abs(x)) / 9.5));
+        const name = `<text x="${x + side * 9}" y="${y}" text-anchor="${side > 0 ? 'start' : 'end'}" dominant-baseline="central">${lines.map((t, j) => `<tspan${(e.exchange || e.id.startsWith('ssh-mldsa')) && j ? ' class="variant"' : ''} x="${x + side * 9}" y="${y + (j - (lines.length - 1) / 2) * 15}">${esc(t)}</tspan>`).join('')}</text>`;
         const colored = e.parts
           .map(({ child }, j) => {
             const r = R - 23 - j * pitch;
@@ -119,6 +122,8 @@ function assessment({ scope, status }, scenario) {
 function profile(e, i) {
   return `<section data-profile="${e.id}" ${i ? 'hidden' : ''}>
     <h2>${esc(e.exchange?.title ?? displayName(e))}</h2>
+    ${e.specification_status === 'draft' ? '<p class="note">Registered with a draft specification.</p>' : ''}
+    ${e.id.startsWith('ssh-mldsa') ? `<small class="spelling">${esc(e.identifiers[0].value)}</small>` : ''}
     ${e.exchange ? exchangeDetails(e, e.exchange) : displayName(e) !== e.name ? `<small class="spelling">${esc(e.name)}</small>` : ''}${badges(e)}
     <h3 class="line">Overall assessments<span>${e.ds.length}</span></h3>
     ${assessmentGroups(e.ds, 4, assessment) || '<p class="note">No assessment for this composite.</p>'}

@@ -4,7 +4,7 @@ import { boringRevision, engineeringIdentifiers, registryIdentifiers, resolveIde
 import { approvedDigest } from '../candidate/approved.mjs';
 import { isMain, jsonBytes, writeNewFile } from '../cli-files.mjs';
 import { assertPublicSnapshot } from '../export-public.mjs';
-import { browseTerms, displayName, exchangeSummary, hybridExchange, selections } from '../site/topics.mjs';
+import { browseTerms, certificateCombinations, displayName, exchangeSummary, fieldLabel, hybridExchange, keyTypes, selections, tlsSignatures } from '../site/topics.mjs';
 import { scenarioTitles } from '../site/assessments.mjs';
 import { paymentGuide } from './payments.mjs';
 import { profiles, references, relationships } from './relationships.mjs';
@@ -21,7 +21,7 @@ const descriptions = {
   'eddsa-signature-fips186': ['Edwards-Curve Digital Signature Algorithm in the FIPS 186 scope.', 'eddsa-signature-crqc'],
   'sha1-signature-hash': ['SHA-1 as the digest in a signature operation.', 'sha1-signature-collision-strength'],
   x25519: ['Diffie-Hellman function using Curve25519.', 'curve25519-definition'],
-  'ssh-rsa': ['The SSH signature method uses SHA-1. The same RSA key format also appears with SHA-2 methods.', 'ssh-rsa-signature-collision'],
+  'ssh-rsa': ['An ssh-rsa public key may be used with SHA-2. Check the selected signature method before attributing SHA-1.', 'ssh-rsa-public-key-format'],
   'jose-eddsa': ['The OKP key subtype selects the EdDSA variant.', 'jose-eddsa-key-subtype'],
   'jose-ed448': ['The fully specified Ed448 signature identifier for JWS.', 'jose-ed448-parameter-set'],
   'jose-rs384': ['JWS with RSASSA-PKCS1-v1_5 and SHA-384.', 'jose-rs384-binding'],
@@ -139,9 +139,15 @@ function navigation() {
     group('IPsec transforms', topic('IPsec transforms')),
     group('Payments and PINs', ['emv-issuer', 'pin-translation', ...topic('Card payments')]),
     group('Encryption and password schemes', 'hpke ecies pbes2 pbmac1 spake2plus srp pbes1'),
-    group('TLS methods and legacy versions', topic('TLS')),
+    group('TLS methods and legacy versions', topic('TLS').filter(id => !tlsSignatures.includes(id))),
+    group('TLS signature schemes', tlsSignatures),
     group('SSH methods', topic('SSH')),
-    group('Certificate and JWS identifiers', [...topic('Signatures & certificates').filter(id => id.startsWith('x509-')), ...topic('JOSE')]),
+    group('Certificate and JWS identifiers', [
+      ...topic('Signatures & certificates').filter(id => id.startsWith('x509-') && !certificateCombinations.includes(id)),
+      ...topic('JOSE').filter(id => !keyTypes.includes(id)),
+    ]),
+    group('X.509 composite signatures', certificateCombinations),
+    group('JSON Web Key types', keyTypes),
   ];
   return [
     { id: 'algorithms', title: 'Algorithms', groups: algorithms },
@@ -246,6 +252,12 @@ export function buildCatalog(snapshot, digest) {
       item.summary = synthetic[1];
       continue;
     }
+    if (e.specification_status) item.specificationStatus = e.specification_status;
+    const registration = e.facts.find(f => f.id === id + '-registry' && f.kind === 'definition');
+    if (registration) {
+      item.registration = { statement: registration.statement, factId: registration.id, sourceIds: factSources(registration.id) };
+      item.sourceIds.push(...item.registration.sourceIds);
+    }
     const guide = paymentGuide(id, factSources);
     if (guide) {
       item.paymentGuide = guide;
@@ -280,12 +292,12 @@ export function buildCatalog(snapshot, digest) {
     const exchange = hybridExchange(e);
     if (exchange) {
       item.exchange = exchange;
-      item.summary = exchangeSummary(exchange);
+      item.summary = exchangeSummary(exchange) + (e.specification_status === 'draft' ? ' The group specification is a draft.' : '');
     }
     if (id !== 'bls12-381') {
       item.identifiers = e.identifiers.map(({ namespace, value, facts }) => {
         item.sourceIds.push(...facts.flatMap(factSources));
-        return { namespace, value, facts };
+        return { namespace, value, facts, fieldLabel: fieldLabel(namespace) };
       });
       item.assessments = cases.get(id) ?? [];
       for (const group of Map.groupBy(item.assessments, a => a.scope.use + '/' + a.scope.property).values()) {
@@ -330,7 +342,7 @@ export function buildCatalog(snapshot, digest) {
       sources[key] = { title, publisher, version, locator, url };
       return key;
     });
-    item.identifiers.push({ ...input, origin: 'adapter', declared: result.declared, facts, sourceIds });
+    item.identifiers.push({ ...input, fieldLabel: fieldLabel(input.namespace), origin: 'adapter', declared: result.declared, facts, sourceIds });
     item.sourceIds.push(...sourceIds);
   }
   for (const input of engineeringIdentifiers()) {

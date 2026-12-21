@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8037-okp-subtypes
+publisher: RFC Editor
+title: CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and
+  Encryption (JOSE)
+url: https://www.rfc-editor.org/rfc/rfc8037.html
+document_id: RFC 8037
+document_version: RFC 8037
+locator: §§2–3 and 5, OKP key type and Ed25519, Ed448, X25519 and X448 subtypes.
+source_published_at: 2017-01
+accessed_at: 2026-12-21T07:43:53Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8410-curve-public-keys
+publisher: RFC Editor
+title: Algorithm Identifiers for Ed25519, Ed448, X25519, and X448 for Use in the Internet X.509
+  Public Key Infrastructure
+url: https://www.rfc-editor.org/rfc/rfc8410.html
+document_id: RFC 8410
+document_version: RFC 8410
+locator: §§3–6, object identifiers for X25519, X448, Ed25519 and Ed448, subject keys, key usage and
+  EdDSA signatures.
+source_published_at: 2018-08
+accessed_at: 2026-12-21T07:43:54Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

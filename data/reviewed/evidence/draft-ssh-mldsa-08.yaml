@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: draft-ssh-mldsa-08
+publisher: IETF Datatracker
+title: SSH Support of ML-DSA
+url: https://www.ietf.org/archive/id/draft-sfluhrer-ssh-mldsa-08.html
+document_id: draft-sfluhrer-ssh-mldsa
+document_version: draft-sfluhrer-ssh-mldsa-08
+locator: §§3–4, 6 and 10, ML-DSA public key algorithms, signature and registration.
+source_published_at: 2026-08-28
+accessed_at: 2026-12-21T07:43:23Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: draft
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

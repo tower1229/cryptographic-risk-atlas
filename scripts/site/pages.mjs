@@ -1,6 +1,6 @@
 import { paymentGuide } from '../banking/payments.mjs';
 import { exchangeDetails } from './exchange.mjs';
-import { browseTerms, declaredParameters, displayName, hybridExchange, selections } from './topics.mjs';
+import { browseTerms, declaredParameters, displayName, fieldLabel, hybridExchange, selections } from './topics.mjs';
 import { assessmentGroups } from './assessments.mjs';
 import { atlas, coverage } from './atlas.mjs';
 import { esc } from './escape.mjs';
@@ -91,6 +91,13 @@ function crosswalks(snapshot) {
     row.status === 'matched' && row.route === 'adapter' && row.scope === 'entity'), row => row.entityId);
 }
 
+// Keep each namespace/value pair together. Combining separate tokens on a
+// multi-field record would accept a real value in the wrong field.
+function searchKeys(fields) {
+  return fields.flatMap(({ namespace, value }) => [value, namespace + ':' + value])
+    .map(s => encodeURIComponent(s.toLowerCase().replace(/\s*,\s*/g, ','))).join(' ');
+}
+
 function catalogue(entities, byId, external) {
   const openssl = entities.filter(e => e.identifiers.some(i => i.namespace === 'openssl.cipher'));
   const namespaces = new Set([...engineeringIdentifiers()].map(i => i.namespace));
@@ -99,7 +106,7 @@ function catalogue(entities, byId, external) {
     ['Engineering identifiers', software.map(([id]) => id)]];
   return heading('Risk catalogue', 'Find an algorithm, curve or protocol by name, alias or identifier. Explore <a href="entities/secp256r1.html">P-256</a>, <a href="entities/ssh-mlkem768x25519-sha256.html">SSH hybrid key exchange</a> or <a href="entities/ml-kem-768.html">ML-KEM-768</a>.') +
     filters('Search names, identifiers or aliases', entities.length, topics) +
-    '<p class="scope-note">Topics are curated selections. Counts include projected assessments. Open a record to check the use and conditions.</p>' +
+    '<p class="scope-note">For a code shared by several fields, include its namespace. Try <code>iana.ikev2.ke:20</code> or <code>iana.ikev2.encr:20</code>. Counts include projected assessments.</p>' +
     `<div class="row labels" aria-hidden="true"><span>Entity</span><span>Type</span><span>Assessments</span><span>Facts</span></div>` +
     list(entities, e => {
       const title = displayName(e);
@@ -108,9 +115,10 @@ function catalogue(entities, byId, external) {
       const selected = topics.flatMap(([, ids], i) => ids.includes(e.id) ? [i] : []);
       const aliases = title !== e.name ? [e.name] : [...(e.synonyms ?? []), ...e.identifiers.map(i => i.value)];
       const hint = exchange ? exchange.variant + ' · ' + e.name : [...new Set(aliases)].filter(a => a !== title).slice(0, 3).join(' · ');
-      const extra = (external.get(e.id) ?? []).flatMap(({ input }) => [input.namespace, input.value]);
-      return `<a class="row" href="entities/${e.id}.html" data-kind="${e.kind}" data-topics="${selected.join(' ')}" data-native="${search(native)}" data-search="${search([...native, ...extra])}">
-        <strong>${esc(exchange?.title ?? title)}${hint ? `<small class="spelling">${esc(hint)}</small>` : ''}${extra.length ? '<small data-crosswalk hidden> · External crosswalk</small>' : ''}</strong>
+      const fields = (external.get(e.id) ?? []).map(row => row.input);
+      const extra = fields.flatMap(({ namespace, value }) => [namespace, value]);
+      return `<a class="row" href="entities/${e.id}.html" data-kind="${e.kind}" data-topics="${selected.join(' ')}" data-keys="${searchKeys(e.identifiers)}" data-adapter="${searchKeys(fields)}" data-native="${search(native)}" data-search="${search([...native, ...extra])}">
+        <strong>${esc(exchange?.title ?? title)}${e.specification_status === 'draft' ? ' <small>Draft</small>' : ''}${hint ? `<small class="spelling">${esc(hint)}</small>` : ''}${extra.length ? '<small data-crosswalk hidden> · External crosswalk</small>' : ''}</strong>
         <span>${kinds[e.kind]}</span><span>${byId.get(e.id)?.length ?? 0}<i> ${byId.get(e.id)?.length === 1 ? 'assessment' : 'assessments'}</i></span><span>${e.facts.length}<i> ${e.facts.length === 1 ? 'fact' : 'facts'}</i></span></a>`;
     });
 }
@@ -134,8 +142,10 @@ function assessments(rows, prefix) {
 function identity(e) {
   const exchange = hybridExchange(e);
   return `${exchange ? exchangeDetails(e, exchange) : displayName(e) !== e.name ? `<code class="alias">${esc(e.name)}</code>` : ''}
-    <small>${kinds[e.kind]} · ${e.id}</small>
-    ${list(identifiers(e), s => `<code class="alias">${esc(s)}</code>`)}`;
+    <small>${kinds[e.kind]} · ${e.id}${e.specification_status === 'draft' ? ' · Draft specification' : e.specification_status === 'deprecated' ? ' · Deprecated' : ''}</small>
+    ${list(e.synonyms ?? [], s => `<code class="alias">${esc(s)}</code>`)}
+    ${list([...Map.groupBy(e.identifiers, i => i.namespace)], ([ns, group]) =>
+      `<div class="field"><b>${esc(fieldLabel(ns))}</b> ${list(group, i => `<code>${esc(i.value)}</code>`)}<small>${esc(ns)}</small></div>`)}`;
 }
 
 function operationGuide(guide) {

@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4253-kex-host-negotiation
+publisher: RFC Editor
+title: The Secure Shell (SSH) Transport Layer Protocol
+url: https://www.rfc-editor.org/rfc/rfc4253.html
+document_id: RFC 4253
+document_version: RFC 4253
+locator: §§7.1 and 8, independent key exchange and host key choices and the server signature.
+source_published_at: 2006-01
+accessed_at: 2026-12-21T07:43:50Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

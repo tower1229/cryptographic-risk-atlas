@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8031-ike-curve-methods
+publisher: RFC Editor
+title: Curve25519 and Curve448 for the Internet Key Exchange Protocol Version 2 (IKEv2) Key Agreement
+url: https://www.rfc-editor.org/rfc/rfc8031.html
+document_id: RFC 8031
+document_version: RFC 8031
+locator: §§2–3 and 5, Curve25519 and Curve448 and the IKEv2 assignments.
+source_published_at: 2016-12
+accessed_at: 2026-12-21T07:43:53Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

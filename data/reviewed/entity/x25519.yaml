@@ -8,7 +8,23 @@ review:
   reviewed_at: 2026-12-11T06:53:12.730Z
   reviewer: Codex source review
 specification_status: final
-identifiers: []
+identifiers:
+  - namespace: iana.tls-supported-groups
+    value: "29"
+    facts:
+      - x25519-named-group-registration
+  - namespace: iana.tls-supported-groups
+    value: x25519
+    facts:
+      - x25519-named-group-registration
+  - namespace: asn1.oid
+    value: 1.3.101.110
+    facts:
+      - x25519-algorithm-identifier
+  - namespace: iana.jose.crv
+    value: X25519
+    facts:
+      - x25519-jwk-curve
 facts:
   - id: x25519-ecdh
     scope:
@@ -23,6 +39,35 @@ facts:
       - rfc7748-risk-review
       - proos-zalka-ecdlp
     kind: quantum-attack
+  - id: x25519-named-group-registration
+    scope:
+      entity: x25519
+    kind: definition
+    statement: The TLS group x25519 has code 29. A client offer alone does not establish which group the
+      server selected.
+    evidence:
+      - iana-tls-montgomery-groups
+      - rfc9846-groups-and-shares
+      - rfc8422-named-curves
+  - id: x25519-algorithm-identifier
+    scope:
+      entity: x25519
+    kind: definition
+    statement: The OID 1.3.101.110 identifies a key for X25519 key agreement. Inspect the subject public
+      key field separately from the certificate signature.
+    evidence:
+      - rfc8410-curve-public-keys
+      - rfc5280-certificate-fields
+  - id: x25519-jwk-curve
+    scope:
+      entity: x25519
+    kind: definition
+    statement: For JWK key type OKP, the crv field X25519 identifies the key subtype. A key declaration
+      alone cannot establish an operation.
+    evidence:
+      - iana-jwk-xdh-names
+      - rfc8037-okp-subtypes
+      - rfc7517-jwk-key-fields
 decisions:
   - id: x25519-ecdh-decision
     scope:

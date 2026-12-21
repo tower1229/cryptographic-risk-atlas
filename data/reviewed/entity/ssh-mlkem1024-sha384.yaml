@@ -1,0 +1,53 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-mlkem1024-sha384
+name: SSH key exchange with ML-KEM-1024
+kind: registry_mapping
+review_status: reviewed
+specification_status: draft
+identifiers:
+  - namespace: iana.ssh.kex
+    value: mlkem1024-sha384
+    facts:
+      - ssh-mlkem1024-sha384-definition
+facts:
+  - id: ssh-mlkem1024-sha384-definition
+    scope:
+      entity: ssh-mlkem1024-sha384
+      protocol: SSH
+    kind: definition
+    statement: The IANA method uses ML-KEM-1024 and SHA-384 without a classical key exchange. The
+      registry cites an expired draft. Its registration request and section headings differ in
+      hyphenation.
+    evidence:
+      - iana-ssh-mlkem-methods
+      - draft-ssh-mlkem-01
+      - rfc4253-kex-host-negotiation
+  - id: ssh-mlkem1024-sha384-component-ml-kem-1024
+    scope:
+      entity: ssh-mlkem1024-sha384
+    evidence:
+      - iana-ssh-mlkem-methods
+      - draft-ssh-mlkem-01
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: ml-kem-1024
+      reuse: false
+      role: Key encapsulation
+  - id: ssh-mlkem1024-sha384-component-sha-384
+    scope:
+      entity: ssh-mlkem1024-sha384
+    evidence:
+      - iana-ssh-mlkem-methods
+      - draft-ssh-mlkem-01
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: sha-384
+      reuse: false
+      role: Exchange hash
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
