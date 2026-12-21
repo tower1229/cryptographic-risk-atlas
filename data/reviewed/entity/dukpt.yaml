@@ -5,8 +5,8 @@ name: DUKPT
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 synonyms:
   - Derived Unique Key Per Transaction
@@ -20,4 +20,36 @@ facts:
     evidence:
       - aws-payment-terminology
       - asc-x9-24-3-2017
-decisions: []
+  - id: dukpt-device-key
+    scope:
+      entity: dukpt
+      use: key-derivation
+      property: transaction-key-isolation
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: Initial key export
+        dukpt_variant: AES
+    kind: definition
+    statement: For an AES DUKPT initial key export AWS excludes the transaction counter from the initial key
+      derivation. It identifies the device using the non-counter part of the key serial number.
+    evidence:
+      - aws-dukpt-device-key
+decisions:
+  - id: dukpt-device-key-review
+    scope:
+      entity: dukpt
+      use: key-derivation
+      property: transaction-key-isolation
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: Initial key export
+        dukpt_variant: AES
+    status: to-confirm
+    basis:
+      - dukpt-device-key
+    question: Which isolation guarantee applies across devices deriving initial keys from the same base
+      derivation key?
+    resolution_needed: A reviewed cross-device key separation claim for this initial-key construction and its
+      identifier allocation assumptions.
+    reason: The export documentation distinguishes device selection from transaction counting. This does not
+      evaluate separation between devices sharing one base key.

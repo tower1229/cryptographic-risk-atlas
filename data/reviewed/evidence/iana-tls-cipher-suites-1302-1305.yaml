@@ -1,0 +1,19 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-tls-cipher-suites-1302-1305
+publisher: Internet Assigned Numbers Authority (IANA)
+title: Transport Layer Security (TLS) Parameters
+url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
+document_id: TLS Cipher Suites
+document_version: null
+locator: registry[@id="tls-parameters-4"]/record[value="0x13,0x02" or value="0x13,0x03" or value="0x13,0x04" or
+  value="0x13,0x05"], Value and Description columns only.
+source_published_at: 2018-05-29
+accessed_at: 2026-12-21T04:59:02Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary. Refer to the original publication for terms.
+source_updated_at: 2025-08-12
+gaps:
+  - The registry assigns no separate version number to these rows.
+reviewed_at: 2026-12-21T05:01:17.835Z

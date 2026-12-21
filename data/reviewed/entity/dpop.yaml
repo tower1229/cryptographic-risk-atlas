@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: dpop
+name: DPoP
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - Demonstrating Proof of Possession
+  - RFC 9449
+facts:
+  - id: dpop-definition
+    scope:
+      entity: dpop
+    kind: definition
+    statement: OAuth DPoP uses a signed proof JWT at the application layer. The proof includes the HTTP method
+      and target URI. Access tokens can be bound to the proof key.
+    evidence:
+      - rfc9449-dpop-proof
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: zk-stark
+name: zk-STARK
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - zkSTARK
+facts:
+  - id: zk-stark-definition
+    scope:
+      entity: zk-stark
+    kind: definition
+    statement: The zero-knowledge STARK family uses a transparent setup. A generic STARK label alone does not
+      demonstrate that zero knowledge is enabled in a given construction.
+    evidence:
+      - etsi-tr119476-proofs
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

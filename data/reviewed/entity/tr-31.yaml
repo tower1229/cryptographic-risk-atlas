@@ -5,8 +5,8 @@ name: TR-31
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 synonyms:
   - TR-31 key block
@@ -22,4 +22,68 @@ facts:
     evidence:
       - asc-x9-tr31-2018
       - aws-payment-terminology
-decisions: []
+  - id: tr-31-export-b
+    scope:
+      entity: tr-31
+      use: key-block-protection
+      property: key-attribute-binding
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: ExportKey
+        key_block_version: B
+    kind: definition
+    statement: In an AWS TR-31 export, version B selects TDES derivation for key block protection. The version
+      refers to the protection method, not to the algorithm of the key carried inside the block.
+    evidence:
+      - aws-tr31-export-profile
+  - id: tr-31-export-d
+    scope:
+      entity: tr-31
+      use: key-block-protection
+      property: key-attribute-binding
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: ExportKey
+        key_block_version: D
+    kind: definition
+    statement: In an AWS TR-31 export, version D selects AES derivation for key block protection. The version
+      refers to the protection method, not to the algorithm of the key carried inside the block.
+    evidence:
+      - aws-tr31-export-profile
+decisions:
+  - id: tr-31-export-b-review
+    scope:
+      entity: tr-31
+      use: key-block-protection
+      property: key-attribute-binding
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: ExportKey
+        key_block_version: B
+    status: to-confirm
+    basis:
+      - tr-31-export-b
+    question: What assurance covers the association of the exported key with its usage and exportability
+      attributes in a version B block?
+    resolution_needed: An applicable integrity assessment of the version B construction, including its
+      authenticated header fields and receiving-device validation rules.
+    reason: The version table identifies TDES derivation. It does not evaluate the complete header and payload
+      authentication procedure or the receiving device’s acceptance rules.
+  - id: tr-31-export-d-review
+    scope:
+      entity: tr-31
+      use: key-block-protection
+      property: key-attribute-binding
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: ExportKey
+        key_block_version: D
+    status: to-confirm
+    basis:
+      - tr-31-export-d
+    question: What assurance covers the association of the exported key with its usage and exportability
+      attributes in a version D block?
+    resolution_needed: An applicable integrity assessment of the version D construction, including its
+      authenticated header fields and receiving-device validation rules.
+    reason: The version table identifies AES derivation. It does not evaluate the complete header and payload
+      authentication procedure or the receiving device’s acceptance rules.

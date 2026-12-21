@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: cms
+name: CMS
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - Cryptographic Message Syntax
+facts:
+  - id: cms-definition
+    scope:
+      entity: cms
+    kind: definition
+    statement: Cryptographic Message Syntax uses a content type to distinguish signatures, encrypted envelopes
+      and other structures. Select the content type before identifying its algorithms.
+    evidence:
+      - rfc5652-content-types
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

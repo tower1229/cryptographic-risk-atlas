@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: bulletproofs
+name: Bulletproofs
+kind: scheme
+review_status: reviewed
+identifiers: []
+facts:
+  - id: bulletproofs-definition
+    scope:
+      entity: bulletproofs
+    kind: definition
+    statement: Bulletproofs can express a range proof about a committed value without disclosing the value. The
+      range, commitment and implementation need to be identified separately.
+    evidence:
+      - etsi-tr119476-proofs
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

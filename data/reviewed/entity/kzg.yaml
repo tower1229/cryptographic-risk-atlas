@@ -5,8 +5,8 @@ name: KZG
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T13:37:12.447Z
-  reviewer: Codex primary-source review of Muse collection
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 facts:
   - id: kzg-commitment
@@ -27,4 +27,14 @@ facts:
       CRQC. Other commitment constructions and applications require their own assessment.
     evidence:
       - google-quantumai-ethereum-kzg
+  - id: kzg-polynomial-commitment
+    scope:
+      entity: kzg
+      protocol: gnark-crypto v0.18.0
+    kind: definition
+    statement: KZG is a polynomial commitment scheme. The gnark-crypto v0.18.0 packages for BN254 and BLS12-381
+      are separate implementations. A commitment is one part of a proof system.
+    evidence:
+      - gnark-kzg-bn254-018
+      - gnark-kzg-bls12-381-018
 decisions: []

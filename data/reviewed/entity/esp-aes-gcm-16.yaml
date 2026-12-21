@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: esp-aes-gcm-16
+name: ENCR_AES_GCM_16
+kind: registry_mapping
+review_status: reviewed
+identifiers:
+  - namespace: iana.ikev2.encr
+    value: "20"
+    facts:
+      - esp-aes-gcm-16-definition
+facts:
+  - id: esp-aes-gcm-16-definition
+    scope:
+      entity: esp-aes-gcm-16
+      protocol: IPsec ESP
+    kind: definition
+    statement: Encryption transform 20 selects AES-GCM with a 16-octet integrity check value. In ESP the AES key
+      length is a separate choice. The suffix does not specify the AES key length.
+    evidence:
+      - iana-ikev2-encr-selection
+      - rfc4106-esp-gcm-16
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

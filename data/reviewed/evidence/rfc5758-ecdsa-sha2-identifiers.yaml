@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5758-ecdsa-sha2-identifiers
+publisher: RFC Editor
+title: "Internet X.509 Public Key Infrastructure: Additional Algorithms and Identifiers for DSA and ECDSA"
+url: https://www.rfc-editor.org/rfc/rfc5758.html#section-3.2
+document_id: RFC 5758
+document_version: January 2010, Standards Track
+locator: §3.2, ecdsa-with-SHA256, ecdsa-with-SHA384 and ecdsa-with-SHA512 signature identifiers.
+source_published_at: 2010-01
+accessed_at: 2026-12-21T04:57:45Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary. Refer to the original publication for terms.
+reviewed_at: 2026-12-21T05:01:17.835Z

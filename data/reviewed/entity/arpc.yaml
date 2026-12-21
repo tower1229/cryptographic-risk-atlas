@@ -5,8 +5,8 @@ name: ARPC
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 synonyms:
   - Authorization Response Cryptogram
@@ -20,4 +20,76 @@ facts:
       verification. The name alone does not select response method 1 or 2.
     evidence:
       - aws-payment-authorization
-decisions: []
+  - id: arpc-method-1
+    scope:
+      entity: arpc
+      protocol: AWS Payment Cryptography
+      use: response-cryptogram-generation
+      property: issuer-response-authenticity
+      when:
+        payment_operation: VerifyAuthRequestCryptogram
+        response_method: ArpcMethod1
+        request_verified: true
+    kind: definition
+    statement: After successful request verification, the issuer can select ArpcMethod1. This method takes
+      AuthResponseCode.
+    evidence:
+      - aws-issuer-arpc-methods
+      - aws-issuer-arpc-method1
+      - aws-payment-authorization
+  - id: arpc-method-2
+    scope:
+      entity: arpc
+      protocol: AWS Payment Cryptography
+      use: response-cryptogram-generation
+      property: issuer-response-authenticity
+      when:
+        payment_operation: VerifyAuthRequestCryptogram
+        response_method: ArpcMethod2
+        request_verified: true
+    kind: definition
+    statement: After successful request verification, the issuer can select ArpcMethod2. This method takes
+      CardStatusUpdate and can carry proprietary authentication data.
+    evidence:
+      - aws-issuer-arpc-methods
+      - aws-issuer-arpc-method2
+      - aws-payment-authorization
+decisions:
+  - id: arpc-method-1-review
+    scope:
+      entity: arpc
+      protocol: AWS Payment Cryptography
+      use: response-cryptogram-generation
+      property: issuer-response-authenticity
+      when:
+        payment_operation: VerifyAuthRequestCryptogram
+        response_method: ArpcMethod1
+        request_verified: true
+    status: to-confirm
+    basis:
+      - arpc-method-1
+    question: Which issuer response authenticity guarantee covers AuthResponseCode for Method 1?
+    resolution_needed: A Method 1 profile identifying the response input fields, card-side verification and an
+      applicable assurance assessment.
+    reason: The API establishes the response input and successful request prerequisite. It does not evaluate
+      card-side verification of that response. Request verification and response generation are different
+      operations.
+  - id: arpc-method-2-review
+    scope:
+      entity: arpc
+      protocol: AWS Payment Cryptography
+      use: response-cryptogram-generation
+      property: issuer-response-authenticity
+      when:
+        payment_operation: VerifyAuthRequestCryptogram
+        response_method: ArpcMethod2
+        request_verified: true
+    status: to-confirm
+    basis:
+      - arpc-method-2
+    question: Which issuer response authenticity guarantee covers CardStatusUpdate for Method 2?
+    resolution_needed: A Method 2 profile identifying the response input fields, card-side verification and an
+      applicable assurance assessment.
+    reason: The API establishes the response input and successful request prerequisite. It does not evaluate
+      card-side verification of that response. Request verification and response generation are different
+      operations.

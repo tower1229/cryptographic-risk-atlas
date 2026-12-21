@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-payment-issuer-example
+publisher: Amazon Web Services
+title: Verify an EMV ARQC and generate an ARPC
+url: https://docs.aws.amazon.com/payment-cryptography/latest/userguide/use-cases-issuers.generalfunctions.arqc.html
+document_id: AWS Payment Cryptography / Verify an EMV ARQC and generate an ARPC
+document_version: Live documentation consulted 2026-12-21
+locator: Example master key attributes and VerifyAuthRequestCryptogram request. EMV_OPTION_A, EmvCommon and
+  ArpcMethod2 are selections in this example.
+accessed_at: 2026-12-21T05:42:47Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

@@ -2,6 +2,8 @@
 
 [banking-catalog.json](../banking-catalog.json) is the complete English input to the financial view. Serve it as static JSON or import it at build time. No runtime joins to public.json, YAML, a search service or a risk engine are needed. Render strings as plain text. The general Atlas and public export cover additional sectors.
 
+The [Pages endpoint](https://tower1229.github.io/cryptographic-risk-atlas/banking-catalog.json) is built from the approved public snapshot. Verify the public export against `snapshot.sha256`. The digest of the catalogue itself is different. Rebuild and deploy them from the same commit. See the [inventory](reviews/banking.md) and [review record](reviews/banking-payment-profiles.md).
+
 ## Reading version 1.0.0
 
 ```js
@@ -25,9 +27,35 @@ const rows = selected.components.map(link => ({
 
 - Preserve the supplied order. The four dimensions are Algorithms, Elliptic Curves, Libraries & Implementations and Protocols & Compositions. Each item appears once. Group and dimension counts refer to navigation items. Use a non-null `entityId` for distinct database record counts.
 - Use `displayName` as the heading, `name` as the original spelling and `summary` for context. Search case-insensitively in `searchTerms`. An exact engineering spelling can lead both to its implementation and its algorithm. Match the namespace as well as the spelling for a precise mapping. Do not infer a product version from a hit.
-- Resolve each `components[].target` through `items`. Keep individual roles and any `context` even if the same target occurs twice. `usedBy` provides unique reverse navigation, including cross-references. An empty list means no further links in this view. ISO 9564-1 and PIN format 1 remain reference leaves. No cipher was assigned from their labels.
-- `sources` is a dictionary. Use item and component `sourceIds` and assessment `citations[].source` for links. `definitionFact`, `factIds`, `basis`, `path` and binding IDs are provenance handles into the pinned full snapshot. They are not links to additional catalogue items. Supplemental references have their own URLs and locators.
+- Resolve each `components[].target` through `items`. Keep individual roles and any `context` even if the same target occurs twice. `usedBy` provides unique reverse navigation, including cross-references. An empty list means no further links in this view. PIN formats 1 and 2 are leaves. No cipher is inferred from a format alone.
+- `sources` is a dictionary. Use item and component `sourceIds` and assessment `citations[].source` for links. `definitionFact`, `factIds`, `basis`, `path` and binding IDs are provenance handles into the pinned full snapshot. They are not links to additional catalogue items. Supplemental references have their own URLs and locators. An unversioned registry includes `versionKind: "review-date"`, its `reviewedAt` timestamp and a human-readable review label in `version`. Do not treat that date as the registry revision.
 - The file includes only permitted records and selected fields. Keep search, counts, deep links and recommendations within the file. Reject unknown IDs. Do not enrich the view from arbitrary records in the general Atlas. Source websites are outside the scope of the filter.
+
+## Search and selection
+
+The optional [browser search helper](../scripts/banking/search.mjs) accepts the JSON and a query. Results contain the item and the matching field. An exact match has score 0. A short product query such as Go or JCA opens the library or interface. Implementation labels put the algorithm or method first and keep the library accessible. Present all candidates when an unqualified name such as Ed25519 has more than one meaning.
+
+```js
+import { searchCatalog } from '../scripts/banking/search.mjs'
+const results = searchCatalog(catalog, 'iana.tls-cipher-suites:0x1302')
+const selected = results[0]?.item
+```
+
+Reset the selected search result whenever the query changes. Keep a manual choice only within the same query. Use an empty state when there are no matches. OIDs, group numbers, hex codes and qualified values require complete tokens. For example, `23` resolves to P-256 and `oid:1.3.132.0.34` to P-384. A family term such as SHA-3 can return multiple variants.
+
+The optional `identifiers[].origin` value `adapter` marks a search crosswalk. Its `sourceIds` identify the reference material. A compact TLS code can refer to a registration fact for its original two-byte spelling. Local inventory labels use the `inventory.rsa-modulus` and `inventory.signature` namespaces. A result for RSA-3072 opens RSA with `declared.modulusBits` set to 3072. Show that declaration next to the match. It leaves key use and actual key measurements open. Similarly, `wrappingKeyBits` denotes the wrapping key, and `digestAlgorithm` alone leaves other signature parameters unspecified.
+
+The optional `declared` fields include `aesKeyBits` per XTS component key, `curve` for the selected package, `blockCipher` for AES-CMAC, `logCost` for an explicit bcrypt preference, and `pinBlockFormat` and `responseMethod` for AWS request members. Render them as declarations. The separate offline resolver requires the exact case and namespace.
+
+| Query | Expected selection |
+|---|---|
+| `iana.jose.alg:A128KW` | JWE key management |
+| `iana.jose.enc:A128GCM` | JWE content encryption |
+| `iana.ikev2.prf:5` | IKEv2 PRF transform 5 |
+| `aws.payment.arpc-method:ArpcMethod2` | ARPC with the method declaration visible |
+| `aws.payment.pin-format:IsoFormat2` | Empty result. Find the offline format with `ISO PIN block 2` |
+| `go.package:github.com/consensys/gnark-crypto/ecc/bn254/kzg` | KZG and the owning library. BN254 is the package's curve |
+| `http://www.w3.org/2001/04/xmldsig-more#rsa-sha256` | XML SignatureMethod. Keep the URI intact |
 
 ## Relationship semantics
 
@@ -44,6 +72,14 @@ These are selected links for navigation. They cannot establish a complete config
 
 For TLS 1.3, a suite selects record protection and the HKDF hash. A key exchange group and a signature are separate selections. For X.509, the issuer signature and subject public key are independent. The issuer authorization example treats the response cryptogram as optional. The examples for TR-31, TR-34 and PIN translation refer to the stated service only.
 
+The proof-system map uses implementation examples. PLONK in gnark v0.13.0 references KZG. The two KZG packages in gnark-crypto v0.18.0 target different curves. A relationship has no automatic effect on assessment applicability.
+
+## Payment details
+
+Render an optional `item.paymentGuide` above the scoped assessments. Use `operation` as the title, `checks` as fields to inspect and `boundary` as a short limit. Link `sourceIds` to the supplied sources. The `factIds` may refer to related records. Older 1.0.0 snapshots and navigation items can omit the guide. Hide the section when absent.
+
+In TR-34, distinguish the sender signature from recipient transport. Use `scope.when.key_role` on the collapsed row. An assessment that applies to the KDH signature covers only that operation. The ARPC selector or PIN format declaration alone cannot establish a measured observation. Distinguish successful verification from payment authorization.
+
 ## Assessment display
 
 | assessmentState | Meaning |
@@ -55,15 +91,17 @@ For TLS 1.3, a suite selects record protection and the HKDF hash. A key exchange
 
 `outcomes` lists distinct statuses for the item. Show separate results when they differ. Never rank a parent by its children. Preserve the complete `assessments[].scope`, including protocol, use, property, threat, when, conditions and exceptions where present. A projection has a `decision` and `path`. A to-confirm record carries its question and missing evidence. No customer observations have been evaluated.
 
+When several assessments have the same use and property, show `item.scenarioLabels?.[assessment.id]` in the collapsed row. This optional field is keyed by the full assessment ID, including projection paths. For older exports, derive a short distinction from the scope. Keep the full scope and citations available on expansion. Use an outline for navigation entries and reserve solid gray for unassessed entities.
+
 ## Rebuilding
 
 Use Node 24 and an approved public export as described in [the site build guide](SITE.md#build-locally). The Pages builder also emits the same file beside public.json. To refresh the checked-in file and test it, run the following at the repository root.
 
 ```sh
 npm run export:banking -- public.json --write
-node --test tests/query-contract/banking-catalog.test.mjs tests/query-contract/site.test.mjs
+node --test tests/query-contract/banking*.test.mjs tests/query-contract/external-identifiers.test.mjs tests/query-contract/site.test.mjs
 ```
 
 To generate a separate file use a fresh destination instead of `--write`. With no destination, `npm run --silent export:banking -- public.json` writes JSON to stdout. `snapshot.sha256` identifies the exact upstream public bytes. Pin the catalogue file digest separately when handing off a design revision because presentation changes can leave the upstream bytes unchanged.
 
-The builder checks references, cycles, provenance, selection and excluded terms across the final serialization. The tests compare the checked-in bytes with both a fresh export and a Pages build. If new material is blocked, review the scope and evidence before updating the selection. Never silently truncate safety conditions or citations.
+The builder checks references, cycles, provenance, selection and excluded terms across the final serialization. Its `validateCatalog` checks current producer requirements, including payment guides and distinct scenario labels. Consumers should use the version and optional field rules above when reading earlier files. The tests compare the checked-in bytes with both a fresh export and a Pages build. If new material is blocked, review the scope and evidence before updating the selection. Never silently truncate safety conditions or citations.

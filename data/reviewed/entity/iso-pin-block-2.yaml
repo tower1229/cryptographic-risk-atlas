@@ -1,0 +1,24 @@
+schema_version: 0.6.0
+record_type: entity
+id: iso-pin-block-2
+name: ISO 9564 PIN block format 2
+kind: configuration
+review_status: reviewed
+identifiers: []
+synonyms:
+  - ISO PIN block 2
+facts:
+  - id: iso-pin-block-2-definition
+    scope:
+      entity: iso-pin-block-2
+      protocol: Offline IC card PIN verification
+    kind: definition
+    statement: Format 2 is for offline IC card use. The PCI supplement excludes it from online PIN verification.
+      The AWS translation format list does not include format 2.
+    evidence:
+      - pci-pin-block-formats-2021
+      - aws-pin-formats
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

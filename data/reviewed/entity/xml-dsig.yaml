@@ -1,0 +1,24 @@
+schema_version: 0.6.0
+record_type: entity
+id: xml-dsig
+name: XML Signature
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - XMLDSig
+  - XML Digital Signature
+  - XML Signature 1.1
+facts:
+  - id: xml-dsig-definition
+    scope:
+      entity: xml-dsig
+    kind: definition
+    statement: An XML signature identifies its signature method with an algorithm URI. SignatureMethod,
+      DigestMethod and canonicalization have distinct roles.
+    evidence:
+      - w3c-xmldsig-11-methods
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

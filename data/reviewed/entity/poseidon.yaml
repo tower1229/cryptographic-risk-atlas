@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: poseidon
+name: Poseidon
+kind: scheme
+review_status: reviewed
+identifiers: []
+facts:
+  - id: poseidon-definition
+    scope:
+      entity: poseidon
+    kind: definition
+    statement: Poseidon is a hash function designed to work with prime field elements in proof systems. The name
+      alone does not identify the field or parameter set.
+    evidence:
+      - usenix-poseidon-2021
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

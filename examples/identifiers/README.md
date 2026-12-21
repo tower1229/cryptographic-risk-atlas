@@ -17,7 +17,7 @@ registry completeness nor scanner accuracy.
 | Namespace | Inputs | Native | Additional exact | Primitive only | Unresolved | Reader profiles |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | asn1.oid | 8 | 2 | 6 | 0 | 0 | 3 |
-| iana.tls-cipher-suites | 6 | 1 | 1 | 0 | 4 | 0 |
+| iana.tls-cipher-suites | 6 | 5 | 1 | 0 | 0 | 0 |
 | iana.tls-supported-groups | 8 | 2 | 6 | 0 | 0 | 0 |
 | iana.jose.alg | 4 | 4 | 0 | 0 | 0 | 1 |
 | cyclonedx | 9 | 0 | 5 | 1 | 3 | 2 |
@@ -25,7 +25,7 @@ registry completeness nor scanner accuracy.
 Native counts exact namespace/value matches in the export. Additional exact
 counts identities from [the example adapter](resolve.mjs). For AES-128-GCM the
 adapter returns only the AES-128 primitive and retains GCM as a mode declaration.
-The unresolved inputs include four TLS 1.3 suites, ECDSA without further
+The unresolved inputs include ECDSA without further
 detail and two ambiguous RSA spellings. Reader profiles counts the subset of
 exact matches handled by the lightweight offline risk reader. All six return
 `conditional` with no observations. An `unsupported` reader result says nothing
@@ -59,7 +59,8 @@ coverage.
   [NIST CSOR, hash algorithms](https://csrc.nist.gov/projects/computer-security-objects-register/algorithm-registration)
   supply curve, ML-DSA and hash OIDs. A curve OID does not imply an ECDSA signature.
 - [IANA TLS Supported Groups](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8),
-  [RFC 8446 Appendix B.4](https://www.rfc-editor.org/rfc/rfc8446#appendix-B.4) and
+  [RFC 8734 §3](https://www.rfc-editor.org/rfc/rfc8734.html#section-3),
+  [RFC 9846 Appendix B.4](https://www.rfc-editor.org/rfc/rfc9846.html#appendix-B.4) and
   [IANA JOSE algorithms](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms)
   supply the selected protocol identifiers.
 - [CycloneDX registry](https://cyclonedx.org/registry/cryptography/), pattern examples
@@ -68,16 +69,36 @@ coverage.
   key-length-only spelling. The PKE spelling is unsupported. The other samples
   exercise the AES, ML-KEM, ML-DSA, SHA-2 and ECDSA rows.
 
+## Registry and inventory labels
+
+Use `registryIdentifiers(snapshot)` for the registry and local inventory inputs, or `fixedIdentifiers(snapshot)` to include the engineering inputs below. TLS cipher suite names and compact hex spellings such as `0x1302` resolve through the snapshot's corresponding two-byte registration. The Brainpool TLS 1.3 group spellings and values 31–33 refer to the named curves in that protocol context.
+
+The local `inventory.rsa-modulus` spellings RSA-3072 and RSA-4096 describe the size in bits of the [RSA modulus](https://www.rfc-editor.org/rfc/rfc8017.html#section-3.1). The adapter stores the number in `declared.modulusBits` and navigates to RSA. `inventory.signature` maps RSA-PSS to [RSASSA-PSS](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.1). Keep an actual measurement and the operation separate.
+
+IANA PRF and encryption transform numbers use `iana.ikev2.prf` and `iana.ikev2.encr`. The JOSE fields `iana.jose.alg` and `iana.jose.enc` have different roles. Use the complete standard URI with `xml.signature-method`. These are reviewed snapshot identifiers.
+
+The registry adapter adds `aws.payment.pin-format` for the four [online translation members](https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_TranslationIsoFormats.html) and `aws.payment.arpc-method` for the two [response selectors](https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_CryptogramAuthResponse.html). The result carries the declared format or method with its supporting fact IDs. Calling the native query with a general PIN label still works without inferring the API, direction or key. Format 2 is confined to offline IC card verification.
+
 ## Engineering labels
 
 The banking extension is counted separately from the 35 fixed samples. Pass the exact non-empty namespace and spelling to `resolveIdentifier`. A match supplies an algorithm identity for navigation. It never establishes a loaded provider, a call, an HSM configuration or the conditions of a decision. External labels are outside the native public snapshot and can be searched in the Pages catalogue.
 
 | Namespace | Source and scope |
 |---|---|
-| `jca.signature`, `jca.mac`, `jca.cipher` | [Java SE 21 standard algorithm names](https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html), Signature, Mac and Cipher transformations. SHA256withRSA declares a hash. AES/GCM/NoPadding leaves the key size open. |
-| `pkcs11.mechanism` | [Java 21 SunPKCS11 mechanism table](https://docs.oracle.com/en/java/javase/21/security/pkcs11-reference-guide1.html), Cipher, Mac and Signature rows. No assumed PSS parameters. |
-| `openssl.evp.cipher` | [OpenSSL 3.5 EVP_CIPHER-AES](https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/), AES-GCM algorithm names. Keep TLS cipher strings in `openssl.cipher`. |
-| `go.package`, `go.symbol` | Go 1.24.0 [crypto/ecdsa overview](https://pkg.go.dev/crypto/ecdsa@go1.24.0) and [Sum256](https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256). The sha256 package supports multiple hashes, so a package-only SHA-256 guess is excluded. |
-| `bc.class` | Bouncy Castle prov 1.87 [SHA256Digest class](https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/digests/SHA256Digest.html), full Java class name. The documentation URL tracks the current release. |
+| `jca.signature`, `jca.mac`, `jca.cipher`, `jca.digest` | [Java SE 21 standard algorithm names](https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html), Signature, Mac, SHA-3 MessageDigest names and Cipher transformations. SHA256withRSA declares a hash. AES/GCM/NoPadding leaves the key size open. |
+| `pkcs11.mechanism` | [Java 21 SunPKCS11 table](https://docs.oracle.com/en/java/javase/21/security/pkcs11-reference-guide1.html), Cipher, Mac and Signature rows. [OASIS PKCS #11 v3.1 §§6.16.1–3](https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/os/pkcs11-spec-v3.1-os.html) defines CKM_AES_KEY_WRAP and CKM_AES_KEY_WRAP_KWP. Leave the IV, actual formatting and unlisted PAD or PKCS7 variants unresolved. |
+| `openssl.evp.cipher` | [OpenSSL 3.5 EVP_CIPHER-AES](https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/), GCM, XTS, WRAP and WRAP-PAD. XTS declares bits per AES key. The wrap names declare wrapping key bits. Keep TLS cipher strings in `openssl.cipher`. |
+| `go.package`, `go.symbol` | Go 1.24.0 [crypto/ecdsa overview](https://pkg.go.dev/crypto/ecdsa@go1.24.0), [Sum256](https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256) and [Sum384 and Sum512](https://pkg.go.dev/crypto/sha512@go1.24.0#Sum384). The sha256 package supports multiple hashes, so a package-only SHA-256 guess is excluded. |
+| `go.package` | [gnark-crypto v0.18.0, ecc/bn254](https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bn254). The full import path identifies this library's curve entry. No proof system is implied. |
+| `bc.class` | Bouncy Castle prov 1.87 [SHA256Digest](https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/digests/SHA256Digest.html), [AESWrapEngine](https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/engines/AESWrapEngine.html) and [AESWrapPadEngine](https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/engines/AESWrapPadEngine.html). The documentation URL tracks the current release. |
+| `openssl.evp.kem`, `openssl.evp.signature` | OpenSSL 3.5 [ML-KEM](https://docs.openssl.org/3.5/man7/EVP_KEM-ML-KEM/) and [ML-DSA](https://docs.openssl.org/3.5/man7/EVP_SIGNATURE-ML-DSA/) parameter set names. |
+| `openssl.evp.kdf`, `openssl.evp.rand` | OpenSSL 3.5 fetch names including [KBKDF](https://docs.openssl.org/3.5/man7/EVP_KDF-KB/), [SSKDF](https://docs.openssl.org/3.5/man7/EVP_KDF-SS/), SCRYPT and three DRBG implementations. |
+| `boringssl.symbol` | [BoringSSL aead.h, pinned commit](https://raw.githubusercontent.com/google/boringssl/f825229291043d674fffa6bad2086ebdc2a0b936/include/openssl/aead.h). Three AEAD declarations. |
+| `liboqs.symbol` | liboqs 0.14.0 [KEM identifiers](https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.14.0/src/kem/kem.h) and [signature identifiers](https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.14.0/src/sig/sig.h). |
+| `gmssl.symbol` | GmSSL 3.1.1 SM2, SM3, SM4 and [SM9](https://raw.githubusercontent.com/guanzhi/GmSSL/v3.1.1/include/gmssl/sm9.h) declarations. |
+| `cng.algorithm` | Microsoft's [CNG Bcrypt.h constants](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers). The RSA label leaves the operation open. |
+| `go.package`, `go.symbol` | Go 1.24.0 [crypto/mlkem](https://pkg.go.dev/crypto/mlkem@go1.24.0). Only a specific symbol selects a parameter set here. The versioned [gnark backends](https://pkg.go.dev/github.com/consensys/gnark@v0.13.0/backend/plonk) and [gnark-crypto KZG packages](https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bls12-381/kzg) remain separate libraries. |
+| `bc.field` | [SECObjectIdentifiers](https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/asn1/sec/SECObjectIdentifiers.html#secp256k1) also documents the secp256k1 OID. |
+| `openbsd.crypt-pref` | [OpenBSD 7.7 crypt_newhash](https://man.openbsd.org/OpenBSD-7.7/crypt_newhash.3). The explicit bcrypt preference declares a logarithmic cost. |
 
 Use `engineeringIdentifiers()` from the same module to enumerate inputs. These mappings were checked on 2026-12-21. Missing targets remain unresolved in earlier snapshots.

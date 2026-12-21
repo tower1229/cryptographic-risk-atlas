@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-issuer-arpc-method1
+publisher: Amazon Web Services
+title: CryptogramVerificationArpcMethod1
+url: https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_CryptogramVerificationArpcMethod1.html
+document_id: AWS Payment Cryptography / CryptogramVerificationArpcMethod1
+document_version: Live documentation consulted 2026-12-21
+locator: AuthResponseCode field for the Method 1 response.
+accessed_at: 2026-12-21T05:47:16Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

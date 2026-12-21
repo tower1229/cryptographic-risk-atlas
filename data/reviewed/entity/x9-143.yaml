@@ -5,8 +5,8 @@ name: X9.143
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 synonyms:
   - ANSI X9.143-2022
@@ -20,4 +20,39 @@ facts:
     evidence:
       - asc-x9-143-2022
       - aws-payment-terminology
-decisions: []
+  - id: x9-143-exchange
+    scope:
+      entity: x9-143
+      use: key-block-protection
+      property: key-attribute-binding
+      protocol: ANSI X9.143-2022
+      when:
+        payment_operation: Device-to-device key exchange
+        key_block_version: D
+    kind: definition
+    statement: The 2022 specification describes an interoperable encrypted key block that conveys key
+      attributes. AWS separately documents optional header handling. Its API does not establish conformity
+      to a specific X9.143 edition.
+    evidence:
+      - asc-x9-143-2022
+      - aws-tr31-export-profile
+decisions:
+  - id: x9-143-exchange-review
+    scope:
+      entity: x9-143
+      use: key-block-protection
+      property: key-attribute-binding
+      protocol: ANSI X9.143-2022
+      when:
+        payment_operation: Device-to-device key exchange
+        key_block_version: D
+    status: to-confirm
+    basis:
+      - x9-143-exchange
+    question: For a version D exchange claiming the 2022 edition, which optional key attributes have an
+      evaluated integrity guarantee between the two devices?
+    resolution_needed: The applicable X9.143-2022 clauses for field coverage and recipient validation, with an
+      integrity assessment for that optional-header profile.
+    reason: The public abstract identifies the key and its attributes. The implementation guide describes header
+      options but cannot establish the edition-specific guarantee. Storage under a local key is outside this
+      exchange case.

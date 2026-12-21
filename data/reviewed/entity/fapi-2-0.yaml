@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: fapi-2-0
+name: FAPI 2.0 Security Profile
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - FAPI 2.0
+  - FAPI 2
+  - FAPI2
+facts:
+  - id: fapi-2-0-definition
+    scope:
+      entity: fapi-2-0
+    kind: definition
+    statement: The final profile requires sender-constrained access tokens using mutual TLS or DPoP. Check
+      client authentication independently. These choices alone do not establish conformance to the profile.
+    evidence:
+      - openid-fapi-security-2-final
+      - rfc8705-client-certificate
+      - rfc9449-dpop-proof
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

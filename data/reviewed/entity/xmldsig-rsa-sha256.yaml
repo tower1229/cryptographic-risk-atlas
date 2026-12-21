@@ -1,0 +1,25 @@
+schema_version: 0.6.0
+record_type: entity
+id: xmldsig-rsa-sha256
+name: XMLDSig RSA-SHA256
+kind: registry_mapping
+review_status: reviewed
+identifiers:
+  - namespace: xml.signature-method
+    value: http://www.w3.org/2001/04/xmldsig-more#rsa-sha256
+    facts:
+      - xmldsig-rsa-sha256-definition
+facts:
+  - id: xmldsig-rsa-sha256-definition
+    scope:
+      entity: xmldsig-rsa-sha256
+      protocol: XML Signature 1.1
+    kind: definition
+    statement: The XML SignatureMethod URI http://www.w3.org/2001/04/xmldsig-more#rsa-sha256 specifies
+      RSASSA-PKCS1-v1_5 with SHA-256. It does not identify the signing key parameters.
+    evidence:
+      - w3c-xmldsig-11-methods
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

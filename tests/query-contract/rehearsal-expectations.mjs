@@ -12,7 +12,8 @@ const josePaths = [
 const generalSignaturePaths = [
   'x509-sha256-with-rsa-encryption-signature/rsassa-pkcs1-v1-5-rsa-binding',
   'rsassa-pkcs1-v1-5-rsa-binding', 'rsassa-pss-rsa-binding', 'rsa-x931-rsa-signature-binding'];
-export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-config-binding', 'rsa-signature-fips186-rsa-binding'];
+export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-config-binding',
+  'rsa-signature-fips186-rsa-binding', 'tr-34-aws-signature'];
 export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
 
 const alreadyWeak = [

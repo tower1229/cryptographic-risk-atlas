@@ -157,6 +157,16 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(browse(catalogue, '', String(selections.size)).length, 5);
   assert.equal(browse(catalogue, 'DUKPT', '1').length, 2);
   assert.equal(browse(catalogue, 'bn254', '0').length, 1);
+  for (const [term, id] of [
+    ['23', 'secp256r1'], ['0x1302', 'tls-aes-256-gcm-sha384'], ['0x13, 0x03', 'tls-chacha20-poly1305-sha256'],
+    ['ES256', 'jose-es256'], ['RSA-3072', 'rsa'], ['brainpoolP256r1tls13', 'brainpoolp256r1'],
+  ]) {
+    assert.deepEqual(browse(catalogue, term).map(row => row.dataset.native.split(' ')[0]), [id], term);
+  }
+  assert.equal(browse(catalogue, '1.3.132.0.3').length, 0);
+  const sha3 = browse(catalogue, 'SHA-3');
+  assert.ok(sha3.some(row => row.dataset.native.startsWith('sha3-256 ')));
+  assert.ok(!sha3.some(row => row.dataset.native.startsWith('sha-384 ')));
   const java = browse(catalogue, 'jca.signature SHA256withRSA', String(selections.size + 1));
   assert.equal(java.length, 1);
   assert.equal(java[0].hint.hidden, false);
@@ -179,6 +189,11 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(browse(catalogue, 'secp256r1').find(row => row.dataset.native.startsWith('secp256r1 ')).hint.hidden, true);
   assert.equal(browse(catalogue, '1x2x840x10045x3x1x7').length, 0);
   const details = new Map(generator);
+  assert.match(details.get('entities/tr-34.html'), /KDH signing certificate[\s\S]+KRD encryption certificate/);
+  assert.match(details.get('entities/tr-34.html'), /Operation sources/);
+  assert.match(details.get('entities/arpc.html'), /Response selector · ArpcMethod2/);
+  assert.match(details.get('entities/iso-pin-block-2.html'), /offline IC card use/);
+  assert.match(details.get('entities/aes-xts.html'), /Per AES key \(bits\) · 256/);
   assert.match(details.get('entities/secp256r1.html'), /class="alias">asn1.oid · 1\.2\.840\.10045\.3\.1\.7/);
   assert.match(details.get('entities/secp384r1.html'), /rfc5480#section-2.1.1.1">asn1.oid · 1\.3\.132\.0\.34/);
 });

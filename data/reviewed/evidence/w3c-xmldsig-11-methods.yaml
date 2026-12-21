@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: w3c-xmldsig-11-methods
+publisher: World Wide Web Consortium
+title: XML Signature Syntax and Processing Version 1.1
+url: https://www.w3.org/TR/2013/REC-xmldsig-core1-20130411/
+document_id: W3C XMLDSIG Core 1.1
+document_version: W3C Recommendation 11 April 2013
+locator: §§4.4.2, 6.4.2 and 6.4.3, SignatureMethod algorithm URIs for RSA-SHA256 and ECDSA-SHA256.
+source_published_at: 2013-04-11
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

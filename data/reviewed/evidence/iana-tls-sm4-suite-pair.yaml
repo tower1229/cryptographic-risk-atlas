@@ -1,0 +1,18 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-tls-sm4-suite-pair
+publisher: Internet Assigned Numbers Authority (IANA)
+title: Transport Layer Security (TLS) Parameters
+url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
+document_id: TLS Cipher Suites
+document_version: null
+locator: TLS Cipher Suites XML registry[@id="tls-parameters-4"], values 0x00,0xC6 and 0x00,0xC7. Both rows
+  have the same registration date.
+source_published_at: 2019-09-23
+accessed_at: 2026-12-21T05:48:26Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.
+gaps:
+  - The live registry assigns no individual version to these rows.

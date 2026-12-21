@@ -6,10 +6,25 @@ if (form) {
   const rows = [...document.querySelectorAll('[data-search]')];
   const count = document.querySelector('.count');
   function filter() {
-    const words = input.value.trim().toLowerCase().split(/\s+/);
+    const words = input.value.trim().toLowerCase().replace(/\s*,\s*/g, ',').split(/\s+/);
     // Keep "FIPS 204" distinct from 2048-bit references. OIDs and other
     // punctuation remain literal, never user-provided regular expressions.
     const matches = words.map(word => {
+      if (rows[0]?.dataset.native !== undefined) {
+        if (!word) return () => true;
+        // A number embedded in an OID or curve name is not a group code.
+        if (/^(?:\d+(?:\.|$)|0x|ckm_)/.test(word)) return text => text.split(' ').includes(word);
+        // Match the start of a name or word. Do not find ES256 in AES256,
+        // or let a numeric suffix expand SHA-3 to SHA-384.
+        return text => {
+          for (let start = text.indexOf(word); start >= 0; start = text.indexOf(word, start + 1)) {
+            if (start && /[a-z0-9]/.test(text[start - 1])) continue;
+            if (/\d$/.test(word) && /\d/.test(text[start + word.length])) continue;
+            return true;
+          }
+          return false;
+        };
+      }
       if (!/^\d+$/.test(word)) return text => text.includes(word);
       return text => text.split(/\D+/).includes(word);
     });

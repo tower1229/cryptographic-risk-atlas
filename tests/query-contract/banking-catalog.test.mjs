@@ -7,6 +7,7 @@ import { publicDataset } from '../../scripts/export-public.mjs';
 import { approvedDigest } from '../../scripts/candidate/approved.mjs';
 import { createHash } from 'node:crypto';
 import { jsonBytes } from '../../scripts/cli-files.mjs';
+import { resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
 
 const snapshot = publicDataset(buildDataset());
 const digest = createHash('sha256').update(jsonBytes(snapshot)).digest('hex');
@@ -51,7 +52,9 @@ test('protocol choices, methods, issuer fields and payment examples retain their
     assert.ok(targets('tls-1-3').includes(id));
   }
   assert.deepEqual(targets('tls-aes-256-gcm-sha384'), ['aes-256-gcm', 'hkdf', 'sha-384']);
-  assert.equal(items['tls-chacha20-poly1305-sha256'].entityId, null);
+  assert.equal(items['tls-chacha20-poly1305-sha256'].entityId, 'tls-chacha20-poly1305-sha256');
+  assert.deepEqual(targets('tls-chacha20-poly1305-sha256'), ['chacha20-poly1305', 'hkdf', 'sha-256']);
+  assert.deepEqual(targets('chacha20-poly1305'), ['chacha20', 'poly1305']);
   assert.equal(items['tls-1-3'].assessmentState, 'navigation');
   assert.equal(items['tls-x25519mlkem768'].assessmentState, 'open');
   assert.deepEqual(targets('ssh-mlkem768x25519-sha256'), ['ml-kem-768', 'x25519', 'sha-256']);
@@ -62,7 +65,7 @@ test('protocol choices, methods, issuer fields and payment examples retain their
   assert.ok(targets('ipsec-esp').includes('aes-256-gcm'));
   assert.equal(items['emv-issuer'].components.find(c => c.target === 'arpc').selection, 'optional');
   assert.equal(items.arqc.components[0].selection, 'example');
-  assert.equal(items.arqc.assessmentState, 'unassessed');
+  assert.equal(items.arqc.assessmentState, 'open');
   assert.deepEqual(targets('tr-34'), ['rsa', 'rsa-signatures']);
   assert.ok(items['tr-31'].components.every(c => c.context.includes('AWS') && c.selection === 'option'));
   assert.ok(targets('dukpt').includes('aes-dukpt'));
@@ -76,7 +79,7 @@ test('protocol choices, methods, issuer fields and payment examples retain their
 });
 
 test('engineering labels provide namespaced navigation without product ratings or inferred key lengths', () => {
-  for (const id of ['jca', 'openssl', 'bc', 'go', 'gnark', 'pkcs11']) {
+  for (const id of ['jca', 'openssl', 'bc', 'go', 'gnark', 'gnark-backend', 'pkcs11', 'boringssl', 'liboqs', 'cng']) {
     assert.equal(items[id].assessmentState, 'navigation');
     assert.ok(items[id].components.every(c => c.selection === 'identifier' && c.value && c.namespace));
   }
@@ -84,6 +87,23 @@ test('engineering labels provide namespaced navigation without product ratings o
   assert.ok(!items['aes-256-gcm'].searchTerms.includes('AES/GCM/NoPadding'));
   assert.ok(items['rsassa-pss'].searchTerms.includes('CKM_RSA_PKCS_PSS'));
   assert.ok(items.bn254.usedBy.includes('gnark'));
+});
+
+test('every exported identifier and implementation spelling resolves to the same target and declarations offline', () => {
+  for (const item of Object.values(items)) {
+    const mappings = item.components.filter(c => c.selection === 'identifier');
+    for (const edge of [...item.identifiers, ...mappings]) {
+      const { namespace, value } = edge;
+      const resolved = resolveIdentifier(snapshot, { namespace, value });
+      assert.equal(resolved.status, 'matched', value);
+      assert.equal(resolved.entityId, edge.target ?? item.id, value);
+      assert.equal(resolved.scope, 'entity', value);
+      assert.equal(resolved.route, edge.origin ?? 'snapshot', value);
+      assert.deepEqual(resolved.declared, edge.declared ?? {}, value);
+      assert.ok(resolved.sources.length, value);
+      if (edge.sourceIds) assert.ok(edge.sourceIds.some(id => resolved.sources.includes(catalog.sources[id].url)), value);
+    }
+  }
 });
 
 test('banking allowlist retains shared curves and rejects excluded content even in nested fields', () => {
@@ -99,9 +119,58 @@ test('banking allowlist retains shared curves and rejects excluded content even 
     c => c.items.ssh.components[0].target = 'missing-id',
     c => c.items.ssh.components[0].target = 'ssh',
     c => c.items.ssh.components[0].sourceIds.push('missing-source'),
+    c => { c.items.bn254.usedBy = []; },
+    c => c.items.bn254.usedBy.push('gnark'),
+    c => c.items.jca.components.push(c.items.jca.components[0]),
+    c => { delete c.items.gnark.components[0].value; },
   ]) {
     const copy = structuredClone(catalog);
     mutate(copy);
     assert.throws(() => validateCatalog(copy));
+  }
+});
+
+test('selected protocols and proof systems preserve roles, options and documented implementation examples', () => {
+  const links = (id, role) => items[id].components.filter(e => e.role === role).map(e => e.target);
+  assert.deepEqual(links('fapi-2-0', 'Sender-constrained access token'), ['mtls', 'dpop']);
+  assert.deepEqual(links('mtls', 'Client certificate'), ['x509']);
+  assert.deepEqual(links('mtls', 'Certificate-bound token'), ['x509']);
+  assert.equal(items.mtls.components[1].selection, 'optional');
+  assert.deepEqual(links('jwe', 'Key management · alg'), ['jose-a128kw', 'jose-a192kw', 'jose-a256kw', 'jose-rsa-oaep-256']);
+  assert.deepEqual(links('jwe', 'Content encryption · enc'), ['jose-a128gcm', 'jose-a192gcm', 'jose-a256gcm']);
+  assert.deepEqual(targets('cms'), ['cms-signed-data', 'cms-enveloped-data']);
+  assert.equal(items['cms-enveloped-data'].components[0].selection, 'option');
+  assert.deepEqual(targets('tls-sm4-gcm-sm3'), ['sm4', 'hkdf', 'sm3']);
+  assert.deepEqual(targets('tls-sm4-ccm-sm3'), ['sm4', 'hkdf', 'sm3']);
+  assert.deepEqual(links('plonk', 'Polynomial commitment'), ['kzg']);
+  assert.deepEqual(targets('kzg'), ['bn254', 'bls12-381']);
+  assert.equal(items.kzg.definitionFact, 'kzg-polynomial-commitment');
+  assert.deepEqual(items.kzg.sourceIds, ['gnark-kzg-bn254-018', 'gnark-kzg-bls12-381-018']);
+  for (const id of ['kzg', 'groth16', 'plonk']) {
+    assert.ok(items[id].components.every(e => e.selection === 'example' && e.context.includes('gnark')));
+    assert.equal(items[id].assessmentState, 'unassessed');
+  }
+  assert.equal(items['bls-signatures'].entityId, null);
+  assert.deepEqual(targets('bls-signatures'), ['bls12-381']);
+  assert.ok(!items.bls);
+});
+
+test('registry review dates remain distinct from versions and every selected item is reachable', () => {
+  for (const [key, source] of Object.entries(catalog.sources)) {
+    assert.ok(source.publisher && source.title && source.version && source.locator, key);
+    assert.match(source.url, /^https:\/\//);
+    const evidence = snapshot.evidence.find(e => e.id === key);
+    if (!evidence) continue;
+    if (evidence.document_version) assert.equal(source.version, evidence.document_version, key);
+    else {
+      assert.equal(source.versionKind, 'review-date');
+      assert.equal(source.reviewedAt, evidence.reviewed_at, key);
+      assert.equal(source.version, 'Registry reviewed ' + source.reviewedAt.slice(0, 10));
+    }
+  }
+  for (const item of Object.values(items)) {
+    assert.ok(item.usedBy.length || item.components.length, item.id);
+    if (item.kind === 'composite') assert.ok(item.components.length, item.id);
+    for (const c of item.components.filter(c => c.selection === 'example')) assert.ok(c.context, item.id);
   }
 });

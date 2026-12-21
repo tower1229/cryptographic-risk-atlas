@@ -1,0 +1,25 @@
+schema_version: 0.6.0
+record_type: entity
+id: pkcs-12
+name: "PKCS #12"
+kind: scheme
+review_status: reviewed
+identifiers: []
+synonyms:
+  - PKCS#12
+  - PFX
+  - PKCS12
+  - PKCS 12
+facts:
+  - id: pkcs-12-definition
+    scope:
+      entity: pkcs-12
+    kind: definition
+    statement: A PFX container can carry keys and certificates. Check the authentication mode, each inner
+      content type and its protection algorithms. The file name alone does not establish them.
+    evidence:
+      - rfc7292-pfx
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

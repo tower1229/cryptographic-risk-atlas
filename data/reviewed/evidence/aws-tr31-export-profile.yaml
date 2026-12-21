@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-tr31-export-profile
+publisher: Amazon Web Services
+title: Export keys
+url: https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-export.html
+document_id: AWS Payment Cryptography / Export keys
+document_version: Live documentation consulted 2026-12-21
+locator: Specify key block headers for export, Version ID and optional key blocks. Version B uses TDES and D
+  uses AES. Custom headers depend on recipient support.
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

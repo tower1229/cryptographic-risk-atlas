@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: argon2id
+name: Argon2id
+kind: configuration
+review_status: reviewed
+identifiers: []
+facts:
+  - id: argon2id-definition
+    scope:
+      entity: argon2id
+    kind: definition
+    statement: Argon2id is one variant of Argon2. A password hashing configuration also needs memory cost,
+      passes, parallelism and output length. The variant name does not identify a parameter profile.
+    evidence:
+      - rfc9106-argon2-definition
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

@@ -1,0 +1,31 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-aes-256-gcm-sha384
+name: TLS_AES_256_GCM_SHA384
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T05:01:17.835Z
+  reviewer: Codex source and identity review, second pass by the same agent
+specification_status: final
+identifiers:
+  - namespace: iana.tls-cipher-suites
+    value: 0x13,0x02
+    facts:
+      - tls-aes-256-gcm-sha384-registration
+facts:
+  - id: tls-aes-256-gcm-sha384-definition
+    scope:
+      entity: tls-aes-256-gcm-sha384
+    kind: definition
+    statement: TLS 1.3 uses AES-256-GCM for record protection and SHA-384 for HKDF and the transcript hash. Key
+      exchange and authentication are selected separately.
+    evidence:
+      - rfc9846-tls13-suite-parameters
+  - id: tls-aes-256-gcm-sha384-registration
+    scope:
+      entity: tls-aes-256-gcm-sha384
+    statement: IANA assigns 0x13,0x02 to TLS_AES_256_GCM_SHA384 in TLS Cipher Suites.
+    evidence:
+      - iana-tls-cipher-suites-1302-1305
+decisions: []

@@ -5,8 +5,8 @@ name: TR-34
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 synonyms:
   - ASC X9 TR 34-2012
@@ -19,4 +19,60 @@ facts:
       techniques. The short name leaves the edition and transport profile unspecified.
     evidence:
       - asc-x9-tr34-2012
-decisions: []
+  - id: tr-34-aws-signature
+    scope:
+      entity: tr-34
+      use: digital-signature
+      property: signature-authenticity
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: TR34_KEY_BLOCK export
+        key_role: KDH signing certificate
+        observed_modulus_length:
+          eq: 2048
+          unit: bits
+    statement: For TR-34 exports, AWS specifies RSA_2048 for the key distribution host signing certificate. This
+      covers the signature on the wrapped key only. The recipient certificate is used for a different
+      operation.
+    evidence:
+      - aws-tr34-kdh-signing
+      - aws-tr34-export-profile
+    relation:
+      kind: binding
+      target: rsa-signatures
+      role: KDH signature on the wrapped key only
+      reuse: true
+  - id: tr-34-aws-transport
+    scope:
+      entity: tr-34
+      use: key-transport
+      property: key-transport-confidentiality
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: TR34_KEY_BLOCK export
+        key_role: KRD encryption certificate
+    kind: definition
+    statement: The receiving device supplies a public key certificate for the RSA encryption step.
+      GetParametersForExport describes the sender signing key separately.
+    evidence:
+      - aws-tr34-export-profile
+      - aws-tr34-kdh-signing
+decisions:
+  - id: tr-34-aws-transport-review
+    scope:
+      entity: tr-34
+      use: key-transport
+      property: key-transport-confidentiality
+      protocol: AWS Payment Cryptography
+      when:
+        payment_operation: TR34_KEY_BLOCK export
+        key_role: KRD encryption certificate
+    status: to-confirm
+    basis:
+      - tr-34-aws-transport
+    question: Which confidentiality assessment applies to the recipient’s wrapped-key transport in this export
+      profile?
+    resolution_needed: A profile-specific reference for the recipient encryption mechanism, parameters and
+      confidentiality assessment of this envelope.
+    reason: The AWS source identifies RSA for the recipient and a separate signing credential for the sender.
+      The signing certificate restriction cannot supply a recipient transport assessment.

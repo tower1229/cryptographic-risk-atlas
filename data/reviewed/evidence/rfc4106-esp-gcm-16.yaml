@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4106-esp-gcm-16
+publisher: RFC Editor
+title: The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP)
+url: https://www.rfc-editor.org/rfc/rfc4106.html
+document_id: RFC 4106
+document_version: RFC 4106
+locator: §§6, 8 and 10, integrity check value lengths, key lengths and AES-GCM transform assignments.
+source_published_at: 2005-06
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

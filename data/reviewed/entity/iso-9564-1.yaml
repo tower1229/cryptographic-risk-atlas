@@ -5,8 +5,8 @@ name: ISO 9564-1:2017
 kind: configuration
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 facts:
   - id: iso-9564-1-definition
@@ -17,4 +17,37 @@ facts:
       including ATM and point-of-sale settings.
     evidence:
       - iso-9564-1-2017
-decisions: []
+  - id: iso-9564-1-atm-format-4
+    scope:
+      entity: iso-9564-1
+      use: pin-block-protection
+      property: pin-confidentiality
+      protocol: ISO 9564-1:2017
+      when:
+        payment_operation: ATM PIN interchange
+        pin_block_format: ISO-4
+    kind: definition
+    statement: Part 1 covers protection of cardholder PINs in ATM and interchange environments. PCI SSC
+      describes format 4 encipherment using PIN and account number fields with AES.
+    evidence:
+      - iso-9564-1-2017
+      - pci-pin-block-formats-2021
+decisions:
+  - id: iso-9564-1-atm-format-4-review
+    scope:
+      entity: iso-9564-1
+      use: pin-block-protection
+      property: pin-confidentiality
+      protocol: ISO 9564-1:2017
+      when:
+        payment_operation: ATM PIN interchange
+        pin_block_format: ISO-4
+    status: to-confirm
+    basis:
+      - iso-9564-1-atm-format-4
+    question: What confidentiality assurance covers a format 4 block through the complete ATM interchange path
+      under this edition?
+    resolution_needed: The applicable edition-specific protections and an assessment covering encipherment and
+      each translation boundary in that path.
+    reason: The ISO abstract defines the service boundary. The PCI supplement explains a format and migration
+      options but does not settle confidentiality across an interchange path.

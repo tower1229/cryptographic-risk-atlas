@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: groth16
+name: Groth16
+kind: scheme
+review_status: reviewed
+identifiers: []
+facts:
+  - id: groth16-definition
+    scope:
+      entity: groth16
+    kind: definition
+    statement: Groth16 is a zero-knowledge proof system. The gnark v0.13.0 backend lists implementations for
+      BN254 and BLS12-381 among other curves. The proof system name does not select a curve.
+    evidence:
+      - gnark-backend-groth16-013
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

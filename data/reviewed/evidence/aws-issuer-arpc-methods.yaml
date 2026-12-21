@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-issuer-arpc-methods
+publisher: Amazon Web Services
+title: CryptogramAuthResponse
+url: https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_CryptogramAuthResponse.html
+document_id: AWS Payment Cryptography / CryptogramAuthResponse
+document_version: Live documentation consulted 2026-12-21
+locator: ArpcMethod1 and ArpcMethod2 following successful ARQC verification.
+accessed_at: 2026-12-21T05:42:47Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

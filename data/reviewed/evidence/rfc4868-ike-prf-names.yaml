@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4868-ike-prf-names
+publisher: RFC Editor
+title: Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec
+url: https://www.rfc-editor.org/rfc/rfc4868.html
+document_id: RFC 4868
+document_version: RFC 4868
+locator: §2 and IANA considerations, PRF variants and the separate truncated authentication transforms.
+source_published_at: 2007-05
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

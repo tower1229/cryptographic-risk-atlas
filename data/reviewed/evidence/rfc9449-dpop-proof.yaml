@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9449-dpop-proof
+publisher: RFC Editor
+title: OAuth 2.0 Demonstrating Proof of Possession (DPoP)
+url: https://www.rfc-editor.org/rfc/rfc9449.html
+document_id: RFC 9449
+document_version: RFC 9449
+locator: §§2, 4.2 and 7. Per-request proof JWT, application-layer key and resource request.
+source_published_at: 2023-09
+accessed_at: 2026-12-21T05:46:35Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

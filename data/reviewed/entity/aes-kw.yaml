@@ -1,0 +1,60 @@
+schema_version: 0.6.0
+record_type: entity
+id: aes-kw
+name: AES-KW
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T05:01:17.835Z
+  reviewer: Codex source and identity review, second pass by the same agent
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.1.5
+    facts:
+      - aes-kw-128-identifier
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.1.25
+    facts:
+      - aes-kw-192-identifier
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.1.45
+    facts:
+      - aes-kw-256-identifier
+synonyms:
+  - AES Key Wrap
+  - id-aes128-wrap
+  - id-aes192-wrap
+  - id-aes256-wrap
+facts:
+  - id: aes-kw-definition
+    scope:
+      entity: aes-kw
+    kind: definition
+    statement: AES Key Wrap protects cryptographic keys. The size in a wrap identifier describes the wrapping key
+      and leaves the wrapped key length unspecified.
+    evidence:
+      - nist-sp800-38f-kw-kwp
+      - rfc3394-wrap-identifiers
+  - id: aes-kw-128-identifier
+    scope:
+      entity: aes-kw
+    statement: id-aes128-wrap (2.16.840.1.101.3.4.1.5) identifies AES Key Wrap with a 128-bit key-encryption key and
+      the default initial value.
+    evidence:
+      - rfc3394-wrap-identifiers
+  - id: aes-kw-192-identifier
+    scope:
+      entity: aes-kw
+    statement: id-aes192-wrap (2.16.840.1.101.3.4.1.25) identifies AES Key Wrap with a 192-bit key-encryption key
+      and the default initial value.
+    evidence:
+      - rfc3394-wrap-identifiers
+  - id: aes-kw-256-identifier
+    scope:
+      entity: aes-kw
+    statement: id-aes256-wrap (2.16.840.1.101.3.4.1.45) identifies AES Key Wrap with a 256-bit key-encryption key
+      and the default initial value.
+    evidence:
+      - rfc3394-wrap-identifiers
+decisions: []

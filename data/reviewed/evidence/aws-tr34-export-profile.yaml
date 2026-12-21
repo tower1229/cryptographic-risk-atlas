@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-tr34-export-profile
+publisher: Amazon Web Services
+title: Export keys
+url: https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-export.html
+document_id: AWS Payment Cryptography / Export keys
+document_version: Live documentation consulted 2026-12-21
+locator: Export keys using asymmetric techniques (TR-34), KDH signing and KRD encryption certificate roles.
+accessed_at: 2026-12-21T05:42:47Z
+reviewed_at: 2026-12-21T06:01:21.958Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and source locator. Consult the publisher for licensing terms.

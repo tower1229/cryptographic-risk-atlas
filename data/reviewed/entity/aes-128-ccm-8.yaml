@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: aes-128-ccm-8
+name: AES-128-CCM-8
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T05:01:17.835Z
+  reviewer: Codex source and identity review, second pass by the same agent
+specification_status: final
+identifiers: []
+synonyms:
+  - AEAD_AES_128_CCM_8
+facts:
+  - id: aes-128-ccm-8-definition
+    scope:
+      entity: aes-128-ccm-8
+    kind: definition
+    statement: The RFC 6655 AEAD profile uses AES-CCM with a 128-bit key and an 8-byte authentication tag.
+    evidence:
+      - rfc6655-aead-aes-128-ccm-8
+decisions: []

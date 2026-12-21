@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: plonk
+name: PLONK
+kind: scheme
+review_status: reviewed
+identifiers: []
+facts:
+  - id: plonk-definition
+    scope:
+      entity: plonk
+    kind: definition
+    statement: PLONK is a zero-knowledge proof system. The gnark v0.13.0 implementation uses KZG reference
+      strings in its setup interface. Other implementations can make different choices.
+    evidence:
+      - gnark-backend-plonk-013
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

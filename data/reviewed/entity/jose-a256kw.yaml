@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: jose-a256kw
+name: A256KW
+kind: registry_mapping
+review_status: reviewed
+identifiers:
+  - namespace: iana.jose.alg
+    value: A256KW
+    facts:
+      - jose-a256kw-definition
+facts:
+  - id: jose-a256kw-definition
+    scope:
+      entity: jose-a256kw
+      protocol: JWE
+    kind: definition
+    statement: The JWE alg value A256KW selects key management with AES Key Wrap and a 256-bit wrapping key. The
+      enc value must be read separately.
+    evidence:
+      - iana-jose-jwe-kw
+      - rfc7518-jwe-algorithms
+      - rfc7516-header-fields
+decisions: []
+review:
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent

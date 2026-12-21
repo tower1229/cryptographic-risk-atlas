@@ -5,8 +5,8 @@ name: ARQC
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-21T06:01:21.958Z
+  reviewer: Codex, delegated source and scope review, second pass by the same agent
 identifiers: []
 synonyms:
   - Authorization Request Cryptogram
@@ -20,4 +20,41 @@ facts:
       The acronym alone leaves the scheme and key derivation profile open.
     evidence:
       - aws-payment-authorization
-decisions: []
+  - id: arqc-emv-common
+    scope:
+      entity: arqc
+      protocol: AWS Payment Cryptography
+      use: request-cryptogram-verification
+      property: transaction-authenticity
+      when:
+        payment_operation: VerifyAuthRequestCryptogram
+        major_key_derivation_mode: EMV_OPTION_A
+        session_key_derivation: EmvCommon
+        master_key_type: TDES_2KEY
+    kind: definition
+    statement: The AWS issuer example verifies a request with EMV_OPTION_A and EmvCommon session key derivation
+      using a TDES_2KEY application cryptogram master key. These fields describe that example only.
+    evidence:
+      - aws-payment-issuer-example
+      - aws-issuer-session-derivation
+decisions:
+  - id: arqc-emv-common-review
+    scope:
+      entity: arqc
+      protocol: AWS Payment Cryptography
+      use: request-cryptogram-verification
+      property: transaction-authenticity
+      when:
+        payment_operation: VerifyAuthRequestCryptogram
+        major_key_derivation_mode: EMV_OPTION_A
+        session_key_derivation: EmvCommon
+        master_key_type: TDES_2KEY
+    status: to-confirm
+    basis:
+      - arqc-emv-common
+    question: Which transaction fields are authenticated and what assurance applies to this issuer verification
+      profile?
+    resolution_needed: The applicable card profile for transaction input ordering, cryptogram version and
+      verification controls, with an authenticity evaluation for this composition.
+    reason: The documented example shows a particular verification call. The master key type and example
+      transaction do not establish a transaction authenticity rating or issuer approval.
