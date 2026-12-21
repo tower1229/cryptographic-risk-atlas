@@ -7,7 +7,11 @@ review_status: reviewed
 review:
   reviewed_at: 2026-12-15T04:01:00.815Z
   reviewer: Codex, composite review and same-agent second pass, Methodology 0.3.1
-identifiers: []
+identifiers:
+  - namespace: iana.ssh.kex
+    value: mlkem768nistp256-sha256
+    facts:
+      - ssh-mlkem768nistp256-sha256-method-name
 facts:
   - id: ssh-mlkem768nistp256-sha256-construction
     scope:
@@ -72,6 +76,16 @@ facts:
       behavior as a KDF, while the chosen-ciphertext argument uses a stronger random-oracle assumption.
     evidence:
       - rfc10042-hybrid-security
+  - id: ssh-mlkem768nistp256-sha256-method-name
+    scope:
+      entity: ssh-mlkem768nistp256-sha256
+    kind: definition
+    statement: IANA lists mlkem768nistp256-sha256 as an SSH key exchange method. Check which method was
+      selected independently of the host key algorithm.
+    evidence:
+      - iana-ssh-mlkem-hybrid-methods
+      - rfc10042-ssh-hybrid
+      - rfc4253-kex-host-negotiation
 decisions:
   - id: ssh-mlkem768nistp256-sha256-hybrid-floor
     scope:

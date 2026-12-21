@@ -1,0 +1,43 @@
+schema_version: 0.6.0
+record_type: entity
+id: ikev2-ke-36
+name: IKEv2 key exchange with ML-KEM-768
+kind: registry_mapping
+review_status: reviewed
+specification_status: draft
+identifiers:
+  - namespace: iana.ikev2.ke
+    value: "36"
+    facts:
+      - ikev2-ke-36-definition
+facts:
+  - id: ikev2-ke-36-definition
+    scope:
+      entity: ikev2-ke-36
+      protocol: IKEv2
+    kind: definition
+    statement: Key exchange method 36 identifies ML-KEM-768. IANA cites a draft. Read the transform type
+      and proposal selection separately. Record the primary exchange or the additional slot where
+      this method appears.
+    evidence:
+      - iana-ikev2-mlkem-methods
+      - draft-ikev2-mlkem-09
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+  - id: ikev2-ke-36-component-ml-kem-768
+    scope:
+      entity: ikev2-ke-36
+    evidence:
+      - iana-ikev2-mlkem-methods
+      - draft-ikev2-mlkem-09
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+    relation:
+      kind: component
+      target: ml-kem-768
+      reuse: false
+      role: Key encapsulation
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

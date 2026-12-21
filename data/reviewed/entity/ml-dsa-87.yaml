@@ -9,7 +9,11 @@ review:
   reviewer: Codex primary-source review of Muse collection
   imported_from: c16ee07
 specification_status: final
-identifiers: []
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.3.19
+    facts:
+      - ml-dsa-87-algorithm-identifier
 facts:
   - id: ml-dsa-87-sizes
     scope:
@@ -119,6 +123,16 @@ facts:
       private_key_size:
         eq: 4896
         unit: bytes
+  - id: ml-dsa-87-algorithm-identifier
+    scope:
+      entity: ml-dsa-87
+    kind: definition
+    statement: The OID 2.16.840.1.101.3.4.3.19 identifies pure ML-DSA-87. Check whether this field
+      describes a subject key or an issuer signature. Prehash variants have distinct identifiers.
+    evidence:
+      - nist-csor-ml-dsa-oids
+      - rfc9881-ml-dsa-key-signature-oids
+      - rfc5280-certificate-fields
 decisions:
   - id: ml-dsa-87-qs
     scope:

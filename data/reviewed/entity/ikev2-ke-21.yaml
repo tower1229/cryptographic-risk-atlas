@@ -1,0 +1,42 @@
+schema_version: 0.6.0
+record_type: entity
+id: ikev2-ke-21
+name: IKEv2 key exchange with P-521
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.ikev2.ke
+    value: "21"
+    facts:
+      - ikev2-ke-21-definition
+facts:
+  - id: ikev2-ke-21-definition
+    scope:
+      entity: ikev2-ke-21
+      protocol: IKEv2
+    kind: definition
+    statement: Key exchange method 21 identifies P-521. Read the transform type and proposal selection
+      separately. Record the primary exchange or the additional slot where this method appears.
+    evidence:
+      - iana-ikev2-ecp-methods
+      - rfc5903-ike-ecp-methods
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+  - id: ikev2-ke-21-component-secp521r1
+    scope:
+      entity: ikev2-ke-21
+    evidence:
+      - iana-ikev2-ecp-methods
+      - rfc5903-ike-ecp-methods
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+    relation:
+      kind: component
+      target: secp521r1
+      reuse: false
+      role: Key exchange curve
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

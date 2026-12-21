@@ -7,7 +7,11 @@ review_status: reviewed
 review:
   reviewed_at: 2026-12-16T05:26:37.136Z
   reviewer: Codex, primary-source and navigation scope review
-identifiers: []
+identifiers:
+  - namespace: iana.jose.crv
+    value: secp256k1
+    facts:
+      - secp256k1-jwk-curve
 facts:
   - id: secp256k1-parameters
     scope:
@@ -29,4 +33,14 @@ facts:
       target: bitcoin-bip340
       reuse: false
       role: Schnorr signature group in BIP 340
+  - id: secp256k1-jwk-curve
+    scope:
+      entity: secp256k1
+    kind: definition
+    statement: For JWK key type EC, the crv field secp256k1 identifies the key subtype. A key
+      declaration alone cannot establish an operation.
+    evidence:
+      - iana-jwk-secp256k1
+      - rfc8812-jwk-secp256k1
+      - rfc7517-jwk-key-fields
 decisions: []

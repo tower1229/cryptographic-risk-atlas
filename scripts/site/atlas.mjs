@@ -1,4 +1,5 @@
-import { displayName, selections } from './topics.mjs';
+import { exchangeDetails } from './exchange.mjs';
+import { displayName, hybridExchange, selections } from './topics.mjs';
 import { assessmentGroups } from './assessments.mjs';
 import { esc } from './escape.mjs';
 
@@ -39,18 +40,10 @@ function wheel(sorted) {
   }
   function titleLines(name, width) {
     if (name.length <= width) return [name];
-    if (name.includes(' + ')) {
-      const [first, last] = name.split(' + ');
-      return [first, '+ ' + last];
-    }
-    const words = name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').split(/(?<=-)|\s+/);
-    let lines = [''];
-    for (const word of words) {
-      const line = lines.at(-1);
-      if (line && line.length + word.length > width) lines.push(word);
-      else lines[lines.length - 1] = line + (line && !line.endsWith('-') ? ' ' : '') + word;
-    }
-    return lines;
+    // Balance the two lines inside the label's hit area, including selected text.
+    const splits = [...name.matchAll(/\s+|(?<=-)/g)].map(m =>
+      [name.slice(0, m.index), name.slice(m.index + m[0].length)]);
+    return splits.sort(([a, b], [c, d]) => Math.max(a.length, b.length) - Math.max(c.length, d.length))[0] ?? [name];
   }
   function radial() {
     const small = total > 32,
@@ -67,25 +60,29 @@ function wheel(sorted) {
     const pieces = sorted
       .map((e, i) => {
         const a = step * (i + 0.5),
-          side = a < Math.PI ? 1 : -1;
+          side = i < Math.ceil(total / 2) ? 1 : -1;
         const sideIndex = side > 0 ? i : total - 1 - i,
           count = side > 0 ? Math.ceil(total / 2) : Math.floor(total / 2);
         const y = (sideIndex - (count - 1) / 2) * (count > 1 ? 506 / (count - 1) : 0);
         const base = xy(a, 248),
           x = side * Math.max(Math.abs(base[0]) + 13, Math.sqrt(Math.max(0, 259 ** 2 - y * y)) + 14);
         const start = pt(a, R + 5);
-        const lines = titleLines(displayName(e), Math.floor((445 - Math.abs(x)) / 8));
-        const name = `<text x="${x + side * 9}" y="${y}" text-anchor="${side > 0 ? 'start' : 'end'}" dominant-baseline="central">${lines.map((t, j) => `<tspan x="${x + side * 9}" y="${y + (j - (lines.length - 1) / 2) * 15}">${esc(t)}</tspan>`).join('')}</text>`;
+        let lines;
+        if (e.exchange) lines = [e.exchange.protocol + ' key exchange', e.exchange.classical + ' · ' + e.exchange.kem];
+        else if (e.id === 'ssh-mldsa44-ed25519') lines = ['SSH signature', 'ML-DSA-44 · Ed25519'];
+        else if (e.id === 'ssh-mldsa87-p384') lines = ['SSH signature', 'ML-DSA-87 · P-384'];
+        else lines = titleLines(displayName(e), Math.floor((438 - Math.abs(x)) / 9.5));
+        const name = `<text x="${x + side * 9}" y="${y}" text-anchor="${side > 0 ? 'start' : 'end'}" dominant-baseline="central">${lines.map((t, j) => `<tspan${(e.exchange || e.id.startsWith('ssh-mldsa')) && j ? ' class="variant"' : ''} x="${x + side * 9}" y="${y + (j - (lines.length - 1) / 2) * 15}">${esc(t)}</tspan>`).join('')}</text>`;
         const colored = e.parts
           .map(({ child }, j) => {
             const r = R - 23 - j * pitch;
-            return `<g data-part="${j}" class="cell"><title>${esc(child.name)} · ${label(child)}</title>${bands(child, a, step * 0.89, r - pitch * 0.8, r)}</g>`;
+            return `<g data-part="${j}" class="cell"><title>${esc(displayName(child))} · ${label(child)}</title>${bands(child, a, step * 0.89, r - pitch * 0.8, r)}</g>`;
           })
           .join('');
         return `<g class="sector" data-pick="${i}" tabindex="0" role="button" aria-label="${esc(displayName(e) + ' · ' + label(e) + ' · ' + e.parts.length + ' components')}" style="--tone:${palette(e.statuses[0])}">
    <path class="slice" fill="transparent" d="${wedge(a - step * 0.49, a + step * 0.49, inner - 2, R + 8)}"/>
    <path class="ray" d="M${pt(a - step * 0.5, inner - 2)}L${pt(a - step * 0.5, R + 4)}"/>
-   <g class="crown"><title>${esc(e.name)} · ${label(e)}</title>${bands(e, a, step * 0.94, R - 16, R)}</g>
+   <g class="crown"><title>${esc(displayName(e))} · ${label(e)}</title>${bands(e, a, step * 0.94, R - 16, R)}</g>
    ${colored}
    <path class="selector" d="${wedge(a - step * 0.48, a + step * 0.48, R + 4, R + 7)}"/>
    ${
@@ -124,8 +121,10 @@ function assessment({ scope, status }, scenario) {
 
 function profile(e, i) {
   return `<section data-profile="${e.id}" ${i ? 'hidden' : ''}>
-    <h2>${esc(displayName(e))}</h2>
-    ${displayName(e) !== e.name ? `<small class="spelling">Hybrid key exchange<br>${esc(e.name)}</small>` : ''}${badges(e)}
+    <h2>${esc(e.exchange?.title ?? displayName(e))}</h2>
+    ${e.specification_status === 'draft' ? '<p class="note">Registered with a draft specification.</p>' : ''}
+    ${e.id.startsWith('ssh-mldsa') ? `<small class="spelling">${esc(e.identifiers[0].value)}</small>` : ''}
+    ${e.exchange ? exchangeDetails(e, e.exchange) : displayName(e) !== e.name ? `<small class="spelling">${esc(e.name)}</small>` : ''}${badges(e)}
     <h3 class="line">Overall assessments<span>${e.ds.length}</span></h3>
     ${assessmentGroups(e.ds, 4, assessment) || '<p class="note">No assessment for this composite.</p>'}
     <h3 class="line">Direct components<span>${e.parts.length}</span></h3>
@@ -138,12 +137,14 @@ function matrixRow(e, i) {
   const tiles = e.parts
     .map(
       ({ child }) =>
-        `<span title="${esc(child.name)} · ${label(child)}">${child.statuses
+        `<span title="${esc(displayName(child))} · ${label(child)}">${child.statuses
           .map((k) => `<i style="background:${palette(k)}"></i>`)
           .join('')}</span>`,
     )
     .join('');
-  return `<button class="matrix-row" data-pick="${i}"><strong>${esc(displayName(e))}</strong>
+  const title = e.exchange ? `${esc(e.exchange.title)}<small class="variant">${esc(e.exchange.variant)}</small>`
+    : esc(displayName(e));
+  return `<button class="matrix-row" data-pick="${i}"><strong>${title}</strong>
     <span>${e.statuses.map(dot).join('<br>')}</span><span class="tiles">${tiles || '—'}</span></button>`;
 }
 
@@ -158,6 +159,7 @@ export function atlas(entities, byId) {
   const sorted = [...index.values()].filter((e) => e.kind === 'composite');
   if (!sorted.length) return '<h1>No composite systems</h1>';
   for (const e of sorted) {
+    e.exchange = hybridExchange(e);
     const links = e.facts.filter(f => f.relation?.kind === 'component');
     const targets = Map.groupBy(links, f => f.relation.target);
     e.parts = [...targets].map(([id, facts]) => ({

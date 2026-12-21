@@ -8,7 +8,11 @@ review:
   reviewed_at: 2026-12-08T05:22:22Z
   imported_from: c16ee07
 specification_status: final
-identifiers: []
+identifiers:
+  - namespace: asn1.oid
+    value: 1.2.840.113549.1.1.10
+    facts:
+      - rsassa-pss-algorithm-identifier
 facts:
   - id: rsassa-pss-definition
     scope:
@@ -45,4 +49,14 @@ facts:
       target: rsa-signatures
       reuse: true
       role: specialization
+  - id: rsassa-pss-algorithm-identifier
+    scope:
+      entity: rsassa-pss
+    kind: definition
+    statement: The id-RSASSA-PSS OID can identify a subject key or a signature. Read the parameters for
+      that field, including the hash, mask generation and salt constraints. The OID alone does not
+      supply a key length.
+    evidence:
+      - rfc4055-pss-fields
+      - rfc5280-certificate-fields
 decisions: []

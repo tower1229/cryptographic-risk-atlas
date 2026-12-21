@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: draft-ikev2-mlkem-09
+publisher: IETF Datatracker
+title: Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2)
+url: https://www.ietf.org/archive/id/draft-ietf-ipsecme-ikev2-mlkem-09.html
+document_id: draft-ietf-ipsecme-ikev2-mlkem
+document_version: draft-ietf-ipsecme-ikev2-mlkem-09
+locator: §§2 and 4, ML-KEM key exchange methods and assigned IKEv2 Transform Type 4 IDs.
+source_published_at: 2026-07-05
+accessed_at: 2026-12-21T07:43:23Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: draft
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

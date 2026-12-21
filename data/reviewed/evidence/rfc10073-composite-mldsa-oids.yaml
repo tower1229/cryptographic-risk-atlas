@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc10073-composite-mldsa-oids
+publisher: RFC Editor
+title: Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public
+  Key Infrastructure
+url: https://www.rfc-editor.org/rfc/rfc10073.html
+document_id: RFC 10073
+document_version: RFC 10073
+locator: §§2.1, 5–6 and 8.2, composite keys and signatures, pre-hash, algorithm combinations and OID
+  assignments 37–54.
+source_published_at: 2026-11
+accessed_at: 2026-12-21T07:43:22Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

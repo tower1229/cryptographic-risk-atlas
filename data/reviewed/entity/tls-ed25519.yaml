@@ -1,0 +1,51 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-ed25519
+name: TLS signature with Ed25519
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.tls-signature-schemes
+    value: ed25519
+    facts:
+      - tls-ed25519-definition
+  - namespace: iana.tls-signature-schemes
+    value: "0x0807"
+    facts:
+      - tls-ed25519-definition
+facts:
+  - id: tls-ed25519-definition
+    scope:
+      entity: tls-ed25519
+      protocol: TLS 1.3
+    kind: definition
+    statement: Ed25519 is a TLS signature choice. Its presence in the offered list alone does not
+      establish a handshake or certificate signature.
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+  - id: tls-ed25519-component-rfc8032-ed25519
+    scope:
+      entity: tls-ed25519
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+    relation:
+      kind: component
+      target: rfc8032-ed25519
+      reuse: false
+      role: Signature
+  - id: tls-ed25519-registry
+    scope:
+      entity: tls-ed25519
+      protocol: TLS 1.3
+    kind: definition
+    statement: IANA lists ed25519 as SignatureScheme 0x0807 with Recommended set to Y. The registry flag
+      is independent of actual use and risk assessments.
+    evidence:
+      - iana-tls-signature-schemes
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

@@ -10,7 +10,7 @@ Look up an algorithm or protocol identifier from a scanner. See which assessment
 
 [Build offline](docs/SITE.md) · [Data snapshots and verification](releases/README.md) · [Quick start](#quick-start) · [Coverage and gaps](docs/COVERAGE.md) · [Offline reader](examples/public-reader/README.md)
 
-Use the [banking catalogue](banking-catalog.json) and its [integration guide](docs/BANKING-CATALOG.md) for a curated financial view. See the [traditional banking inventory and gaps](docs/reviews/banking.md) for selected technologies and exact lookup results.
+Use the [banking catalogue](banking-catalog.json) and its [integration guide](docs/BANKING-CATALOG.md) for a curated financial view. See the [traditional banking inventory and gaps](docs/reviews/banking.md) for the initial selection and the [protocol mapping review](docs/reviews/banking-protocol-identifiers.md) for field-specific lookup results.
 
 Try [TLS hybrid key exchange in the atlas](https://tower1229.github.io/cryptographic-risk-atlas/atlas.html#tls-x25519mlkem768) to see why a composite and its components have separate assessments. For integrations, use the [consumer guide](docs/CONSUMERS.md). For citations, record the [snapshot and scope](releases/README.md#citing-a-snapshot).
 
@@ -33,7 +33,7 @@ Follow the RS256 evidence chain from the [JOSE mapping](data/reviewed/entity/jos
 | CycloneDX families with a definite assessment | 65/98 | 66.3% |
 | NIST IR 8547 Tables 2–8 members with reviewed facts | 42/46 | 91.3% |
 
-![328 entities. Schemes 185, Configurations 52, Registry mappings 65, Composites 26. 467 evidence records · 1232 facts.](docs/assets/entities.svg) ![292 direct assessments. weak 78, quantum-vulnerable 78, quantum-safe 61, to-confirm 75. 50 projections excluded.](docs/assets/assessments.svg)
+![422 entities. Schemes 185, Configurations 52, Registry mappings 156, Composites 29. 544 evidence records · 1579 facts.](docs/assets/entities.svg) ![292 direct assessments. weak 78, quantum-vulnerable 78, quantum-safe 61, to-confirm 75. 50 projections excluded.](docs/assets/assessments.svg)
 <!-- /overview -->
 
 One reviewed member can count for a whole family. Fact coverage measures evidence for specified claims. Neither measure tells you how many scanner inputs will resolve. See [coverage definitions and gaps](docs/COVERAGE.md) and [machine-readable statistics](stats.json).

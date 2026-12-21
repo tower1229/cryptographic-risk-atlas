@@ -1,0 +1,62 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-rsa-pss-rsae-sha384
+name: TLS RSA-PSS signature with SHA-384 (RSA key)
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.tls-signature-schemes
+    value: rsa_pss_rsae_sha384
+    facts:
+      - tls-rsa-pss-rsae-sha384-definition
+  - namespace: iana.tls-signature-schemes
+    value: "0x0805"
+    facts:
+      - tls-rsa-pss-rsae-sha384-definition
+facts:
+  - id: tls-rsa-pss-rsae-sha384-definition
+    scope:
+      entity: tls-rsa-pss-rsae-sha384
+      protocol: TLS 1.3
+    kind: definition
+    statement: This scheme uses RSA-PSS with SHA-384 and a public key identified by rsaEncryption.
+      Record the key type and the actual signature separately.
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+  - id: tls-rsa-pss-rsae-sha384-component-rsassa-pss
+    scope:
+      entity: tls-rsa-pss-rsae-sha384
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+    relation:
+      kind: component
+      target: rsassa-pss
+      reuse: false
+      role: Signature
+  - id: tls-rsa-pss-rsae-sha384-component-sha-384
+    scope:
+      entity: tls-rsa-pss-rsae-sha384
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+    relation:
+      kind: component
+      target: sha-384
+      reuse: false
+      role: Signature hash
+  - id: tls-rsa-pss-rsae-sha384-registry
+    scope:
+      entity: tls-rsa-pss-rsae-sha384
+      protocol: TLS 1.3
+    kind: definition
+    statement: IANA lists rsa_pss_rsae_sha384 as SignatureScheme 0x0805 with Recommended set to Y. The
+      registry flag is independent of actual use and risk assessments.
+    evidence:
+      - iana-tls-signature-schemes
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

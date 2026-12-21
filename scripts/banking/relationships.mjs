@@ -1,3 +1,5 @@
+import { certificateCombinations, keyTypes, tlsSignatures } from '../site/topics.mjs';
+
 // Presentation-only relationships. Each reference is a snapshot fact ID or
 // an @source from this file. Never feed these links into risk projection.
 const rfc = (n, title, locator) => ({
@@ -49,10 +51,10 @@ export const profiles = {
   'aes': ['AES', 'Block cipher family. The suffix identifies the key length in bits.'],
   'tls-1-3': ['TLS 1.3', 'Check the selected cipher suite, key exchange group and signature separately. A suite does not identify a complete connection.'],
   'tls-1-2': ['TLS 1.2', 'Selected cipher suites for full handshakes. Inspect each suite for its authentication and key exchange.'],
-  ssh: ['SSH', 'Key exchange and host authentication are separate choices. A key format alone cannot identify the negotiated signature.'],
+  ssh: ['SSH', 'Inspect key exchange, host authentication, user authentication and the CA signature on a certificate separately. A key format alone cannot identify the negotiated signature.'],
   x509: ['X.509 certificates', 'The issuer signature and the subject public key occupy different fields. An EC subject key can have an RSA issuer.'],
   jose: ['JOSE · JWS, JWT and JWE', 'A signed or MAC-protected token uses JWS. An encrypted token uses JWE with separate key management and content encryption fields.'],
-  ikev2: ['IKEv2', 'Selected inputs to initial IKE security association key derivation. Inspect the selected transforms.'],
+  ikev2: ['IKEv2', 'Use the transform type to distinguish key exchange from encryption or the PRF. Check the selected proposal and record each additional exchange separately.'],
   'ipsec-esp': ['IPsec · ESP', 'Selected record protection options. An authenticated encryption transform already provides authentication.'],
   'pin-translation': ['PIN translation', 'AWS example of an incoming ISO format 4 PIN block and outgoing ISO format 0 block. The client selects both formats and keys.'],
   'emv-issuer': ['EMV · Issuer authorization', 'AWS Payment Cryptography example for verifying a request cryptogram and optionally returning a response.'],
@@ -77,11 +79,11 @@ export function relationships(entities) {
   };
   for (const e of entities) {
     const config = options[e.id];
-    const hybrid = e.kind === 'composite' && /^(ssh|tls)-/.test(e.id);
-    if (!config && !hybrid) continue;
+    const method = e.kind === 'registry_mapping' || (e.kind === 'composite' && /^(ssh|tls)-/.test(e.id));
+    if (!config && !method) continue;
     for (const f of e.facts.filter(f => f.relation?.kind === 'component')) {
       const { target, role } = f.relation;
-      const fixed = hybrid || config[1].includes(target);
+      const fixed = method || config[1].includes(target);
       add(e.id, fixed ? 'fixed' : 'option', role, target, f.id, config?.[0] ?? e.name);
     }
   }
@@ -97,7 +99,7 @@ export function relationships(entities) {
   add('dh', 'reference', 'Elliptic curve group', 'ecdh', 'dh-family ecdh-family');
   add('eddsa-signature-fips186', 'reference', 'RFC 8032 method', 'rfc8032-ed25519 rfc8032-ed448', 'eddsa-signature-crqc @ed-curves');
   add('sha1-signature-hash', 'fixed', 'Signature digest', 'sha-1', 'sha1-signature-collision-strength');
-  for (const [family, sets] of [['ml-kem', [512, 768, 1024]], ['ml-dsa', [44, 65, 87]], ['slh-dsa', ['sha2-128s', 'shake-128s']]]) {
+  for (const [family, sets] of [['ml-kem', [512, 768, 1024]], ['ml-dsa', [44, 65, 87]], ['slh-dsa', entities.filter(e => e.id.startsWith('slh-dsa-')).map(e => e.id.slice(8))]]) {
     for (const set of sets) {
       const variant = family + '-' + set;
       add(family, 'option', 'Named parameter set', variant, variant + (family === 'ml-kem' ? '-parameter-set' : '-family-parameter'));
@@ -308,5 +310,43 @@ export function relationships(entities) {
   add('pin-translation', 'example', 'Outgoing encryption', 'tdea-3des', '@pin-translation', aws);
   add('arpc', 'reference', 'Request verification workflow', 'arqc', '@arpc-response', aws + ' issuer example only');
   add('x9-143', 'reference', 'Earlier key block specification', 'tr-31', 'x9-143-definition tr-31-definition', 'Separate editions, not aliases');
+  // Only the selected entries above can appear in this view. Navigation
+  // distinguishes the field being inspected from a mandatory component.
+  for (const e of entities) {
+    const { id } = e;
+    const field = ns => e.identifiers.some(i => i.namespace === ns);
+    const fact = id + '-definition';
+    const context = e.specification_status === 'draft' ? 'Registered with a draft reference' : undefined;
+    if (tlsSignatures.includes(id) && !['tls-ecdsa-secp256r1-sha256', 'tls-rsa-pss-rsae-sha256'].includes(id)) {
+      add('tls-1-3', 'option', id.startsWith('tls-rsa-pkcs1-') ? 'Certificate signature only' : 'Signature scheme', id, fact, context);
+    }
+    if (/^tls-mlkem\d+$/.test(id) || id === 'tls-curvesm2mlkem768') {
+      add('tls-1-3', 'option', id.includes('sm2') ? 'Hybrid key exchange group' : 'KEM group', id, fact, context);
+    }
+    if (/^ssh-(ecdh-|mlkem\d+-sha)/.test(id)) add('ssh', 'option', 'Key exchange', id, fact, context);
+    if (/^ssh-(ecdsa-|ed448|mldsa)/.test(id)) add('ssh', 'option', 'Public key algorithm', id, fact, context);
+    if (field('iana.ikev2.ke')) add('ikev2', 'option', 'Key exchange method', id, fact,
+      [context, 'Transform type 4 or an additional exchange slot'].filter(Boolean).join(' · '));
+    if (certificateCombinations.includes(id) || ['rsassa-pss', 'rfc8032-ed25519', 'rfc8032-ed448'].includes(id)
+        || /^(?:ml-dsa-\d+|slh-dsa-)/.test(id)) {
+      const ref = '@pki-fields ' + (certificateCombinations.includes(id) ? fact : id + '-algorithm-identifier');
+      add('x509', 'option', 'Subject public key', id, ref);
+      add('x509', 'option', 'Issuer signature', id, ref);
+    }
+    if (/^(?:x25519|x448|ml-kem-\d+)$/.test(id)) add('x509', 'option', 'Subject public key', id, '@pki-fields ' + id + '-algorithm-identifier');
+    if (/^x509-sha(384|512)-with-rsa/.test(id)) add('x509', 'option', 'Issuer signature', id, '@pki-fields ' + fact);
+    if (/^jose-(es512|ml-dsa-)/.test(id)) add('jose', 'option', 'JWS alg', id, fact);
+    if (/^jose-(rsa1-5|rsa-oaep$|ecdh-es)/.test(id)) add('jwe', 'option', 'Key management · alg', id, fact);
+    if (/^jose-a\d+cbc-/.test(id)) add('jwe', 'option', 'Content encryption · enc', id, fact);
+    if (keyTypes.includes(id)) add('jose', 'option', 'JWK key type · kty', id, fact);
+    if (field('iana.jose.crv')) {
+      const parent = /^secp/.test(id) ? 'jwk-ec' : 'jwk-okp';
+      add(parent, 'option', 'Key subtype · crv', id, id + '-jwk-curve');
+    }
+  }
+  add('x509', 'option', 'Subject public key', 'x509-ec-public-key', 'x509-ec-public-key-definition');
+  add('x509-ec-public-key', 'option', 'Named curve parameter', 'secp256r1 secp384r1 secp521r1', 'x509-ec-public-key-definition');
+  add('jwk-rsa', 'fixed', 'Key family', 'rsa', 'jwk-rsa-definition');
+  for (const n of [44, 65, 87]) add('jwk-akp', 'option', 'JWK algorithm · alg', 'jose-ml-dsa-' + n, 'jwk-akp-definition jose-ml-dsa-' + n + '-definition');
   return links;
 }

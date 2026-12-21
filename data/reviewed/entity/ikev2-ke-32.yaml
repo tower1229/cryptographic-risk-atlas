@@ -1,0 +1,43 @@
+schema_version: 0.6.0
+record_type: entity
+id: ikev2-ke-32
+name: IKEv2 key exchange with Curve448
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.ikev2.ke
+    value: "32"
+    facts:
+      - ikev2-ke-32-definition
+facts:
+  - id: ikev2-ke-32-definition
+    scope:
+      entity: ikev2-ke-32
+      protocol: IKEv2
+    kind: definition
+    statement: Key exchange method 32 identifies Curve448. Read the transform type and proposal
+      selection separately. Record the primary exchange or the additional slot where this method
+      appears.
+    evidence:
+      - iana-ikev2-xdh-methods
+      - rfc8031-ike-curve-methods
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+  - id: ikev2-ke-32-component-x448
+    scope:
+      entity: ikev2-ke-32
+    evidence:
+      - iana-ikev2-xdh-methods
+      - rfc8031-ike-curve-methods
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+    relation:
+      kind: component
+      target: x448
+      reuse: false
+      role: Key agreement
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

@@ -48,6 +48,15 @@ facts:
     evidence:
       - rfc9846-signature-schemes
       - nist-ir8105-rsa-signatures
+  - id: tls-rsa-pss-rsae-sha256-registry
+    scope:
+      entity: tls-rsa-pss-rsae-sha256
+      protocol: TLS 1.3
+    kind: definition
+    statement: IANA lists rsa_pss_rsae_sha256 as SignatureScheme 0x0804 with Recommended set to Y. The
+      registry flag is independent of actual use and risk assessments.
+    evidence:
+      - iana-tls-signature-schemes
 decisions:
   - id: tls-rsa-pss-rsae-sha256-public-key-crqc-decision
     scope:

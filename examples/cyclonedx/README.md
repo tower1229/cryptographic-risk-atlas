@@ -64,7 +64,7 @@ The [CBOMkit Keycloak example](https://github.com/cbomkit/cbomkit/blob/93c7997f3
 
 The full row records the joint match as `route: "cbomkit-pair"` with its sources. Individual `identifiers` still show what the standalone resolver could establish from each field. No new global aliases are added. The scan does not establish signature use, a measured key size, or an RSA-PSS hash choice. Generic AES or EC OIDs cannot establish a mode or curve. All five matches leave risk conditional.
 
-Seven more rows identify a narrower part of an asset. Keep separate counts for these scopes. A parent OID alone cannot distinguish its children.
+Seven more rows identify a narrower part of an asset. Keep separate counts for these scopes. A parent OID alone cannot distinguish its children. In the EC examples, `1.2.840.10045.2.1` identifies the public key type. Only a matching name and explicit curve parameter identify the component. The row leaves the operation and its assessment open.
 
 | Name | OID | Required declarations | Scope |
 | --- | --- | --- | --- |

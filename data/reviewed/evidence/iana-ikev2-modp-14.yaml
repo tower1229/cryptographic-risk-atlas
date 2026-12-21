@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-ikev2-modp-14
+publisher: IANA
+title: Transform Type 4 - Key Exchange Method Transform IDs
+url: https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters.xml
+document_id: Transform Type 4 - Key Exchange Method Transform IDs
+document_version: Registry last updated 2026-11-13
+locator: registry[@id="ikev2-parameters-8"]/record[value="14"]
+accessed_at: 2026-12-21T07:36:01Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

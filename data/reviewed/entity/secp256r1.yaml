@@ -12,6 +12,18 @@ identifiers:
     value: '1.2.840.10045.3.1.7'
     facts:
       - secp256r1-curve-identifier
+  - namespace: iana.tls-supported-groups
+    value: "23"
+    facts:
+      - secp256r1-named-group-registration
+  - namespace: iana.tls-supported-groups
+    value: secp256r1
+    facts:
+      - secp256r1-named-group-registration
+  - namespace: iana.jose.crv
+    value: P-256
+    facts:
+      - secp256r1-jwk-curve
 facts:
   - id: secp256r1-curve-identifier
     scope:
@@ -54,6 +66,26 @@ facts:
     evidence:
       - rfc9846-secp256r1-group
       - proos-zalka-ecdlp
+  - id: secp256r1-named-group-registration
+    scope:
+      entity: secp256r1
+    kind: definition
+    statement: The TLS group secp256r1 has code 23. A client offer alone does not establish which group
+      the server selected.
+    evidence:
+      - iana-tls-prime-groups
+      - rfc9846-groups-and-shares
+      - rfc8422-named-curves
+  - id: secp256r1-jwk-curve
+    scope:
+      entity: secp256r1
+    kind: definition
+    statement: For JWK key type EC, the crv field P-256 identifies the key subtype. A key declaration
+      alone cannot establish an operation.
+    evidence:
+      - iana-jwk-nist-curves
+      - rfc7518-jwk-key-types
+      - rfc7517-jwk-key-fields
 decisions:
   - id: secp256r1-ecdhe-crqc-decision
     scope:

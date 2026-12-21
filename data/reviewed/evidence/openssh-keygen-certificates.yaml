@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssh-keygen-certificates
+publisher: OpenBSD
+title: ssh-keygen(1) — OpenSSH authentication key utility
+url: https://man.openbsd.org/ssh-keygen.1#CERTIFICATES
+document_id: ssh-keygen(1)
+document_version: OpenBSD-current, December 19, 2026
+locator: CERTIFICATES, issuing host or user certificates with a separate CA key and the -s option.
+source_updated_at: 2026-12-19
+accessed_at: 2026-12-21T07:48:28Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

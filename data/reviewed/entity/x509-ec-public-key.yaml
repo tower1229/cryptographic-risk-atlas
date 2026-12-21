@@ -1,0 +1,29 @@
+schema_version: 0.6.0
+record_type: entity
+id: x509-ec-public-key
+name: X.509 elliptic curve public key
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 1.2.840.10045.2.1
+    facts:
+      - x509-ec-public-key-definition
+facts:
+  - id: x509-ec-public-key-definition
+    scope:
+      entity: x509-ec-public-key
+      protocol: X.509
+    kind: definition
+    statement: The id-ecPublicKey identifier denotes an EC subject key. Read the named curve from the
+      parameters and check key usage independently of the issuer signature.
+    evidence:
+      - rfc5480-ec-public-key-parameters
+      - rfc5280-certificate-fields
+decisions: []
+synonyms:
+  - id-ecPublicKey
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

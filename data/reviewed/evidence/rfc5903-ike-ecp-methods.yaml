@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5903-ike-ecp-methods
+publisher: RFC Editor
+title: Elliptic Curve Groups modulo a Prime (ECP Groups) for IKE and IKEv2
+url: https://www.rfc-editor.org/rfc/rfc5903.html
+document_id: RFC 5903
+document_version: RFC 5903
+locator: §§3, 5–6, group numbers and correspondence to NIST prime curves.
+source_published_at: 2010-06
+accessed_at: 2026-12-21T07:43:52Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8017-pkcs1-signature-oids
+publisher: RFC Editor
+title: "PKCS #1: RSA Cryptography Specifications Version 2.2"
+url: https://www.rfc-editor.org/rfc/rfc8017.html
+document_id: RFC 8017
+document_version: RFC 8017
+locator: Appendix A.2.4, sha384WithRSAEncryption and sha512WithRSAEncryption under pkcs-1.
+source_published_at: 2016-11
+accessed_at: 2026-12-21T07:43:53Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

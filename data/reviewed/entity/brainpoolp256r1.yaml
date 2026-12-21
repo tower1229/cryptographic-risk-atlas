@@ -12,6 +12,14 @@ identifiers:
     value: 1.3.36.3.3.2.8.1.1.7
     facts:
       - brainpoolp256r1-definition
+  - namespace: iana.tls-supported-groups
+    value: "31"
+    facts:
+      - brainpoolp256r1-named-group-registration
+  - namespace: iana.tls-supported-groups
+    value: brainpoolP256r1tls13
+    facts:
+      - brainpoolp256r1-named-group-registration
 facts:
   - id: brainpoolp256r1-definition
     scope:
@@ -21,4 +29,14 @@ facts:
       1.3.36.3.3.2.8.1.1.7. The identifier specifies domain parameters without selecting an operation.
     evidence:
       - rfc5639-brainpool-curves
+  - id: brainpoolp256r1-named-group-registration
+    scope:
+      entity: brainpoolp256r1
+    kind: definition
+    statement: The TLS group brainpoolP256r1tls13 has code 31. A client offer alone does not establish
+      which group the server selected.
+    evidence:
+      - iana-tls-brainpool-13-groups
+      - rfc8734-brainpool-namedgroups
+      - rfc9846-groups-and-shares
 decisions: []

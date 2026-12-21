@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5656-ecdsa-and-ecdh
+publisher: RFC Editor
+title: Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer
+url: https://www.rfc-editor.org/rfc/rfc5656.html
+document_id: RFC 5656
+document_version: RFC 5656
+locator: §§3–4, 6.1–6.3 and 10.1, ECDSA, ECDH, named NIST curves and hash selection.
+source_published_at: 2009-12
+accessed_at: 2026-12-21T07:43:52Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

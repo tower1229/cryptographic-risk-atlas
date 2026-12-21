@@ -1,0 +1,66 @@
+schema_version: 0.6.0
+record_type: entity
+id: x509-mldsa87-rsa3072-pss-sha512
+name: X.509 composite signature with ML-DSA-87 and RSA-3072 PSS
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 1.3.6.1.5.5.7.6.52
+    facts:
+      - x509-mldsa87-rsa3072-pss-sha512-definition
+facts:
+  - id: x509-mldsa87-rsa3072-pss-sha512-definition
+    scope:
+      entity: x509-mldsa87-rsa3072-pss-sha512
+      protocol: X.509
+    kind: definition
+    statement: The composite scheme pairs ML-DSA-87 with RSA-3072 PSS and uses SHA-512 for prehashing.
+      Check whether the OID identifies the subject key or the issuer signature.
+    evidence:
+      - iana-pkix-composite-mldsa
+      - rfc10073-composite-mldsa-oids
+      - rfc5280-certificate-fields
+  - id: x509-mldsa87-rsa3072-pss-sha512-component-ml-dsa-87
+    scope:
+      entity: x509-mldsa87-rsa3072-pss-sha512
+    evidence:
+      - iana-pkix-composite-mldsa
+      - rfc10073-composite-mldsa-oids
+      - rfc5280-certificate-fields
+    relation:
+      kind: component
+      target: ml-dsa-87
+      reuse: false
+      role: ML-DSA signature
+  - id: x509-mldsa87-rsa3072-pss-sha512-component-rsassa-pss
+    scope:
+      entity: x509-mldsa87-rsa3072-pss-sha512
+    evidence:
+      - iana-pkix-composite-mldsa
+      - rfc10073-composite-mldsa-oids
+      - rfc5280-certificate-fields
+    relation:
+      kind: component
+      target: rsassa-pss
+      reuse: false
+      role: RSA signature with a 3072-bit modulus
+  - id: x509-mldsa87-rsa3072-pss-sha512-component-sha-512
+    scope:
+      entity: x509-mldsa87-rsa3072-pss-sha512
+    evidence:
+      - iana-pkix-composite-mldsa
+      - rfc10073-composite-mldsa-oids
+      - rfc5280-certificate-fields
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Composite prehash
+decisions: []
+synonyms:
+  - id-MLDSA87-RSA3072-PSS-SHA512
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

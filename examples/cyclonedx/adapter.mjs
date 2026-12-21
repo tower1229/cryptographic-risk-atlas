@@ -21,7 +21,7 @@ const legacy = new Map([
 ]);
 for (const curve of ['secp256r1', 'secp384r1', 'secp521r1']) {
   legacy.set('EC-' + curve, { oid: '1.2.840.10045.2.1', id: curve, primitive: 'pke', curve,
-    scope: 'component', rfc: 5480 });
+    scope: 'component', oidEntity: 'x509-ec-public-key', rfc: 5480 });
 }
 
 function legacyPair(snapshot, pair, props, identifiers) {
@@ -32,7 +32,11 @@ function legacyPair(snapshot, pair, props, identifiers) {
   }
   if (fields.some((key) => props[key] !== pair[key]) ||
       !snapshot.entities.some((e) => e.id === pair.id)) return { status: 'partial' };
-  if (identifiers.some((id) => id.status === 'matched' && id.entityId !== pair.id)) return { status: 'conflict' };
+  // id-ecPublicKey denotes the key type. Only the matching legacy name and
+  // explicit curve parameter can identify the component checked above.
+  const [name, oid] = identifiers;
+  if ((name.status === 'matched' && name.entityId !== pair.id) ||
+      (oid.status === 'matched' && oid.entityId !== (pair.oidEntity ?? pair.id))) return { status: 'conflict' };
   if (identifiers.some((id) => !['matched', 'unrecognized'].includes(id.status))) return { status: 'unsupported' };
   return { status: 'matched', scope: pair.scope ?? 'entity', entityId: pair.id, route: 'cbomkit-pair',
     sources: ['https://github.com/cbomkit/cbomkit/blob/93c7997f3e07e46341d210697e59451aff6a4756/example/keycloak-cbom.json',

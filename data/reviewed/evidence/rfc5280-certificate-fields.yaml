@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5280-certificate-fields
+publisher: RFC Editor
+title: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile
+url: https://www.rfc-editor.org/rfc/rfc5280.html
+document_id: RFC 5280
+document_version: RFC 5280
+locator: §§4.1.1.2, 4.1.2.3 and 4.1.2.7, issuer signature algorithm and subject public key information.
+source_published_at: 2008-05
+accessed_at: 2026-12-21T07:43:51Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

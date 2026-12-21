@@ -136,8 +136,13 @@ test('selected protocols and proof systems preserve roles, options and documente
   assert.deepEqual(links('mtls', 'Client certificate'), ['x509']);
   assert.deepEqual(links('mtls', 'Certificate-bound token'), ['x509']);
   assert.equal(items.mtls.components[1].selection, 'optional');
-  assert.deepEqual(links('jwe', 'Key management · alg'), ['jose-a128kw', 'jose-a192kw', 'jose-a256kw', 'jose-rsa-oaep-256']);
-  assert.deepEqual(links('jwe', 'Content encryption · enc'), ['jose-a128gcm', 'jose-a192gcm', 'jose-a256gcm']);
+  assert.deepEqual(links('jwe', 'Key management · alg'), [
+    'jose-a128kw', 'jose-a192kw', 'jose-a256kw', 'jose-rsa-oaep-256', 'jose-rsa1-5', 'jose-rsa-oaep',
+    'jose-ecdh-es', 'jose-ecdh-es-a128kw', 'jose-ecdh-es-a192kw', 'jose-ecdh-es-a256kw',
+  ]);
+  assert.deepEqual(links('jwe', 'Content encryption · enc'), [
+    'jose-a128gcm', 'jose-a192gcm', 'jose-a256gcm', 'jose-a128cbc-hs256', 'jose-a192cbc-hs384', 'jose-a256cbc-hs512',
+  ]);
   assert.deepEqual(targets('cms'), ['cms-signed-data', 'cms-enveloped-data']);
   assert.equal(items['cms-enveloped-data'].components[0].selection, 'option');
   assert.deepEqual(targets('tls-sm4-gcm-sm3'), ['sm4', 'hkdf', 'sm3']);

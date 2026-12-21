@@ -141,6 +141,8 @@ test('legacy family OIDs cannot promote a component, primitive or family to a de
     const row = run(name, ec, { primitive: 'pke', curve });
     assert.equal(row.scope, 'component');
     assert.equal(row.entityId, curve);
+    assert.equal(row.identifiers[1].entityId, 'x509-ec-public-key');
+    assert.equal(row.identifiers[1].route, 'snapshot');
     assert.equal(row.risk, undefined);
     assert.equal(run(name, ec, { primitive: 'pke' }).status, 'partial');
     assert.equal(run(name, ec, { primitive: 'pke', curve: 'secp256k1' }).status, 'conflict');

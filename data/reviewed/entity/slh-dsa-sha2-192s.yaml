@@ -9,7 +9,11 @@ review:
   reviewer: Codex primary-source review of Muse collection
   imported_from: c16ee07
 specification_status: final
-identifiers: []
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.3.22
+    facts:
+      - slh-dsa-sha2-192s-algorithm-identifier
 facts:
   - id: slh-dsa-sha2-192s-sizes
     scope:
@@ -121,6 +125,17 @@ facts:
       private_key_size:
         eq: 96
         unit: bytes
+  - id: slh-dsa-sha2-192s-algorithm-identifier
+    scope:
+      entity: slh-dsa-sha2-192s
+    kind: definition
+    statement: The OID 2.16.840.1.101.3.4.3.22 identifies pure SLH-DSA-SHA2-192s. Check whether this
+      field describes a subject key or an issuer signature. Prehash variants have distinct
+      identifiers.
+    evidence:
+      - nist-csor-slh-dsa-oids
+      - rfc9909-slh-dsa-key-signature-oids
+      - rfc5280-certificate-fields
 decisions:
   - id: slh-dsa-sha2-192s-qs
     scope:

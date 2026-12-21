@@ -1,0 +1,43 @@
+schema_version: 0.6.0
+record_type: entity
+id: ikev2-ke-31
+name: IKEv2 key exchange with Curve25519
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.ikev2.ke
+    value: "31"
+    facts:
+      - ikev2-ke-31-definition
+facts:
+  - id: ikev2-ke-31-definition
+    scope:
+      entity: ikev2-ke-31
+      protocol: IKEv2
+    kind: definition
+    statement: Key exchange method 31 identifies Curve25519. Read the transform type and proposal
+      selection separately. Record the primary exchange or the additional slot where this method
+      appears.
+    evidence:
+      - iana-ikev2-xdh-methods
+      - rfc8031-ike-curve-methods
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+  - id: ikev2-ke-31-component-x25519
+    scope:
+      entity: ikev2-ke-31
+    evidence:
+      - iana-ikev2-xdh-methods
+      - rfc8031-ike-curve-methods
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+    relation:
+      kind: component
+      target: x25519
+      reuse: false
+      role: Key agreement
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

@@ -9,7 +9,11 @@ review:
   reviewer: Codex primary-source review of Muse collection
   imported_from: c16ee07
 specification_status: final
-identifiers: []
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.4.3
+    facts:
+      - ml-kem-1024-algorithm-identifier
 facts:
   - id: ml-kem-1024-parameter-set
     scope:
@@ -156,6 +160,16 @@ facts:
       shared_key_size:
         eq: 32
         unit: bytes
+  - id: ml-kem-1024-algorithm-identifier
+    scope:
+      entity: ml-kem-1024
+    kind: definition
+    statement: The OID 2.16.840.1.101.3.4.4.3 identifies the ML-KEM-1024 parameter set for key
+      encapsulation. Read it in the subject key field separately from the issuer signature.
+    evidence:
+      - nist-csor-ml-kem-oids
+      - rfc9935-ml-kem-key-oids
+      - rfc5280-certificate-fields
 decisions:
   - id: ml-kem-1024-qs
     scope:

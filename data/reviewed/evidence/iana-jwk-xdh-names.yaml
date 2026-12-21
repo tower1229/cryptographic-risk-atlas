@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-jwk-xdh-names
+publisher: IANA
+title: JSON Web Key Elliptic Curve
+url: https://www.iana.org/assignments/jose/jose.xml
+document_id: JSON Web Key Elliptic Curve
+document_version: Registry last updated 2026-11-16
+locator: registry[@id="web-key-elliptic-curve"]/record[value="X25519" or value="X448"]
+source_published_at: 2016-08-22
+accessed_at: 2026-12-21T07:36:01Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

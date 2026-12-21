@@ -16,9 +16,9 @@ registry completeness nor scanner accuracy.
 
 | Namespace | Inputs | Native | Additional exact | Primitive only | Unresolved | Reader profiles |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| asn1.oid | 8 | 2 | 6 | 0 | 0 | 3 |
+| asn1.oid | 8 | 7 | 1 | 0 | 0 | 3 |
 | iana.tls-cipher-suites | 6 | 5 | 1 | 0 | 0 | 0 |
-| iana.tls-supported-groups | 8 | 2 | 6 | 0 | 0 | 0 |
+| iana.tls-supported-groups | 8 | 8 | 0 | 0 | 0 | 0 |
 | iana.jose.alg | 4 | 4 | 0 | 0 | 0 | 1 |
 | cyclonedx | 9 | 0 | 5 | 1 | 3 | 2 |
 
@@ -51,8 +51,7 @@ snapshots. For raw declarations, retain the original input alongside the result.
 
 The linked registries are live. The fixed inputs stay local for offline replay.
 The original sample was reviewed on 2026-12-15 against the public export at
-`5aca2e0`. The table reflects the current export with native P-256 OID and HS256
-coverage.
+`5aca2e0`. The table reflects the current export, including the named TLS groups and the P-256, P-384, P-521 and ML-DSA OIDs.
 
 - [RFC 5480 §2.1.1.1](https://www.rfc-editor.org/rfc/rfc5480#section-2.1.1.1),
   [RFC 9881 §2](https://www.rfc-editor.org/rfc/rfc9881#section-2) and
@@ -75,7 +74,14 @@ Use `registryIdentifiers(snapshot)` for the registry and local inventory inputs,
 
 The local `inventory.rsa-modulus` spellings RSA-3072 and RSA-4096 describe the size in bits of the [RSA modulus](https://www.rfc-editor.org/rfc/rfc8017.html#section-3.1). The adapter stores the number in `declared.modulusBits` and navigates to RSA. `inventory.signature` maps RSA-PSS to [RSASSA-PSS](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.1). Keep an actual measurement and the operation separate.
 
-IANA PRF and encryption transform numbers use `iana.ikev2.prf` and `iana.ikev2.encr`. The JOSE fields `iana.jose.alg` and `iana.jose.enc` have different roles. Use the complete standard URI with `xml.signature-method`. These are reviewed snapshot identifiers.
+The [protocol sample](https://github.com/tower1229/cryptographic-risk-atlas/blob/master/docs/reviews/banking-protocol-identifiers.md) covers additional field/value pairs. Pass the namespace and value as separate strings. Keep leading zeros on hex inputs.
+
+- The adapter accepts a four-digit hexadecimal TLS group such as `0x11ec` only if the snapshot lists the corresponding decimal group. The two historical Kyber groups retain their original identities. Hex digits may use either case. A TLS signature scheme such as `0x080A` belongs to `iana.tls-signature-schemes`.
+- `iana.ssh.kex` handles the registered method name. Only `curve25519-sha256@libssh.org` and `sntrup761x25519-sha512@openssh.com` have explicit historical spellings. The adapter checks the corresponding record and evidence. `iana.ssh.pubkey` describes another field.
+- Use `iana.ikev2.ke`, `iana.ikev2.prf` and `iana.ikev2.encr` for key exchange, PRF and encryption transform IDs. Record each exchange slot separately.
+- Separate `iana.jose.alg` and `iana.jose.enc` from the JWK fields `iana.jose.kty` and `iana.jose.crv`. In certificates, record the source field and chain position of each `asn1.oid` observation.
+
+Use the complete standard URI with `xml.signature-method`. These are reviewed snapshot identifiers.
 
 The registry adapter adds `aws.payment.pin-format` for the four [online translation members](https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_TranslationIsoFormats.html) and `aws.payment.arpc-method` for the two [response selectors](https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_CryptogramAuthResponse.html). The result carries the declared format or method with its supporting fact IDs. Calling the native query with a general PIN label still works without inferring the API, direction or key. Format 2 is confined to offline IC card verification.
 

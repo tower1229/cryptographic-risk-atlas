@@ -4,7 +4,7 @@ import { boringRevision, engineeringIdentifiers, registryIdentifiers, resolveIde
 import { approvedDigest } from '../candidate/approved.mjs';
 import { isMain, jsonBytes, writeNewFile } from '../cli-files.mjs';
 import { assertPublicSnapshot } from '../export-public.mjs';
-import { displayName, selections } from '../site/topics.mjs';
+import { browseTerms, certificateCombinations, displayName, exchangeSummary, fieldLabel, hybridExchange, keyTypes, selections, tlsSignatures } from '../site/topics.mjs';
 import { scenarioTitles } from '../site/assessments.mjs';
 import { paymentGuide } from './payments.mjs';
 import { profiles, references, relationships } from './relationships.mjs';
@@ -12,30 +12,6 @@ import { profiles, references, relationships } from './relationships.mjs';
 const unique = values => [...new Set(values)];
 const group = (title, ids) => ({ title, items: typeof ids === 'string' ? ids.split(' ') : ids });
 const topic = name => selections.get(name);
-const titles = {
-  'aes-kw': 'AES-KW · Key wrap', 'aes-kwp': 'AES-KWP · Key wrap with padding',
-  'tls-aes-128-ccm-sha256': 'TLS 1.3 · AES-128-CCM + SHA-256',
-  'tls-aes-128-ccm-8-sha256': 'TLS 1.3 · AES-128-CCM-8 + SHA-256',
-  'tls-aes-256-gcm-sha384': 'TLS 1.3 · AES-256-GCM + SHA-384',
-  'tls-chacha20-poly1305-sha256': 'TLS 1.3 · ChaCha20-Poly1305 + SHA-256',
-  'ssh-rsa-sha2-256': 'SSH · RSA signature with SHA-256',
-  'ssh-rsa-sha2-512': 'SSH · RSA signature with SHA-512',
-  'ssh-ed25519': 'SSH · Ed25519 signature',
-  'ssh-rsa': 'SSH · RSA signature with SHA-1',
-  'tls-aes-128-gcm-sha256': 'TLS 1.3 · AES-128-GCM + SHA-256',
-  'tls-rsa-with-aes-256-cbc-sha': 'TLS 1.2 · RSA + AES-256-CBC + SHA-1',
-  'tls-ecdsa-secp256r1-sha256': 'TLS · ECDSA with P-256 and SHA-256',
-  'tls-rsa-pss-rsae-sha256': 'TLS · RSA-PSS with SHA-256',
-  'ssh-curve25519-sha256': 'SSH · X25519 + SHA-256',
-  'x509-sha256-with-rsa-encryption': 'X.509 · RSA PKCS #1 v1.5 + SHA-256',
-  'tdea-3des': 'Triple DES', 'tdea-2key': 'Two-key Triple DES', 'tdea-3key': 'Three-key Triple DES',
-  'tr-31': 'TR-31 key blocks', 'tr-34': 'TR-34 key distribution', 'x9-143': 'X9.143 key blocks',
-  'arqc': 'Authorization Request Cryptogram (ARQC)', 'arpc': 'Authorization Response Cryptogram (ARPC)',
-  'iso-9564': 'ISO 9564 · PIN management', 'dukpt': 'DUKPT · Per-transaction keys',
-  pbes1: 'PBES1 · Password-based encryption', pbes2: 'PBES2 · Password-based encryption',
-  pbmac1: 'PBMAC1 · Password-based MAC', spake2plus: 'SPAKE2+', srp: 'Secure Remote Password (SRP)',
-};
-for (const bits of [256, 384, 512]) titles['x509-ecdsa-with-sha' + bits] = 'X.509 · ECDSA + SHA-' + bits;
 // Plain language where the snapshot is a technical identifier or has only scoped decisions.
 const descriptions = {
   'rsa-1024-signature': ['RSA signatures with a 1024-bit modulus.', 'rsa-1024-sig-classical-strength'],
@@ -45,7 +21,7 @@ const descriptions = {
   'eddsa-signature-fips186': ['Edwards-Curve Digital Signature Algorithm in the FIPS 186 scope.', 'eddsa-signature-crqc'],
   'sha1-signature-hash': ['SHA-1 as the digest in a signature operation.', 'sha1-signature-collision-strength'],
   x25519: ['Diffie-Hellman function using Curve25519.', 'curve25519-definition'],
-  'ssh-rsa': ['The SSH signature method uses SHA-1. The same RSA key format also appears with SHA-2 methods.', 'ssh-rsa-signature-collision'],
+  'ssh-rsa': ['An ssh-rsa public key may be used with SHA-2. Check the selected signature method before attributing SHA-1.', 'ssh-rsa-public-key-format'],
   'jose-eddsa': ['The OKP key subtype selects the EdDSA variant.', 'jose-eddsa-key-subtype'],
   'jose-ed448': ['The fully specified Ed448 signature identifier for JWS.', 'jose-ed448-parameter-set'],
   'jose-rs384': ['JWS with RSASSA-PKCS1-v1_5 and SHA-384.', 'jose-rs384-binding'],
@@ -163,9 +139,15 @@ function navigation() {
     group('IPsec transforms', topic('IPsec transforms')),
     group('Payments and PINs', ['emv-issuer', 'pin-translation', ...topic('Card payments')]),
     group('Encryption and password schemes', 'hpke ecies pbes2 pbmac1 spake2plus srp pbes1'),
-    group('TLS methods and legacy versions', topic('TLS')),
+    group('TLS methods and legacy versions', topic('TLS').filter(id => !tlsSignatures.includes(id))),
+    group('TLS signature schemes', tlsSignatures),
     group('SSH methods', topic('SSH')),
-    group('Certificate and JWS identifiers', [...topic('Signatures & certificates').filter(id => id.startsWith('x509-')), ...topic('JOSE')]),
+    group('Certificate and JWS identifiers', [
+      ...topic('Signatures & certificates').filter(id => id.startsWith('x509-') && !certificateCombinations.includes(id)),
+      ...topic('JOSE').filter(id => !keyTypes.includes(id)),
+    ]),
+    group('X.509 composite signatures', certificateCombinations),
+    group('JSON Web Key types', keyTypes),
   ];
   return [
     { id: 'algorithms', title: 'Algorithms', groups: algorithms },
@@ -230,12 +212,6 @@ export function validateCatalog(catalog) {
   if (visited.size !== listed.length || visited.size !== Object.keys(items).length || new Set(listed).size !== listed.length) throw Error('Invalid navigation');
 }
 
-function nameOf(e) {
-  const suite = /^TLS_ECDHE_(RSA|ECDSA)_WITH_AES_(128|256)_GCM_SHA(256|384)$/.exec(e.name);
-  return suite ? 'TLS 1.2 · ECDHE + ' + suite[1] + ' · AES-' + suite[2] + '-GCM + SHA-' + suite[3]
-    : titles[e.id] ?? displayName(e);
-}
-
 export function buildCatalog(snapshot, digest) {
   const dimensions = navigation();
   const entities = new Map(snapshot.entities.map(e => [e.id, e]));
@@ -268,13 +244,19 @@ export function buildCatalog(snapshot, digest) {
     const item = items[id] = {
       id, dimension: d.id, group: g.title, entityId: synthetic ? null : id,
       kind: synthetic ? (profiles[id] ? 'profile' : 'implementation') : e.kind,
-      name: synthetic?.[0] ?? e.name, displayName: synthetic ? (titles[id] ?? synthetic[0]) : nameOf(e),
+      name: synthetic?.[0] ?? e.name, displayName: synthetic ? synthetic[0] : displayName(e),
       aliases: e?.synonyms ?? [], identifiers: [], components: [], usedBy: [], sourceIds: [],
       assessments: [], outcomes: [],
     };
     if (synthetic) {
       item.summary = synthetic[1];
       continue;
+    }
+    if (e.specification_status) item.specificationStatus = e.specification_status;
+    const registration = e.facts.find(f => f.id === id + '-registry' && f.kind === 'definition');
+    if (registration) {
+      item.registration = { statement: registration.statement, factId: registration.id, sourceIds: factSources(registration.id) };
+      item.sourceIds.push(...item.registration.sourceIds);
     }
     const guide = paymentGuide(id, factSources);
     if (guide) {
@@ -307,10 +289,15 @@ export function buildCatalog(snapshot, digest) {
         item.sourceIds.push(...factSources(definition.id));
       }
     }
+    const exchange = hybridExchange(e);
+    if (exchange) {
+      item.exchange = exchange;
+      item.summary = exchangeSummary(exchange) + (e.specification_status === 'draft' ? ' The group specification is a draft.' : '');
+    }
     if (id !== 'bls12-381') {
       item.identifiers = e.identifiers.map(({ namespace, value, facts }) => {
         item.sourceIds.push(...facts.flatMap(factSources));
-        return { namespace, value, facts };
+        return { namespace, value, facts, fieldLabel: fieldLabel(namespace) };
       });
       item.assessments = cases.get(id) ?? [];
       for (const group of Map.groupBy(item.assessments, a => a.scope.use + '/' + a.scope.property).values()) {
@@ -355,7 +342,7 @@ export function buildCatalog(snapshot, digest) {
       sources[key] = { title, publisher, version, locator, url };
       return key;
     });
-    item.identifiers.push({ ...input, origin: 'adapter', declared: result.declared, facts, sourceIds });
+    item.identifiers.push({ ...input, fieldLabel: fieldLabel(input.namespace), origin: 'adapter', declared: result.declared, facts, sourceIds });
     item.sourceIds.push(...sourceIds);
   }
   for (const input of engineeringIdentifiers()) {
@@ -398,9 +385,8 @@ export function buildCatalog(snapshot, digest) {
     item.assessmentState = !item.entityId ? 'navigation' : !item.assessments.length ? 'unassessed'
       : item.outcomes.every(status => status === 'to-confirm') ? 'open' : 'scoped';
     item.searchTerms = unique([item.name, item.displayName, ...item.aliases, ...spellings, ...(navigationTerms[item.id] ?? []),
-      ...(/^sha3-/.test(item.id) ? ['SHA-3'] : /^sha-(256|384|512)$/.test(item.id) ? ['SHA-2'] : []),
+      ...(item.entityId ? browseTerms(entities.get(item.entityId)) : []),
       ...item.identifiers.flatMap(i => [i.namespace, i.value]),
-      ...(item.kind === 'composite' && /^(ssh|tls)-/.test(item.id) ? ['Hybrid key exchange'] : []),
       ...item.components.flatMap(c => c.value ? [c.namespace, c.value] : [])]);
   }
   for (const d of dimensions) {

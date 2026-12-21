@@ -1,0 +1,49 @@
+schema_version: 0.6.0
+record_type: entity
+id: jose-a128cbc-hs256
+name: JWE content encryption with AES-128-CBC and HMAC-SHA-256
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.jose.enc
+    value: A128CBC-HS256
+    facts:
+      - jose-a128cbc-hs256-definition
+facts:
+  - id: jose-a128cbc-hs256-definition
+    scope:
+      entity: jose-a128cbc-hs256
+      protocol: JWE
+    kind: definition
+    statement: The JWE enc value combines AES-128-CBC with HMAC-SHA-256. The 256-bit content key is
+      split into two 128-bit keys. Check key management in alg.
+    evidence:
+      - iana-jwe-cbc-hmac
+      - rfc7518-jwe-cbc-hmac
+  - id: jose-a128cbc-hs256-component-aes-128
+    scope:
+      entity: jose-a128cbc-hs256
+    evidence:
+      - iana-jwe-cbc-hmac
+      - rfc7518-jwe-cbc-hmac
+    relation:
+      kind: component
+      target: aes-128
+      reuse: false
+      role: CBC encryption
+  - id: jose-a128cbc-hs256-component-hmac-sha256
+    scope:
+      entity: jose-a128cbc-hs256
+    evidence:
+      - iana-jwe-cbc-hmac
+      - rfc7518-jwe-cbc-hmac
+    relation:
+      kind: component
+      target: hmac-sha256
+      reuse: false
+      role: Authentication
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

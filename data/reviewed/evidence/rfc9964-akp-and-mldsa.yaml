@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9964-akp-and-mldsa
+publisher: RFC Editor
+title: ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)
+url: https://www.rfc-editor.org/rfc/rfc9964.html
+document_id: RFC 9964
+document_version: RFC 9964
+locator: §§3, 5 and 8.1, AKP, the three ML-DSA algorithm names and JOSE registrations.
+source_published_at: 2026-05
+accessed_at: 2026-12-21T07:43:20Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

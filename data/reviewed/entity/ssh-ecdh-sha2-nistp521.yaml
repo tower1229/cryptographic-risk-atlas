@@ -1,0 +1,64 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-ecdh-sha2-nistp521
+name: SSH key exchange with P-521 and SHA-512
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.ssh.kex
+    value: ecdh-sha2-nistp521
+    facts:
+      - ssh-ecdh-sha2-nistp521-definition
+facts:
+  - id: ssh-ecdh-sha2-nistp521-definition
+    scope:
+      entity: ssh-ecdh-sha2-nistp521
+      protocol: SSH
+    kind: definition
+    statement: This SSH method uses ECDH on P-521 and SHA-512 for the exchange hash. Inspect the
+      negotiated method separately from authentication.
+    evidence:
+      - iana-ssh-ecdh-methods
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+  - id: ssh-ecdh-sha2-nistp521-component-ecdh
+    scope:
+      entity: ssh-ecdh-sha2-nistp521
+    evidence:
+      - iana-ssh-ecdh-methods
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: ecdh
+      reuse: false
+      role: Key agreement
+  - id: ssh-ecdh-sha2-nistp521-component-secp521r1
+    scope:
+      entity: ssh-ecdh-sha2-nistp521
+    evidence:
+      - iana-ssh-ecdh-methods
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: secp521r1
+      reuse: false
+      role: Key exchange curve
+  - id: ssh-ecdh-sha2-nistp521-component-sha-512
+    scope:
+      entity: ssh-ecdh-sha2-nistp521
+    evidence:
+      - iana-ssh-ecdh-methods
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Exchange hash
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

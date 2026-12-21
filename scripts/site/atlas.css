@@ -414,3 +414,9 @@ figure {
 }
 aside .spelling { margin-bottom: .75rem; }
 .part small { flex: 1 0 100%; font: 13px/1.45 system-ui, sans-serif; }
+
+.sector .variant { font: 400 13.5px system-ui; fill: var(--dim); }
+.matrix-row .variant { display: block; margin-top: 3px; font: 400 .92em system-ui; }
+aside h2 { font-size: clamp(30px, 3vw, 37px); text-wrap: balance; }
+aside .exchange dl { font-size: 13px; line-height: 1.45; padding: 12px; gap: 7px 12px; }
+aside .exchange p { font-size: 14px; }

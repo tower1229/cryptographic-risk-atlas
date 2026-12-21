@@ -40,6 +40,15 @@ facts:
     statement: RFC 8731 identifies curve25519-sha256@libssh.org as the same SSH key exchange method.
     evidence:
       - rfc8731-ssh-curve25519-sha256
+  - id: ssh-curve25519-sha256-implementation-name
+    scope:
+      entity: ssh-curve25519-sha256
+      protocol: SSH
+    kind: definition
+    statement: The historical spelling curve25519-sha256@libssh.org refers to the same SSH exchange as
+      curve25519-sha256. This is an implementation name outside the IANA list.
+    evidence:
+      - rfc8731-ssh-curve25519-sha256
 decisions: []
 notes:
   - scope:

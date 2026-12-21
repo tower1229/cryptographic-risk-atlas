@@ -1,0 +1,51 @@
+schema_version: 0.6.0
+record_type: entity
+id: x509-sha512-with-rsa-encryption
+name: X.509 RSA signature with SHA-512
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 1.2.840.113549.1.1.13
+    facts:
+      - x509-sha512-with-rsa-encryption-definition
+facts:
+  - id: x509-sha512-with-rsa-encryption-definition
+    scope:
+      entity: x509-sha512-with-rsa-encryption
+      protocol: X.509
+    kind: definition
+    statement: "The issuer signs with RSA PKCS #1 v1.5 and SHA-512. Read the subject key type and
+      modulus size separately."
+    evidence:
+      - rfc8017-pkcs1-signature-oids
+      - rfc5280-certificate-fields
+  - id: x509-sha512-with-rsa-encryption-component-rsassa-pkcs1-v1-5
+    scope:
+      entity: x509-sha512-with-rsa-encryption
+    evidence:
+      - rfc8017-pkcs1-signature-oids
+      - rfc5280-certificate-fields
+    relation:
+      kind: component
+      target: rsassa-pkcs1-v1-5
+      reuse: false
+      role: Issuer signature
+  - id: x509-sha512-with-rsa-encryption-component-sha-512
+    scope:
+      entity: x509-sha512-with-rsa-encryption
+    evidence:
+      - rfc8017-pkcs1-signature-oids
+      - rfc5280-certificate-fields
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Signature hash
+decisions: []
+synonyms:
+  - sha512WithRSAEncryption
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

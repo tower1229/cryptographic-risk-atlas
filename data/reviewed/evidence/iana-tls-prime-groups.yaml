@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-tls-prime-groups
+publisher: IANA
+title: TLS Supported Groups
+url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xml
+document_id: TLS Supported Groups
+document_version: Registry last updated 2026-11-05
+locator: registry[@id="tls-parameters-8"]/record[value="23" or value="24" or value="25"]
+accessed_at: 2026-12-21T07:36:01Z
+reviewed_at: 2026-12-21T07:56:04.244Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

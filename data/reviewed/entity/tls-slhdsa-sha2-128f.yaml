@@ -1,0 +1,53 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-slhdsa-sha2-128f
+name: TLS signature with SLH-DSA-SHA2-128f
+kind: registry_mapping
+review_status: reviewed
+specification_status: draft
+identifiers:
+  - namespace: iana.tls-signature-schemes
+    value: slhdsa_sha2_128f
+    facts:
+      - tls-slhdsa-sha2-128f-definition
+  - namespace: iana.tls-signature-schemes
+    value: "0x0912"
+    facts:
+      - tls-slhdsa-sha2-128f-definition
+facts:
+  - id: tls-slhdsa-sha2-128f-definition
+    scope:
+      entity: tls-slhdsa-sha2-128f
+      protocol: TLS 1.3
+    kind: definition
+    statement: The registered scheme identifies SLH-DSA-SHA2-128f. IANA cites an expired draft. A
+      signature list entry does not establish use of the scheme.
+    evidence:
+      - iana-tls-slhdsa-schemes
+      - draft-tls-slhdsa-01
+      - rfc9846-signature-schemes
+  - id: tls-slhdsa-sha2-128f-component-slh-dsa-sha2-128f
+    scope:
+      entity: tls-slhdsa-sha2-128f
+    evidence:
+      - iana-tls-slhdsa-schemes
+      - draft-tls-slhdsa-01
+      - rfc9846-signature-schemes
+    relation:
+      kind: component
+      target: slh-dsa-sha2-128f
+      reuse: false
+      role: Signature parameter set
+  - id: tls-slhdsa-sha2-128f-registry
+    scope:
+      entity: tls-slhdsa-sha2-128f
+      protocol: TLS 1.3
+    kind: definition
+    statement: IANA lists slhdsa_sha2_128f as SignatureScheme 0x0912 with Recommended set to N. The
+      registry flag is independent of actual use and risk assessments.
+    evidence:
+      - iana-tls-slhdsa-schemes
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.

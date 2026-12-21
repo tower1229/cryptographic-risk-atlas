@@ -3,7 +3,23 @@ record_type: entity
 id: x448
 name: X448
 kind: scheme
-identifiers: []
+identifiers:
+  - namespace: iana.tls-supported-groups
+    value: "30"
+    facts:
+      - x448-named-group-registration
+  - namespace: iana.tls-supported-groups
+    value: x448
+    facts:
+      - x448-named-group-registration
+  - namespace: asn1.oid
+    value: 1.3.101.111
+    facts:
+      - x448-algorithm-identifier
+  - namespace: iana.jose.crv
+    value: X448
+    facts:
+      - x448-jwk-curve
 facts:
   - id: x448-definition
     scope:
@@ -26,6 +42,35 @@ facts:
     evidence:
       - rfc7748-x448-dh
       - proos-zalka-ecdlp
+  - id: x448-named-group-registration
+    scope:
+      entity: x448
+    kind: definition
+    statement: The TLS group x448 has code 30. A client offer alone does not establish which group the
+      server selected.
+    evidence:
+      - iana-tls-montgomery-groups
+      - rfc9846-groups-and-shares
+      - rfc8422-named-curves
+  - id: x448-algorithm-identifier
+    scope:
+      entity: x448
+    kind: definition
+    statement: The OID 1.3.101.111 identifies a key for X448 key agreement. Inspect the subject public
+      key field separately from the certificate signature.
+    evidence:
+      - rfc8410-curve-public-keys
+      - rfc5280-certificate-fields
+  - id: x448-jwk-curve
+    scope:
+      entity: x448
+    kind: definition
+    statement: For JWK key type OKP, the crv field X448 identifies the key subtype. A key declaration
+      alone cannot establish an operation.
+    evidence:
+      - iana-jwk-xdh-names
+      - rfc8037-okp-subtypes
+      - rfc7517-jwk-key-fields
 decisions:
   - id: x448-crqc-decision
     scope:

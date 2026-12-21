@@ -1,0 +1,49 @@
+schema_version: 0.6.0
+record_type: entity
+id: jose-ecdh-es-a128kw
+name: JWE key agreement with ECDH and AES-128 key wrap
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.jose.alg
+    value: ECDH-ES+A128KW
+    facts:
+      - jose-ecdh-es-a128kw-definition
+facts:
+  - id: jose-ecdh-es-a128kw-definition
+    scope:
+      entity: jose-ecdh-es-a128kw
+      protocol: JWE
+    kind: definition
+    statement: ECDH-ES derives an AES-128 key to unwrap the content encryption key. Inspect the key
+      parameters for the curve and enc for content encryption.
+    evidence:
+      - iana-jwe-ecdh-es
+      - rfc7518-jwe-ecdh-es
+  - id: jose-ecdh-es-a128kw-component-ecdh
+    scope:
+      entity: jose-ecdh-es-a128kw
+    evidence:
+      - iana-jwe-ecdh-es
+      - rfc7518-jwe-ecdh-es
+    relation:
+      kind: component
+      target: ecdh
+      reuse: false
+      role: Key agreement
+  - id: jose-ecdh-es-a128kw-component-jose-a128kw
+    scope:
+      entity: jose-ecdh-es-a128kw
+    evidence:
+      - iana-jwe-ecdh-es
+      - rfc7518-jwe-ecdh-es
+    relation:
+      kind: component
+      target: jose-a128kw
+      reuse: false
+      role: Key wrapping
+decisions: []
+review:
+  reviewed_at: 2026-12-21T07:56:04.244Z
+  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
