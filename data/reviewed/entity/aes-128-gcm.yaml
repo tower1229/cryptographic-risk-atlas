@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: aes-128-gcm
+name: AES-128-GCM
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:43:22.047Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers:
+  - namespace: asn1.oid
+    value: 2.16.840.1.101.3.4.1.6
+    facts:
+      - aes-128-gcm-definition
+synonyms:
+  - id-aes128-GCM
+facts:
+  - id: aes-128-gcm-definition
+    scope:
+      entity: aes-128-gcm
+    kind: definition
+    statement: RFC 5084 assigns id-aes128-GCM to AES-GCM with a 128-bit key. The identifier does not establish
+      runtime parameter values.
+    evidence:
+      - rfc5084-aes256-gcm-identifier
+decisions: []

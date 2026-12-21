@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: curve448
+name: Curve448
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+facts:
+  - id: curve448-definition
+    scope:
+      entity: curve448
+    kind: definition
+    statement: RFC 7748 defines Curve448 as a Montgomery curve. X448 denotes a function using this curve. A curve
+      name by itself does not identify a negotiated method.
+    evidence:
+      - rfc7748-x448-dh
+decisions: []

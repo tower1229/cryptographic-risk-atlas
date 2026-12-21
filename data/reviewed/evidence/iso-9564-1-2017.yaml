@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iso-9564-1-2017
+publisher: ISO
+title: "Financial services — Personal Identification Number (PIN) management and security — Part 1: Basic
+  principles and requirements for PINs in card-based systems"
+url: https://www.iso.org/standard/68669.html
+document_id: ISO 9564-1:2017
+document_version: 2017 edition
+locator: Abstract, retail banking verification and issuer and interchange environments.
+source_published_at: "2017"
+accessed_at: 2026-12-21T02:42:24.504Z
+reviewed_at: 2026-12-21T02:42:24.504Z
+review_status: reviewed
+specification_status: final
+license_note: Original catalogue summary. See the publisher for the source text and applicable terms.

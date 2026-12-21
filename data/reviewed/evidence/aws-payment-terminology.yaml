@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-payment-terminology
+publisher: Amazon Web Services
+title: Industry terminology
+url: https://docs.aws.amazon.com/payment-cryptography/latest/userguide/terminology.html
+document_id: AWS Payment Cryptography User Guide
+document_version: Live guide consulted 2026-12-21
+locator: Entries DUKPT, TR-31 and X9.143. Key management variants and key block terminology.
+accessed_at: 2026-12-21T02:42:24.504Z
+reviewed_at: 2026-12-21T02:42:24.504Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original catalogue summary. See the publisher for the source text and applicable terms.

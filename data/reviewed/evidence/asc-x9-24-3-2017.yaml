@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: asc-x9-24-3-2017
+publisher: ASC X9 via ANSI
+title: "Retail Financial Services Symmetric Key Management - Part 3: Derived Unique Key Per Transaction"
+url: https://webstore.ansi.org/standards/ascx9/ANSIX9242017-1665702
+document_id: ANSI X9.24-3-2017
+document_version: 2017 edition
+locator: Public abstract, AES DUKPT device and transaction keys.
+source_published_at: "2017"
+accessed_at: 2026-12-21T02:42:24.504Z
+reviewed_at: 2026-12-21T02:42:24.504Z
+review_status: reviewed
+specification_status: final
+license_note: Original catalogue summary. See the publisher for the source text and applicable terms.

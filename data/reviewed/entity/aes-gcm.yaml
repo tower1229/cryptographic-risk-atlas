@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: aes-gcm
+name: AES-GCM
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:43:22.047Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+facts:
+  - id: aes-gcm-definition
+    scope:
+      entity: aes-gcm
+    kind: definition
+    statement: RFC 5084 defines distinct CMS identifiers for AES-GCM with 128, 192 and 256 bit keys. The generic
+      mode name does not specify a key size or the encoding of parameters.
+    evidence:
+      - rfc5084-aes256-gcm-identifier
+decisions: []

@@ -1,10 +1,11 @@
 // Editorial shortcuts, independent of the approved entity kinds and risk scopes.
 // Each entry is an existing record. A grouping never authorizes a projection.
 const topics = {
-  'Curves & groups': 'secp256r1 secp384r1 secp521r1 edwards25519 edwards448 secp256k1 bls12-381',
+  'Curves & groups': 'secp256r1 secp384r1 secp521r1 edwards25519 edwards448 secp256k1 bls12-381 curve25519 curve448 curve-sm2 brainpoolp256r1 brainpoolp384r1 brainpoolp512r1 bn254',
+  'Card payments': 'tr-31 x9-143 tr-34 dukpt aes-dukpt iso-9564 iso-9564-1 iso-pin-block-0 iso-pin-block-1 iso-pin-block-3 iso-pin-block-4 arqc arpc',
   'Signatures & certificates': 'rsa rsa-1024-signature rsa-2048-signature rsa-signatures rsassa-pss rsassa-pkcs1-v1-5 ecdsa-signature-fips186 eddsa-signature-fips186 rfc8032-ed25519 rfc8032-ed448 x509-sha256-with-rsa-encryption sha1-signature-hash',
   'Key exchange & transport': 'dh ffc-dh-modp-2048 ecdh x25519 x448 rsa-2048 rsa-key-establishment rsaes-oaep hpke',
-  'Encryption': 'aes-128 aes-192 aes-256 aes-256-gcm chacha20 des-single tdea-3des tdea-2key tdea-3key',
+  'Encryption': 'aes-128 aes-192 aes-256 aes-gcm aes-128-gcm aes-192-gcm aes-256-gcm chacha20 des-single tdea-3des tdea-2key tdea-3key',
   'Hashes & MACs': 'sha-1 sha-256 sha-384 sha-512 sha3-256 sha3-384 sha3-512 md5 hmac hmac-sha256 cmac poly1305',
   'Key derivation & randomness': 'hkdf pbkdf2 pbes2 sp800-108 sp800-56c argon2 scrypt bcrypt ctr-drbg hash-drbg hmac-drbg',
   'TLS': 'tls-1-0 tls-1-1 tls-ecdhe-rsa-with-aes-128-gcm-sha256 tls-ecdhe-rsa-with-aes-256-gcm-sha384 tls-ecdhe-ecdsa-with-aes-128-gcm-sha256 tls-ecdhe-ecdsa-with-aes-256-gcm-sha384 tls-aes-128-gcm-sha256 tls-rsa-with-aes-256-cbc-sha tls-ecdsa-secp256r1-sha256 tls-rsa-pss-rsae-sha256 tls-x25519mlkem768 tls-secp256r1mlkem768 tls-secp384r1mlkem1024',

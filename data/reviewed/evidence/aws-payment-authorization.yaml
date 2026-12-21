@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-payment-authorization
+publisher: Amazon Web Services
+title: VerifyAuthRequestCryptogram
+url: https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_VerifyAuthRequestCryptogram.html
+document_id: AWS Payment Cryptography Data Plane / VerifyAuthRequestCryptogram
+document_version: Live API reference consulted 2026-12-21
+locator: Operation summary, ARQC verification and optional response methods ARPC_METHOD_1 and ARPC_METHOD_2.
+accessed_at: 2026-12-21T02:42:24.504Z
+reviewed_at: 2026-12-21T02:42:24.504Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original catalogue summary. See the publisher for the source text and applicable terms.

@@ -154,6 +154,12 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(browse(catalogue, 'prime256v1', '0', 'configuration').length, 1);
   assert.equal(browse(catalogue, 'prime256v1', '0', 'scheme').length, 0);
   assert.equal(browse(catalogue, '', String(selections.size)).length, 5);
+  assert.equal(browse(catalogue, 'DUKPT', '1').length, 2);
+  assert.equal(browse(catalogue, 'bn254', '0').length, 1);
+  const java = browse(catalogue, 'jca.signature SHA256withRSA', String(selections.size + 1));
+  assert.equal(java.length, 1);
+  assert.equal(java[0].hint.hidden, false);
+  assert.match(java[0].dataset.native, /^rsassa-pkcs1-v1-5 /);
   assert.equal(browse(catalogue, 'SSH hybrid').length, 4);
   assert.equal(browse(catalogue, 'mlkem768x25519-sha256').length, 1);
   assert.match(catalogue, /Ed25519 · RFC 8032/);

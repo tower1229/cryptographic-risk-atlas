@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: iso-9564
+name: ISO 9564
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+facts:
+  - id: iso-9564-definition
+    scope:
+      entity: iso-9564
+    kind: definition
+    statement: ISO 9564-1:2017 addresses cardholder PIN management in retail banking. The family name alone leaves
+      the part, PIN block format and encryption mechanism open.
+    evidence:
+      - iso-9564-1-2017
+decisions: []

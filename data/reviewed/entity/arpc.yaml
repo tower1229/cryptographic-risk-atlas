@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: arpc
+name: ARPC
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+synonyms:
+  - Authorization Response Cryptogram
+facts:
+  - id: arpc-definition
+    scope:
+      entity: arpc
+      protocol: AWS Payment Cryptography
+    kind: definition
+    statement: AWS Payment Cryptography can produce an Authorization Response Cryptogram during request
+      verification. The name alone does not select response method 1 or 2.
+    evidence:
+      - aws-payment-authorization
+decisions: []

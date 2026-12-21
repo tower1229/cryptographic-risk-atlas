@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: asc-x9-143-2022
+publisher: ASC X9 via ANSI
+title: Retail Financial Services Interoperable Secure Key Block Specification
+url: https://webstore.ansi.org/standards/ascx9/ansix91432022
+document_id: ANSI X9.143-2022
+document_version: 2022 edition
+locator: Public abstract, key block contents.
+source_published_at: "2022"
+accessed_at: 2026-12-21T02:42:24.504Z
+reviewed_at: 2026-12-21T02:42:24.504Z
+review_status: reviewed
+specification_status: final
+license_note: Original catalogue summary. See the publisher for the source text and applicable terms.

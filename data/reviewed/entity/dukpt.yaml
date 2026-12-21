@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: dukpt
+name: DUKPT
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+synonyms:
+  - Derived Unique Key Per Transaction
+facts:
+  - id: dukpt-definition
+    scope:
+      entity: dukpt
+    kind: definition
+    statement: Derived Unique Key Per Transaction is a payment key management approach. The unqualified name
+      leaves the cipher variant open.
+    evidence:
+      - aws-payment-terminology
+      - asc-x9-24-3-2017
+decisions: []

@@ -2,7 +2,7 @@ import { displayName, selections } from './topics.mjs';
 import { assessmentGroups } from './assessments.mjs';
 import { atlas, coverage } from './atlas.mjs';
 import { esc } from './escape.mjs';
-import { fixedIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
+import { engineeringIdentifiers, fixedIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
 import { benchmark } from '../../examples/identifiers/benchmark.mjs';
 
 const repo = 'https://github.com/tower1229/cryptographic-risk-atlas';
@@ -91,7 +91,10 @@ function crosswalks(snapshot) {
 
 function catalogue(entities, byId, external) {
   const openssl = entities.filter(e => e.identifiers.some(i => i.namespace === 'openssl.cipher'));
-  const topics = [...selections, ['OpenSSL cipher names', openssl.map(e => e.id)]];
+  const namespaces = new Set([...engineeringIdentifiers()].map(i => i.namespace));
+  const software = [...external].filter(([, rows]) => rows.some(r => namespaces.has(r.input.namespace)));
+  const topics = [...selections, ['OpenSSL cipher names', openssl.map(e => e.id)],
+    ['Engineering identifiers', software.map(([id]) => id)]];
   return heading('Risk catalogue', 'Find an algorithm, curve or protocol by name, alias or identifier. Explore <a href="entities/secp256r1.html">P-256</a>, <a href="entities/ssh-mlkem768x25519-sha256.html">SSH hybrid key exchange</a> or <a href="entities/ml-kem-768.html">ML-KEM-768</a>.') +
     filters('Search names, identifiers or aliases', entities.length, topics) +
     '<p class="scope-note">Topics are curated selections. Counts include projected assessments. Open a record to check the use and conditions.</p>' +
@@ -136,8 +139,8 @@ function detail(e, decisions, revision, names, external = []) {
   const parts = e.facts.filter(f => f.relation?.kind === 'component');
   return `<a href="../index.html">← Catalogue</a><h1>${esc(displayName(e))}</h1>${identity(e)}
     ${external.length ? `<details><summary>External identifier crosswalk · ${external.length}</summary>
-      <p>These search aids come from the identifier adapter, outside the approved snapshot. Declared parameters are unverified.</p>
-      ${list(external, ({ input, sources }) => `<a class="cite" href="${esc(sources[0])}">${esc(input.namespace)} · ${esc(input.value)} ↗</a>`)}</details>` : ''}
+      <p>These search aids come from the identifier adapter, outside the approved snapshot. Names alone cannot establish installed support, runtime use or measured parameters.</p>
+      ${list(external, ({ input, sources, declared }) => `<a class="cite" href="${esc(sources[0])}">${esc(input.namespace)} · ${esc(input.value)}${declared.digestAlgorithm ? ' · ' + esc(declared.digestAlgorithm) : ''} ↗</a>`)}</details>` : ''}
     <p><a href="../compare.html#left=${e.id}">Compare this entity →</a>
       ${e.kind === 'composite' ? ` · <a href="../atlas.html#${e.id}">Explore in Atlas →</a>` : ''}</p>
     ${links(e, 'entity', revision)}

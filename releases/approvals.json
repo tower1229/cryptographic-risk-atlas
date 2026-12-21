@@ -35,6 +35,12 @@
       "after_sha256": "d10ef48fcf6b61614e4ea27f3ab1e200031697a7bf40a749fa17554d89f86af1",
       "receipt": "pm-data-review.review.json",
       "receipt_sha256": "cc3fb00c04bd3134cc862ab33024f1ea9f9480b03ac263cb31d8d29dab349d25"
+    },
+    {
+      "before_commit": "10eefcaaf1850e7227bbca2ff4ab4cfde29b2ecdef77b5211ca8b9a023f0a016",
+      "after_sha256": "9c84f884637c7fd0fd9921e8df9d6d2086fc1dea67d528a4e18651eb0e054860",
+      "receipt": "banking-identities.review.json",
+      "receipt_sha256": "4a797b844e81de358b2d2ad334d839f50d52c460542a0f74b155b26d489e4a5a"
     }
   ]
 }

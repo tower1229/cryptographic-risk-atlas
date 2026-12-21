@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: tr-34
+name: TR-34
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+synonyms:
+  - ASC X9 TR 34-2012
+facts:
+  - id: tr-34-definition
+    scope:
+      entity: tr-34
+    kind: definition
+    statement: ASC X9 TR 34-2012 describes distribution of symmetric keys between devices using asymmetric
+      techniques. The short name leaves the edition and transport profile unspecified.
+    evidence:
+      - asc-x9-tr34-2012
+decisions: []

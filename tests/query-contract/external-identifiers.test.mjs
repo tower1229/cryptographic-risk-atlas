@@ -72,3 +72,36 @@ test('no namespace fallback, key-size defaults, missing targets or conflicting c
   const conflict = { id: 'another-target', identifiers: [input] };
   assert.equal(resolveIdentifier({ ...snapshot, entities: [...snapshot.entities, conflict] }, input).status, 'ambiguous');
 });
+
+test('engineering labels preserve exact namespaces and only declared parameters', () => {
+  const cases = [
+    ['jca.signature', 'SHA256withRSA', 'rsassa-pkcs1-v1-5', 'SHA-256'],
+    ['jca.signature', 'RSASSA-PSS', 'rsassa-pss'],
+    ['jca.mac', 'HmacSHA256', 'hmac-sha256'],
+    ['jca.cipher', 'AES/GCM/NoPadding', 'aes-gcm'],
+    ['pkcs11.mechanism', 'CKM_RSA_PKCS_PSS', 'rsassa-pss'],
+    ['pkcs11.mechanism', 'CKM_SHA256_RSA_PKCS', 'rsassa-pkcs1-v1-5', 'SHA-256'],
+    ['pkcs11.mechanism', 'CKM_SHA256_HMAC', 'hmac-sha256'],
+    ['pkcs11.mechanism', 'CKM_AES_GCM', 'aes-gcm'],
+    ['openssl.evp.cipher', 'AES-128-GCM', 'aes-128-gcm'],
+    ['openssl.evp.cipher', 'AES-192-GCM', 'aes-192-gcm'],
+    ['openssl.evp.cipher', 'AES-256-GCM', 'aes-256-gcm'],
+    ['go.package', 'crypto/ecdsa', 'ecdsa-signature-fips186'],
+    ['go.symbol', 'crypto/sha256.Sum256', 'sha-256'],
+    ['bc.class', 'org.bouncycastle.crypto.digests.SHA256Digest', 'sha-256'],
+  ];
+  for (const [namespace, value, id, digestAlgorithm] of cases) {
+    const result = resolveIdentifier(snapshot, { namespace, value });
+    assert.equal(result.route, 'adapter', value);
+    assert.equal(result.entityId, id, value);
+    assert.equal(result.scope, 'entity');
+    assert.match(result.sources[0], /^https:\/\//);
+    assert.deepEqual(result.declared, digestAlgorithm ? { digestAlgorithm } : {});
+    assert.equal(resolveIdentifier(snapshot, { namespace: 'unknown', value }).status, 'unrecognized');
+    assert.equal(lookup(snapshot, value, namespace).identification, 'unrecognized');
+  }
+  for (const [namespace, value] of [['go.package', 'crypto/sha256'], ['pkcs11.mechanism', 'CKM_RSA_PKCS'],
+    ['openssl.cipher', 'AES-128-GCM'], ['jca.signature', 'SHA256withRSAandMGF1']]) {
+    assert.equal(resolveIdentifier(snapshot, { namespace, value }).status, 'unrecognized');
+  }
+});

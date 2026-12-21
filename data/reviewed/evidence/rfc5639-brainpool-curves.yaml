@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5639-brainpool-curves
+publisher: RFC Editor
+title: Elliptic Curve Cryptography (ECC) Brainpool Standard Curves and Curve Generation
+url: https://www.rfc-editor.org/rfc/rfc5639.html
+document_id: RFC 5639
+document_version: March 2010, Informational
+locator: §§3.4, 3.6, 3.7 and 4.1, r1 domain parameters and versionOne object identifiers for 256, 384 and 512 bits.
+source_published_at: 2010-03
+accessed_at: 2026-12-21T02:42:24.504Z
+reviewed_at: 2026-12-21T02:42:24.504Z
+review_status: reviewed
+specification_status: final
+license_note: Original catalogue summary. See the publisher for the source text and applicable terms.

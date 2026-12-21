@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: aes-dukpt
+name: AES DUKPT
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+synonyms:
+  - ANSI X9.24-3-2017
+facts:
+  - id: aes-dukpt-definition
+    scope:
+      entity: aes-dukpt
+    kind: definition
+    statement: ANSI X9.24-3-2017 describes AES DUKPT with an initial key per device and working keys per
+      transaction. The algorithm name does not specify which transaction operation uses the key.
+    evidence:
+      - asc-x9-24-3-2017
+decisions: []

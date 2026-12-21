@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: arqc
+name: ARQC
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+synonyms:
+  - Authorization Request Cryptogram
+facts:
+  - id: arqc-definition
+    scope:
+      entity: arqc
+      protocol: AWS Payment Cryptography
+    kind: definition
+    statement: AWS Payment Cryptography verifies an Authorization Request Cryptogram for chip card authorization.
+      The acronym alone leaves the scheme and key derivation profile open.
+    evidence:
+      - aws-payment-authorization
+decisions: []

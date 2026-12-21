@@ -52,7 +52,38 @@ function parseCycloneDX(value, primitive) {
   return { status: 'unrecognized' };
 }
 
+// Exact engineering labels only. Sources define spellings, never runtime support.
+const java = 'https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html';
+const tokenGuide = 'https://docs.oracle.com/en/java/javase/21/security/pkcs11-reference-guide1.html';
+const bc = 'https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/';
+const gcm = 'https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/';
+const engineering = [
+  ['jca.signature', 'SHA256withRSA', 'rsassa-pkcs1-v1-5', java, { digestAlgorithm: 'SHA-256' }],
+  ['jca.signature', 'RSASSA-PSS', 'rsassa-pss', java],
+  ['jca.mac', 'HmacSHA256', 'hmac-sha256', java],
+  ['jca.cipher', 'AES/GCM/NoPadding', 'aes-gcm', java],
+  ['pkcs11.mechanism', 'CKM_RSA_PKCS_PSS', 'rsassa-pss', tokenGuide],
+  ['pkcs11.mechanism', 'CKM_SHA256_RSA_PKCS', 'rsassa-pkcs1-v1-5', tokenGuide, { digestAlgorithm: 'SHA-256' }],
+  ['pkcs11.mechanism', 'CKM_SHA256_HMAC', 'hmac-sha256', tokenGuide],
+  ['pkcs11.mechanism', 'CKM_AES_GCM', 'aes-gcm', tokenGuide],
+  ['openssl.evp.cipher', 'AES-128-GCM', 'aes-128-gcm', gcm],
+  ['openssl.evp.cipher', 'AES-192-GCM', 'aes-192-gcm', gcm],
+  ['openssl.evp.cipher', 'AES-256-GCM', 'aes-256-gcm', gcm],
+  ['go.package', 'crypto/ecdsa', 'ecdsa-signature-fips186', 'https://pkg.go.dev/crypto/ecdsa@go1.24.0'],
+  ['go.symbol', 'crypto/sha256.Sum256', 'sha-256', 'https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256'],
+  ['bc.class', 'org.bouncycastle.crypto.digests.SHA256Digest', 'sha-256', bc + 'digests/SHA256Digest.html'],
+];
+
+export function* engineeringIdentifiers() {
+  for (const [namespace, value] of engineering) yield { namespace, value };
+}
+
 function crosswalk({ namespace, value, primitive }) {
+  const entry = engineering.find(([ns, spelling]) => ns === namespace && spelling === value);
+  if (entry) {
+    const [, , id, url, declared] = entry;
+    return { id, url, declared };
+  }
   if (namespace === 'cyclonedx') return { ...parseCycloneDX(value, primitive), url: registry };
   if (namespace === 'asn1.oid') {
     if (curves.has(value)) return { id: curves.get(value), url: 'https://www.rfc-editor.org/rfc/rfc5480#section-2.1.1.1' };
@@ -102,6 +133,7 @@ export function resolveIdentifier(snapshot, input) {
 
 // Candidates for catalogue search. Resolve against the snapshot before indexing.
 export function* fixedIdentifiers() {
+  yield* engineeringIdentifiers();
   for (const table of [curves, signatures, oids]) {
     for (const value of table.keys()) yield { namespace: 'asn1.oid', value };
   }

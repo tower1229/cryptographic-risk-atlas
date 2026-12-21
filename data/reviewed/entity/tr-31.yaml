@@ -1,0 +1,25 @@
+schema_version: 0.6.0
+record_type: entity
+id: tr-31
+name: TR-31
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+synonyms:
+  - TR-31 key block
+  - ASC X9 TR 31-2018
+facts:
+  - id: tr-31-definition
+    scope:
+      entity: tr-31
+    kind: definition
+    statement: The historical ASC X9 TR 31 report describes key exchange using a shared symmetric exchange key.
+      The key block groups key data with its attributes. A TR-31 label alone does not establish the block
+      version or compliance with X9.143.
+    evidence:
+      - asc-x9-tr31-2018
+      - aws-payment-terminology
+decisions: []

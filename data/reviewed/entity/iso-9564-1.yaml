@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: iso-9564-1
+name: ISO 9564-1:2017
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+facts:
+  - id: iso-9564-1-definition
+    scope:
+      entity: iso-9564-1
+    kind: definition
+    statement: Part 1 covers PIN management for card-based verification in issuer and interchange environments,
+      including ATM and point-of-sale settings.
+    evidence:
+      - iso-9564-1-2017
+decisions: []

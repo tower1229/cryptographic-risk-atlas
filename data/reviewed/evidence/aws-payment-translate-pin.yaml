@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-payment-translate-pin
+publisher: Amazon Web Services
+title: TranslatePinData
+url: https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_TranslatePinData.html
+document_id: AWS Payment Cryptography Data Plane / TranslatePinData
+document_version: Live API reference consulted 2026-12-21
+locator: Operation summary and ISO PIN block 4 legacy PAN length note.
+accessed_at: 2026-12-21T02:42:24.504Z
+reviewed_at: 2026-12-21T02:42:24.504Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original catalogue summary. See the publisher for the source text and applicable terms.

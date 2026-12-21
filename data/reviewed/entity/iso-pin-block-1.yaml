@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: iso-pin-block-1
+name: ISO 9564 PIN block format 1
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+synonyms:
+  - ISO PIN block 1
+facts:
+  - id: iso-pin-block-1-definition
+    scope:
+      entity: iso-pin-block-1
+      protocol: AWS Payment Cryptography
+    kind: definition
+    statement: AWS Payment Cryptography lists ISO 9564 format 1 for encrypted PIN block translation. This
+      identifies a format in this API only.
+    evidence:
+      - aws-payment-translate-pin
+decisions: []

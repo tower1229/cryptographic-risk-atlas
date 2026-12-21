@@ -67,3 +67,17 @@ coverage.
   Supply `primitive: 'signature'` when independently established for the bare or
   key-length-only spelling. The PKE spelling is unsupported. The other samples
   exercise the AES, ML-KEM, ML-DSA, SHA-2 and ECDSA rows.
+
+## Engineering labels
+
+The banking extension is counted separately from the 35 fixed samples. Pass the exact non-empty namespace and spelling to `resolveIdentifier`. A match supplies an algorithm identity for navigation. It never establishes a loaded provider, a call, an HSM configuration or the conditions of a decision. External labels are outside the native public snapshot and can be searched in the Pages catalogue.
+
+| Namespace | Source and scope |
+|---|---|
+| `jca.signature`, `jca.mac`, `jca.cipher` | [Java SE 21 standard algorithm names](https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html), Signature, Mac and Cipher transformations. SHA256withRSA declares a hash. AES/GCM/NoPadding leaves the key size open. |
+| `pkcs11.mechanism` | [Java 21 SunPKCS11 mechanism table](https://docs.oracle.com/en/java/javase/21/security/pkcs11-reference-guide1.html), Cipher, Mac and Signature rows. No assumed PSS parameters. |
+| `openssl.evp.cipher` | [OpenSSL 3.5 EVP_CIPHER-AES](https://docs.openssl.org/3.5/man7/EVP_CIPHER-AES/), AES-GCM algorithm names. Keep TLS cipher strings in `openssl.cipher`. |
+| `go.package`, `go.symbol` | Go 1.24.0 [crypto/ecdsa overview](https://pkg.go.dev/crypto/ecdsa@go1.24.0) and [Sum256](https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256). The sha256 package supports multiple hashes, so a package-only SHA-256 guess is excluded. |
+| `bc.class` | Bouncy Castle prov 1.87 [SHA256Digest class](https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/crypto/digests/SHA256Digest.html), full Java class name. The documentation URL tracks the current release. |
+
+Use `engineeringIdentifiers()` from the same module to enumerate inputs. These mappings were checked on 2026-12-21. Missing targets remain unresolved in earlier snapshots.

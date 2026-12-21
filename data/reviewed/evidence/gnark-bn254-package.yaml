@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: gnark-bn254-package
+publisher: Consensys gnark-crypto project
+title: bn254
+url: https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bn254
+document_id: github.com/consensys/gnark-crypto/ecc/bn254
+document_version: v0.18.0
+locator: Package documentation, Overview, bn254 curve family and pairing implementation.
+accessed_at: 2026-12-21T02:42:24.504Z
+reviewed_at: 2026-12-21T02:42:24.504Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original catalogue summary. See the publisher for the source text and applicable terms.

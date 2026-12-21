@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: bn254
+name: BN254
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-21T02:42:24.504Z
+  reviewer: Codex source and identity review, no risk assessment
+identifiers: []
+facts:
+  - id: bn254-definition
+    scope:
+      entity: bn254
+      protocol: gnark-crypto v0.18.0
+    kind: definition
+    statement: The gnark-crypto bn254 package identifies a Barreto–Naehrig curve and implements pairing
+      operations. This entry identifies that parameter set only. No proof system or equivalence to other BN
+      labels is inferred.
+    evidence:
+      - gnark-bn254-package
+decisions: []
