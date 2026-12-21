@@ -59,6 +59,18 @@ test('search keeps numeric codes, OIDs and algorithm families distinct across di
   }
 });
 
+test('product shortcuts and full labels take precedence over matching implementation namespaces', () => {
+  for (const [term, id] of [
+    ['Go', 'go'], ['BC', 'bc'], ['JCA', 'jca'], ['JCE', 'jca'], ['Java', 'jca'],
+    ['PKCS11', 'pkcs11'], ['PKCS#11', 'pkcs11'], ['X.509', 'x509'], ['X509', 'x509'],
+  ]) assert.deepEqual(ids(term), [id], term);
+  for (const item of Object.values(catalog.items)) {
+    for (const term of new Set([item.name, item.displayName, ...item.aliases])) {
+      assert.ok(find(term).some(hit => hit.item === item && hit.score === 0), term);
+    }
+  }
+});
+
 test('all repeated uses retain distinguishing labels without modifying the underlying assessments', () => {
   for (const i of Object.values(catalog.items)) {
     const labels = i.scenarioLabels ?? {};

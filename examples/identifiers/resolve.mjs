@@ -14,6 +14,11 @@ const groups = new Map([
 const suites = 'iana.tls-cipher-suites';
 const suiteValue = /^0x([0-9A-F]{2}),0x([0-9A-F]{2})$/;
 const compactSuite = value => value.replace(suiteValue, '0x$1$2');
+function suiteCode(value) {
+  const pair = /^0x([a-f0-9]{2})[ \t]*,[ \t]*0x([a-f0-9]{2})$/i.exec(value);
+  if (pair) return ('0x' + pair[1] + pair[2]).toLowerCase();
+  if (/^0x[a-f0-9]{4}$/i.test(value)) return value.toLowerCase();
+}
 const rsaSizes = new Map([['RSA-3072', 3072], ['RSA-4096', 4096]]);
 const oids = new Map([
   ['2.16.840.1.101.3.4.2.1', 'sha-256'],
@@ -81,6 +86,7 @@ const engineering = [
   ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP', 'aes-kw', tokenWrap],
   ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP_KWP', 'aes-kwp', tokenWrap],
   ['go.package', 'crypto/ecdsa', 'ecdsa-signature-fips186', 'https://pkg.go.dev/crypto/ecdsa@go1.24.0'],
+  ['go.package', 'github.com/consensys/gnark-crypto/ecc/bn254', 'bn254', 'https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bn254'],
   ['go.symbol', 'crypto/sha256.Sum256', 'sha-256', 'https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256'],
   ['go.symbol', 'crypto/sha512.Sum384', 'sha-384', 'https://pkg.go.dev/crypto/sha512@go1.24.0#Sum384'],
   ['go.symbol', 'crypto/sha512.Sum512', 'sha-512', 'https://pkg.go.dev/crypto/sha512@go1.24.0#Sum512'],
@@ -149,11 +155,12 @@ export function resolveIdentifier(snapshot, input) {
   }
   if (snapshot?.schema_version !== '0.6.0') return { ...result, status: 'unsupported' };
   const mapped = crosswalk(input);
+  const code = input.namespace === suites && suiteCode(input.value);
   if (mapped.url) result.sources.push(mapped.url);
   if (mapped.declared) result.declared = mapped.declared;
   const registered = snapshot.entities.flatMap((entity) => entity.identifiers
     .filter(({ namespace, value }) => namespace === input.namespace && (value === input.value ||
-      (namespace === suites && suiteValue.test(value) && (entity.name === input.value || compactSuite(value) === input.value))))
+      (namespace === suites && suiteValue.test(value) && (entity.name === input.value || compactSuite(value).toLowerCase() === code))))
     .map(({ facts, value }) => ({ id: entity.id, facts, exact: value === input.value })));
   if (registered.length > 1 || (registered.length && mapped.id && registered[0].id !== mapped.id)) {
     return { ...result, status: 'ambiguous' };

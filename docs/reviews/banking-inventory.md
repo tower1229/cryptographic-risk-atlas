@@ -58,6 +58,7 @@ Separate adapter results with explicit namespaces. These do not change the bare-
 | pkcs11.mechanism | [CKM_AES_KEY_WRAP](https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/os/pkcs11-spec-v3.1-os.html) | [aes-kw](../../data/reviewed/entity/aes-kw.yaml) | — |
 | pkcs11.mechanism | [CKM_AES_KEY_WRAP_KWP](https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/os/pkcs11-spec-v3.1-os.html) | [aes-kwp](../../data/reviewed/entity/aes-kwp.yaml) | — |
 | go.package | [crypto/ecdsa](https://pkg.go.dev/crypto/ecdsa@go1.24.0) | [ecdsa-signature-fips186](../../data/reviewed/entity/ecdsa-signature-fips186.yaml) | — |
+| go.package | [github.com/consensys/gnark-crypto/ecc/bn254](https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bn254) | [bn254](../../data/reviewed/entity/bn254.yaml) | — |
 | go.symbol | [crypto/sha256.Sum256](https://pkg.go.dev/crypto/sha256@go1.24.0#Sum256) | [sha-256](../../data/reviewed/entity/sha-256.yaml) | — |
 | go.symbol | [crypto/sha512.Sum384](https://pkg.go.dev/crypto/sha512@go1.24.0#Sum384) | [sha-384](../../data/reviewed/entity/sha-384.yaml) | — |
 | go.symbol | [crypto/sha512.Sum512](https://pkg.go.dev/crypto/sha512@go1.24.0#Sum512) | [sha-512](../../data/reviewed/entity/sha-512.yaml) | — |

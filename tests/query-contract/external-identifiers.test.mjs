@@ -25,8 +25,11 @@ test('inventory labels and wrapping mechanisms preserve declarations without sup
     ['openssl.evp.cipher', 'AES-256-WRAP-PAD', 'aes-kwp', { wrappingKeyBits: 256 }],
     ['bc.class', 'org.bouncycastle.crypto.engines.AESWrapPadEngine', 'aes-kwp'],
     ['go.symbol', 'crypto/sha512.Sum384', 'sha-384'],
+    ['go.package', 'github.com/consensys/gnark-crypto/ecc/bn254', 'bn254'],
     ['iana.tls-supported-groups', 'brainpoolP512r1tls13', 'brainpoolp512r1'],
     ['iana.tls-cipher-suites', '0x1305', 'tls-aes-128-ccm-8-sha256'],
+    ['iana.tls-cipher-suites', '0x13, 0x02', 'tls-aes-256-gcm-sha384'],
+    ['iana.tls-cipher-suites', '0xc02f', 'tls-ecdhe-rsa-with-aes-128-gcm-sha256'],
   ]) {
     const r = resolveIdentifier(snapshot, { namespace, value });
     assert.equal(r.entityId, id, value);
@@ -39,6 +42,8 @@ test('inventory labels and wrapping mechanisms preserve declarations without sup
     ['inventory.rsa-modulus', 'RSA-3073'], ['inventory.rsa-modulus', 'RSA-03072'],
     ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP_PAD'], ['pkcs11.mechanism', 'CKM_AES_KEY_WRAP_PKCS7'],
     ['iana.tls-supported-groups', '0x1302'], ['iana.tls-cipher-suites', '0x130'],
+    ['iana.tls-cipher-suites', '0x13,02'], ['iana.tls-cipher-suites', '0x13, 0x02, 0x03'],
+    ['go.symbol', 'github.com/consensys/gnark-crypto/ecc/bn254'],
   ]) assert.equal(resolveIdentifier(snapshot, { namespace, value }).status, 'unrecognized', value);
 });
 

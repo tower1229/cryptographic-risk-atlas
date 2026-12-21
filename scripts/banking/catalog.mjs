@@ -68,6 +68,10 @@ const libraries = {
   bc: ['Bouncy Castle', 'Selected Java class names from the prov 1.87 API.'],
   gnark: ['gnark-crypto', 'Go package name from gnark-crypto v0.18.0.'],
 };
+// Short browse queries identify a section, not a provider or product version.
+const navigationTerms = {
+  bc: ['BC'], go: ['Go'], jca: ['Java', 'JCA', 'JCE'], pkcs11: ['PKCS11', 'PKCS#11'], x509: ['X.509', 'X509'],
+};
 
 function softwareSource(lib, role, value, url) {
   const [name] = libraries[lib];
@@ -152,9 +156,15 @@ export function validateCatalog(catalog) {
     if (ancestors.includes(id)) throw Error('Cycle at ' + id);
     if (visited.has(id)) return;
     const item = items[id];
+    const edges = new Set();
     for (const link of item.components) {
       if (!link.role || !link.sourceIds.length) throw Error('Missing component provenance ' + id);
       visit(link.target, [...ancestors, id]);
+      if (!items[link.target].usedBy.includes(id)) throw Error('Missing reverse reference to ' + id);
+      if (link.selection === 'identifier' && (!link.namespace || !link.value)) throw Error('Missing mapping for ' + id);
+      const edge = JSON.stringify([link.target, link.selection, link.role, link.context, link.namespace, link.value]);
+      if (edges.has(edge)) throw Error('Duplicate relationship for ' + id);
+      edges.add(edge);
     }
     const refs = [...item.sourceIds, ...item.components.flatMap(c => c.sourceIds),
       ...item.identifiers.flatMap(i => i.sourceIds ?? []),
@@ -168,6 +178,7 @@ export function validateCatalog(catalog) {
     }
     for (const ref of refs) if (!sources[ref]?.url) throw Error('Missing source ' + ref);
     if (!item.summary || !item.sourceIds.length) throw Error('Missing summary or source ' + id);
+    if (new Set(item.usedBy).size !== item.usedBy.length) throw Error('Duplicate parent for ' + id);
     for (const parent of item.usedBy) {
       if (!items[parent]?.components.some(c => c.target === id)) throw Error('Invalid parent ' + parent);
     }
@@ -300,6 +311,14 @@ export function buildCatalog(snapshot, digest) {
   for (const input of engineeringIdentifiers()) {
     const result = resolveIdentifier(snapshot, input);
     if (result.status !== 'matched' || result.scope !== 'entity' || result.route !== 'adapter') throw Error('Unresolved mapping ' + input.value);
+    // Third-party Go packages belong to their own library. Reuse the reviewed package citation.
+    if (input.namespace === 'go.package' && result.entityId === 'bn254') {
+      const factIds = ['bn254-definition'];
+      const sourceIds = factIds.flatMap(factSources);
+      if (!sourceIds.some(id => result.sources.includes(sources[id].url))) throw Error('Mismatched package reference');
+      link('gnark', result.entityId, { selection: 'identifier', role: 'Go package', ...input, origin: 'adapter', factIds, sourceIds });
+      continue;
+    }
     const [lib, role] = input.namespace.split('.');
     const sourceIds = result.sources.map(url => {
       // One API namespace may draw on several classes or specifications.
@@ -310,9 +329,6 @@ export function buildCatalog(snapshot, digest) {
     });
     link(lib, result.entityId, { selection: 'identifier', role, ...input, sourceIds, declared: result.declared, origin: 'adapter' });
   }
-  link('gnark', 'bn254', { selection: 'identifier', role: 'Go package', namespace: 'go.package',
-    value: 'github.com/consensys/gnark-crypto/ecc/bn254', origin: 'catalogue',
-    factIds: ['bn254-definition'], sourceIds: factSources('bn254-definition') });
 
   for (const item of Object.values(items)) {
     item.usedBy = unique(item.usedBy);
@@ -321,7 +337,7 @@ export function buildCatalog(snapshot, digest) {
     item.sourceIds = unique(item.sourceIds.length ? item.sourceIds : item.components.flatMap(c => c.sourceIds));
     item.assessmentState = !item.entityId ? 'navigation' : !item.assessments.length ? 'unassessed'
       : item.outcomes.every(status => status === 'to-confirm') ? 'open' : 'scoped';
-    item.searchTerms = unique([item.name, item.displayName, ...item.aliases, ...spellings,
+    item.searchTerms = unique([item.name, item.displayName, ...item.aliases, ...spellings, ...(navigationTerms[item.id] ?? []),
       ...(/^sha3-/.test(item.id) ? ['SHA-3'] : /^sha-(256|384|512)$/.test(item.id) ? ['SHA-2'] : []),
       ...item.identifiers.flatMap(i => [i.namespace, i.value]),
       ...(item.kind === 'composite' && /^(ssh|tls)-/.test(item.id) ? ['Hybrid key exchange'] : []),

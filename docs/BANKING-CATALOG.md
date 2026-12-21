@@ -31,7 +31,7 @@ const rows = selected.components.map(link => ({
 
 ## Search and selection
 
-The optional [browser search helper](../scripts/banking/search.mjs) accepts the JSON and a query. Results contain the item and the matching field. An exact match has score 0. Results for implementation labels put the algorithm or method first and keep the library accessible. Present all candidates when an unqualified name such as Ed25519 has more than one meaning.
+The optional [browser search helper](../scripts/banking/search.mjs) accepts the JSON and a query. Results contain the item and the matching field. An exact match has score 0. A short product query such as Go or JCA opens the library or interface. Implementation labels put the algorithm or method first and keep the library accessible. Present all candidates when an unqualified name such as Ed25519 has more than one meaning.
 
 ```js
 import { searchCatalog } from '../scripts/banking/search.mjs'
@@ -77,7 +77,7 @@ Use Node 24 and an approved public export as described in [the site build guide]
 
 ```sh
 npm run export:banking -- public.json --write
-node --test tests/query-contract/banking-catalog.test.mjs tests/query-contract/site.test.mjs
+node --test tests/query-contract/banking*.test.mjs tests/query-contract/external-identifiers.test.mjs tests/query-contract/site.test.mjs
 ```
 
 To generate a separate file use a fresh destination instead of `--write`. With no destination, `npm run --silent export:banking -- public.json` writes JSON to stdout. `snapshot.sha256` identifies the exact upstream public bytes. Pin the catalogue file digest separately when handing off a design revision because presentation changes can leave the upstream bytes unchanged.

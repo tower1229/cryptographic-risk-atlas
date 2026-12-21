@@ -8505,6 +8505,7 @@
       "assessmentState": "navigation",
       "searchTerms": [
         "Bouncy Castle",
+        "BC",
         "bc.class",
         "org.bouncycastle.crypto.digests.SHA256Digest",
         "org.bouncycastle.crypto.engines.AESWrapEngine",
@@ -8584,6 +8585,7 @@
       "assessmentState": "navigation",
       "searchTerms": [
         "Go cryptography",
+        "Go",
         "go.package",
         "crypto/ecdsa",
         "go.symbol",
@@ -8609,7 +8611,7 @@
           "role": "Go package",
           "namespace": "go.package",
           "value": "github.com/consensys/gnark-crypto/ecc/bn254",
-          "origin": "catalogue",
+          "origin": "adapter",
           "factIds": [
             "bn254-definition"
           ],
@@ -8824,6 +8826,9 @@
       "assessmentState": "navigation",
       "searchTerms": [
         "Java JCA / JCE",
+        "Java",
+        "JCA",
+        "JCE",
         "jca.signature",
         "SHA256withRSA",
         "RSASSA-PSS",
@@ -9051,6 +9056,8 @@
       "assessmentState": "navigation",
       "searchTerms": [
         "PKCS #11",
+        "PKCS11",
+        "PKCS#11",
         "pkcs11.mechanism",
         "CKM_RSA_PKCS_PSS",
         "CKM_SHA256_RSA_PKCS",
@@ -9812,7 +9819,9 @@
       "summary": "The issuer signature and the subject public key occupy different fields. An EC subject key can have an RSA issuer.",
       "assessmentState": "navigation",
       "searchTerms": [
-        "X.509 certificates"
+        "X.509 certificates",
+        "X.509",
+        "X509"
       ]
     },
     "jose": {

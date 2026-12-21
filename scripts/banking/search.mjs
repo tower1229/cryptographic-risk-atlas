@@ -1,8 +1,8 @@
 // Keep this browser-safe function self-contained for the standalone design.
 // Exact technical names take precedence over navigation and related spellings.
 export function searchCatalog(catalog, query) {
-  const fold = text => text.trim().toLowerCase();
-  const raw = fold(query).replace(/\s*,\s*/g, ',');
+  const fold = text => text.trim().toLowerCase().replace(/\s*,\s*/g, ',');
+  const raw = fold(query);
   const qualified = /^([a-z][a-z0-9.-]*)\s*:\s*(.+)$/.exec(raw)
     || /^((?:[a-z]+\.)+[a-z][a-z0-9.-]*|oid)\s+(.+)$/.exec(raw);
   const ns = qualified?.[1] === 'oid' ? 'asn1.oid' : qualified?.[1];

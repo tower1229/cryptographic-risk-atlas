@@ -7,6 +7,7 @@ import { publicDataset } from '../../scripts/export-public.mjs';
 import { approvedDigest } from '../../scripts/candidate/approved.mjs';
 import { createHash } from 'node:crypto';
 import { jsonBytes } from '../../scripts/cli-files.mjs';
+import { resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
 
 const snapshot = publicDataset(buildDataset());
 const digest = createHash('sha256').update(jsonBytes(snapshot)).digest('hex');
@@ -88,6 +89,23 @@ test('engineering labels provide namespaced navigation without product ratings o
   assert.ok(items.bn254.usedBy.includes('gnark'));
 });
 
+test('every exported identifier and implementation spelling resolves to the same target and declarations offline', () => {
+  for (const item of Object.values(items)) {
+    const mappings = item.components.filter(c => c.selection === 'identifier');
+    for (const edge of [...item.identifiers, ...mappings]) {
+      const { namespace, value } = edge;
+      const resolved = resolveIdentifier(snapshot, { namespace, value });
+      assert.equal(resolved.status, 'matched', value);
+      assert.equal(resolved.entityId, edge.target ?? item.id, value);
+      assert.equal(resolved.scope, 'entity', value);
+      assert.equal(resolved.route, edge.origin ?? 'snapshot', value);
+      assert.deepEqual(resolved.declared, edge.declared ?? {}, value);
+      assert.ok(resolved.sources.length, value);
+      if (edge.sourceIds) assert.ok(edge.sourceIds.some(id => resolved.sources.includes(catalog.sources[id].url)), value);
+    }
+  }
+});
+
 test('banking allowlist retains shared curves and rejects excluded content even in nested fields', () => {
   assert.ok(items.secp256k1 && items.bn254);
   assert.deepEqual(items['bls12-381'].sourceIds, ['bls-curves']);
@@ -101,6 +119,10 @@ test('banking allowlist retains shared curves and rejects excluded content even 
     c => c.items.ssh.components[0].target = 'missing-id',
     c => c.items.ssh.components[0].target = 'ssh',
     c => c.items.ssh.components[0].sourceIds.push('missing-source'),
+    c => { c.items.bn254.usedBy = []; },
+    c => c.items.bn254.usedBy.push('gnark'),
+    c => c.items.jca.components.push(c.items.jca.components[0]),
+    c => { delete c.items.gnark.components[0].value; },
   ]) {
     const copy = structuredClone(catalog);
     mutate(copy);
