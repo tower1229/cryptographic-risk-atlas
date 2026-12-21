@@ -156,7 +156,8 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
       const kind = tag.match(/data-kind="([^"]*)"/)?.[1];
       const keys = tag.match(/data-keys="([^"]*)"/)?.[1];
       const adapter = tag.match(/data-adapter="([^"]*)"/)?.[1];
-      return { dataset: { search, native, topics, kind, keys, adapter }, hint, querySelector: () => hint };
+      const names = tag.match(/data-names="([^"]*)"/)?.[1];
+      return { dataset: { search, native, topics, kind, keys, adapter, names }, hint, querySelector: () => hint };
     });
     const form = { querySelector: s => s === 'input' ? { value } : { value: s.includes('topic') ? topic : kind }, addEventListener() {} };
     const document = { querySelector: s => s === 'form.pair' ? null : s === '.count' ? {} : form,
@@ -200,6 +201,18 @@ test('browser filters distinguish FIPS 204 from 2048 and mark external OID match
   assert.equal(browse(catalogue, 'SSH hybrid').length, 4);
   assert.equal(browse(catalogue, 'TLS 1.3 hybrid key exchange').length, 4);
   assert.equal(browse(catalogue, 'TLS · X25519 + ML-KEM-768').length, 1);
+  const results = query => browse(catalogue, query).map(row => row.dataset.native.split(' ')[0]);
+  assert.deepEqual(results('RSA').sort(), ['jwk-rsa', 'rsa']);
+  assert.deepEqual(results('iana.jose.kty:RSA'), ['jwk-rsa']);
+  assert.deepEqual(results('iana.ssh.kex:SSH · X25519 + SHA-256'), []);
+  assert.deepEqual(results('TLS · RSA-PSS with SHA-256').sort(), ['tls-rsa-pss-pss-sha256', 'tls-rsa-pss-rsae-sha256']);
+  for (const [query, id] of [
+    ['TLS 1.3 hybrid key exchange (X25519, ML-KEM-768)', 'tls-x25519mlkem768'],
+    ['SSH hybrid key exchange (P-384,ML-KEM-1024)', 'ssh-mlkem1024nistp384-sha384'],
+    ['TLS 1.2 cipher suite with ECDHE, RSA and AES-128-GCM', 'tls-ecdhe-rsa-with-aes-128-gcm-sha256'],
+    ['TLS 1.2 · ECDHE + RSA · AES-128-GCM + SHA-256', 'tls-ecdhe-rsa-with-aes-128-gcm-sha256'],
+    ['DSA (L=2048, N=224) digital signatures', 'dsa-2048-224-signature'],
+  ]) assert.deepEqual(results(query), [id], query);
   for (const id of ['secp256r1', 'ecdsa-signature-fips186', 'tls-ecdsa-secp256r1-sha256']) {
     assert.ok(browse(catalogue, 'ECDSA P-256').some(r => r.dataset.native.startsWith(id + ' ')), id);
   }

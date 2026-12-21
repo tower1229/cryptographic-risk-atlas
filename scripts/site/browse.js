@@ -15,7 +15,8 @@ if (form) {
     );
     const key = encodeURIComponent(field ? (field[1] === 'oid' ? 'asn1.oid' : field[1]) + ':' + field[2] : raw);
     const includes = keys => keys?.split(' ').includes(key);
-    // Prefer a literal inventory field over words embedded in a longer name.
+    // An unqualified field value can also be a complete name (e.g. RSA).
+    // A qualified query can only match a field, never a display label.
     const exact = field || (catalogue && key && rows.some(row => includes(row.dataset.keys) || includes(row.dataset.adapter)));
     // Keep "FIPS 204" distinct from 2048-bit references. OIDs and other
     // punctuation remain literal, never user-provided regular expressions.
@@ -40,13 +41,16 @@ if (form) {
     });
     let total = 0;
     for (const row of rows) {
-      const native = exact ? includes(row.dataset.keys) : undefined;
-      const hit = exact ? native || includes(row.dataset.adapter) : matches.every(test => test(row.dataset.search));
+      const native = catalogue && (
+        (!field && includes(row.dataset.names)) ||
+        (exact ? includes(row.dataset.keys) : matches.every(test => test(row.dataset.native)))
+      );
+      const hit = native || (exact ? includes(row.dataset.adapter) : matches.every(test => test(row.dataset.search)));
       row.hidden = Boolean(type?.value && row.dataset.kind !== type.value) ||
         Boolean(topic?.value && !row.dataset.topics.split(' ').includes(topic.value)) ||
         !hit;
       const hint = row.querySelector('[data-crosswalk]');
-      if (hint) hint.hidden = exact ? Boolean(native) : matches.every(test => test(row.dataset.native));
+      if (hint) hint.hidden = Boolean(native);
       if (!row.hidden) total++;
     }
     count.textContent = total ? total + (total === 1 ? ' record' : ' records') : 'No matches. Try fewer terms or reset the filters.';
