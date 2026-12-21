@@ -53,6 +53,9 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     const coverage = read('coverage.html');
     const composites = snapshot.entities.filter(e => e.kind === 'composite');
     assert.equal(atlas.match(/class="sector"/g).length, composites.length);
+    const bends = [...atlas.matchAll(/class="leader" d="M[^L]+L([^L]+)L/g)];
+    assert.equal(bends.length, composites.length);
+    for (const [, point] of bends) assert.doesNotMatch(point, /\.\d{3}/);
     for (const e of composites) {
       const profile = atlas.split(`data-profile="${e.id}"`)[1].split('</section>')[0];
       assert.ok(profile.includes(`href="entities/${e.id}.html"`));
