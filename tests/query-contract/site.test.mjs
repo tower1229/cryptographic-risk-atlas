@@ -27,6 +27,7 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     assert.throws(() => buildSite(bytes, out), /EEXIST/);
     const read = path => readFileSync(join(out, path), 'utf8');
     assert.deepEqual(readFileSync(join(out, 'public.json')), bytes);
+    assert.deepEqual(readFileSync(join(out, 'banking-catalog.json')), readFileSync(join(root, 'banking-catalog.json')));
     assert.equal(readdirSync(join(out, 'entities')).length, snapshot.entities.length);
     const atlas = read('atlas.html');
     assert.match(atlas, /<section data-profile="tls-x25519mlkem768"\s*>/);

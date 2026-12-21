@@ -10,7 +10,7 @@ Look up an algorithm or protocol identifier from a scanner. See which assessment
 
 [Build offline](docs/SITE.md) · [Data snapshots and verification](releases/README.md) · [Quick start](#quick-start) · [Coverage and gaps](docs/COVERAGE.md) · [Offline reader](examples/public-reader/README.md)
 
-See the [traditional banking inventory and gaps](docs/reviews/banking.md) for selected technologies and exact lookup results.
+Use the [banking catalogue](banking-catalog.json) and its [integration guide](docs/BANKING-CATALOG.md) for a curated financial view. See the [traditional banking inventory and gaps](docs/reviews/banking.md) for selected technologies and exact lookup results.
 
 Try [TLS hybrid key exchange in the atlas](https://tower1229.github.io/cryptographic-risk-atlas/atlas.html#tls-x25519mlkem768) to see why a composite and its components have separate assessments. For integrations, use the [consumer guide](docs/CONSUMERS.md). For citations, record the [snapshot and scope](releases/README.md#citing-a-snapshot).
 

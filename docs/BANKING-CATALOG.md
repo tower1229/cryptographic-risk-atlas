@@ -1,0 +1,69 @@
+# Banking catalogue for the reference data page
+
+[banking-catalog.json](../banking-catalog.json) is the complete English input to the financial view. Serve it as static JSON or import it at build time. No runtime joins to public.json, YAML, a search service or a risk engine are needed. Render strings as plain text. The general Atlas and public export cover additional sectors.
+
+## Reading version 1.0.0
+
+```js
+const response = await fetch('/banking-catalog.json')
+if (!response.ok) throw new Error('Catalogue unavailable')
+const catalog = await response.json()
+if (catalog.formatVersion !== '1.0.0') throw new Error('Unsupported catalogue')
+const { dimensions, items, sources } = catalog
+const tabs = dimensions.map(({ id, title, count }) => ({ id, title, count }))
+const protocols = dimensions.find(d => d.id === 'protocols')
+const firstGroup = protocols.groups[0].items.map(id => items[id])
+const selected = items['tls-1-3']
+const rows = selected.components.map(link => ({
+  name: items[link.target].displayName,
+  role: link.role,
+  selection: link.selection,
+  context: link.context,
+  references: link.sourceIds.map(id => sources[id])
+}))
+```
+
+- Preserve the supplied order. The four dimensions are Algorithms, Elliptic Curves, Libraries & Implementations and Protocols & Compositions. Each item appears once. Group and dimension counts refer to navigation items. Use a non-null `entityId` for distinct database record counts.
+- Use `displayName` as the heading, `name` as the original spelling and `summary` for context. Search case-insensitively in `searchTerms`. An exact engineering spelling can lead both to its implementation and its algorithm. Match the namespace as well as the spelling for a precise mapping. Do not infer a product version from a hit.
+- Resolve each `components[].target` through `items`. Keep individual roles and any `context` even if the same target occurs twice. `usedBy` provides unique reverse navigation, including cross-references. An empty list means no further links in this view. ISO 9564-1 and PIN format 1 remain reference leaves. No cipher was assigned from their labels.
+- `sources` is a dictionary. Use item and component `sourceIds` and assessment `citations[].source` for links. `definitionFact`, `factIds`, `basis`, `path` and binding IDs are provenance handles into the pinned full snapshot. They are not links to additional catalogue items. Supplemental references have their own URLs and locators.
+- The file includes only permitted records and selected fields. Keep search, counts, deep links and recommendations within the file. Reject unknown IDs. Do not enrich the view from arbitrary records in the general Atlas. Source websites are outside the scope of the filter.
+
+## Relationship semantics
+
+| selection | Display meaning |
+|---|---|
+| fixed | Part of this specific method under its stated conditions |
+| option | One available choice for the named role. Choices can depend on each other |
+| optional | A step that can be omitted |
+| example | A documented example limited to its stated product or profile |
+| reference | Related specification or workflow, without a required dependency |
+| identifier | Namespace and spelling that identify a related algorithm. Any declared parameters remain unobserved |
+
+These are selected links for navigation. They cannot establish a complete configuration or authorize combining every option. The `origin` field distinguishes existing snapshot links, engineering adapter entries and curated catalogue relationships. The [relationship definitions](../scripts/banking/relationships.mjs) add navigation without changing the database's formal bindings.
+
+For TLS 1.3, a suite selects record protection and the HKDF hash. A key exchange group and a signature are separate selections. For X.509, the issuer signature and subject public key are independent. The issuer authorization example treats the response cryptogram as optional. The examples for TR-31, TR-34 and PIN translation refer to the stated service only.
+
+## Assessment display
+
+| assessmentState | Meaning |
+|---|---|
+| navigation | A profile, library or interface. Do not show an overall risk colour |
+| unassessed | An entity with no displayed assessment |
+| open | Only to-confirm questions |
+| scoped | At least one outcome within a particular scope. Other questions may remain open |
+
+`outcomes` lists distinct statuses for the item. Show separate results when they differ. Never rank a parent by its children. Preserve the complete `assessments[].scope`, including protocol, use, property, threat, when, conditions and exceptions where present. A projection has a `decision` and `path`. A to-confirm record carries its question and missing evidence. No customer observations have been evaluated.
+
+## Rebuilding
+
+Use Node 24 and an approved public export as described in [the site build guide](SITE.md#build-locally). The Pages builder also emits the same file beside public.json. To refresh the checked-in file and test it, run the following at the repository root.
+
+```sh
+npm run export:banking -- public.json --write
+node --test tests/query-contract/banking-catalog.test.mjs tests/query-contract/site.test.mjs
+```
+
+To generate a separate file use a fresh destination instead of `--write`. With no destination, `npm run --silent export:banking -- public.json` writes JSON to stdout. `snapshot.sha256` identifies the exact upstream public bytes. Pin the catalogue file digest separately when handing off a design revision because presentation changes can leave the upstream bytes unchanged.
+
+The builder checks references, cycles, provenance, selection and excluded terms across the final serialization. The tests compare the checked-in bytes with both a fresh export and a Pages build. If new material is blocked, review the scope and evidence before updating the selection. Never silently truncate safety conditions or citations.

@@ -19,6 +19,8 @@ node scripts/site/build.mjs public.json site
 
 Open `site/index.html` directly or serve the entire output directory at a static host such as GitHub Pages. Keep its files together. The builder checks the exact snapshot bytes against the [approval ledger](../releases/approvals.json) and validates the public data before creating the directory. It refuses an existing destination. Building locally does not publish the site.
 
+The build also emits [banking-catalog.json](../banking-catalog.json), a derived four-view catalogue with its own [consumer guide](BANKING-CATALOG.md). It leaves public.json and the full Atlas unchanged.
+
 ## Explore a snapshot
 
 - **Catalogue** searches names, entity IDs, synonyms, namespaces and identifier values. Space-separated terms must all appear in a record. Try `jose RS256` or `SSH hybrid`. Combine a curated topic with an entity type to narrow the list. The [banking inventory](reviews/banking.md) records the selection and its limits. The OpenSSL topic lists exact cipher names from the snapshot. Display titles and topic selections are editorial aids outside the exact lookup contract. Search is case-insensitive. Numeric terms match whole digit sequences. An **External crosswalk** label marks hits that rely on [adapter mappings](../examples/identifiers/README.md) outside the approved snapshot, including fixed OIDs, TLS identifiers and selected CycloneDX examples. Open the entity’s crosswalk to inspect the source. Primitive-only and ambiguous mappings are excluded. Use the [reference CLI](../README.md#quick-start) for exact namespace resolution and observation checks.

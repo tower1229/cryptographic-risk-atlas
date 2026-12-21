@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { buildCatalog, validateCatalog } from '../../scripts/banking/catalog.mjs';
+import { buildDataset } from '../../scripts/export-data.mjs';
+import { publicDataset } from '../../scripts/export-public.mjs';
+import { approvedDigest } from '../../scripts/candidate/approved.mjs';
+import { createHash } from 'node:crypto';
+import { jsonBytes } from '../../scripts/cli-files.mjs';
+
+const snapshot = publicDataset(buildDataset());
+const digest = createHash('sha256').update(jsonBytes(snapshot)).digest('hex');
+const file = readFileSync(new URL('../../banking-catalog.json', import.meta.url));
+const catalog = JSON.parse(file);
+const { items, dimensions } = catalog;
+const targets = id => items[id].components.map(c => c.target);
+
+test('banking export is reproducible, self-contained and covers the four views exactly once', () => {
+  assert.equal(digest, approvedDigest);
+  assert.equal(catalog.snapshot.sha256, digest);
+  assert.deepEqual(jsonBytes(buildCatalog(snapshot, digest)), file);
+  assert.deepEqual(dimensions.map(d => d.id), ['algorithms', 'curves', 'libraries', 'protocols']);
+  for (const d of dimensions) {
+    assert.equal(d.count, d.groups.flatMap(g => g.items).length);
+    for (const g of d.groups) for (const id of g.items) {
+      assert.equal(items[id].dimension, d.id);
+      assert.equal(items[id].group, g.title);
+    }
+  }
+  const entities = new Map(snapshot.entities.map(e => [e.id, e]));
+  const facts = new Set(snapshot.entities.flatMap(e => e.facts.map(f => f.id)));
+  for (const i of Object.values(items)) {
+    assert.ok(i.displayName && i.summary && i.sourceIds.length, i.id);
+    if (i.entityId) assert.ok(entities.has(i.entityId));
+    if (i.definitionFact) assert.ok(facts.has(i.definitionFact));
+    for (const c of i.components) {
+      assert.ok(items[c.target].usedBy.includes(i.id), i.id);
+      assert.ok(['fixed', 'option', 'optional', 'example', 'identifier', 'reference'].includes(c.selection));
+      for (const f of c.factIds ?? []) assert.ok(facts.has(f));
+    }
+    const expected = [...snapshot.decisions, ...snapshot.projections].filter(a => a.scope.entity === i.entityId);
+    assert.deepEqual(i.assessments, expected, i.id);
+    assert.deepEqual(i.outcomes, [...new Set(expected.map(a => a.status))]);
+  }
+});
+
+test('protocol choices, methods, issuer fields and payment examples retain their boundaries', () => {
+  assert.ok(items['tls-1-3'].components.every(c => c.selection === 'option'));
+  assert.deepEqual(targets('tls-aes-128-gcm-sha256'), ['aes-128-gcm', 'hkdf', 'sha-256']);
+  for (const id of ['tls-x25519mlkem768', 'x25519', 'x448', 'tls-aes-256-gcm-sha384', 'tls-chacha20-poly1305-sha256']) {
+    assert.ok(targets('tls-1-3').includes(id));
+  }
+  assert.deepEqual(targets('tls-aes-256-gcm-sha384'), ['aes-256-gcm', 'hkdf', 'sha-384']);
+  assert.equal(items['tls-chacha20-poly1305-sha256'].entityId, null);
+  assert.equal(items['tls-1-3'].assessmentState, 'navigation');
+  assert.equal(items['tls-x25519mlkem768'].assessmentState, 'open');
+  assert.deepEqual(targets('ssh-mlkem768x25519-sha256'), ['ml-kem-768', 'x25519', 'sha-256']);
+  assert.ok(items['ssh-mlkem768x25519-sha256'].searchTerms.includes('mlkem768x25519-sha256'));
+  assert.deepEqual(targets('jose-es256'), ['ecdsa-signature-fips186', 'sha-256', 'secp256r1']);
+  assert.equal(items.x509.components.find(c => c.target === 'rsa').role, 'Subject public key');
+  assert.ok(targets('ikev2').includes('ike-prf'));
+  assert.ok(targets('ipsec-esp').includes('aes-256-gcm'));
+  assert.equal(items['emv-issuer'].components.find(c => c.target === 'arpc').selection, 'optional');
+  assert.equal(items.arqc.components[0].selection, 'example');
+  assert.equal(items.arqc.assessmentState, 'unassessed');
+  assert.deepEqual(targets('tr-34'), ['rsa', 'rsa-signatures']);
+  assert.ok(items['tr-31'].components.every(c => c.context.includes('AWS') && c.selection === 'option'));
+  assert.ok(targets('dukpt').includes('aes-dukpt'));
+  assert.ok(targets('iso-9564').includes('iso-pin-block-1'));
+  assert.ok(!targets('iso-9564').includes('iso-pin-block-2'));
+  for (const e of snapshot.entities.filter(e => items[e.id] && e.kind === 'composite')) {
+    const links = e.facts.filter(f => f.relation?.kind === 'component');
+    for (const f of links) assert.ok(items[e.id].components.some(c =>
+      c.target === f.relation.target && c.role === f.relation.role && c.factIds.includes(f.id)), f.id);
+  }
+});
+
+test('engineering labels provide namespaced navigation without product ratings or inferred key lengths', () => {
+  for (const id of ['jca', 'openssl', 'bc', 'go', 'gnark', 'pkcs11']) {
+    assert.equal(items[id].assessmentState, 'navigation');
+    assert.ok(items[id].components.every(c => c.selection === 'identifier' && c.value && c.namespace));
+  }
+  assert.ok(items['aes-gcm'].searchTerms.includes('AES/GCM/NoPadding'));
+  assert.ok(!items['aes-256-gcm'].searchTerms.includes('AES/GCM/NoPadding'));
+  assert.ok(items['rsassa-pss'].searchTerms.includes('CKM_RSA_PKCS_PSS'));
+  assert.ok(items.bn254.usedBy.includes('gnark'));
+});
+
+test('banking allowlist retains shared curves and rejects excluded content even in nested fields', () => {
+  assert.ok(items.secp256k1 && items.bn254);
+  assert.deepEqual(items['bls12-381'].sourceIds, ['bls-curves']);
+  assert.doesNotMatch(file.toString(), /bitcoin|ethereum|solana|xrpl?|\bbtc\b|web3|blockchain|eip[- ]?\d|bip[- ]?\d|taproot|alt_bn128|hash160/i);
+  for (const mutate of [
+    c => c.items.bn254.aliases.push('Ethereum'),
+    c => c.items.rsa.searchTerms.push('BTC'),
+    c => c.sources['bls-curves'].url = 'https://example.com/solana',
+    c => c.items.ssh.components[0].context = 'XRP Ledger',
+    c => c.items['jose-rs256'].assessments[0].scope.protocol = 'Bitcoin',
+    c => c.items.ssh.components[0].target = 'missing-id',
+    c => c.items.ssh.components[0].target = 'ssh',
+    c => c.items.ssh.components[0].sourceIds.push('missing-source'),
+  ]) {
+    const copy = structuredClone(catalog);
+    mutate(copy);
+    assert.throws(() => validateCatalog(copy));
+  }
+});

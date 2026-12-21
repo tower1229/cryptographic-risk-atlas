@@ -1,0 +1,279 @@
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { engineeringIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
+import { approvedDigest } from '../candidate/approved.mjs';
+import { isMain, jsonBytes, writeNewFile } from '../cli-files.mjs';
+import { assertPublicSnapshot } from '../export-public.mjs';
+import { displayName, selections } from '../site/topics.mjs';
+import { profiles, references, relationships } from './relationships.mjs';
+
+const unique = values => [...new Set(values)];
+const group = (title, ids) => ({ title, items: typeof ids === 'string' ? ids.split(' ') : ids });
+const topic = name => selections.get(name);
+const titles = {
+  'tls-aes-256-gcm-sha384': 'TLS 1.3 · AES-256-GCM + SHA-384',
+  'tls-chacha20-poly1305-sha256': 'TLS 1.3 · ChaCha20-Poly1305 + SHA-256',
+  'ssh-rsa-sha2-256': 'SSH · RSA signature with SHA-256',
+  'ssh-rsa-sha2-512': 'SSH · RSA signature with SHA-512',
+  'ssh-ed25519': 'SSH · Ed25519 signature',
+  'ssh-rsa': 'SSH · RSA signature with SHA-1',
+  'tls-aes-128-gcm-sha256': 'TLS 1.3 · AES-128-GCM + SHA-256',
+  'tls-rsa-with-aes-256-cbc-sha': 'TLS 1.2 · RSA + AES-256-CBC + SHA-1',
+  'tls-ecdsa-secp256r1-sha256': 'TLS · ECDSA with P-256 and SHA-256',
+  'tls-rsa-pss-rsae-sha256': 'TLS · RSA-PSS with SHA-256',
+  'ssh-curve25519-sha256': 'SSH · X25519 + SHA-256',
+  'x509-sha256-with-rsa-encryption': 'X.509 · RSA PKCS #1 v1.5 + SHA-256',
+  'tdea-3des': 'Triple DES', 'tdea-2key': 'Two-key Triple DES', 'tdea-3key': 'Three-key Triple DES',
+  'tr-31': 'TR-31 key blocks', 'tr-34': 'TR-34 key distribution', 'x9-143': 'X9.143 key blocks',
+  'arqc': 'Authorization Request Cryptogram (ARQC)', 'arpc': 'Authorization Response Cryptogram (ARPC)',
+  'iso-9564': 'ISO 9564 · PIN management', 'dukpt': 'DUKPT · Per-transaction keys',
+  pbes1: 'PBES1 · Password-based encryption', pbes2: 'PBES2 · Password-based encryption',
+  pbmac1: 'PBMAC1 · Password-based MAC', spake2plus: 'SPAKE2+', srp: 'Secure Remote Password (SRP)',
+};
+// Plain language where the snapshot is a technical identifier or has only scoped decisions.
+const descriptions = {
+  'rsa-1024-signature': ['RSA signatures with a 1024-bit modulus.', 'rsa-1024-sig-classical-strength'],
+  'rsa-signatures': ['RSA signatures. Check the encoding, digest and actual modulus length.', 'rsa-signatures'],
+  'rsa-key-establishment': ['RSA key agreement and transport. The key alone does not identify the operation.', 'rsa-establishment'],
+  'ecdsa-signature-fips186': ['Elliptic Curve Digital Signature Algorithm in the FIPS 186 scope.', 'ecdsa-signature-crqc'],
+  'eddsa-signature-fips186': ['Edwards-Curve Digital Signature Algorithm in the FIPS 186 scope.', 'eddsa-signature-crqc'],
+  'sha1-signature-hash': ['SHA-1 as the digest in a signature operation.', 'sha1-signature-collision-strength'],
+  x25519: ['Diffie-Hellman function using Curve25519.', 'curve25519-definition'],
+  'ssh-rsa': ['The SSH signature method uses SHA-1. The same RSA key format also appears with SHA-2 methods.', 'ssh-rsa-signature-collision'],
+  'jose-eddsa': ['The OKP key subtype selects the EdDSA variant.', 'jose-eddsa-key-subtype'],
+  'jose-ed25519': ['The fully specified Ed25519 signature identifier for JWS.', 'jose-ed25519-parameter-set'],
+  'jose-es384': ['JWS signature using ECDSA on P-384 with SHA-384.', 'jose-es384-binding'],
+  'md5': ['Hash function with a 128-bit digest.', 'md5-rfc1321-digest-length'],
+  'sha-1': ['SHA-1 hash function with a 160-bit digest.', 'sha-1-collision-resistance'],
+  'tls-rsa-key-transport': ['Static RSA transport of the TLS premaster secret.', 'tls-rsa-kt-pkcs1v15-definition'],
+};
+for (const bits of [128, 192, 256]) descriptions['aes-' + bits] = [
+  'AES block cipher with a ' + bits + '-bit key. A mode must be identified separately.', '@aes-standard',
+];
+for (const id of ['sha-256', 'sha-384', 'sha-512', 'sha3-256', 'sha3-384', 'sha3-512']) {
+  const family = id.startsWith('sha3') ? 'SHA-3' : 'SHA-2';
+  descriptions[id] = [family + ' hash function with a ' + id.slice(-3) + '-bit digest.',
+    id === 'sha3-384' || id === 'sha3-512' ? id + '-definition' : id + '-collision-resistance'];
+}
+const libraries = {
+  openssl: ['OpenSSL', 'TLS cipher strings and OpenSSL 3.5 EVP cipher names.'],
+  jca: ['Java JCA / JCE', 'Java SE 21 standard algorithm names and cipher transformations.'],
+  pkcs11: ['PKCS #11', 'Selected token mechanisms from the Java 21 SunPKCS11 mapping table.'],
+  go: ['Go cryptography', 'Package and symbol names from the Go 1.24.0 standard library.'],
+  bc: ['Bouncy Castle', 'Selected Java class names from the prov 1.87 API.'],
+  gnark: ['gnark-crypto', 'Go package name from gnark-crypto v0.18.0.'],
+};
+
+function navigation() {
+  const algorithms = [
+    group('Signatures', topic('Signatures & certificates').filter(id => !id.startsWith('x509-'))),
+    group('Key exchange and transport', [...topic('Key exchange & transport').filter(id => id !== 'hpke'), 'sntrup761', 'srp-finite-field-groups', 'tls-rsa-key-transport']),
+    group('Encryption', ['aes', ...topic('Encryption'), 'rc2', 'rc5']),
+    group('Hashes and MACs', [...topic('Hashes & MACs'), 'hmac-sha1', 'md2']),
+    group('Key derivation and randomness', [...topic('Key derivation & randomness').filter(id => id !== 'pbes2'), 'ansi-x963-kdf', 'pbkdf1', 'ike-prf']),
+    group('Post-quantum', topic('Post-quantum')), group('ShangMi', topic('ShangMi')),
+  ];
+  const curves = [
+    group('NIST prime curves', 'secp256r1 secp384r1 secp521r1'),
+    group('Montgomery curves', 'curve25519 curve448'), group('Edwards curves', 'edwards25519 edwards448'),
+    group('Brainpool', 'brainpoolp256r1 brainpoolp384r1 brainpoolp512r1'),
+    group('Pairing-friendly curves', 'bn254 bls12-381'), group('Other named curves', 'curve-sm2 secp256k1'),
+  ];
+  const implementations = [
+    group('Libraries', 'openssl bc go gnark'), group('APIs and mechanisms', 'jca pkcs11'),
+  ];
+  const protocols = [
+    group('Network security', 'tls-1-3 tls-1-2 ssh ikev2 ipsec-esp'),
+    group('Certificates and tokens', 'x509 jose'),
+    group('Payments and PINs', ['emv-issuer', 'pin-translation', ...topic('Card payments')]),
+    group('Encryption and password schemes', 'hpke ecies pbes2 pbmac1 spake2plus srp pbes1'),
+    group('TLS methods and legacy versions', [...topic('TLS'), 'tls-aes-256-gcm-sha384', 'tls-chacha20-poly1305-sha256']),
+    group('SSH methods', topic('SSH')),
+    group('Certificate and JWS identifiers', ['x509-sha256-with-rsa-encryption', ...topic('JOSE')]),
+  ];
+  return [
+    { id: 'algorithms', title: 'Algorithms', groups: algorithms },
+    { id: 'curves', title: 'Elliptic Curves', groups: curves },
+    { id: 'libraries', title: 'Libraries & Implementations', groups: implementations },
+    { id: 'protocols', title: 'Protocols & Compositions', groups: protocols },
+  ];
+}
+
+// This guard covers serialized keys, aliases, scopes, URLs, search terms and evidence.
+// It supplements the positive selection above. Never redact a claim in place.
+const excluded = /bitcoin|ethereum|solana|web[ -]?3|blockchain|cryptocurrenc|crypto[ -]?asset|taproot|xrpl?|ripple|keccak-256|smart[ -]?contract|sepolia|satoshi|coinbase|\b(?:btc|eth|defi|nft|evm|erc[- ]?\d+|eip[- ]?\d+|bip[- ]?\d+|hash160|alt[_-]?bn128)\b/i;
+export function validateCatalog(catalog) {
+  const match = JSON.stringify(catalog).match(excluded);
+  if (match) throw Error('Excluded financial catalogue content: ' + match[0]);
+  const { items, sources } = catalog;
+  const visited = new Set();
+  function visit(id, ancestors = []) {
+    if (!Object.hasOwn(items, id)) throw Error('Missing node ' + id);
+    if (ancestors.includes(id)) throw Error('Cycle at ' + id);
+    if (visited.has(id)) return;
+    const item = items[id];
+    for (const link of item.components) {
+      if (!link.role || !link.sourceIds.length) throw Error('Missing component provenance ' + id);
+      visit(link.target, [...ancestors, id]);
+    }
+    const refs = [...item.sourceIds, ...item.components.flatMap(c => c.sourceIds),
+      ...item.assessments.flatMap(d => d.citations.map(c => c.source))];
+    for (const ref of refs) if (!sources[ref]?.url) throw Error('Missing source ' + ref);
+    if (!item.summary || !item.sourceIds.length) throw Error('Missing summary or source ' + id);
+    for (const parent of item.usedBy) {
+      if (!items[parent]?.components.some(c => c.target === id)) throw Error('Invalid parent ' + parent);
+    }
+    if (item.assessments.some(a => a.scope.entity !== id || !a.citations.length)) throw Error('Invalid assessment ' + id);
+    if (!item.entityId && item.assessments.length) throw Error('Synthetic verdict ' + id);
+    visited.add(id);
+  }
+  const listed = catalog.dimensions.flatMap(d => d.groups.flatMap(g => g.items));
+  for (const id of listed) visit(id);
+  if (visited.size !== listed.length || visited.size !== Object.keys(items).length || new Set(listed).size !== listed.length) throw Error('Invalid navigation');
+}
+
+function nameOf(e) {
+  const suite = /^TLS_ECDHE_(RSA|ECDSA)_WITH_AES_(128|256)_GCM_SHA(256|384)$/.exec(e.name);
+  return suite ? 'TLS 1.2 · ECDHE + ' + suite[1] + ' · AES-' + suite[2] + '-GCM + SHA-' + suite[3]
+    : titles[e.id] ?? displayName(e);
+}
+
+export function buildCatalog(snapshot, digest) {
+  const dimensions = navigation();
+  const entities = new Map(snapshot.entities.map(e => [e.id, e]));
+  const evidence = new Map(snapshot.evidence.map(e => [e.id, e]));
+  const facts = new Map(snapshot.entities.flatMap(e => e.facts.map(f => [f.id, f])));
+  const cases = Map.groupBy([...snapshot.decisions, ...snapshot.projections], d => d.scope.entity);
+  const items = {}, sources = {};
+  const cite = id => {
+    if (!sources[id]) {
+      const row = evidence.get(id);
+      if (row) {
+        const { publisher, title, url, document_version: version, locator } = row;
+        sources[id] = { publisher, title, url, version, locator };
+      } else if (references[id]) sources[id] = references[id];
+      else throw Error('Unknown reference ' + id);
+    }
+    return id;
+  };
+  const factSources = id => {
+    if (!facts.has(id)) throw Error('Unknown fact ' + id);
+    return facts.get(id).evidence.map(cite);
+  };
+  for (const d of dimensions) for (const g of d.groups) for (const id of g.items) {
+    const e = entities.get(id);
+    const synthetic = profiles[id] ?? libraries[id];
+    if (synthetic && e) throw Error('Resolve profile and snapshot collision ' + id);
+    if (!e && !synthetic) throw Error('Missing selection ' + id);
+    const item = items[id] = {
+      id, dimension: d.id, group: g.title, entityId: synthetic ? null : id,
+      kind: synthetic ? (profiles[id] ? 'profile' : 'implementation') : e.kind,
+      name: synthetic?.[0] ?? e.name, displayName: synthetic ? (titles[id] ?? synthetic[0]) : nameOf(e),
+      aliases: e?.synonyms ?? [], identifiers: [], components: [], usedBy: [], sourceIds: [],
+      assessments: [], outcomes: [],
+    };
+    if (synthetic) {
+      item.summary = synthetic[1];
+      continue;
+    }
+    if (descriptions[id]) {
+      const [text, ref] = descriptions[id];
+      item.summary = text;
+      if (ref.startsWith('@')) item.sourceIds.push(cite(ref.slice(1)));
+      else {
+        item.definitionFact = ref;
+        item.sourceIds.push(...factSources(ref));
+      }
+    } else if (id === 'bls12-381') {
+      item.summary = 'RFC 9380 defines hash-to-curve suites for the G1 and G2 groups of BLS12-381.';
+      item.sourceIds.push(cite('bls-curves'));
+    } else {
+      const definition = e.facts.find(f => f.kind === 'definition' && f.statement)
+        ?? e.facts.find(f => f.statement && /-(definition|settings|construction|algorithms|parameters)$/.test(f.id));
+      if (definition) {
+        item.summary = definition.statement.trim();
+        item.definitionFact = definition.id;
+        item.sourceIds.push(...factSources(definition.id));
+      }
+    }
+    if (id !== 'bls12-381') {
+      item.identifiers = e.identifiers.map(({ namespace, value, facts }) => {
+        item.sourceIds.push(...facts.flatMap(factSources));
+        return { namespace, value, facts };
+      });
+      item.assessments = cases.get(id) ?? [];
+      for (const a of item.assessments) for (const c of a.citations) cite(c.source);
+      item.outcomes = unique(item.assessments.map(a => a.status));
+    }
+  }
+
+  function link(from, target, fields) {
+    if (!Object.hasOwn(items, from) || !Object.hasOwn(items, target)) throw Error('Out-of-profile link ' + from + ' → ' + target);
+    items[from].components.push({ target, ...fields });
+    items[target].usedBy.push(from);
+  }
+  const selected = Object.values(items).filter(i => i.entityId).map(i => entities.get(i.id));
+  for (const { from, target, role, selection, refs, context } of relationships(selected)) {
+    const factIds = refs.filter(ref => !ref.startsWith('@'));
+    const sourceIds = unique(refs.flatMap(ref => ref.startsWith('@') ? [cite(ref.slice(1))] : factSources(ref)));
+    const original = factIds.length === 1 && facts.get(factIds[0]).relation?.kind === 'component';
+    link(from, target, { role, selection, context, factIds, sourceIds, origin: original ? 'snapshot' : 'catalogue' });
+  }
+
+  for (const { id, identifiers } of selected) for (const i of identifiers) {
+    if (i.namespace !== 'openssl.cipher') continue;
+    link('openssl', id, { selection: 'identifier', role: 'TLS cipher string', namespace: i.namespace, value: i.value,
+      sourceIds: unique(i.facts.flatMap(factSources)), factIds: i.facts, origin: 'snapshot' });
+  }
+  for (const input of engineeringIdentifiers()) {
+    const result = resolveIdentifier(snapshot, input);
+    if (result.status !== 'matched' || result.scope !== 'entity' || result.route !== 'adapter') throw Error('Unresolved mapping ' + input.value);
+    const [lib, role] = input.namespace.split('.');
+    const sourceIds = result.sources.map(url => {
+      const ref = 'adapter-' + lib + '-' + role;
+      if (sources[ref] && sources[ref].url !== url) throw Error('Conflicting mapping source ' + ref);
+      sources[ref] = { title: libraries[lib][0] + ' · ' + role, locator: libraries[lib][1], url };
+      return ref;
+    });
+    link(lib, result.entityId, { selection: 'identifier', role, ...input, sourceIds, declared: result.declared, origin: 'adapter' });
+  }
+  link('gnark', 'bn254', { selection: 'identifier', role: 'Go package', namespace: 'go.package',
+    value: 'github.com/consensys/gnark-crypto/ecc/bn254', origin: 'catalogue',
+    factIds: ['bn254-definition'], sourceIds: factSources('bn254-definition') });
+
+  for (const item of Object.values(items)) {
+    item.usedBy = unique(item.usedBy);
+    const spellings = item.usedBy.flatMap(parent => items[parent].components
+      .filter(c => c.target === item.id && c.value).flatMap(c => [c.namespace, c.value]));
+    item.sourceIds = unique(item.sourceIds.length ? item.sourceIds : item.components.flatMap(c => c.sourceIds));
+    item.assessmentState = !item.entityId ? 'navigation' : !item.assessments.length ? 'unassessed'
+      : item.outcomes.every(status => status === 'to-confirm') ? 'open' : 'scoped';
+    item.searchTerms = unique([item.name, item.displayName, ...item.aliases, ...spellings,
+      ...item.identifiers.flatMap(i => [i.namespace, i.value]),
+      ...(item.kind === 'composite' && /^(ssh|tls)-/.test(item.id) ? ['Hybrid key exchange'] : []),
+      ...item.components.flatMap(c => c.value ? [c.namespace, c.value] : [])]);
+  }
+  for (const d of dimensions) {
+    d.count = d.groups.reduce((n, g) => n + g.items.length, 0);
+  }
+  const catalog = {
+    formatVersion: '1.0.0', audience: 'banking', language: 'en',
+    snapshot: { sha256: digest, schema: snapshot.schema_version, ...snapshot.release },
+    dimensions, items, sources,
+  };
+  validateCatalog(catalog);
+  return catalog;
+}
+
+if (isMain(import.meta)) {
+  const bytes = readFileSync(process.argv[2]);
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  if (digest !== approvedDigest) throw Error('Expected approved public.json');
+  const snapshot = JSON.parse(bytes);
+  assertPublicSnapshot(snapshot);
+  const output = jsonBytes(buildCatalog(snapshot, digest));
+  if (process.argv[3] === '--write') {
+    writeFileSync(new URL('../../banking-catalog.json', import.meta.url), output);
+  } else if (process.argv[3]) writeNewFile(process.argv[3], output);
+  else process.stdout.write(output);
+}

@@ -20,6 +20,7 @@
     "check:all": "node scripts/check.mjs --all",
     "check:scenarios": "node scripts/check-query-scenarios.mjs",
     "check:phase1": "node scripts/check-query-scenarios.mjs",
+    "export:banking": "node scripts/banking/catalog.mjs",
     "export:public": "node scripts/export-public.mjs",
     "export:data": "node scripts/export-data.mjs",
     "lookup": "node scripts/lookup.mjs",
