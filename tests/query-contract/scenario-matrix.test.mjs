@@ -81,7 +81,8 @@ function assertHistoricalScenarios(directory) {
   for (const { number, name, note, previous, entities, ...old } of archive.families) {
     const id = 'CDX-' + number;
     const row = number === 12 ? candidateCatalog[id].fields
-      : [7, 13, 40, 76].includes(number) ? { explicit: old.explicit } : catalog.families.find(item => item.number === number);
+      : number === 7 ? { explicit: [...old.explicit, 'jose-es384-observed-signature-decision'].sort() }
+      : [13, 40, 76].includes(number) ? { explicit: old.explicit } : catalog.families.find(item => item.number === number);
     for (const field of ['explicit', 'pending']) {
       const original = old[field] ?? [];
       const expected = original.filter(key => key !== 'dsa-short-sig-r16-a-subgroup');
@@ -164,7 +165,11 @@ test('Scenario matrix checks current query behavior from both source and a publi
   writeFileSync(path, bytes);
   const run = (...args) => spawnSync(process.execPath, ['scripts/check-query-scenarios.mjs', ...args], { maxBuffer });
   const fromSource = run();
-  const fromFile = run('--expect', 't9', '--snapshot', path);
+  const fromFile = run('--expect', 'curve-applications', '--snapshot', path);
+  const prior = checkQueryScenarios(candidate, { expect: 't9' });
+  assert.equal(prior.differences.length, 1);
+  const change = detects(prior, 'cyclonedx', 'CDX-7', 'explicit');
+  assert.deepEqual(change.actual, [...change.expected, 'jose-es384-observed-signature-decision'].sort());
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());
   assert.equal(fromFile.status, 0, fromFile.stdout.toString());
   assert.deepEqual(fromFile.stdout, fromSource.stdout);

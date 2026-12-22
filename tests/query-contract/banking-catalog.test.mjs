@@ -153,7 +153,11 @@ test('selected protocols and proof systems preserve roles, options and documente
   assert.deepEqual(items.kzg.sourceIds, ['gnark-kzg-bn254-018', 'gnark-kzg-bls12-381-018']);
   for (const id of ['kzg', 'groth16', 'plonk']) {
     assert.ok(items[id].components.every(e => e.selection === 'example' && e.context.includes('gnark')));
-    assert.equal(items[id].assessmentState, 'unassessed');
+    assert.equal(items[id].assessmentState, id === 'plonk' ? 'unassessed' : 'open');
+    if (id !== 'plonk') {
+      assert.deepEqual(items[id].assessments.map(a => a.scope.when.named_curve).sort(), ['BLS12-381', 'BN254']);
+      assert.ok(items[id].assessments.every(a => a.status === 'to-confirm' && a.scope.when.operation === 'Verify'));
+    }
   }
   assert.equal(items['bls-signatures'].entityId, null);
   assert.deepEqual(targets('bls-signatures'), ['bls12-381']);

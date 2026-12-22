@@ -1,0 +1,92 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-ecdsa-brainpoolp256r1tls13-sha256
+name: TLS signature using ECDSA with brainpoolP256r1 and SHA-256
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.tls-signature-schemes
+    value: ecdsa_brainpoolP256r1tls13_sha256
+    facts:
+      - tls-ecdsa-brainpoolp256r1tls13-sha256-definition
+  - namespace: iana.tls-signature-schemes
+    value: "0x081A"
+    facts:
+      - tls-ecdsa-brainpoolp256r1tls13-sha256-definition
+facts:
+  - id: tls-ecdsa-brainpoolp256r1tls13-sha256-definition
+    scope:
+      entity: tls-ecdsa-brainpoolp256r1tls13-sha256
+      protocol: TLS 1.3
+      use: digital-signature
+    kind: definition
+    statement: RFC 8734 specifies ECDSA on brainpoolP256r1 with SHA-256 in TLS 1.3. The signature scheme
+      is separate from the key exchange group.
+    evidence:
+      - rfc8734-brainpool-signatures
+      - iana-tls-brainpool-signatures
+  - id: tls-ecdsa-brainpoolp256r1tls13-sha256-registry
+    scope:
+      entity: tls-ecdsa-brainpoolp256r1tls13-sha256
+      protocol: TLS 1.3
+    kind: definition
+    statement: IANA lists ecdsa_brainpoolP256r1tls13_sha256 as SignatureScheme 0x081A with Recommended set
+      to N. This registry flag is independent of the observed signature and its assessment.
+    evidence:
+      - iana-tls-brainpool-signatures
+  - id: tls-ecdsa-brainpoolp256r1tls13-sha256-component-brainpoolp256r1
+    scope:
+      entity: tls-ecdsa-brainpoolp256r1tls13-sha256
+    evidence:
+      - rfc8734-brainpool-signatures
+      - iana-tls-brainpool-signatures
+    relation:
+      kind: component
+      target: brainpoolp256r1
+      reuse: false
+      role: Signing curve
+  - id: tls-ecdsa-brainpoolp256r1tls13-sha256-component-sha-256
+    scope:
+      entity: tls-ecdsa-brainpoolp256r1tls13-sha256
+    evidence:
+      - rfc8734-brainpool-signatures
+      - iana-tls-brainpool-signatures
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Signature hash
+  - id: tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature
+    scope:
+      entity: tls-ecdsa-brainpoolp256r1tls13-sha256
+      protocol: TLS 1.3
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve: brainpoolP256r1
+        signature_scheme: ecdsa_brainpoolP256r1tls13_sha256
+        key_role: CertificateVerify
+        signature_observed: true
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: ecdsa_brainpoolP256r1tls13_sha256 uses ECDSA on brainpoolP256r1 for CertificateVerify. RFC
+      9958 §4 covers traditional elliptic-curve signatures under its CRQC model.
+    evidence:
+      - rfc8734-brainpool-signatures
+      - rfc9846-signature-schemes
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature-decision
+    scope:
+      from: tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published signature assessment applies to TLS 1.3 CertificateVerify using
+      ecdsa_brainpoolP256r1tls13_sha256 on brainpoolP256r1 with the signer’s public key known.
+      Certificate-chain signatures, offers and key agreement are separate operations.
+review:
+  reviewed_at: 2026-12-22T02:23:48.594Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent

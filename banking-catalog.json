@@ -3,11 +3,11 @@
   "audience": "banking",
   "language": "en",
   "snapshot": {
-    "sha256": "e8c8e9de1a3044dfce2b2d52e58b995c965a0591ef89736ee7698ec458df3cba",
+    "sha256": "28692f27664f5a749a43c53d850b2b049930f9a64106b9e3e4f23258c81262f5",
     "schema": "0.6.0",
     "methodology_revision": "0.3.2",
     "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
-    "data_revision": "sha256:1b89ea5e9fc2ff1b69e520b769e650d6b8c4a52b42f5f4e473d434c85af03bbb"
+    "data_revision": "sha256:10246afad67424f9dac6438e9794c33346d874f7232682b3c516021fb89cf873"
   },
   "dimensions": [
     {
@@ -399,6 +399,9 @@
             "tls-rsa-pss-pss-sha512",
             "tls-ed25519",
             "tls-ed448",
+            "tls-ecdsa-brainpoolp256r1tls13-sha256",
+            "tls-ecdsa-brainpoolp384r1tls13-sha384",
+            "tls-ecdsa-brainpoolp512r1tls13-sha512",
             "tls-mldsa44",
             "tls-mldsa65",
             "tls-mldsa87",
@@ -428,6 +431,7 @@
             "ssh-mlkem768nistp256-sha256",
             "ssh-mlkem1024nistp384-sha384",
             "ssh-sntrup761x25519-sha512",
+            "ssh-curve448-sha512",
             "ssh-ecdh-sha2-nistp256",
             "ssh-ecdsa-sha2-nistp256",
             "ssh-ecdh-sha2-nistp384",
@@ -470,6 +474,7 @@
             "jose-hs384",
             "jose-hs512",
             "jose-es512",
+            "jose-es256k",
             "jose-ml-dsa-44",
             "jose-ml-dsa-65",
             "jose-ml-dsa-87"
@@ -509,7 +514,7 @@
           ]
         }
       ],
-      "count": 195
+      "count": 200
     }
   ],
   "items": {
@@ -2308,6 +2313,7 @@
       "usedBy": [
         "ikev2-ke-32",
         "hpke",
+        "ssh-curve448-sha512",
         "tls-1-3",
         "x509",
         "jwk-okp"
@@ -4772,12 +4778,14 @@
         "spake2plus",
         "tls-rsa-pkcs1-sha256",
         "tls-rsa-pss-pss-sha256",
+        "tls-ecdsa-brainpoolp256r1tls13-sha256",
         "ssh-mlkem768x25519-sha256",
         "ssh-mlkem768nistp256-sha256",
         "ssh-ecdh-sha2-nistp256",
         "ssh-ecdsa-sha2-nistp256",
         "ssh-mlkem512-sha256",
         "ssh-mlkem768-sha256",
+        "jose-es256k",
         "x509-mldsa44-rsa2048-pss-sha256",
         "x509-mldsa44-rsa2048-pkcs15-sha256",
         "x509-mldsa44-ecdsa-p256-sha256",
@@ -4902,6 +4910,7 @@
         "tls-ecdsa-secp384r1-sha384",
         "tls-rsa-pss-rsae-sha384",
         "tls-rsa-pss-pss-sha384",
+        "tls-ecdsa-brainpoolp384r1tls13-sha384",
         "ssh-mlkem1024nistp384-sha384",
         "ssh-ecdh-sha2-nistp384",
         "ssh-ecdsa-sha2-nistp384",
@@ -5016,7 +5025,9 @@
         "tls-ecdsa-secp521r1-sha512",
         "tls-rsa-pss-rsae-sha512",
         "tls-rsa-pss-pss-sha512",
+        "tls-ecdsa-brainpoolp512r1tls13-sha512",
         "ssh-sntrup761x25519-sha512",
+        "ssh-curve448-sha512",
         "ssh-ecdh-sha2-nistp521",
         "ssh-ecdsa-sha2-nistp521",
         "ssh-mldsa44-ed25519",
@@ -8033,11 +8044,10 @@
           "selection": "example",
           "context": "gnark-crypto v0.18.0",
           "factIds": [
-            "kzg-polynomial-commitment"
+            "kzg-bn254-verification"
           ],
           "sourceIds": [
-            "gnark-kzg-bn254-018",
-            "gnark-kzg-bls12-381-018"
+            "gnark-kzg-verify-bn254-018"
           ],
           "origin": "catalogue"
         },
@@ -8047,11 +8057,10 @@
           "selection": "example",
           "context": "gnark-crypto v0.18.0",
           "factIds": [
-            "kzg-polynomial-commitment"
+            "kzg-bls12-381-verification"
           ],
           "sourceIds": [
-            "gnark-kzg-bn254-018",
-            "gnark-kzg-bls12-381-018"
+            "gnark-kzg-verify-bls12-381-018"
           ],
           "origin": "catalogue"
         }
@@ -8065,11 +8074,72 @@
         "gnark-kzg-bn254-018",
         "gnark-kzg-bls12-381-018"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "kzg-bn254-verification-review",
+          "scope": {
+            "entity": "kzg",
+            "protocol": "gnark-crypto v0.18.0",
+            "use": "polynomial-commitment",
+            "property": "binding",
+            "threat": "A quantum-capable adversary submitting a verification input",
+            "when": {
+              "named_curve": "BN254",
+              "operation": "Verify"
+            }
+          },
+          "status": "to-confirm",
+          "basis": [
+            "kzg-bn254-verification"
+          ],
+          "question": "What quantum security classification is supported for binding in KZG single-opening verification on BN254 in gnark-crypto v0.18.0?",
+          "resolution_needed": "A published assessment covering binding for this operation, curve, setup assumptions and threat model, with evidence that it applies to the specified implementation.",
+          "reason": "The implementation documentation identifies the operation and curve. It provides no quantum assessment of binding. A protocol using this commitment or a different curve needs its own assessment.",
+          "citations": [
+            {
+              "source": "gnark-kzg-verify-bn254-018",
+              "fact": "kzg-bn254-verification"
+            }
+          ]
+        },
+        {
+          "id": "kzg-bls12-381-verification-review",
+          "scope": {
+            "entity": "kzg",
+            "protocol": "gnark-crypto v0.18.0",
+            "use": "polynomial-commitment",
+            "property": "binding",
+            "threat": "A quantum-capable adversary submitting a verification input",
+            "when": {
+              "named_curve": "BLS12-381",
+              "operation": "Verify"
+            }
+          },
+          "status": "to-confirm",
+          "basis": [
+            "kzg-bls12-381-verification"
+          ],
+          "question": "What quantum security classification is supported for binding in KZG single-opening verification on BLS12-381 in gnark-crypto v0.18.0?",
+          "resolution_needed": "A published assessment covering binding for this operation, curve, setup assumptions and threat model, with evidence that it applies to the specified implementation.",
+          "reason": "The implementation documentation identifies the operation and curve. It provides no quantum assessment of binding. A protocol using this commitment or a different curve needs its own assessment.",
+          "citations": [
+            {
+              "source": "gnark-kzg-verify-bls12-381-018",
+              "fact": "kzg-bls12-381-verification"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "to-confirm"
+      ],
       "summary": "KZG is a polynomial commitment scheme. The gnark-crypto v0.18.0 packages for BN254 and BLS12-381 are separate implementations. A commitment is one part of a proof system.",
       "definitionFact": "kzg-polynomial-commitment",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "kzg-bn254-verification-review": "BN254",
+        "kzg-bls12-381-verification-review": "BLS12-381"
+      },
+      "assessmentState": "open",
       "searchTerms": [
         "KZG",
         "KZG polynomial commitment",
@@ -8095,10 +8165,10 @@
           "selection": "example",
           "context": "gnark v0.13.0",
           "factIds": [
-            "groth16-definition"
+            "groth16-bn254-verification"
           ],
           "sourceIds": [
-            "gnark-backend-groth16-013"
+            "gnark-groth16-verify-013"
           ],
           "origin": "catalogue"
         },
@@ -8108,10 +8178,10 @@
           "selection": "example",
           "context": "gnark v0.13.0",
           "factIds": [
-            "groth16-definition"
+            "groth16-bls12-381-verification"
           ],
           "sourceIds": [
-            "gnark-backend-groth16-013"
+            "gnark-groth16-verify-013"
           ],
           "origin": "catalogue"
         }
@@ -8123,11 +8193,72 @@
       "sourceIds": [
         "gnark-backend-groth16-013"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "groth16-bn254-verification-review",
+          "scope": {
+            "entity": "groth16",
+            "protocol": "gnark v0.13.0",
+            "use": "proof-verification",
+            "property": "soundness",
+            "threat": "A quantum-capable adversary submitting a verification input",
+            "when": {
+              "named_curve": "BN254",
+              "operation": "Verify"
+            }
+          },
+          "status": "to-confirm",
+          "basis": [
+            "groth16-bn254-verification"
+          ],
+          "question": "What quantum security classification is supported for soundness in Groth16 proof verification on BN254 in gnark v0.13.0?",
+          "resolution_needed": "A published assessment covering soundness for this operation, curve, setup assumptions and threat model, with evidence that it applies to the specified implementation.",
+          "reason": "The implementation documentation identifies the operation and curve. It provides no quantum assessment of soundness. Proof privacy and the choice of commitment are separate questions.",
+          "citations": [
+            {
+              "source": "gnark-groth16-verify-013",
+              "fact": "groth16-bn254-verification"
+            }
+          ]
+        },
+        {
+          "id": "groth16-bls12-381-verification-review",
+          "scope": {
+            "entity": "groth16",
+            "protocol": "gnark v0.13.0",
+            "use": "proof-verification",
+            "property": "soundness",
+            "threat": "A quantum-capable adversary submitting a verification input",
+            "when": {
+              "named_curve": "BLS12-381",
+              "operation": "Verify"
+            }
+          },
+          "status": "to-confirm",
+          "basis": [
+            "groth16-bls12-381-verification"
+          ],
+          "question": "What quantum security classification is supported for soundness in Groth16 proof verification on BLS12-381 in gnark v0.13.0?",
+          "resolution_needed": "A published assessment covering soundness for this operation, curve, setup assumptions and threat model, with evidence that it applies to the specified implementation.",
+          "reason": "The implementation documentation identifies the operation and curve. It provides no quantum assessment of soundness. Proof privacy and the choice of commitment are separate questions.",
+          "citations": [
+            {
+              "source": "gnark-groth16-verify-013",
+              "fact": "groth16-bls12-381-verification"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "to-confirm"
+      ],
       "summary": "Groth16 is a zero-knowledge proof system. The gnark v0.13.0 backend lists implementations for BN254 and BLS12-381 among other curves. The proof system name does not select a curve.",
       "definitionFact": "groth16-definition",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "groth16-bn254-verification-review": "BN254",
+        "groth16-bls12-381-verification-review": "BLS12-381"
+      },
+      "assessmentState": "open",
       "searchTerms": [
         "Groth16",
         "go.package",
@@ -10223,6 +10354,36 @@
           "origin": "catalogue"
         },
         {
+          "target": "curve-sm2",
+          "role": "Encryption curve",
+          "selection": "option",
+          "context": "OpenSSL 3.5.0 SM2 encryption",
+          "factIds": [
+            "sm2-public-key-encryption"
+          ],
+          "sourceIds": [
+            "openssl350-sm2-encryption",
+            "rfc8998-tls13-sm2-signature",
+            "proos-zalka-ecdlp"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "curve-sm2",
+          "role": "Key exchange curve",
+          "selection": "option",
+          "context": "Bouncy Castle SM2KeyExchange r1rv80",
+          "factIds": [
+            "sm2-bc-key-exchange"
+          ],
+          "sourceIds": [
+            "bc-java180-sm2-key-exchange",
+            "rfc8998-tls13-sm2-signature",
+            "proos-zalka-ecdlp"
+          ],
+          "origin": "catalogue"
+        },
+        {
           "target": "sm3",
           "role": "Signature hash",
           "selection": "fixed",
@@ -10708,6 +10869,146 @@
         "23",
         "iana.jose.crv",
         "0x0017"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · ECDHE",
+          "subject": "secp256r1",
+          "assessmentId": "secp256r1-ecdhe-crqc-decision",
+          "path": [
+            "tls-1-3",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "SSH · ECDH",
+          "subject": "ssh-ecdh-sha2-nistp256",
+          "assessmentId": "ssh-ecdh-sha2-nistp256-selected-ecdh-decision",
+          "path": [
+            "ssh-ecdh-sha2-nistp256",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "IKEv2 · Initial exchange 19",
+          "subject": "ikev2-ke-19",
+          "assessmentId": "ikev2-ke-19-selected-ecdh-decision",
+          "path": [
+            "ikev2-ke-19",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Encryption",
+          "title": "ECH · Inner ClientHello",
+          "subject": "hpke",
+          "assessmentId": "hpke-ech-base-dhkem-confidentiality",
+          "path": [
+            "hpke",
+            "secp256r1"
+          ],
+          "selected": {
+            "hpke_kem": "DHKEM(P-256, HKDF-SHA256)"
+          }
+        },
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · ECDSA handshake",
+          "subject": "tls-ecdsa-secp256r1-sha256",
+          "assessmentId": "tls-ecdsa-secp256r1-sha256-public-key-crqc-decision",
+          "path": [
+            "tls-ecdsa-secp256r1-sha256",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · Host authentication",
+          "subject": "ssh-ecdsa-sha2-nistp256",
+          "assessmentId": "ssh-ecdsa-sha2-nistp256-host-signature-decision",
+          "path": [
+            "ssh-ecdsa-sha2-nistp256",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · User authentication",
+          "subject": "ssh-ecdsa-sha2-nistp256",
+          "assessmentId": "ssh-ecdsa-sha2-nistp256-user-signature-decision",
+          "path": [
+            "ssh-ecdsa-sha2-nistp256",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "JWS · ES256 signature",
+          "subject": "jose-es256",
+          "assessmentId": "jose-es256-public-key-crqc-decision",
+          "path": [
+            "jose-es256",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Encryption",
+          "title": "ECIES · SEC 1 encryption",
+          "subject": "ecies",
+          "assessmentId": "ecies-prime-curve-decision",
+          "path": [
+            "ecies",
+            "secp256r1"
+          ],
+          "role": "SEC 1 encryption curve"
+        },
+        {
+          "category": "Encryption",
+          "title": "5G SUCI · Profile B",
+          "subject": "ecies",
+          "assessmentId": "ecies-suci-profiles-decision",
+          "path": [
+            "ecies",
+            "secp256r1"
+          ],
+          "role": "SUCI Profile B cofactor ECDH group",
+          "selected": {
+            "scheme_profile": "Profile B"
+          }
+        },
+        {
+          "category": "Key agreement",
+          "title": "SPAKE2+ · Password exchange",
+          "subject": "spake2plus",
+          "assessmentId": "spake2plus-recorded-exchange-decision",
+          "path": [
+            "spake2plus",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Hybrid exchange",
+          "title": "TLS 1.3 · Hybrid with ML-KEM-768",
+          "subject": "tls-secp256r1mlkem768",
+          "assessmentId": "tls-secp256r1mlkem768-hybrid-floor",
+          "path": [
+            "tls-secp256r1mlkem768",
+            "secp256r1"
+          ]
+        },
+        {
+          "category": "Hybrid exchange",
+          "title": "SSH · Hybrid with ML-KEM-768",
+          "subject": "ssh-mlkem768nistp256-sha256",
+          "assessmentId": "ssh-mlkem768nistp256-sha256-hybrid-floor",
+          "path": [
+            "ssh-mlkem768nistp256-sha256",
+            "secp256r1"
+          ]
+        }
       ]
     },
     "secp384r1": {
@@ -10852,6 +11153,111 @@
         "1.3.132.0.34",
         "iana.jose.crv",
         "0x0018"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · ECDHE",
+          "subject": "secp384r1",
+          "assessmentId": "secp384r1-ecdhe-crqc-decision",
+          "path": [
+            "tls-1-3",
+            "secp384r1"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "SSH · ECDH",
+          "subject": "ssh-ecdh-sha2-nistp384",
+          "assessmentId": "ssh-ecdh-sha2-nistp384-selected-ecdh-decision",
+          "path": [
+            "ssh-ecdh-sha2-nistp384",
+            "secp384r1"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "IKEv2 · Initial exchange 20",
+          "subject": "ikev2-ke-20",
+          "assessmentId": "ikev2-ke-20-selected-ecdh-decision",
+          "path": [
+            "ikev2-ke-20",
+            "secp384r1"
+          ]
+        },
+        {
+          "category": "Encryption",
+          "title": "ECH · Inner ClientHello",
+          "subject": "hpke",
+          "assessmentId": "hpke-ech-base-dhkem-confidentiality",
+          "path": [
+            "hpke",
+            "secp384r1"
+          ],
+          "selected": {
+            "hpke_kem": "DHKEM(P-384, HKDF-SHA384)"
+          }
+        },
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · ECDSA handshake",
+          "subject": "tls-ecdsa-secp384r1-sha384",
+          "assessmentId": "tls-ecdsa-secp384r1-sha384-observed-signature-decision",
+          "path": [
+            "tls-ecdsa-secp384r1-sha384",
+            "secp384r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · Host authentication",
+          "subject": "ssh-ecdsa-sha2-nistp384",
+          "assessmentId": "ssh-ecdsa-sha2-nistp384-host-signature-decision",
+          "path": [
+            "ssh-ecdsa-sha2-nistp384",
+            "secp384r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · User authentication",
+          "subject": "ssh-ecdsa-sha2-nistp384",
+          "assessmentId": "ssh-ecdsa-sha2-nistp384-user-signature-decision",
+          "path": [
+            "ssh-ecdsa-sha2-nistp384",
+            "secp384r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "JWS · ES384 signature",
+          "subject": "jose-es384",
+          "assessmentId": "jose-es384-observed-signature-decision",
+          "path": [
+            "jose-es384",
+            "secp384r1"
+          ]
+        },
+        {
+          "category": "Hybrid exchange",
+          "title": "TLS 1.3 · Hybrid with ML-KEM-1024",
+          "subject": "tls-secp384r1mlkem1024",
+          "assessmentId": "tls-secp384r1mlkem1024-hybrid-floor",
+          "path": [
+            "tls-secp384r1mlkem1024",
+            "secp384r1"
+          ]
+        },
+        {
+          "category": "Hybrid exchange",
+          "title": "SSH · Hybrid with ML-KEM-1024",
+          "subject": "ssh-mlkem1024nistp384-sha384",
+          "assessmentId": "ssh-mlkem1024nistp384-sha384-hybrid-floor",
+          "path": [
+            "ssh-mlkem1024nistp384-sha384",
+            "secp384r1"
+          ]
+        }
       ]
     },
     "secp521r1": {
@@ -10940,11 +11346,51 @@
         "rfc7518-jwk-key-types",
         "rfc7517-jwk-key-fields"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "secp521r1-selected-ecdh-decision",
+          "scope": {
+            "entity": "secp521r1",
+            "protocol": "TLS 1.3",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-521",
+              "negotiated_key_share": "secp521r1",
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for TLS 1.3 standalone secp521r1 on P-521 with both public shares available. The scope ends at the selected ECDHE secret. A group offer, a hybrid group and the complete TLS key schedule are outside it.",
+          "basis": [
+            "secp521r1-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-groups-and-shares",
+              "fact": "secp521r1-selected-ecdh"
+            },
+            {
+              "source": "nist-ir8547-key-establishment",
+              "fact": "secp521r1-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "secp521r1-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "summary": "SEC 2 defines the prime-field curve secp521r1. Selecting a curve alone leaves the operation unspecified.",
       "definitionFact": "secp521r1-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "P-521",
         "secp521r1",
@@ -10958,6 +11404,91 @@
         "1.3.132.0.35",
         "iana.jose.crv",
         "0x0019"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · ECDHE",
+          "subject": "secp521r1",
+          "assessmentId": "secp521r1-selected-ecdh-decision",
+          "path": [
+            "tls-1-3",
+            "secp521r1"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "SSH · ECDH",
+          "subject": "ssh-ecdh-sha2-nistp521",
+          "assessmentId": "ssh-ecdh-sha2-nistp521-selected-ecdh-decision",
+          "path": [
+            "ssh-ecdh-sha2-nistp521",
+            "secp521r1"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "IKEv2 · Initial exchange 21",
+          "subject": "ikev2-ke-21",
+          "assessmentId": "ikev2-ke-21-selected-ecdh-decision",
+          "path": [
+            "ikev2-ke-21",
+            "secp521r1"
+          ]
+        },
+        {
+          "category": "Encryption",
+          "title": "ECH · Inner ClientHello",
+          "subject": "hpke",
+          "assessmentId": "hpke-ech-base-dhkem-confidentiality",
+          "path": [
+            "hpke",
+            "secp521r1"
+          ],
+          "selected": {
+            "hpke_kem": "DHKEM(P-521, HKDF-SHA512)"
+          }
+        },
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · ECDSA handshake",
+          "subject": "tls-ecdsa-secp521r1-sha512",
+          "assessmentId": "tls-ecdsa-secp521r1-sha512-observed-signature-decision",
+          "path": [
+            "tls-ecdsa-secp521r1-sha512",
+            "secp521r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · Host authentication",
+          "subject": "ssh-ecdsa-sha2-nistp521",
+          "assessmentId": "ssh-ecdsa-sha2-nistp521-host-signature-decision",
+          "path": [
+            "ssh-ecdsa-sha2-nistp521",
+            "secp521r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · User authentication",
+          "subject": "ssh-ecdsa-sha2-nistp521",
+          "assessmentId": "ssh-ecdsa-sha2-nistp521-user-signature-decision",
+          "path": [
+            "ssh-ecdsa-sha2-nistp521",
+            "secp521r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "JWS · ES512 signature",
+          "subject": "jose-es512",
+          "assessmentId": "jose-es512-observed-signature-decision",
+          "path": [
+            "jose-es512",
+            "secp521r1"
+          ]
+        }
       ]
     },
     "curve25519": {
@@ -10977,13 +11508,171 @@
       "sourceIds": [
         "rfc7748-risk-review"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "curve25519-selected-ecdh-decision",
+          "scope": {
+            "entity": "curve25519",
+            "protocol": "TLS 1.3",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "Curve25519",
+              "negotiated_key_share": "x25519",
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for TLS 1.3 standalone x25519 on Curve25519 with both public shares available. The scope ends at the selected ECDHE secret. A group offer, a hybrid group and the complete TLS key schedule are outside it.",
+          "basis": [
+            "curve25519-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-groups-and-shares",
+              "fact": "curve25519-selected-ecdh"
+            },
+            {
+              "source": "rfc7748-risk-review",
+              "fact": "curve25519-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "curve25519-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "summary": "RFC 7748 defines Curve25519 as a Montgomery curve. X25519 denotes a function using this curve. A curve name by itself does not identify a negotiated method.",
       "definitionFact": "curve25519-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "Curve25519"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · X25519",
+          "subject": "curve25519",
+          "assessmentId": "curve25519-selected-ecdh-decision",
+          "path": [
+            "tls-1-3",
+            "x25519",
+            "curve25519"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "SSH · X25519",
+          "subject": "ssh-curve25519-sha256",
+          "assessmentId": "ssh-curve25519-sha256-selected-ecdh-decision",
+          "path": [
+            "ssh-curve25519-sha256",
+            "x25519",
+            "curve25519"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "IKEv2 · Initial exchange 31",
+          "subject": "ikev2-ke-31",
+          "assessmentId": "ikev2-ke-31-selected-ecdh-decision",
+          "path": [
+            "ikev2-ke-31",
+            "x25519",
+            "curve25519"
+          ]
+        },
+        {
+          "category": "Encryption",
+          "title": "ECH · Inner ClientHello",
+          "subject": "hpke",
+          "assessmentId": "hpke-ech-base-dhkem-confidentiality",
+          "path": [
+            "hpke",
+            "x25519",
+            "curve25519"
+          ],
+          "selected": {
+            "hpke_kem": "DHKEM(X25519, HKDF-SHA256)"
+          }
+        },
+        {
+          "category": "Key agreement",
+          "title": "RFC 7748 · X25519",
+          "subject": "x25519",
+          "assessmentId": "x25519-ecdh-decision",
+          "path": [
+            "x25519",
+            "curve25519"
+          ]
+        },
+        {
+          "category": "Authentication",
+          "title": "HPKE · Sender authentication",
+          "subject": "hpke",
+          "assessmentId": "hpke-auth-x25519-sender-authenticity",
+          "path": [
+            "hpke",
+            "x25519",
+            "curve25519"
+          ]
+        },
+        {
+          "category": "Encryption",
+          "title": "5G SUCI · Profile A",
+          "subject": "ecies",
+          "assessmentId": "ecies-suci-profiles-decision",
+          "path": [
+            "ecies",
+            "x25519",
+            "curve25519"
+          ],
+          "role": "SUCI Profile A agreement",
+          "selected": {
+            "scheme_profile": "Profile A"
+          }
+        },
+        {
+          "category": "Hybrid exchange",
+          "title": "TLS 1.3 · Hybrid with ML-KEM-768",
+          "subject": "tls-x25519mlkem768",
+          "assessmentId": "tls-x25519mlkem768-hybrid-floor",
+          "path": [
+            "tls-x25519mlkem768",
+            "x25519",
+            "curve25519"
+          ]
+        },
+        {
+          "category": "Hybrid exchange",
+          "title": "SSH · Hybrid with ML-KEM-768",
+          "subject": "ssh-mlkem768x25519-sha256",
+          "assessmentId": "ssh-mlkem768x25519-sha256-hybrid-floor",
+          "path": [
+            "ssh-mlkem768x25519-sha256",
+            "x25519",
+            "curve25519"
+          ]
+        },
+        {
+          "category": "Hybrid exchange",
+          "title": "SSH · Hybrid with sntrup761",
+          "subject": "ssh-sntrup761x25519-sha512",
+          "assessmentId": "ssh-sntrup761x25519-sha512-hybrid-floor",
+          "path": [
+            "ssh-sntrup761x25519-sha512",
+            "x25519",
+            "curve25519"
+          ]
+        }
       ]
     },
     "curve448": {
@@ -11003,13 +11692,112 @@
       "sourceIds": [
         "rfc7748-x448-dh"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "curve448-selected-ecdh-decision",
+          "scope": {
+            "entity": "curve448",
+            "protocol": "TLS 1.3",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "Curve448",
+              "negotiated_key_share": "x448",
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for TLS 1.3 standalone x448 on Curve448 with both public shares available. The scope ends at the selected ECDHE secret. A group offer, a hybrid group and the complete TLS key schedule are outside it.",
+          "basis": [
+            "curve448-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-groups-and-shares",
+              "fact": "curve448-selected-ecdh"
+            },
+            {
+              "source": "rfc7748-x448-dh",
+              "fact": "curve448-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "curve448-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "summary": "RFC 7748 defines Curve448 as a Montgomery curve. X448 denotes a function using this curve. A curve name by itself does not identify a negotiated method.",
       "definitionFact": "curve448-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "Curve448"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · X448",
+          "subject": "curve448",
+          "assessmentId": "curve448-selected-ecdh-decision",
+          "path": [
+            "tls-1-3",
+            "x448",
+            "curve448"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "SSH · X448",
+          "subject": "ssh-curve448-sha512",
+          "assessmentId": "ssh-curve448-sha512-selected-ecdh-decision",
+          "path": [
+            "ssh-curve448-sha512",
+            "x448",
+            "curve448"
+          ]
+        },
+        {
+          "category": "Key agreement",
+          "title": "IKEv2 · Initial exchange 32",
+          "subject": "ikev2-ke-32",
+          "assessmentId": "ikev2-ke-32-selected-ecdh-decision",
+          "path": [
+            "ikev2-ke-32",
+            "x448",
+            "curve448"
+          ]
+        },
+        {
+          "category": "Encryption",
+          "title": "ECH · Inner ClientHello",
+          "subject": "hpke",
+          "assessmentId": "hpke-ech-base-dhkem-confidentiality",
+          "path": [
+            "hpke",
+            "x448",
+            "curve448"
+          ],
+          "selected": {
+            "hpke_kem": "DHKEM(X448, HKDF-SHA512)"
+          }
+        },
+        {
+          "category": "Key agreement",
+          "title": "RFC 7748 · X448",
+          "subject": "x448",
+          "assessmentId": "x448-crqc-decision",
+          "path": [
+            "x448",
+            "curve448"
+          ]
+        }
       ]
     },
     "edwards25519": {
@@ -11037,6 +11825,62 @@
       "assessmentState": "unassessed",
       "searchTerms": [
         "edwards25519"
+      ],
+      "curveApplications": [
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · Ed25519 handshake",
+          "subject": "tls-ed25519",
+          "assessmentId": "tls-ed25519-observed-signature-decision",
+          "path": [
+            "tls-ed25519",
+            "rfc8032-ed25519",
+            "edwards25519"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · Host authentication",
+          "subject": "ssh-ed25519",
+          "assessmentId": "ssh-ed25519-host-signature-decision",
+          "path": [
+            "ssh-ed25519",
+            "rfc8032-ed25519",
+            "edwards25519"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · User authentication",
+          "subject": "ssh-ed25519",
+          "assessmentId": "ssh-ed25519-user-signature-decision",
+          "path": [
+            "ssh-ed25519",
+            "rfc8032-ed25519",
+            "edwards25519"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "RFC 8032 · Ed25519",
+          "subject": "rfc8032-ed25519",
+          "assessmentId": "rfc8032-ed25519-public-key-crqc-decision",
+          "path": [
+            "rfc8032-ed25519",
+            "edwards25519"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "JWS · Ed25519 signature",
+          "subject": "jose-ed25519",
+          "assessmentId": "eddsa-signature-qv@jose-ed25519-parameter-set",
+          "path": [
+            "jose-ed25519",
+            "rfc8032-ed25519",
+            "edwards25519"
+          ]
+        }
       ]
     },
     "edwards448": {
@@ -11064,6 +11908,62 @@
       "assessmentState": "unassessed",
       "searchTerms": [
         "edwards448"
+      ],
+      "curveApplications": [
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · Ed448 handshake",
+          "subject": "tls-ed448",
+          "assessmentId": "tls-ed448-observed-signature-decision",
+          "path": [
+            "tls-ed448",
+            "rfc8032-ed448",
+            "edwards448"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · Host authentication",
+          "subject": "ssh-ed448",
+          "assessmentId": "ssh-ed448-host-signature-decision",
+          "path": [
+            "ssh-ed448",
+            "rfc8032-ed448",
+            "edwards448"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "SSH · User authentication",
+          "subject": "ssh-ed448",
+          "assessmentId": "ssh-ed448-user-signature-decision",
+          "path": [
+            "ssh-ed448",
+            "rfc8032-ed448",
+            "edwards448"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "RFC 8032 · Ed448",
+          "subject": "rfc8032-ed448",
+          "assessmentId": "rfc8032-ed448-public-key-crqc-decision",
+          "path": [
+            "rfc8032-ed448",
+            "edwards448"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "JWS · Ed448 signature",
+          "subject": "jose-ed448",
+          "assessmentId": "eddsa-signature-qv@jose-ed448-parameter-set",
+          "path": [
+            "jose-ed448",
+            "rfc8032-ed448",
+            "edwards448"
+          ]
+        }
       ]
     },
     "brainpoolp256r1": {
@@ -11118,6 +12018,7 @@
       ],
       "components": [],
       "usedBy": [
+        "tls-ecdsa-brainpoolp256r1tls13-sha256",
         "x509-mldsa65-ecdsa-brainpoolp256r1-sha512",
         "tls-1-3"
       ],
@@ -11127,11 +12028,51 @@
         "rfc8734-brainpool-namedgroups",
         "rfc9846-groups-and-shares"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "brainpoolp256r1-selected-ecdh-decision",
+          "scope": {
+            "entity": "brainpoolp256r1",
+            "protocol": "TLS 1.3",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "brainpoolP256r1",
+              "negotiated_key_share": "brainpoolP256r1tls13",
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for TLS 1.3 standalone brainpoolP256r1tls13 on brainpoolP256r1 with both public shares available. The scope ends at the selected ECDHE secret. A group offer, a hybrid group and the complete TLS key schedule are outside it.",
+          "basis": [
+            "brainpoolp256r1-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-groups-and-shares",
+              "fact": "brainpoolp256r1-selected-ecdh"
+            },
+            {
+              "source": "rfc8734-brainpool-namedgroups",
+              "fact": "brainpoolp256r1-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "brainpoolp256r1-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "summary": "RFC 5639 specifies brainpoolP256r1 as a named elliptic curve with object identifier 1.3.36.3.3.2.8.1.1.7. The identifier specifies domain parameters without selecting an operation.",
       "definitionFact": "brainpoolp256r1-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "brainpoolP256r1",
         "asn1.oid",
@@ -11140,6 +12081,28 @@
         "31",
         "brainpoolP256r1tls13",
         "0x001F"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · ECDHE",
+          "subject": "brainpoolp256r1",
+          "assessmentId": "brainpoolp256r1-selected-ecdh-decision",
+          "path": [
+            "tls-1-3",
+            "brainpoolp256r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · ECDSA handshake",
+          "subject": "tls-ecdsa-brainpoolp256r1tls13-sha256",
+          "assessmentId": "tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature-decision",
+          "path": [
+            "tls-ecdsa-brainpoolp256r1tls13-sha256",
+            "brainpoolp256r1"
+          ]
+        }
       ]
     },
     "brainpoolp384r1": {
@@ -11194,6 +12157,7 @@
       ],
       "components": [],
       "usedBy": [
+        "tls-ecdsa-brainpoolp384r1tls13-sha384",
         "x509-mldsa87-ecdsa-brainpoolp384r1-sha512",
         "tls-1-3"
       ],
@@ -11203,11 +12167,51 @@
         "rfc8734-brainpool-namedgroups",
         "rfc9846-groups-and-shares"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "brainpoolp384r1-selected-ecdh-decision",
+          "scope": {
+            "entity": "brainpoolp384r1",
+            "protocol": "TLS 1.3",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "brainpoolP384r1",
+              "negotiated_key_share": "brainpoolP384r1tls13",
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for TLS 1.3 standalone brainpoolP384r1tls13 on brainpoolP384r1 with both public shares available. The scope ends at the selected ECDHE secret. A group offer, a hybrid group and the complete TLS key schedule are outside it.",
+          "basis": [
+            "brainpoolp384r1-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-groups-and-shares",
+              "fact": "brainpoolp384r1-selected-ecdh"
+            },
+            {
+              "source": "rfc8734-brainpool-namedgroups",
+              "fact": "brainpoolp384r1-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "brainpoolp384r1-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "summary": "RFC 5639 specifies brainpoolP384r1 as a named elliptic curve with object identifier 1.3.36.3.3.2.8.1.1.11. The identifier specifies domain parameters without selecting an operation.",
       "definitionFact": "brainpoolp384r1-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "brainpoolP384r1",
         "asn1.oid",
@@ -11216,6 +12220,28 @@
         "32",
         "brainpoolP384r1tls13",
         "0x0020"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · ECDHE",
+          "subject": "brainpoolp384r1",
+          "assessmentId": "brainpoolp384r1-selected-ecdh-decision",
+          "path": [
+            "tls-1-3",
+            "brainpoolp384r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · ECDSA handshake",
+          "subject": "tls-ecdsa-brainpoolp384r1tls13-sha384",
+          "assessmentId": "tls-ecdsa-brainpoolp384r1tls13-sha384-observed-signature-decision",
+          "path": [
+            "tls-ecdsa-brainpoolp384r1tls13-sha384",
+            "brainpoolp384r1"
+          ]
+        }
       ]
     },
     "brainpoolp512r1": {
@@ -11270,6 +12296,7 @@
       ],
       "components": [],
       "usedBy": [
+        "tls-ecdsa-brainpoolp512r1tls13-sha512",
         "tls-1-3"
       ],
       "sourceIds": [
@@ -11278,11 +12305,51 @@
         "rfc8734-brainpool-namedgroups",
         "rfc9846-groups-and-shares"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "brainpoolp512r1-selected-ecdh-decision",
+          "scope": {
+            "entity": "brainpoolp512r1",
+            "protocol": "TLS 1.3",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "brainpoolP512r1",
+              "negotiated_key_share": "brainpoolP512r1tls13",
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for TLS 1.3 standalone brainpoolP512r1tls13 on brainpoolP512r1 with both public shares available. The scope ends at the selected ECDHE secret. A group offer, a hybrid group and the complete TLS key schedule are outside it.",
+          "basis": [
+            "brainpoolp512r1-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-groups-and-shares",
+              "fact": "brainpoolp512r1-selected-ecdh"
+            },
+            {
+              "source": "rfc8734-brainpool-namedgroups",
+              "fact": "brainpoolp512r1-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "brainpoolp512r1-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "summary": "RFC 5639 specifies brainpoolP512r1 as a named elliptic curve with object identifier 1.3.36.3.3.2.8.1.1.13. The identifier specifies domain parameters without selecting an operation.",
       "definitionFact": "brainpoolp512r1-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "brainpoolP512r1",
         "asn1.oid",
@@ -11291,6 +12358,28 @@
         "33",
         "brainpoolP512r1tls13",
         "0x0021"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · ECDHE",
+          "subject": "brainpoolp512r1",
+          "assessmentId": "brainpoolp512r1-selected-ecdh-decision",
+          "path": [
+            "tls-1-3",
+            "brainpoolp512r1"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · ECDSA handshake",
+          "subject": "tls-ecdsa-brainpoolp512r1tls13-sha512",
+          "assessmentId": "tls-ecdsa-brainpoolp512r1tls13-sha512-observed-signature-decision",
+          "path": [
+            "tls-ecdsa-brainpoolp512r1tls13-sha512",
+            "brainpoolp512r1"
+          ]
+        }
       ]
     },
     "bn254": {
@@ -11321,6 +12410,28 @@
         "BN254",
         "go.package",
         "github.com/consensys/gnark-crypto/ecc/bn254"
+      ],
+      "curveApplications": [
+        {
+          "category": "Proofs",
+          "title": "Groth16 · Proof verification",
+          "subject": "groth16",
+          "assessmentId": "groth16-bn254-verification-review",
+          "path": [
+            "groth16",
+            "bn254"
+          ]
+        },
+        {
+          "category": "Commitments",
+          "title": "KZG · Single opening",
+          "subject": "kzg",
+          "assessmentId": "kzg-bn254-verification-review",
+          "path": [
+            "kzg",
+            "bn254"
+          ]
+        }
       ]
     },
     "bls12-381": {
@@ -11351,6 +12462,28 @@
         "BLS12-381",
         "go.package",
         "github.com/consensys/gnark-crypto/ecc/bls12-381"
+      ],
+      "curveApplications": [
+        {
+          "category": "Proofs",
+          "title": "Groth16 · Proof verification",
+          "subject": "groth16",
+          "assessmentId": "groth16-bls12-381-verification-review",
+          "path": [
+            "groth16",
+            "bls12-381"
+          ]
+        },
+        {
+          "category": "Commitments",
+          "title": "KZG · Single opening",
+          "subject": "kzg",
+          "assessmentId": "kzg-bls12-381-verification-review",
+          "path": [
+            "kzg",
+            "bls12-381"
+          ]
+        }
       ]
     },
     "curve-sm2": {
@@ -11403,16 +12536,101 @@
         "rfc8998-tls13-sm2-signature",
         "iana-tls-sm2-name"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "curve-sm2-selected-ecdh-decision",
+          "scope": {
+            "entity": "curve-sm2",
+            "protocol": "TLS 1.3",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "curveSM2",
+              "negotiated_key_share": "curveSM2",
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for TLS 1.3 standalone curveSM2 on curveSM2 with both public shares available. The scope ends at the selected ECDHE secret. A group offer, a hybrid group and the complete TLS key schedule are outside it.",
+          "basis": [
+            "curve-sm2-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-groups-and-shares",
+              "fact": "curve-sm2-selected-ecdh"
+            },
+            {
+              "source": "rfc8998-tls13-sm2-signature",
+              "fact": "curve-sm2-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "curve-sm2-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "summary": "RFC 8998 assigns TLS supported group 41 to the curveSM2 parameter set. The group does not identify a signature scheme.",
       "definitionFact": "curve-sm2-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "curveSM2",
         "iana.tls-supported-groups",
         "41",
         "0x0029"
+      ],
+      "curveApplications": [
+        {
+          "category": "Key agreement",
+          "title": "TLS 1.3 · ECDHE",
+          "subject": "curve-sm2",
+          "assessmentId": "curve-sm2-selected-ecdh-decision",
+          "path": [
+            "tls-1-3",
+            "curve-sm2"
+          ]
+        },
+        {
+          "category": "Signatures",
+          "title": "TLS 1.3 · SM2 handshake",
+          "subject": "sm2",
+          "assessmentId": "sm2-tls-signature-decision",
+          "path": [
+            "sm2",
+            "curve-sm2"
+          ],
+          "role": "Signature curve"
+        },
+        {
+          "category": "Encryption",
+          "title": "OpenSSL · SM2 encryption",
+          "subject": "sm2",
+          "assessmentId": "sm2-public-key-encryption-decision",
+          "path": [
+            "sm2",
+            "curve-sm2"
+          ],
+          "role": "Encryption curve"
+        },
+        {
+          "category": "Key agreement",
+          "title": "Bouncy Castle · SM2 exchange",
+          "subject": "sm2",
+          "assessmentId": "sm2-bc-key-exchange-decision",
+          "path": [
+            "sm2",
+            "curve-sm2"
+          ],
+          "role": "Key exchange curve"
+        }
       ]
     },
     "secp256k1": {
@@ -11447,6 +12665,7 @@
       ],
       "components": [],
       "usedBy": [
+        "jose-es256k",
         "jwk-ec",
         "bc"
       ],
@@ -11469,6 +12688,18 @@
         "iana.jose.crv",
         "asn1.oid",
         "1.3.132.0.10"
+      ],
+      "curveApplications": [
+        {
+          "category": "Signatures",
+          "title": "JWS · ES256K signature",
+          "subject": "jose-es256k",
+          "assessmentId": "jose-es256k-observed-signature-decision",
+          "path": [
+            "jose-es256k",
+            "secp256k1"
+          ]
+        }
       ]
     },
     "openssl": {
@@ -13666,6 +14897,45 @@
           "origin": "catalogue"
         },
         {
+          "target": "tls-ecdsa-brainpoolp256r1tls13-sha256",
+          "role": "Signature scheme",
+          "selection": "option",
+          "factIds": [
+            "tls-ecdsa-brainpoolp256r1tls13-sha256-definition"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "tls-ecdsa-brainpoolp384r1tls13-sha384",
+          "role": "Signature scheme",
+          "selection": "option",
+          "factIds": [
+            "tls-ecdsa-brainpoolp384r1tls13-sha384-definition"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "tls-ecdsa-brainpoolp512r1tls13-sha512",
+          "role": "Signature scheme",
+          "selection": "option",
+          "factIds": [
+            "tls-ecdsa-brainpoolp512r1tls13-sha512-definition"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "catalogue"
+        },
+        {
           "target": "tls-mldsa44",
           "role": "Signature scheme",
           "selection": "option",
@@ -13911,6 +15181,8 @@
         "iana-tls-pure-mlkem",
         "draft-tls-mlkem-10",
         "iana-tls-signature-schemes",
+        "rfc8734-brainpool-signatures",
+        "iana-tls-brainpool-signatures",
         "iana-tls-mldsa-schemes",
         "draft-tls-mldsa-06",
         "iana-tls-slhdsa-schemes",
@@ -14147,6 +15419,19 @@
             "rfc4253-ssh-pubkey-and-kex",
             "rfc8332-rsa-key-format",
             "nist-sp800-57pt1r5-sha1-signature-strength"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "ssh-curve448-sha512",
+          "role": "Key exchange",
+          "selection": "option",
+          "factIds": [
+            "ssh-curve448-sha512-definition"
+          ],
+          "sourceIds": [
+            "iana-ssh-curve448-sha512",
+            "rfc8731-ssh-curve448-sha512"
           ],
           "origin": "catalogue"
         },
@@ -14397,6 +15682,8 @@
         "rfc8332-rsa-key-format",
         "rfc4253-ssh-pubkey-and-kex",
         "nist-sp800-57pt1r5-sha1-signature-strength",
+        "iana-ssh-curve448-sha512",
+        "rfc8731-ssh-curve448-sha512",
         "iana-ssh-ecdh-methods",
         "rfc5656-ecdsa-and-ecdh",
         "rfc4253-kex-host-negotiation",
@@ -16272,6 +17559,19 @@
           "origin": "catalogue"
         },
         {
+          "target": "jose-es256k",
+          "role": "JWS alg",
+          "selection": "option",
+          "factIds": [
+            "jose-es256k-definition"
+          ],
+          "sourceIds": [
+            "rfc8812-es256k-signature",
+            "iana-jose-es256k"
+          ],
+          "origin": "catalogue"
+        },
+        {
           "target": "jose-ml-dsa-44",
           "role": "JWS alg",
           "selection": "option",
@@ -16402,6 +17702,8 @@
         "iana-jose-es512",
         "rfc7518-jws-es512",
         "rfc9864-jose-ecdsa-fully-specified",
+        "rfc8812-es256k-signature",
+        "iana-jose-es256k",
         "iana-jose-mldsa",
         "rfc9964-akp-and-mldsa",
         "iana-jwk-initial-key-types",
@@ -18566,12 +19868,62 @@
         "rfc7296-proposal-and-transform",
         "rfc9370-additional-exchanges"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ikev2-ke-19-selected-ecdh-decision",
+          "scope": {
+            "entity": "ikev2-ke-19",
+            "protocol": "IKEv2",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-256",
+              "exchange": "IKE_SA_INIT",
+              "key_exchange": "19",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for IKE_SA_INIT transform type 4 method 19 on P-256 with both public shares available. This covers only the selected primary contribution. Proposals, additional exchange slots and combined IKE SA keys have separate scopes.",
+          "basis": [
+            "ikev2-ke-19-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc5903-ike-ecp-methods",
+              "fact": "ikev2-ke-19-selected-ecdh"
+            },
+            {
+              "source": "rfc7296-proposal-and-transform",
+              "fact": "ikev2-ke-19-selected-ecdh"
+            },
+            {
+              "source": "rfc9370-additional-exchanges",
+              "fact": "ikev2-ke-19-selected-ecdh"
+            },
+            {
+              "source": "nist-ir8547-key-establishment",
+              "fact": "ikev2-ke-19-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ikev2-ke-19-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "Key exchange method 19 identifies P-256. Read the transform type and proposal selection separately. Record the primary exchange or the additional slot where this method appears.",
       "definitionFact": "ikev2-ke-19-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "IKEv2 key exchange with P-256",
         "iana.ikev2.ke",
@@ -18624,12 +19976,62 @@
         "rfc7296-proposal-and-transform",
         "rfc9370-additional-exchanges"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ikev2-ke-20-selected-ecdh-decision",
+          "scope": {
+            "entity": "ikev2-ke-20",
+            "protocol": "IKEv2",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-384",
+              "exchange": "IKE_SA_INIT",
+              "key_exchange": "20",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for IKE_SA_INIT transform type 4 method 20 on P-384 with both public shares available. This covers only the selected primary contribution. Proposals, additional exchange slots and combined IKE SA keys have separate scopes.",
+          "basis": [
+            "ikev2-ke-20-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc5903-ike-ecp-methods",
+              "fact": "ikev2-ke-20-selected-ecdh"
+            },
+            {
+              "source": "rfc7296-proposal-and-transform",
+              "fact": "ikev2-ke-20-selected-ecdh"
+            },
+            {
+              "source": "rfc9370-additional-exchanges",
+              "fact": "ikev2-ke-20-selected-ecdh"
+            },
+            {
+              "source": "nist-ir8547-key-establishment",
+              "fact": "ikev2-ke-20-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ikev2-ke-20-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "Key exchange method 20 identifies P-384. Read the transform type and proposal selection separately. Record the primary exchange or the additional slot where this method appears.",
       "definitionFact": "ikev2-ke-20-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "IKEv2 key exchange with P-384",
         "iana.ikev2.ke",
@@ -18682,12 +20084,62 @@
         "rfc7296-proposal-and-transform",
         "rfc9370-additional-exchanges"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ikev2-ke-21-selected-ecdh-decision",
+          "scope": {
+            "entity": "ikev2-ke-21",
+            "protocol": "IKEv2",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-521",
+              "exchange": "IKE_SA_INIT",
+              "key_exchange": "21",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for IKE_SA_INIT transform type 4 method 21 on P-521 with both public shares available. This covers only the selected primary contribution. Proposals, additional exchange slots and combined IKE SA keys have separate scopes.",
+          "basis": [
+            "ikev2-ke-21-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc5903-ike-ecp-methods",
+              "fact": "ikev2-ke-21-selected-ecdh"
+            },
+            {
+              "source": "rfc7296-proposal-and-transform",
+              "fact": "ikev2-ke-21-selected-ecdh"
+            },
+            {
+              "source": "rfc9370-additional-exchanges",
+              "fact": "ikev2-ke-21-selected-ecdh"
+            },
+            {
+              "source": "nist-ir8547-key-establishment",
+              "fact": "ikev2-ke-21-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ikev2-ke-21-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "Key exchange method 21 identifies P-521. Read the transform type and proposal selection separately. Record the primary exchange or the additional slot where this method appears.",
       "definitionFact": "ikev2-ke-21-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "IKEv2 key exchange with P-521",
         "iana.ikev2.ke",
@@ -18740,12 +20192,62 @@
         "rfc7296-proposal-and-transform",
         "rfc9370-additional-exchanges"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ikev2-ke-31-selected-ecdh-decision",
+          "scope": {
+            "entity": "ikev2-ke-31",
+            "protocol": "IKEv2",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "Curve25519",
+              "exchange": "IKE_SA_INIT",
+              "key_exchange": "31",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for IKE_SA_INIT transform type 4 method 31 on Curve25519 with both public shares available. This covers only the selected primary contribution. Proposals, additional exchange slots and combined IKE SA keys have separate scopes.",
+          "basis": [
+            "ikev2-ke-31-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc8031-ike-curve-methods",
+              "fact": "ikev2-ke-31-selected-ecdh"
+            },
+            {
+              "source": "rfc7748-risk-review",
+              "fact": "ikev2-ke-31-selected-ecdh"
+            },
+            {
+              "source": "rfc7296-proposal-and-transform",
+              "fact": "ikev2-ke-31-selected-ecdh"
+            },
+            {
+              "source": "rfc9370-additional-exchanges",
+              "fact": "ikev2-ke-31-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ikev2-ke-31-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "Key exchange method 31 identifies Curve25519. Read the transform type and proposal selection separately. Record the primary exchange or the additional slot where this method appears.",
       "definitionFact": "ikev2-ke-31-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "IKEv2 key exchange with Curve25519",
         "iana.ikev2.ke",
@@ -18798,12 +20300,62 @@
         "rfc7296-proposal-and-transform",
         "rfc9370-additional-exchanges"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ikev2-ke-32-selected-ecdh-decision",
+          "scope": {
+            "entity": "ikev2-ke-32",
+            "protocol": "IKEv2",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "Curve448",
+              "exchange": "IKE_SA_INIT",
+              "key_exchange": "32",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for IKE_SA_INIT transform type 4 method 32 on Curve448 with both public shares available. This covers only the selected primary contribution. Proposals, additional exchange slots and combined IKE SA keys have separate scopes.",
+          "basis": [
+            "ikev2-ke-32-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc8031-ike-curve-methods",
+              "fact": "ikev2-ke-32-selected-ecdh"
+            },
+            {
+              "source": "rfc7748-x448-dh",
+              "fact": "ikev2-ke-32-selected-ecdh"
+            },
+            {
+              "source": "rfc7296-proposal-and-transform",
+              "fact": "ikev2-ke-32-selected-ecdh"
+            },
+            {
+              "source": "rfc9370-additional-exchanges",
+              "fact": "ikev2-ke-32-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ikev2-ke-32-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "Key exchange method 32 identifies Curve448. Read the transform type and proposal selection separately. Record the primary exchange or the additional slot where this method appears.",
       "definitionFact": "ikev2-ke-32-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "IKEv2 key exchange with Curve448",
         "iana.ikev2.ke",
@@ -21350,6 +22902,20 @@
             "3gpp-ts33501-v1890-suci"
           ],
           "origin": "snapshot"
+        },
+        {
+          "target": "secp256r1",
+          "role": "SEC 1 encryption curve",
+          "selection": "option",
+          "context": "SEC 1 v2 ECIES",
+          "factIds": [
+            "ecies-prime-curve"
+          ],
+          "sourceIds": [
+            "sec1-v2-ecies",
+            "proos-zalka-ecdlp"
+          ],
+          "origin": "catalogue"
         }
       ],
       "usedBy": [],
@@ -25301,8 +26867,50 @@
         "iana-tls-signature-schemes",
         "rfc9846-signature-schemes"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "tls-ecdsa-secp384r1-sha384-observed-signature-decision",
+          "scope": {
+            "entity": "tls-ecdsa-secp384r1-sha384",
+            "protocol": "TLS 1.3",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-384",
+              "signature_scheme": "ecdsa_secp384r1_sha384",
+              "key_role": "CertificateVerify",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to TLS 1.3 CertificateVerify using ecdsa_secp384r1_sha384 on P-384 with the signer’s public key known. Certificate-chain signatures, offers and key agreement are separate operations.",
+          "basis": [
+            "tls-ecdsa-secp384r1-sha384-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-signature-schemes",
+              "fact": "tls-ecdsa-secp384r1-sha384-observed-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "tls-ecdsa-secp384r1-sha384-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "tls-ecdsa-secp384r1-sha384-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "registration": {
         "statement": "IANA lists ecdsa_secp384r1_sha384 as SignatureScheme 0x0503 with Recommended set to Y. The registry flag is independent of actual use and risk assessments.",
@@ -25313,7 +26921,7 @@
       },
       "summary": "TLS 1.3 pairs ECDSA on P-384 with SHA-384. Distinguish the offered list from CertificateVerify and from signatures on the certificate chain.",
       "definitionFact": "tls-ecdsa-secp384r1-sha384-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "TLS signature using ECDSA with P-384 and SHA-384",
         "ECDSA P-384",
@@ -25653,8 +27261,50 @@
         "iana-tls-signature-schemes",
         "rfc9846-signature-schemes"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "tls-ecdsa-secp521r1-sha512-observed-signature-decision",
+          "scope": {
+            "entity": "tls-ecdsa-secp521r1-sha512",
+            "protocol": "TLS 1.3",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-521",
+              "signature_scheme": "ecdsa_secp521r1_sha512",
+              "key_role": "CertificateVerify",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to TLS 1.3 CertificateVerify using ecdsa_secp521r1_sha512 on P-521 with the signer’s public key known. Certificate-chain signatures, offers and key agreement are separate operations.",
+          "basis": [
+            "tls-ecdsa-secp521r1-sha512-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-signature-schemes",
+              "fact": "tls-ecdsa-secp521r1-sha512-observed-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "tls-ecdsa-secp521r1-sha512-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "tls-ecdsa-secp521r1-sha512-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "registration": {
         "statement": "IANA lists ecdsa_secp521r1_sha512 as SignatureScheme 0x0603 with Recommended set to Y. The registry flag is independent of actual use and risk assessments.",
@@ -25665,7 +27315,7 @@
       },
       "summary": "TLS 1.3 pairs ECDSA on P-521 with SHA-512. Distinguish the offered list from CertificateVerify and from signatures on the certificate chain.",
       "definitionFact": "tls-ecdsa-secp521r1-sha512-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "TLS signature using ECDSA with P-521 and SHA-512",
         "ECDSA P-521",
@@ -25893,8 +27543,54 @@
         "iana-tls-signature-schemes",
         "rfc9846-signature-schemes"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "tls-ed25519-observed-signature-decision",
+          "scope": {
+            "entity": "tls-ed25519",
+            "protocol": "TLS 1.3",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "edwards25519",
+              "signature_scheme": "ed25519",
+              "key_role": "CertificateVerify",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to TLS 1.3 CertificateVerify using ed25519 on edwards25519 with the signer’s public key known. Certificate-chain signatures, offers and key agreement are separate operations.",
+          "basis": [
+            "tls-ed25519-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-signature-schemes",
+              "fact": "tls-ed25519-observed-signature"
+            },
+            {
+              "source": "rfc8032-edwards-instances",
+              "fact": "tls-ed25519-observed-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "tls-ed25519-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "tls-ed25519-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "registration": {
         "statement": "IANA lists ed25519 as SignatureScheme 0x0807 with Recommended set to Y. The registry flag is independent of actual use and risk assessments.",
@@ -25905,7 +27601,7 @@
       },
       "summary": "Ed25519 is a TLS signature choice. Its presence in the offered list alone does not establish a handshake or certificate signature.",
       "definitionFact": "tls-ed25519-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "TLS signature with Ed25519",
         "iana.tls-signature-schemes",
@@ -25963,8 +27659,54 @@
         "iana-tls-signature-schemes",
         "rfc9846-signature-schemes"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "tls-ed448-observed-signature-decision",
+          "scope": {
+            "entity": "tls-ed448",
+            "protocol": "TLS 1.3",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "edwards448",
+              "signature_scheme": "ed448",
+              "key_role": "CertificateVerify",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to TLS 1.3 CertificateVerify using ed448 on edwards448 with the signer’s public key known. Certificate-chain signatures, offers and key agreement are separate operations.",
+          "basis": [
+            "tls-ed448-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc9846-signature-schemes",
+              "fact": "tls-ed448-observed-signature"
+            },
+            {
+              "source": "rfc8032-edwards-instances",
+              "fact": "tls-ed448-observed-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "tls-ed448-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "tls-ed448-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "registration": {
         "statement": "IANA lists ed448 as SignatureScheme 0x0808 with Recommended set to Y. The registry flag is independent of actual use and risk assessments.",
@@ -25975,12 +27717,390 @@
       },
       "summary": "Ed448 is a TLS signature choice. Its presence in the offered list alone does not establish a handshake or certificate signature.",
       "definitionFact": "tls-ed448-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "TLS signature with Ed448",
         "iana.tls-signature-schemes",
         "ed448",
         "0x0808"
+      ]
+    },
+    "tls-ecdsa-brainpoolp256r1tls13-sha256": {
+      "id": "tls-ecdsa-brainpoolp256r1tls13-sha256",
+      "dimension": "protocols",
+      "group": "TLS signature schemes",
+      "entityId": "tls-ecdsa-brainpoolp256r1tls13-sha256",
+      "kind": "registry_mapping",
+      "name": "TLS signature using ECDSA with brainpoolP256r1 and SHA-256",
+      "displayName": "TLS signature using ECDSA with brainpoolP256r1 and SHA-256",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-signature-schemes",
+          "value": "ecdsa_brainpoolP256r1tls13_sha256",
+          "facts": [
+            "tls-ecdsa-brainpoolp256r1tls13-sha256-definition"
+          ],
+          "fieldLabel": "TLS signature scheme"
+        },
+        {
+          "namespace": "iana.tls-signature-schemes",
+          "value": "0x081A",
+          "facts": [
+            "tls-ecdsa-brainpoolp256r1tls13-sha256-definition"
+          ],
+          "fieldLabel": "TLS signature scheme"
+        }
+      ],
+      "components": [
+        {
+          "target": "brainpoolp256r1",
+          "role": "Signing curve",
+          "selection": "fixed",
+          "context": "TLS signature using ECDSA with brainpoolP256r1 and SHA-256",
+          "factIds": [
+            "tls-ecdsa-brainpoolp256r1tls13-sha256-component-brainpoolp256r1"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "snapshot"
+        },
+        {
+          "target": "sha-256",
+          "role": "Signature hash",
+          "selection": "fixed",
+          "context": "TLS signature using ECDSA with brainpoolP256r1 and SHA-256",
+          "factIds": [
+            "tls-ecdsa-brainpoolp256r1tls13-sha256-component-sha-256"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "snapshot"
+        }
+      ],
+      "usedBy": [
+        "tls-1-3"
+      ],
+      "sourceIds": [
+        "iana-tls-brainpool-signatures",
+        "rfc8734-brainpool-signatures"
+      ],
+      "assessments": [
+        {
+          "id": "tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature-decision",
+          "scope": {
+            "entity": "tls-ecdsa-brainpoolp256r1tls13-sha256",
+            "protocol": "TLS 1.3",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "brainpoolP256r1",
+              "signature_scheme": "ecdsa_brainpoolP256r1tls13_sha256",
+              "key_role": "CertificateVerify",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to TLS 1.3 CertificateVerify using ecdsa_brainpoolP256r1tls13_sha256 on brainpoolP256r1 with the signer’s public key known. Certificate-chain signatures, offers and key agreement are separate operations.",
+          "basis": [
+            "tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc8734-brainpool-signatures",
+              "fact": "tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature"
+            },
+            {
+              "source": "rfc9846-signature-schemes",
+              "fact": "tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "tls-ecdsa-brainpoolp256r1tls13-sha256-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
+      "specificationStatus": "final",
+      "registration": {
+        "statement": "IANA lists ecdsa_brainpoolP256r1tls13_sha256 as SignatureScheme 0x081A with Recommended set to N. This registry flag is independent of the observed signature and its assessment.",
+        "factId": "tls-ecdsa-brainpoolp256r1tls13-sha256-registry",
+        "sourceIds": [
+          "iana-tls-brainpool-signatures"
+        ]
+      },
+      "summary": "RFC 8734 specifies ECDSA on brainpoolP256r1 with SHA-256 in TLS 1.3. The signature scheme is separate from the key exchange group.",
+      "definitionFact": "tls-ecdsa-brainpoolp256r1tls13-sha256-definition",
+      "assessmentState": "scoped",
+      "searchTerms": [
+        "TLS signature using ECDSA with brainpoolP256r1 and SHA-256",
+        "iana.tls-signature-schemes",
+        "ecdsa_brainpoolP256r1tls13_sha256",
+        "0x081A"
+      ]
+    },
+    "tls-ecdsa-brainpoolp384r1tls13-sha384": {
+      "id": "tls-ecdsa-brainpoolp384r1tls13-sha384",
+      "dimension": "protocols",
+      "group": "TLS signature schemes",
+      "entityId": "tls-ecdsa-brainpoolp384r1tls13-sha384",
+      "kind": "registry_mapping",
+      "name": "TLS signature using ECDSA with brainpoolP384r1 and SHA-384",
+      "displayName": "TLS signature using ECDSA with brainpoolP384r1 and SHA-384",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-signature-schemes",
+          "value": "ecdsa_brainpoolP384r1tls13_sha384",
+          "facts": [
+            "tls-ecdsa-brainpoolp384r1tls13-sha384-definition"
+          ],
+          "fieldLabel": "TLS signature scheme"
+        },
+        {
+          "namespace": "iana.tls-signature-schemes",
+          "value": "0x081B",
+          "facts": [
+            "tls-ecdsa-brainpoolp384r1tls13-sha384-definition"
+          ],
+          "fieldLabel": "TLS signature scheme"
+        }
+      ],
+      "components": [
+        {
+          "target": "brainpoolp384r1",
+          "role": "Signing curve",
+          "selection": "fixed",
+          "context": "TLS signature using ECDSA with brainpoolP384r1 and SHA-384",
+          "factIds": [
+            "tls-ecdsa-brainpoolp384r1tls13-sha384-component-brainpoolp384r1"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "snapshot"
+        },
+        {
+          "target": "sha-384",
+          "role": "Signature hash",
+          "selection": "fixed",
+          "context": "TLS signature using ECDSA with brainpoolP384r1 and SHA-384",
+          "factIds": [
+            "tls-ecdsa-brainpoolp384r1tls13-sha384-component-sha-384"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "snapshot"
+        }
+      ],
+      "usedBy": [
+        "tls-1-3"
+      ],
+      "sourceIds": [
+        "iana-tls-brainpool-signatures",
+        "rfc8734-brainpool-signatures"
+      ],
+      "assessments": [
+        {
+          "id": "tls-ecdsa-brainpoolp384r1tls13-sha384-observed-signature-decision",
+          "scope": {
+            "entity": "tls-ecdsa-brainpoolp384r1tls13-sha384",
+            "protocol": "TLS 1.3",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "brainpoolP384r1",
+              "signature_scheme": "ecdsa_brainpoolP384r1tls13_sha384",
+              "key_role": "CertificateVerify",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to TLS 1.3 CertificateVerify using ecdsa_brainpoolP384r1tls13_sha384 on brainpoolP384r1 with the signer’s public key known. Certificate-chain signatures, offers and key agreement are separate operations.",
+          "basis": [
+            "tls-ecdsa-brainpoolp384r1tls13-sha384-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc8734-brainpool-signatures",
+              "fact": "tls-ecdsa-brainpoolp384r1tls13-sha384-observed-signature"
+            },
+            {
+              "source": "rfc9846-signature-schemes",
+              "fact": "tls-ecdsa-brainpoolp384r1tls13-sha384-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "tls-ecdsa-brainpoolp384r1tls13-sha384-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
+      "specificationStatus": "final",
+      "registration": {
+        "statement": "IANA lists ecdsa_brainpoolP384r1tls13_sha384 as SignatureScheme 0x081B with Recommended set to N. This registry flag is independent of the observed signature and its assessment.",
+        "factId": "tls-ecdsa-brainpoolp384r1tls13-sha384-registry",
+        "sourceIds": [
+          "iana-tls-brainpool-signatures"
+        ]
+      },
+      "summary": "RFC 8734 specifies ECDSA on brainpoolP384r1 with SHA-384 in TLS 1.3. The signature scheme is separate from the key exchange group.",
+      "definitionFact": "tls-ecdsa-brainpoolp384r1tls13-sha384-definition",
+      "assessmentState": "scoped",
+      "searchTerms": [
+        "TLS signature using ECDSA with brainpoolP384r1 and SHA-384",
+        "iana.tls-signature-schemes",
+        "ecdsa_brainpoolP384r1tls13_sha384",
+        "0x081B"
+      ]
+    },
+    "tls-ecdsa-brainpoolp512r1tls13-sha512": {
+      "id": "tls-ecdsa-brainpoolp512r1tls13-sha512",
+      "dimension": "protocols",
+      "group": "TLS signature schemes",
+      "entityId": "tls-ecdsa-brainpoolp512r1tls13-sha512",
+      "kind": "registry_mapping",
+      "name": "TLS signature using ECDSA with brainpoolP512r1 and SHA-512",
+      "displayName": "TLS signature using ECDSA with brainpoolP512r1 and SHA-512",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.tls-signature-schemes",
+          "value": "ecdsa_brainpoolP512r1tls13_sha512",
+          "facts": [
+            "tls-ecdsa-brainpoolp512r1tls13-sha512-definition"
+          ],
+          "fieldLabel": "TLS signature scheme"
+        },
+        {
+          "namespace": "iana.tls-signature-schemes",
+          "value": "0x081C",
+          "facts": [
+            "tls-ecdsa-brainpoolp512r1tls13-sha512-definition"
+          ],
+          "fieldLabel": "TLS signature scheme"
+        }
+      ],
+      "components": [
+        {
+          "target": "brainpoolp512r1",
+          "role": "Signing curve",
+          "selection": "fixed",
+          "context": "TLS signature using ECDSA with brainpoolP512r1 and SHA-512",
+          "factIds": [
+            "tls-ecdsa-brainpoolp512r1tls13-sha512-component-brainpoolp512r1"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "snapshot"
+        },
+        {
+          "target": "sha-512",
+          "role": "Signature hash",
+          "selection": "fixed",
+          "context": "TLS signature using ECDSA with brainpoolP512r1 and SHA-512",
+          "factIds": [
+            "tls-ecdsa-brainpoolp512r1tls13-sha512-component-sha-512"
+          ],
+          "sourceIds": [
+            "rfc8734-brainpool-signatures",
+            "iana-tls-brainpool-signatures"
+          ],
+          "origin": "snapshot"
+        }
+      ],
+      "usedBy": [
+        "tls-1-3"
+      ],
+      "sourceIds": [
+        "iana-tls-brainpool-signatures",
+        "rfc8734-brainpool-signatures"
+      ],
+      "assessments": [
+        {
+          "id": "tls-ecdsa-brainpoolp512r1tls13-sha512-observed-signature-decision",
+          "scope": {
+            "entity": "tls-ecdsa-brainpoolp512r1tls13-sha512",
+            "protocol": "TLS 1.3",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "brainpoolP512r1",
+              "signature_scheme": "ecdsa_brainpoolP512r1tls13_sha512",
+              "key_role": "CertificateVerify",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to TLS 1.3 CertificateVerify using ecdsa_brainpoolP512r1tls13_sha512 on brainpoolP512r1 with the signer’s public key known. Certificate-chain signatures, offers and key agreement are separate operations.",
+          "basis": [
+            "tls-ecdsa-brainpoolp512r1tls13-sha512-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc8734-brainpool-signatures",
+              "fact": "tls-ecdsa-brainpoolp512r1tls13-sha512-observed-signature"
+            },
+            {
+              "source": "rfc9846-signature-schemes",
+              "fact": "tls-ecdsa-brainpoolp512r1tls13-sha512-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "tls-ecdsa-brainpoolp512r1tls13-sha512-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
+      "specificationStatus": "final",
+      "registration": {
+        "statement": "IANA lists ecdsa_brainpoolP512r1tls13_sha512 as SignatureScheme 0x081C with Recommended set to N. This registry flag is independent of the observed signature and its assessment.",
+        "factId": "tls-ecdsa-brainpoolp512r1tls13-sha512-registry",
+        "sourceIds": [
+          "iana-tls-brainpool-signatures"
+        ]
+      },
+      "summary": "RFC 8734 specifies ECDSA on brainpoolP512r1 with SHA-512 in TLS 1.3. The signature scheme is separate from the key exchange group.",
+      "definitionFact": "tls-ecdsa-brainpoolp512r1tls13-sha512-definition",
+      "assessmentState": "scoped",
+      "searchTerms": [
+        "TLS signature using ECDSA with brainpoolP512r1 and SHA-512",
+        "iana.tls-signature-schemes",
+        "ecdsa_brainpoolP512r1tls13_sha512",
+        "0x081C"
       ]
     },
     "tls-mldsa44": {
@@ -27132,12 +29252,57 @@
         "iana-ssh-parameters-curve25519-sha256",
         "rfc8731-ssh-curve25519-sha256"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-curve25519-sha256-selected-ecdh-decision",
+          "scope": {
+            "entity": "ssh-curve25519-sha256",
+            "protocol": "SSH",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "Curve25519",
+              "key_exchange": "curve25519-sha256",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for SSH curve25519-sha256 on Curve25519 with both public shares available. The exchange hash, server signature and any hybrid exchange are outside this case.",
+          "basis": [
+            "ssh-curve25519-sha256-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc8731-ssh-curve25519-sha256",
+              "fact": "ssh-curve25519-sha256-selected-ecdh"
+            },
+            {
+              "source": "rfc7748-risk-review",
+              "fact": "ssh-curve25519-sha256-selected-ecdh"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-curve25519-sha256-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-curve25519-sha256-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "IANA registers curve25519-sha256 as an SSH key exchange method.",
       "definitionFact": "ssh-curve25519-sha256-registration",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "curve25519-sha256",
         "SSH key exchange with X25519 and SHA-256",
@@ -27316,12 +29481,113 @@
       "sourceIds": [
         "iana-ssh-parameters-rsa-sha2-ed25519"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-ed25519-host-signature-decision",
+          "scope": {
+            "entity": "ssh-ed25519",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "edwards25519",
+              "signature_scheme": "ssh-ed25519",
+              "key_role": "host authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH host authentication using ssh-ed25519 on edwards25519 with the signer’s public key known. Only the server signature on the exchange hash is covered. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ed25519-host-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc8709-ssh-ed25519",
+              "fact": "ssh-ed25519-host-signature"
+            },
+            {
+              "source": "rfc8032-edwards-instances",
+              "fact": "ssh-ed25519-host-signature"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-ed25519-host-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ed25519-host-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ed25519-host-signature"
+            }
+          ]
+        },
+        {
+          "id": "ssh-ed25519-user-signature-decision",
+          "scope": {
+            "entity": "ssh-ed25519",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "edwards25519",
+              "signature_scheme": "ssh-ed25519",
+              "key_role": "user authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH user authentication using ssh-ed25519 on edwards25519 with the signer’s public key known. Only the signed public-key authentication request is covered. An unsigned probe provides no signature. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ed25519-user-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc8709-ssh-ed25519",
+              "fact": "ssh-ed25519-user-signature"
+            },
+            {
+              "source": "rfc8032-edwards-instances",
+              "fact": "ssh-ed25519-user-signature"
+            },
+            {
+              "source": "rfc4252-public-key-auth",
+              "fact": "ssh-ed25519-user-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ed25519-user-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ed25519-user-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "IANA registers ssh-ed25519 as an SSH public key algorithm with public key format ssh-ed25519.",
       "definitionFact": "ssh-ed25519-registration",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "ssh-ed25519-host-signature-decision": "Key role · host authentication",
+        "ssh-ed25519-user-signature-decision": "Key role · user authentication"
+      },
+      "assessmentState": "scoped",
       "searchTerms": [
         "ssh-ed25519",
         "SSH signature with Ed25519",
@@ -27943,6 +30209,117 @@
         "iana.ssh.kex"
       ]
     },
+    "ssh-curve448-sha512": {
+      "id": "ssh-curve448-sha512",
+      "dimension": "protocols",
+      "group": "SSH methods",
+      "entityId": "ssh-curve448-sha512",
+      "kind": "registry_mapping",
+      "name": "SSH key exchange with X448 and SHA-512",
+      "displayName": "SSH key exchange with X448 and SHA-512",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.ssh.kex",
+          "value": "curve448-sha512",
+          "facts": [
+            "ssh-curve448-sha512-definition"
+          ],
+          "fieldLabel": "SSH key exchange method"
+        }
+      ],
+      "components": [
+        {
+          "target": "x448",
+          "role": "Key agreement",
+          "selection": "fixed",
+          "context": "SSH key exchange with X448 and SHA-512",
+          "factIds": [
+            "ssh-curve448-sha512-component-x448"
+          ],
+          "sourceIds": [
+            "rfc8731-ssh-curve448-sha512"
+          ],
+          "origin": "snapshot"
+        },
+        {
+          "target": "sha-512",
+          "role": "Exchange hash",
+          "selection": "fixed",
+          "context": "SSH key exchange with X448 and SHA-512",
+          "factIds": [
+            "ssh-curve448-sha512-component-sha-512"
+          ],
+          "sourceIds": [
+            "rfc8731-ssh-curve448-sha512"
+          ],
+          "origin": "snapshot"
+        }
+      ],
+      "usedBy": [
+        "ssh"
+      ],
+      "sourceIds": [
+        "iana-ssh-curve448-sha512",
+        "rfc8731-ssh-curve448-sha512"
+      ],
+      "assessments": [
+        {
+          "id": "ssh-curve448-sha512-selected-ecdh-decision",
+          "scope": {
+            "entity": "ssh-curve448-sha512",
+            "protocol": "SSH",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "Curve448",
+              "key_exchange": "curve448-sha512",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for SSH curve448-sha512 on Curve448 with both public shares available. The exchange hash, server signature and any hybrid exchange are outside this case.",
+          "basis": [
+            "ssh-curve448-sha512-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc8731-ssh-curve448-sha512",
+              "fact": "ssh-curve448-sha512-selected-ecdh"
+            },
+            {
+              "source": "rfc7748-x448-dh",
+              "fact": "ssh-curve448-sha512-selected-ecdh"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-curve448-sha512-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-curve448-sha512-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
+      "specificationStatus": "final",
+      "summary": "SSH curve448-sha512 combines X448 key agreement with the SHA-512 exchange hash. A method offer leaves the negotiated exchange unknown.",
+      "definitionFact": "ssh-curve448-sha512-definition",
+      "assessmentState": "scoped",
+      "searchTerms": [
+        "SSH key exchange with X448 and SHA-512",
+        "iana.ssh.kex",
+        "curve448-sha512"
+      ]
+    },
     "ssh-ecdh-sha2-nistp256": {
       "id": "ssh-ecdh-sha2-nistp256",
       "dimension": "protocols",
@@ -28017,12 +30394,57 @@
         "rfc5656-ecdsa-and-ecdh",
         "rfc4253-kex-host-negotiation"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-ecdh-sha2-nistp256-selected-ecdh-decision",
+          "scope": {
+            "entity": "ssh-ecdh-sha2-nistp256",
+            "protocol": "SSH",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-256",
+              "key_exchange": "ecdh-sha2-nistp256",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for SSH ecdh-sha2-nistp256 on P-256 with both public shares available. This covers the negotiated ECDH method alone. The server signature and any hybrid exchange are separate.",
+          "basis": [
+            "ssh-ecdh-sha2-nistp256-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdh-sha2-nistp256-selected-ecdh"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-ecdh-sha2-nistp256-selected-ecdh"
+            },
+            {
+              "source": "nist-ir8547-key-establishment",
+              "fact": "ssh-ecdh-sha2-nistp256-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdh-sha2-nistp256-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "This SSH method uses ECDH on P-256 and SHA-256 for the exchange hash. Inspect the negotiated method separately from authentication.",
       "definitionFact": "ssh-ecdh-sha2-nistp256-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "SSH key exchange with P-256 and SHA-256",
         "iana.ssh.kex",
@@ -28111,12 +30533,105 @@
         "rfc4252-public-key-auth",
         "openssh-keygen-certificates"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-ecdsa-sha2-nistp256-host-signature-decision",
+          "scope": {
+            "entity": "ssh-ecdsa-sha2-nistp256",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-256",
+              "signature_scheme": "ecdsa-sha2-nistp256",
+              "key_role": "host authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH host authentication using ecdsa-sha2-nistp256 on P-256 with the signer’s public key known. Only the server signature on the exchange hash is covered. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ecdsa-sha2-nistp256-host-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdsa-sha2-nistp256-host-signature"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-ecdsa-sha2-nistp256-host-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp256-host-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp256-host-signature"
+            }
+          ]
+        },
+        {
+          "id": "ssh-ecdsa-sha2-nistp256-user-signature-decision",
+          "scope": {
+            "entity": "ssh-ecdsa-sha2-nistp256",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-256",
+              "signature_scheme": "ecdsa-sha2-nistp256",
+              "key_role": "user authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH user authentication using ecdsa-sha2-nistp256 on P-256 with the signer’s public key known. Only the signed public-key authentication request is covered. An unsigned probe provides no signature. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ecdsa-sha2-nistp256-user-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdsa-sha2-nistp256-user-signature"
+            },
+            {
+              "source": "rfc4252-public-key-auth",
+              "fact": "ssh-ecdsa-sha2-nistp256-user-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp256-user-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp256-user-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "The SSH public key algorithm identifies ECDSA on P-256 with SHA-256. Keep host authentication, user authentication and the CA signature on a certificate separate.",
       "definitionFact": "ssh-ecdsa-sha2-nistp256-definition",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "ssh-ecdsa-sha2-nistp256-host-signature-decision": "Key role · host authentication",
+        "ssh-ecdsa-sha2-nistp256-user-signature-decision": "Key role · user authentication"
+      },
+      "assessmentState": "scoped",
       "searchTerms": [
         "SSH signature with ECDSA on P-256",
         "iana.ssh.pubkey",
@@ -28197,12 +30712,57 @@
         "rfc5656-ecdsa-and-ecdh",
         "rfc4253-kex-host-negotiation"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-ecdh-sha2-nistp384-selected-ecdh-decision",
+          "scope": {
+            "entity": "ssh-ecdh-sha2-nistp384",
+            "protocol": "SSH",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-384",
+              "key_exchange": "ecdh-sha2-nistp384",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for SSH ecdh-sha2-nistp384 on P-384 with both public shares available. This covers the negotiated ECDH method alone. The server signature and any hybrid exchange are separate.",
+          "basis": [
+            "ssh-ecdh-sha2-nistp384-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdh-sha2-nistp384-selected-ecdh"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-ecdh-sha2-nistp384-selected-ecdh"
+            },
+            {
+              "source": "nist-ir8547-key-establishment",
+              "fact": "ssh-ecdh-sha2-nistp384-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdh-sha2-nistp384-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "This SSH method uses ECDH on P-384 and SHA-384 for the exchange hash. Inspect the negotiated method separately from authentication.",
       "definitionFact": "ssh-ecdh-sha2-nistp384-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "SSH key exchange with P-384 and SHA-384",
         "iana.ssh.kex",
@@ -28291,12 +30851,105 @@
         "rfc4252-public-key-auth",
         "openssh-keygen-certificates"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-ecdsa-sha2-nistp384-host-signature-decision",
+          "scope": {
+            "entity": "ssh-ecdsa-sha2-nistp384",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-384",
+              "signature_scheme": "ecdsa-sha2-nistp384",
+              "key_role": "host authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH host authentication using ecdsa-sha2-nistp384 on P-384 with the signer’s public key known. Only the server signature on the exchange hash is covered. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ecdsa-sha2-nistp384-host-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdsa-sha2-nistp384-host-signature"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-ecdsa-sha2-nistp384-host-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp384-host-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp384-host-signature"
+            }
+          ]
+        },
+        {
+          "id": "ssh-ecdsa-sha2-nistp384-user-signature-decision",
+          "scope": {
+            "entity": "ssh-ecdsa-sha2-nistp384",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-384",
+              "signature_scheme": "ecdsa-sha2-nistp384",
+              "key_role": "user authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH user authentication using ecdsa-sha2-nistp384 on P-384 with the signer’s public key known. Only the signed public-key authentication request is covered. An unsigned probe provides no signature. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ecdsa-sha2-nistp384-user-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdsa-sha2-nistp384-user-signature"
+            },
+            {
+              "source": "rfc4252-public-key-auth",
+              "fact": "ssh-ecdsa-sha2-nistp384-user-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp384-user-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp384-user-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "The SSH public key algorithm identifies ECDSA on P-384 with SHA-384. Keep host authentication, user authentication and the CA signature on a certificate separate.",
       "definitionFact": "ssh-ecdsa-sha2-nistp384-definition",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "ssh-ecdsa-sha2-nistp384-host-signature-decision": "Key role · host authentication",
+        "ssh-ecdsa-sha2-nistp384-user-signature-decision": "Key role · user authentication"
+      },
+      "assessmentState": "scoped",
       "searchTerms": [
         "SSH signature with ECDSA on P-384",
         "iana.ssh.pubkey",
@@ -28377,12 +31030,57 @@
         "rfc5656-ecdsa-and-ecdh",
         "rfc4253-kex-host-negotiation"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-ecdh-sha2-nistp521-selected-ecdh-decision",
+          "scope": {
+            "entity": "ssh-ecdh-sha2-nistp521",
+            "protocol": "SSH",
+            "use": "key-agreement",
+            "property": "key-establishment-secrecy",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-521",
+              "key_exchange": "ecdh-sha2-nistp521",
+              "method_selected": true,
+              "handshake_shares_recorded": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published ECDH assessment applies to the shared secret for SSH ecdh-sha2-nistp521 on P-521 with both public shares available. This covers the negotiated ECDH method alone. The server signature and any hybrid exchange are separate.",
+          "basis": [
+            "ssh-ecdh-sha2-nistp521-selected-ecdh"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdh-sha2-nistp521-selected-ecdh"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-ecdh-sha2-nistp521-selected-ecdh"
+            },
+            {
+              "source": "nist-ir8547-key-establishment",
+              "fact": "ssh-ecdh-sha2-nistp521-selected-ecdh"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdh-sha2-nistp521-selected-ecdh"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "This SSH method uses ECDH on P-521 and SHA-512 for the exchange hash. Inspect the negotiated method separately from authentication.",
       "definitionFact": "ssh-ecdh-sha2-nistp521-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "SSH key exchange with P-521 and SHA-512",
         "iana.ssh.kex",
@@ -28471,12 +31169,105 @@
         "rfc4252-public-key-auth",
         "openssh-keygen-certificates"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-ecdsa-sha2-nistp521-host-signature-decision",
+          "scope": {
+            "entity": "ssh-ecdsa-sha2-nistp521",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-521",
+              "signature_scheme": "ecdsa-sha2-nistp521",
+              "key_role": "host authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH host authentication using ecdsa-sha2-nistp521 on P-521 with the signer’s public key known. Only the server signature on the exchange hash is covered. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ecdsa-sha2-nistp521-host-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdsa-sha2-nistp521-host-signature"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-ecdsa-sha2-nistp521-host-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp521-host-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp521-host-signature"
+            }
+          ]
+        },
+        {
+          "id": "ssh-ecdsa-sha2-nistp521-user-signature-decision",
+          "scope": {
+            "entity": "ssh-ecdsa-sha2-nistp521",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-521",
+              "signature_scheme": "ecdsa-sha2-nistp521",
+              "key_role": "user authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH user authentication using ecdsa-sha2-nistp521 on P-521 with the signer’s public key known. Only the signed public-key authentication request is covered. An unsigned probe provides no signature. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ecdsa-sha2-nistp521-user-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc5656-ecdsa-and-ecdh",
+              "fact": "ssh-ecdsa-sha2-nistp521-user-signature"
+            },
+            {
+              "source": "rfc4252-public-key-auth",
+              "fact": "ssh-ecdsa-sha2-nistp521-user-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp521-user-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ecdsa-sha2-nistp521-user-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "The SSH public key algorithm identifies ECDSA on P-521 with SHA-512. Keep host authentication, user authentication and the CA signature on a certificate separate.",
       "definitionFact": "ssh-ecdsa-sha2-nistp521-definition",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "ssh-ecdsa-sha2-nistp521-host-signature-decision": "Key role · host authentication",
+        "ssh-ecdsa-sha2-nistp521-user-signature-decision": "Key role · user authentication"
+      },
+      "assessmentState": "scoped",
       "searchTerms": [
         "SSH signature with ECDSA on P-521",
         "iana.ssh.pubkey",
@@ -28531,12 +31322,113 @@
         "rfc4252-public-key-auth",
         "openssh-keygen-certificates"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "ssh-ed448-host-signature-decision",
+          "scope": {
+            "entity": "ssh-ed448",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "edwards448",
+              "signature_scheme": "ssh-ed448",
+              "key_role": "host authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH host authentication using ssh-ed448 on edwards448 with the signer’s public key known. Only the server signature on the exchange hash is covered. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ed448-host-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc8709-ed448-signature",
+              "fact": "ssh-ed448-host-signature"
+            },
+            {
+              "source": "rfc8032-edwards-instances",
+              "fact": "ssh-ed448-host-signature"
+            },
+            {
+              "source": "rfc4253-kex-host-negotiation",
+              "fact": "ssh-ed448-host-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ed448-host-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ed448-host-signature"
+            }
+          ]
+        },
+        {
+          "id": "ssh-ed448-user-signature-decision",
+          "scope": {
+            "entity": "ssh-ed448",
+            "protocol": "SSH",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "edwards448",
+              "signature_scheme": "ssh-ed448",
+              "key_role": "user authentication",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to SSH user authentication using ssh-ed448 on edwards448 with the signer’s public key known. Only the signed public-key authentication request is covered. An unsigned probe provides no signature. A certificate authority signature and the exchange secret have separate scopes.",
+          "basis": [
+            "ssh-ed448-user-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc8709-ed448-signature",
+              "fact": "ssh-ed448-user-signature"
+            },
+            {
+              "source": "rfc8032-edwards-instances",
+              "fact": "ssh-ed448-user-signature"
+            },
+            {
+              "source": "rfc4252-public-key-auth",
+              "fact": "ssh-ed448-user-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "ssh-ed448-user-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "ssh-ed448-user-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "The SSH public key algorithm identifies Ed448. Keep host authentication, user authentication and the CA signature on a certificate separate.",
       "definitionFact": "ssh-ed448-definition",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "ssh-ed448-host-signature-decision": "Key role · host authentication",
+        "ssh-ed448-user-signature-decision": "Key role · user authentication"
+      },
+      "assessmentState": "scoped",
       "searchTerms": [
         "SSH signature with Ed448",
         "iana.ssh.pubkey",
@@ -31662,12 +34554,54 @@
         "rfc7518-jose-es384",
         "iana-jose-es384"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "jose-es384-observed-signature-decision",
+          "scope": {
+            "entity": "jose-es384",
+            "protocol": "JWS",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-384",
+              "signature_scheme": "ES384",
+              "key_role": "JWS signature",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to JWS signature using ES384 on P-384 with the signer’s public key known. The JWK curve field alone does not identify a signature. COSE and token authorization are outside this case.",
+          "basis": [
+            "jose-es384-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc7518-jose-es384",
+              "fact": "jose-es384-observed-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "jose-es384-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "jose-es384-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "JWS signature using ECDSA on P-384 with SHA-384.",
       "definitionFact": "jose-es384-binding",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "ES384",
         "JWS signature with ECDSA on P-384",
@@ -32174,16 +35108,164 @@
         "rfc7518-jws-es512",
         "rfc9864-jose-ecdsa-fully-specified"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "jose-es512-observed-signature-decision",
+          "scope": {
+            "entity": "jose-es512",
+            "protocol": "JWS",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "P-521",
+              "signature_scheme": "ES512",
+              "key_role": "JWS signature",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to JWS signature using ES512 on P-521 with the signer’s public key known. The JWK curve field alone does not identify a signature. COSE and token authorization are outside this case.",
+          "basis": [
+            "jose-es512-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc7518-jws-es512",
+              "fact": "jose-es512-observed-signature"
+            },
+            {
+              "source": "nist-ir8547-signatures",
+              "fact": "jose-es512-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "jose-es512-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
       "specificationStatus": "final",
       "summary": "The JWS alg value ES512 pairs ECDSA on P-521 with SHA-512. The number 512 refers to the hash output size.",
       "definitionFact": "jose-es512-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "JWS signature with ECDSA on P-521",
         "iana.jose.alg",
         "ES512"
+      ]
+    },
+    "jose-es256k": {
+      "id": "jose-es256k",
+      "dimension": "protocols",
+      "group": "Certificate and JWS identifiers",
+      "entityId": "jose-es256k",
+      "kind": "registry_mapping",
+      "name": "JWS signature using ECDSA with secp256k1 and SHA-256",
+      "displayName": "JWS signature using ECDSA with secp256k1 and SHA-256",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "iana.jose.alg",
+          "value": "ES256K",
+          "facts": [
+            "jose-es256k-definition"
+          ],
+          "fieldLabel": "JOSE algorithm (alg)"
+        }
+      ],
+      "components": [
+        {
+          "target": "secp256k1",
+          "role": "Signing curve",
+          "selection": "fixed",
+          "context": "JWS signature using ECDSA with secp256k1 and SHA-256",
+          "factIds": [
+            "jose-es256k-component-secp256k1"
+          ],
+          "sourceIds": [
+            "rfc8812-es256k-signature",
+            "iana-jose-es256k"
+          ],
+          "origin": "snapshot"
+        },
+        {
+          "target": "sha-256",
+          "role": "Signature hash",
+          "selection": "fixed",
+          "context": "JWS signature using ECDSA with secp256k1 and SHA-256",
+          "factIds": [
+            "jose-es256k-component-sha-256"
+          ],
+          "sourceIds": [
+            "rfc8812-es256k-signature",
+            "iana-jose-es256k"
+          ],
+          "origin": "snapshot"
+        }
+      ],
+      "usedBy": [
+        "jose"
+      ],
+      "sourceIds": [
+        "rfc8812-es256k-signature",
+        "iana-jose-es256k"
+      ],
+      "assessments": [
+        {
+          "id": "jose-es256k-observed-signature-decision",
+          "scope": {
+            "entity": "jose-es256k",
+            "protocol": "JWS",
+            "use": "digital-signature",
+            "property": "signature-authenticity",
+            "threat": "CRQC running Shor’s algorithm",
+            "when": {
+              "named_curve": "secp256k1",
+              "signature_scheme": "ES256K",
+              "key_role": "JWS signature",
+              "signature_observed": true,
+              "signer_public_key_known": true
+            }
+          },
+          "status": "quantum-vulnerable",
+          "criteria": [
+            "M-QV-001"
+          ],
+          "reason": "The published signature assessment applies to JWS signature using ES256K on secp256k1 with the signer’s public key known. The JWK curve field alone does not identify a signature. COSE and token authorization are outside this case.",
+          "basis": [
+            "jose-es256k-observed-signature"
+          ],
+          "citations": [
+            {
+              "source": "rfc8812-es256k-signature",
+              "fact": "jose-es256k-observed-signature"
+            },
+            {
+              "source": "rfc9958-agreement-and-signatures",
+              "fact": "jose-es256k-observed-signature"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-vulnerable"
+      ],
+      "specificationStatus": "final",
+      "summary": "JWS ES256K uses ECDSA on secp256k1 with SHA-256. The separate ES256 algorithm uses P-256.",
+      "definitionFact": "jose-es256k-definition",
+      "assessmentState": "scoped",
+      "searchTerms": [
+        "JWS signature using ECDSA with secp256k1 and SHA-256",
+        "iana.jose.alg",
+        "ES256K"
       ]
     },
     "jose-ml-dsa-44": {
@@ -35203,12 +38285,33 @@
       "version": "v0.18.0",
       "locator": "Package overview and import path for the bls12-381 KZG implementation."
     },
+    "gnark-kzg-verify-bn254-018": {
+      "publisher": "Consensys gnark-crypto project",
+      "title": "kzg package",
+      "url": "https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bn254/kzg",
+      "version": "v0.18.0",
+      "locator": "Verify(commitment, proof, point, vk) for a single opening on the bn254 package path."
+    },
+    "gnark-kzg-verify-bls12-381-018": {
+      "publisher": "Consensys gnark-crypto project",
+      "title": "kzg package",
+      "url": "https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bls12-381/kzg",
+      "version": "v0.18.0",
+      "locator": "Verify(commitment, proof, point, vk) for a single opening on the bls12-381 package path."
+    },
     "gnark-backend-groth16-013": {
       "publisher": "Consensys gnark project",
       "title": "groth16 package",
       "url": "https://pkg.go.dev/github.com/consensys/gnark@v0.13.0/backend/groth16",
       "version": "v0.13.0",
       "locator": "Package overview and Directories for bn254 and bls12-381."
+    },
+    "gnark-groth16-verify-013": {
+      "publisher": "Consensys gnark project",
+      "title": "groth16 package",
+      "url": "https://pkg.go.dev/github.com/consensys/gnark@v0.13.0/backend/groth16",
+      "version": "v0.13.0",
+      "locator": "Verify(proof, vk, publicWitness, opts) and Directories, bn254 and bls12-381 backends."
     },
     "gnark-backend-plonk-013": {
       "publisher": "Consensys gnark project",
@@ -35426,6 +38529,13 @@
       "url": "https://www.secg.org/sec2-v2.pdf",
       "version": "Version 2.0",
       "locator": "§2.6.1, recommended parameters for secp521r1."
+    },
+    "rfc9958-agreement-and-signatures": {
+      "publisher": "RFC Editor",
+      "title": "Post-Quantum Cryptography for Engineers",
+      "url": "https://www.rfc-editor.org/rfc/rfc9958.html",
+      "version": "RFC 9958",
+      "locator": "§4, opening scope and the key agreement and digital signature paragraphs. Traditional ECDH and traditional signatures under the stated CRQC model. Informational RFC."
     },
     "rfc9383-spake2plus": {
       "publisher": "RFC Editor",
@@ -36101,6 +39211,20 @@
       "version": "July 2026",
       "locator": "Section 4.3.3, SignatureScheme registry values and definitions, and CertificateVerify."
     },
+    "iana-tls-brainpool-signatures": {
+      "publisher": "IANA",
+      "title": "TLS SignatureScheme",
+      "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xml",
+      "version": "Records updated 2019-09-26",
+      "locator": "registry[@id=\"tls-signaturescheme\"]/record[value=\"0x081A\" or value=\"0x081B\" or value=\"0x081C\"]"
+    },
+    "rfc8734-brainpool-signatures": {
+      "publisher": "RFC Editor",
+      "title": "Elliptic Curve Cryptography (ECC) Brainpool Curves for Transport Layer Security (TLS) Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8734.html",
+      "version": "RFC 8734",
+      "locator": "§§4–5, ECDSA SignatureScheme names and codes for Brainpool TLS 1.3. Separate from the NamedGroup values in §3."
+    },
     "iana-tls-mldsa-schemes": {
       "publisher": "IANA",
       "title": "TLS SignatureScheme",
@@ -36136,12 +39260,40 @@
       "version": "Registry (ssh-parameters-16) displayed with Last Updated 2026-09-08",
       "locator": "Key Exchange Method Names (ssh-parameters-16), row curve25519-sha256."
     },
+    "rfc8731-ssh-curve25519-sha256": {
+      "publisher": "Internet Engineering Task Force (IETF)",
+      "title": "Secure Shell (SSH) Key Exchange Method Using Curve25519 and Curve448",
+      "url": "https://www.rfc-editor.org/rfc/rfc8731.html#section-3",
+      "version": "Published RFC",
+      "locator": "§§3–3.1 and Acknowledgements, curve25519-sha256 construction and its vendor spelling."
+    },
+    "rfc4253-kex-host-negotiation": {
+      "publisher": "RFC Editor",
+      "title": "The Secure Shell (SSH) Transport Layer Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "version": "RFC 4253",
+      "locator": "§§7.1 and 8, independent key exchange and host key choices and the server signature."
+    },
     "iana-ssh-parameters-rsa-sha2-ed25519": {
       "publisher": "Internet Assigned Numbers Authority (IANA)",
       "title": "Secure Shell (SSH) Protocol Parameters — Public Key Algorithm Names",
       "url": "https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml#ssh-parameters-19",
       "version": "Registry (ssh-parameters-19) displayed with Last Updated 2026-09-08",
       "locator": "Public Key Algorithm Names (ssh-parameters-19), rows rsa-sha2-256, rsa-sha2-512 and ssh-ed25519."
+    },
+    "rfc8709-ssh-ed25519": {
+      "publisher": "Internet Engineering Task Force (IETF)",
+      "title": "Ed25519 and Ed448 Public Key Algorithms for the Secure Shell (SSH) Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc8709.html#section-3",
+      "version": "Published RFC",
+      "locator": "§§3–7, ssh-ed25519 algorithm, public key, signature and verification."
+    },
+    "rfc4252-public-key-auth": {
+      "publisher": "RFC Editor",
+      "title": "The Secure Shell (SSH) Authentication Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc4252.html",
+      "version": "RFC 4252",
+      "locator": "§7, public key query versus a signed user authentication request."
     },
     "iana-ssh-rsa-format": {
       "publisher": "IANA",
@@ -36156,20 +39308,6 @@
       "url": "https://www.rfc-editor.org/rfc/rfc8332.html",
       "version": "Published RFC",
       "locator": "§§2–3, public key format and RSA signature algorithms."
-    },
-    "rfc4253-kex-host-negotiation": {
-      "publisher": "RFC Editor",
-      "title": "The Secure Shell (SSH) Transport Layer Protocol",
-      "url": "https://www.rfc-editor.org/rfc/rfc4253.html",
-      "version": "RFC 4253",
-      "locator": "§§7.1 and 8, independent key exchange and host key choices and the server signature."
-    },
-    "rfc4252-public-key-auth": {
-      "publisher": "RFC Editor",
-      "title": "The Secure Shell (SSH) Authentication Protocol",
-      "url": "https://www.rfc-editor.org/rfc/rfc4252.html",
-      "version": "RFC 4252",
-      "locator": "§7, public key query versus a signed user authentication request."
     },
     "openssh-keygen-certificates": {
       "publisher": "OpenBSD",
@@ -36198,6 +39336,20 @@
       "url": "https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xml",
       "version": "Registry last updated 2026-09-08",
       "locator": "registry[@id=\"ssh-parameters-16\"]/record[value=\"sntrup761x25519-sha512\"]"
+    },
+    "iana-ssh-curve448-sha512": {
+      "publisher": "Internet Assigned Numbers Authority (IANA)",
+      "title": "Secure Shell (SSH) Protocol Parameters — Key Exchange Method Names",
+      "url": "https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml#ssh-parameters-16",
+      "version": "Registry (ssh-parameters-16) displayed with Last Updated 2026-09-08",
+      "locator": "Key Exchange Method Names (ssh-parameters-16), curve448-sha512, RFC 8731, MAY."
+    },
+    "rfc8731-ssh-curve448-sha512": {
+      "publisher": "RFC Editor",
+      "title": "Secure Shell (SSH) Key Exchange Method Using Curve25519 and Curve448",
+      "url": "https://www.rfc-editor.org/rfc/rfc8731.html",
+      "version": "RFC 8731",
+      "locator": "§3, curve448-sha512 key exchange, X448 and the SHA-512 exchange hash."
     },
     "iana-ssh-ecdh-methods": {
       "publisher": "IANA",
@@ -36464,6 +39616,20 @@
       "version": "October 2025",
       "locator": "§2.1, the COSE ECDSA registrations omit the curve, with COSE ES256 as an example. The parenthetical says the corresponding RFC 7518 JOSE registrations are fully specified."
     },
+    "rfc8812-es256k-signature": {
+      "publisher": "RFC Editor",
+      "title": "CBOR Object Signing and Encryption (COSE) and JSON Object Signing and Encryption (JOSE) Registrations for Web Authentication (WebAuthn) Algorithms",
+      "url": "https://www.rfc-editor.org/rfc/rfc8812.html",
+      "version": "RFC 8812",
+      "locator": "§3.2, ES256K signature algorithm, JOSE key and curve requirements and the distinction from ES256."
+    },
+    "iana-jose-es256k": {
+      "publisher": "Internet Assigned Numbers Authority (IANA)",
+      "title": "JSON Object Signing and Encryption (JOSE)",
+      "url": "https://www.iana.org/assignments/jose/jose.xml",
+      "version": "Registry last updated 2026-11-16",
+      "locator": "registry[@id=\"web-signature-encryption-algorithms\"]/record[value=\"ES256K\"]. The JOSE alg field, optional implementation requirement and RFC 8812 §3.2."
+    },
     "iana-jose-mldsa": {
       "publisher": "IANA",
       "title": "JSON Web Signature and Encryption Algorithms",
@@ -36554,20 +39720,6 @@
       "version": "RFC 4253",
       "locator": "§§6.6 and 7.1, key formats and algorithm negotiation",
       "url": "https://www.rfc-editor.org/rfc/rfc4253.html"
-    },
-    "rfc8731-ssh-curve25519-sha256": {
-      "publisher": "Internet Engineering Task Force (IETF)",
-      "title": "Secure Shell (SSH) Key Exchange Method Using Curve25519 and Curve448",
-      "url": "https://www.rfc-editor.org/rfc/rfc8731.html#section-3",
-      "version": "Published RFC",
-      "locator": "§§3–3.1 and Acknowledgements, curve25519-sha256 construction and its vendor spelling."
-    },
-    "rfc8709-ssh-ed25519": {
-      "publisher": "Internet Engineering Task Force (IETF)",
-      "title": "Ed25519 and Ed448 Public Key Algorithms for the Secure Shell (SSH) Protocol",
-      "url": "https://www.rfc-editor.org/rfc/rfc8709.html#section-3",
-      "version": "Published RFC",
-      "locator": "§§3–7, ssh-ed25519 algorithm, public key, signature and verification."
     },
     "pki-fields": {
       "title": "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",

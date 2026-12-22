@@ -66,7 +66,69 @@ facts:
       target: sha-384
       reuse: false
       role: Signature hash
-decisions: []
+  - id: ssh-ecdsa-sha2-nistp384-host-signature
+    scope:
+      entity: ssh-ecdsa-sha2-nistp384
+      protocol: SSH
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve: P-384
+        signature_scheme: ecdsa-sha2-nistp384
+        key_role: host authentication
+        signature_observed: true
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: ecdsa-sha2-nistp384 uses ECDSA on P-384 for host authentication. RFC 9958 §4 covers
+      traditional elliptic-curve signatures under its CRQC model.
+    evidence:
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4253-kex-host-negotiation
+      - nist-ir8547-signatures
+      - rfc9958-agreement-and-signatures
+  - id: ssh-ecdsa-sha2-nistp384-user-signature
+    scope:
+      entity: ssh-ecdsa-sha2-nistp384
+      protocol: SSH
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve: P-384
+        signature_scheme: ecdsa-sha2-nistp384
+        key_role: user authentication
+        signature_observed: true
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: ecdsa-sha2-nistp384 uses ECDSA on P-384 for user authentication. RFC 9958 §4 covers
+      traditional elliptic-curve signatures under its CRQC model.
+    evidence:
+      - rfc5656-ecdsa-and-ecdh
+      - rfc4252-public-key-auth
+      - nist-ir8547-signatures
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: ssh-ecdsa-sha2-nistp384-host-signature-decision
+    scope:
+      from: ssh-ecdsa-sha2-nistp384-host-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published signature assessment applies to SSH host authentication using
+      ecdsa-sha2-nistp384 on P-384 with the signer’s public key known. Only the server signature on the
+      exchange hash is covered. A certificate authority signature and the exchange secret have separate
+      scopes.
+  - id: ssh-ecdsa-sha2-nistp384-user-signature-decision
+    scope:
+      from: ssh-ecdsa-sha2-nistp384-user-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published signature assessment applies to SSH user authentication using
+      ecdsa-sha2-nistp384 on P-384 with the signer’s public key known. Only the signed public-key
+      authentication request is covered. An unsigned probe provides no signature. A certificate
+      authority signature and the exchange secret have separate scopes.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-22T02:23:48.594Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent

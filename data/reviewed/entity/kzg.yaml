@@ -5,8 +5,8 @@ name: KZG
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-22T02:23:48.594Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent
 identifiers: []
 facts:
   - id: kzg-commitment
@@ -37,4 +37,70 @@ facts:
     evidence:
       - gnark-kzg-bn254-018
       - gnark-kzg-bls12-381-018
-decisions: []
+  - id: kzg-bn254-verification
+    scope:
+      entity: kzg
+      protocol: gnark-crypto v0.18.0
+      use: polynomial-commitment
+      when:
+        named_curve: BN254
+        operation: Verify
+    kind: definition
+    statement: The gnark-crypto v0.18.0 bn254/kzg package documents Verify for a single opening on BN254.
+      Batch verification is a separate operation.
+    evidence:
+      - gnark-kzg-verify-bn254-018
+  - id: kzg-bls12-381-verification
+    scope:
+      entity: kzg
+      protocol: gnark-crypto v0.18.0
+      use: polynomial-commitment
+      when:
+        named_curve: BLS12-381
+        operation: Verify
+    kind: definition
+    statement: The gnark-crypto v0.18.0 bls12-381/kzg package documents Verify for a single opening on
+      BLS12-381. Batch verification is a separate operation.
+    evidence:
+      - gnark-kzg-verify-bls12-381-018
+decisions:
+  - id: kzg-bn254-verification-review
+    scope:
+      entity: kzg
+      protocol: gnark-crypto v0.18.0
+      use: polynomial-commitment
+      property: binding
+      threat: A quantum-capable adversary submitting a verification input
+      when:
+        named_curve: BN254
+        operation: Verify
+    status: to-confirm
+    basis:
+      - kzg-bn254-verification
+    question: What quantum security classification is supported for binding in KZG single-opening
+      verification on BN254 in gnark-crypto v0.18.0?
+    resolution_needed: A published assessment covering binding for this operation, curve, setup
+      assumptions and threat model, with evidence that it applies to the specified implementation.
+    reason: The implementation documentation identifies the operation and curve. It provides no quantum
+      assessment of binding. A protocol using this commitment or a different curve needs its own
+      assessment.
+  - id: kzg-bls12-381-verification-review
+    scope:
+      entity: kzg
+      protocol: gnark-crypto v0.18.0
+      use: polynomial-commitment
+      property: binding
+      threat: A quantum-capable adversary submitting a verification input
+      when:
+        named_curve: BLS12-381
+        operation: Verify
+    status: to-confirm
+    basis:
+      - kzg-bls12-381-verification
+    question: What quantum security classification is supported for binding in KZG single-opening
+      verification on BLS12-381 in gnark-crypto v0.18.0?
+    resolution_needed: A published assessment covering binding for this operation, curve, setup
+      assumptions and threat model, with evidence that it applies to the specified implementation.
+    reason: The implementation documentation identifies the operation and curve. It provides no quantum
+      assessment of binding. A protocol using this commitment or a different curve needs its own
+      assessment.

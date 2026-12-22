@@ -14,7 +14,71 @@ facts:
       BN254 and BLS12-381 among other curves. The proof system name does not select a curve.
     evidence:
       - gnark-backend-groth16-013
-decisions: []
+  - id: groth16-bn254-verification
+    scope:
+      entity: groth16
+      protocol: gnark v0.13.0
+      use: proof-verification
+      when:
+        named_curve: BN254
+        operation: Verify
+    kind: definition
+    statement: The gnark v0.13.0 Groth16 backend documents Verify and a BN254 implementation. This case
+      requires an actual proof and verification key for that backend.
+    evidence:
+      - gnark-groth16-verify-013
+  - id: groth16-bls12-381-verification
+    scope:
+      entity: groth16
+      protocol: gnark v0.13.0
+      use: proof-verification
+      when:
+        named_curve: BLS12-381
+        operation: Verify
+    kind: definition
+    statement: The gnark v0.13.0 Groth16 backend documents Verify and a BLS12-381 implementation. This
+      case requires an actual proof and verification key for that backend.
+    evidence:
+      - gnark-groth16-verify-013
+decisions:
+  - id: groth16-bn254-verification-review
+    scope:
+      entity: groth16
+      protocol: gnark v0.13.0
+      use: proof-verification
+      property: soundness
+      threat: A quantum-capable adversary submitting a verification input
+      when:
+        named_curve: BN254
+        operation: Verify
+    status: to-confirm
+    basis:
+      - groth16-bn254-verification
+    question: What quantum security classification is supported for soundness in Groth16 proof
+      verification on BN254 in gnark v0.13.0?
+    resolution_needed: A published assessment covering soundness for this operation, curve, setup
+      assumptions and threat model, with evidence that it applies to the specified implementation.
+    reason: The implementation documentation identifies the operation and curve. It provides no quantum
+      assessment of soundness. Proof privacy and the choice of commitment are separate questions.
+  - id: groth16-bls12-381-verification-review
+    scope:
+      entity: groth16
+      protocol: gnark v0.13.0
+      use: proof-verification
+      property: soundness
+      threat: A quantum-capable adversary submitting a verification input
+      when:
+        named_curve: BLS12-381
+        operation: Verify
+    status: to-confirm
+    basis:
+      - groth16-bls12-381-verification
+    question: What quantum security classification is supported for soundness in Groth16 proof
+      verification on BLS12-381 in gnark v0.13.0?
+    resolution_needed: A published assessment covering soundness for this operation, curve, setup
+      assumptions and threat model, with evidence that it applies to the specified implementation.
+    reason: The implementation documentation identifies the operation and curve. It provides no quantum
+      assessment of soundness. Proof privacy and the choice of commitment are separate questions.
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-22T02:23:48.594Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent

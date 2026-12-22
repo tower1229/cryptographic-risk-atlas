@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: gnark-kzg-verify-bn254-018
+publisher: Consensys gnark-crypto project
+title: kzg package
+url: https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.0/ecc/bn254/kzg
+document_id: github.com/consensys/gnark-crypto/ecc/bn254/kzg
+document_version: v0.18.0
+locator: Verify(commitment, proof, point, vk) for a single opening on the bn254 package path.
+source_published_at: 2025-06-09
+accessed_at: 2026-12-22T02:16:40Z
+reviewed_at: 2026-12-22T02:23:48.594Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original summary and passage locator. Consult the publisher for reuse terms.

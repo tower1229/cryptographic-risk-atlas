@@ -36,7 +36,38 @@ facts:
       target: secp384r1
       reuse: false
       role: Key exchange curve
-decisions: []
+  - id: ikev2-ke-20-selected-ecdh
+    scope:
+      entity: ikev2-ke-20
+      protocol: IKEv2
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: P-384
+        exchange: IKE_SA_INIT
+        key_exchange: "20"
+        method_selected: true
+        handshake_shares_recorded: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: IKE_SA_INIT transform type 4 method 20 on P-384 selects ECDH. RFC 9958 §4 classifies
+      conventional ECDH shared secrets as vulnerable under its CRQC model.
+    evidence:
+      - rfc5903-ike-ecp-methods
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+      - nist-ir8547-key-establishment
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: ikev2-ke-20-selected-ecdh-decision
+    scope:
+      from: ikev2-ke-20-selected-ecdh
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published ECDH assessment applies to the shared secret for IKE_SA_INIT transform type 4
+      method 20 on P-384 with both public shares available. This covers only the selected primary
+      contribution. Proposals, additional exchange slots and combined IKE SA keys have separate scopes.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-22T02:23:48.594Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent

@@ -99,7 +99,7 @@ test('registry flags, draft status, and component relationships are distinct fro
     }
   }
   const signatures = Object.values(items).filter(i => i.group === 'TLS signature schemes');
-  assert.equal(signatures.length, 29);
+  assert.equal(signatures.length, 32);
   for (const item of signatures) {
     const record = item.registration;
     assert.ok(record.sourceIds.length && record.sourceIds.every(s => item.sourceIds.includes(s)));

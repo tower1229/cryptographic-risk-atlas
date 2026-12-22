@@ -5,8 +5,9 @@ name: ES384
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-08T11:32:35Z
+  reviewed_at: 2026-12-22T02:23:48.594Z
   imported_from: c16ee07
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent
 specification_status: final
 identifiers:
   - namespace: iana.jose.alg
@@ -84,7 +85,36 @@ facts:
       RFC 7518 JOSE registrations are fully specified.
     evidence:
       - rfc9864-jose-ecdsa-fully-specified
-decisions: []
+  - id: jose-es384-observed-signature
+    scope:
+      entity: jose-es384
+      protocol: JWS
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve: P-384
+        signature_scheme: ES384
+        key_role: JWS signature
+        signature_observed: true
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: ES384 uses ECDSA on P-384 for a JWS signature. RFC 9958 §4 covers traditional
+      elliptic-curve signatures under its CRQC model.
+    evidence:
+      - rfc7518-jose-es384
+      - nist-ir8547-signatures
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: jose-es384-observed-signature-decision
+    scope:
+      from: jose-es384-observed-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published signature assessment applies to JWS signature using ES384 on P-384 with the
+      signer’s public key known. The JWK curve field alone does not identify a signature. COSE and token
+      authorization are outside this case.
 notes:
   - scope:
       entity: jose-es384

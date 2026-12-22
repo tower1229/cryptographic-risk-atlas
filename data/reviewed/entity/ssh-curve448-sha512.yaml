@@ -1,0 +1,77 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-curve448-sha512
+name: SSH key exchange with X448 and SHA-512
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.ssh.kex
+    value: curve448-sha512
+    facts:
+      - ssh-curve448-sha512-definition
+facts:
+  - id: ssh-curve448-sha512-definition
+    scope:
+      entity: ssh-curve448-sha512
+      protocol: SSH
+      use: key-agreement
+    kind: definition
+    statement: SSH curve448-sha512 combines X448 key agreement with the SHA-512 exchange hash. A method
+      offer leaves the negotiated exchange unknown.
+    evidence:
+      - iana-ssh-curve448-sha512
+      - rfc8731-ssh-curve448-sha512
+  - id: ssh-curve448-sha512-component-x448
+    scope:
+      entity: ssh-curve448-sha512
+    evidence:
+      - rfc8731-ssh-curve448-sha512
+    relation:
+      kind: component
+      target: x448
+      reuse: false
+      role: Key agreement
+  - id: ssh-curve448-sha512-component-sha-512
+    scope:
+      entity: ssh-curve448-sha512
+    evidence:
+      - rfc8731-ssh-curve448-sha512
+    relation:
+      kind: component
+      target: sha-512
+      reuse: false
+      role: Exchange hash
+  - id: ssh-curve448-sha512-selected-ecdh
+    scope:
+      entity: ssh-curve448-sha512
+      protocol: SSH
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: Curve448
+        key_exchange: curve448-sha512
+        method_selected: true
+        handshake_shares_recorded: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: SSH curve448-sha512 on Curve448 selects ECDH. RFC 9958 §4 classifies conventional ECDH
+      shared secrets as vulnerable under its CRQC model.
+    evidence:
+      - rfc8731-ssh-curve448-sha512
+      - rfc7748-x448-dh
+      - rfc4253-kex-host-negotiation
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: ssh-curve448-sha512-selected-ecdh-decision
+    scope:
+      from: ssh-curve448-sha512-selected-ecdh
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published ECDH assessment applies to the shared secret for SSH curve448-sha512 on Curve448
+      with both public shares available. The exchange hash, server signature and any hybrid exchange
+      are outside this case.
+review:
+  reviewed_at: 2026-12-22T02:30:58.331Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent

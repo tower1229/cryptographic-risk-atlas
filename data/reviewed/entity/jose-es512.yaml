@@ -58,7 +58,36 @@ facts:
       target: sha-512
       reuse: false
       role: Signature hash
-decisions: []
+  - id: jose-es512-observed-signature
+    scope:
+      entity: jose-es512
+      protocol: JWS
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve: P-521
+        signature_scheme: ES512
+        key_role: JWS signature
+        signature_observed: true
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: ES512 uses ECDSA on P-521 for a JWS signature. RFC 9958 §4 covers traditional
+      elliptic-curve signatures under its CRQC model.
+    evidence:
+      - rfc7518-jws-es512
+      - nist-ir8547-signatures
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: jose-es512-observed-signature-decision
+    scope:
+      from: jose-es512-observed-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published signature assessment applies to JWS signature using ES512 on P-521 with the
+      signer’s public key known. The JWK curve field alone does not identify a signature. COSE and token
+      authorization are outside this case.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-22T02:23:48.594Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent

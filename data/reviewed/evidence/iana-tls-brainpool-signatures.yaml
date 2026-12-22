@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-tls-brainpool-signatures
+publisher: IANA
+title: TLS SignatureScheme
+url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xml
+document_id: TLS SignatureScheme
+document_version: Records updated 2019-09-26
+locator: registry[@id="tls-signaturescheme"]/record[value="0x081A" or value="0x081B" or value="0x081C"]
+source_published_at: 2018-10-22
+source_updated_at: 2019-09-26
+accessed_at: 2026-12-22T02:15:14Z
+reviewed_at: 2026-12-22T02:23:48.594Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Original summary and passage locator. Consult the publisher for reuse terms.

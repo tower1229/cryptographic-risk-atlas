@@ -72,7 +72,8 @@ test('ES384 curve and encoding lengths carry distinct owners and passage locator
   assert.deepEqual(parameters.get('jws_signature_length').value, { eq: 96, unit: 'octets' });
   assert.match(byId(facts, parameters.get('named_curve').fact).passage, /algorithm row/);
   assert.match(byId(facts, parameters.get('jws_signature_length').fact).passage, /encoding/);
-  assert.deepEqual(entities[0].decisions, []);
+  assert.deepEqual(entities[0].decisions.map(d => [d.id, d.applicability]),
+    [['jose-es384-observed-signature-decision', 'conditional']]);
   assert.equal(lookup(release, 'ES384', 'iana.cose.alg').status, 'unrecognized');
 });
 

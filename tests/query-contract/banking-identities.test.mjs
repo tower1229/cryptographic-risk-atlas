@@ -57,12 +57,13 @@ test('payment labels distinguish formats, editions, key management and response 
 });
 
 test('named curves and AES-GCM parameters are separate identities with no implicit operation', () => {
-  for (const name of ['Curve25519', 'Curve448', 'BN254']) identity(name, name.toLowerCase());
+  for (const name of ['Curve25519', 'Curve448']) identity(name, name.toLowerCase(), undefined, 'conditional');
+  identity('BN254', 'bn254');
   for (const [bits, suffix] of [[256, 7], [384, 11], [512, 13]]) {
-    identity('1.3.36.3.3.2.8.1.1.' + suffix, 'brainpoolp' + bits + 'r1', 'asn1.oid');
+    identity('1.3.36.3.3.2.8.1.1.' + suffix, 'brainpoolp' + bits + 'r1', 'asn1.oid', 'conditional');
   }
   assert.equal(lookup(snapshot, 'curveSM2').identification, 'restricted');
-  identity('41', 'curve-sm2', 'iana.tls-supported-groups');
+  identity('41', 'curve-sm2', 'iana.tls-supported-groups', 'conditional');
   assert.equal(lookup(snapshot, 'alt_bn128').identification, 'unrecognized');
   identity('AES-GCM', 'aes-gcm');
   identity('2.16.840.1.101.3.4.1.6', 'aes-128-gcm', 'asn1.oid');
