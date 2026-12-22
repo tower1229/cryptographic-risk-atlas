@@ -1,7 +1,8 @@
+import { buildCatalog } from '../banking/catalog.mjs';
 import { paymentGuide } from '../banking/payments.mjs';
 import { exchangeDetails } from './exchange.mjs';
 import { browseTerms, declaredParameters, displayName, fieldLabel, hybridExchange, selections } from './topics.mjs';
-import { assessmentGroups } from './assessments.mjs';
+import { assessments, caseCount, curveReferences, overview, riskViews, sourceLinks } from './risk.mjs';
 import { atlas, coverage } from './atlas.mjs';
 import { esc } from './escape.mjs';
 import { engineeringIdentifiers, fixedIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
@@ -101,7 +102,7 @@ function searchKeys(fields) {
   return exactKeys(fields.flatMap(({ namespace, value }) => [value, namespace + ':' + value]));
 }
 
-function catalogue(entities, byId, external) {
+function catalogue(entities, views, external) {
   const openssl = entities.filter(e => e.identifiers.some(i => i.namespace === 'openssl.cipher'));
   const namespaces = new Set([...engineeringIdentifiers()].map(i => i.namespace));
   const software = [...external].filter(([, rows]) => rows.some(r => namespaces.has(r.input.namespace)));
@@ -109,9 +110,10 @@ function catalogue(entities, byId, external) {
     ['Engineering identifiers', software.map(([id]) => id)]];
   return heading('Risk catalogue', 'Find an algorithm, curve or protocol by name, alias or identifier. Explore <a href="entities/secp256r1.html">P-256</a>, <a href="entities/ssh-mlkem768x25519-sha256.html">SSH hybrid key exchange</a> or <a href="entities/ml-kem-768.html">ML-KEM-768</a>.') +
     filters('Search names, identifiers or aliases', entities.length, topics) +
-    '<p class="scope-note">For a code shared by several fields, include its namespace. Try <code>iana.ikev2.ke:20</code> or <code>iana.ikev2.encr:20</code>. Counts include projected assessments.</p>' +
+    '<p class="scope-note">For a code shared by several fields, include its namespace. Try <code>iana.ikev2.ke:20</code> or <code>iana.ikev2.encr:20</code>. Curves count recorded uses. Other counts include projected assessments. Pending cases are included.</p>' +
     `<div class="row labels" aria-hidden="true"><span>Entity</span><span>Type</span><span>Assessments</span><span>Facts</span></div>` +
     list(entities, e => {
+      const view = views.get(e.id);
       const title = displayName(e);
       const exchange = hybridExchange(e);
       const native = [e.id, e.name, ...identifiers(e), ...(title !== e.name ? [title] : []), ...browseTerms(e)];
@@ -123,42 +125,33 @@ function catalogue(entities, byId, external) {
       const names = exactKeys(title === e.name ? [e.name] : [e.name, title]);
       return `<a class="row" href="entities/${e.id}.html" data-kind="${e.kind}" data-topics="${selected.join(' ')}" data-names="${names}" data-keys="${searchKeys(e.identifiers)}" data-adapter="${searchKeys(fields)}" data-native="${search(native)}" data-search="${search([...native, ...extra])}">
         <strong>${esc(exchange?.title ?? title)}${e.specification_status === 'draft' ? ' <small>Draft</small>' : ''}${hint ? `<small class="spelling">${esc(hint)}</small>` : ''}${extra.length ? '<small data-crosswalk hidden> · External crosswalk</small>' : ''}</strong>
-        <span>${kinds[e.kind]}</span><span>${byId.get(e.id)?.length ?? 0}<i> ${byId.get(e.id)?.length === 1 ? 'assessment' : 'assessments'}</i></span><span>${e.facts.length}<i> ${e.facts.length === 1 ? 'fact' : 'facts'}</i></span></a>`;
+        <span>${kinds[e.kind]}</span><span>${view.cases ? caseCount(view) : `${view.rows.length}<i> ${view.rows.length === 1 ? 'assessment' : 'assessments'}</i>`}</span><span>${e.facts.length}<i> ${e.facts.length === 1 ? 'fact' : 'facts'}</i></span></a>`;
     });
 }
 
-function scopeTable(scope) {
-  const lines = Object.entries(scope).filter(([key]) => !['entity', 'when'].includes(key));
-  const render = ([key, value]) => `<dt>${esc(key.replaceAll('_', ' '))}</dt><dd>${esc(typeof value === 'string' ? value : JSON.stringify(value))}</dd>`;
-  return `<dl>${list(lines, render)}${list(Object.entries(scope.when ?? {}), render)}</dl>`;
-}
-
-function assessments(rows, prefix) {
-  if (!rows.length) return '<p>No scoped assessments recorded. See the reviewed facts.</p>';
-  return assessmentGroups(rows, 3, (d, title) => `<section class="decision"><span class="status ${esc(d.status)}">${esc(d.status)}</span>
-    <small>${d.decision ? 'Projected' : 'Direct'} · ${esc(d.criteria?.join(', ') ?? 'Open question')}</small>
-    ${title ? `<h4>${esc(title)}</h4>` : `<h3>${esc(d.scope.property ?? d.scope.use ?? d.id)}</h3>`}
-    ${scopeTable(d.scope)}<p>${esc(d.reason)}</p>${d.question ? `<p>${esc(d.question)}</p>${json(d.resolution_needed)}` : ''}
-    <details><summary>Decision and basis</summary>${json(d)}</details>
-    ${list([...new Set(d.citations.map(c => c.source))], id => `<a class="cite" href="${prefix}evidence.html#${id}">${id}</a>`)}</section>`);
-}
-
-function identity(e) {
-  const exchange = hybridExchange(e);
-  const state = e.specification_status === 'draft' ? ' · Draft specification'
+function specification(e) {
+  return e.specification_status === 'draft' ? ' · Draft specification'
     : e.specification_status === 'deprecated' ? ' · Deprecated' : '';
-  const status = `<small>${kinds[e.kind]}${state}</small>`;
+}
+
+function definition(e, view) {
+  const id = e.id === 'ssh-rsa' ? 'ssh-rsa-public-key-format' : e.id + '-definition';
+  return e.facts.find(f => f.id === id)?.statement ?? view.item?.summary ??
+    (!view.rows.length && e.facts.find(f => f.statement)?.statement);
+}
+
+function identity(e, view, technical = false) {
+  const exchange = hybridExchange(e);
+  const status = `<small>${kinds[e.kind]}${specification(e)}</small>`;
   const aliases = e.synonyms ?? [];
   if (exchange) {
     // The contribution panel already contains the registered name and code.
     const namespaces = [...new Set(e.identifiers.map(i => i.namespace))];
-    return `${exchangeDetails(e, exchange)}${status}
+    return `${technical ? '' : exchangeDetails(e, exchange)}${status}
       <details><summary>Record ID and lookup fields</summary>
       ${list([e.id, ...namespaces, ...aliases], v => `<code class="alias">${esc(v)}</code>`)}</details>`;
   }
-  const method = e.kind === 'registry_mapping' || e.id.startsWith('ssh-mldsa');
-  const definition = e.id === 'ssh-rsa' ? 'ssh-rsa-public-key-format' : method ? e.id + '-definition' : undefined;
-  const summary = definition && e.facts.find(f => f.id === definition)?.statement;
+  const summary = !technical && definition(e, view);
   const spellings = new Set(e.identifiers.map(i => i.value));
   const title = displayName(e);
   const other = [...new Set([e.name, ...aliases])].filter(v => v !== title && !spellings.has(v));
@@ -179,26 +172,45 @@ function operationGuide(guide) {
     </details></section>`;
 }
 
-function detail(e, decisions, revision, names, guide, external = []) {
+function detail(e, view, context, guide, external = []) {
+  const { revision, names, evidence } = context;
   const parts = e.facts.filter(f => f.relation?.kind === 'component');
-  return `<a href="../index.html">← Catalogue</a><h1>${esc(hybridExchange(e)?.title ?? displayName(e))}</h1>${identity(e)}
+  const exchange = hybridExchange(e);
+  const owned = view.rows.filter(d => d.scope.entity === e.id);
+  const summary = !exchange && definition(e, view);
+  const group = view.item?.group;
+  return `<div class="entity">
+    <div class="actions"><a href="../index.html">← Catalogue</a>
+      <a href="../compare.html#left=${e.id}">Compare this entity →</a>
+      ${e.kind === 'composite' ? `<a href="../atlas.html#${e.id}">Explore in Atlas →</a>` : ''}
+      <a href="#records">Technical details ↓</a></div>
+    <div class="entity-intro"><div>
+      <div class="caption">${esc(group ?? kinds[e.kind])}${specification(e)}</div>
+      <h1>${esc(exchange?.title ?? displayName(e))}</h1>
+      ${summary ? `<p class="definition">${esc(summary)}</p>` : ''}
+      ${exchange ? exchangeDetails(e, exchange) : ''}
+    </div>${overview(view)}</div>
+    ${assessments(view, context)}
+    ${curveReferences(view, context)}
     ${operationGuide(guide)}
-    ${external.length ? `<details><summary>External identifier crosswalk · ${external.length}</summary>
-      <p>These search aids come from the identifier adapter, outside the approved snapshot. Names alone cannot establish installed support, runtime use or measured parameters.</p>
-      ${list(external, ({ input, sources, declared }) => `<a class="cite" href="${esc(sources[0])}">${esc(input.namespace)} · ${esc(input.value)}${Object.keys(declared).length ? ' · ' + esc(declaredParameters(declared)) : ''} ↗</a>`)}</details>` : ''}
-    <p><a href="../compare.html#left=${e.id}">Compare this entity →</a>
-      ${e.kind === 'composite' ? ` · <a href="../atlas.html#${e.id}">Explore in Atlas →</a>` : ''}</p>
-    ${links(e, 'entity', revision)}
     ${parts.length ? `<section class="components"><h2>Component roles</h2>
       <p>Check each role separately. A component assessment applies only within its stated scope.</p>
       <dl>${list(parts, ({ relation: r }) => `<dt><a href="${r.target}.html">${esc(names.get(r.target))}</a></dt><dd>${esc(r.role ?? "Component")}</dd>`)}</dl></section>` : ''}
-    <h2>Scoped assessments</h2><p>Read each scope separately. A projection applies a decision through a recorded binding. No asset observations have been evaluated.</p>
-    ${assessments(decisions, '../')}
-    <h2>Reviewed facts</h2>${list(e.facts, f => `<article id="${esc(f.id)}"><code>${esc(f.id)}</code>
-      ${f.relation?.target ? `<p><a href="${esc(f.relation.target)}.html">${esc(names.get(f.relation.target) ?? f.relation.target)} →</a></p>` : ''}
-      ${f.statement ? '<p>' + esc(f.statement) + '</p>' : json(f.relation)}<details><summary>Scope and structured data</summary>${json(f)}</details>
-      ${list(f.evidence, id => `<a class="cite" href="../evidence.html#${id}">${id}</a>`)}</article>`)}
-    <h2>Entity record</h2><details><summary>All fields, notes and institutional positions</summary>${json(e)}</details>`;
+    <section id="records"><h2>Technical details</h2>
+    ${identity(e, view, true)}
+    ${external.length ? `<details><summary>External identifier crosswalk · ${external.length}</summary>
+      <p>These search aids come from the identifier adapter, outside the approved snapshot. Names alone cannot establish installed support, runtime use or measured parameters.</p>
+      ${list(external, ({ input, sources, declared }) => `<a class="cite" href="${esc(sources[0])}">${esc(input.namespace)} · ${esc(input.value)}${Object.keys(declared).length ? ' · ' + esc(declaredParameters(declared)) : ''} ↗</a>`)}</details>` : ''}
+    <details${view.rows.length ? '' : ' open'}><summary>Reviewed facts · ${e.facts.length}</summary>
+      ${list(e.facts, f => `<article id="${esc(f.id)}"><code>${esc(f.id)}</code>
+        ${f.relation?.target ? `<p><a href="${esc(f.relation.target)}.html">${esc(names.get(f.relation.target) ?? f.relation.target)} →</a></p>` : ''}
+        ${f.statement ? '<p>' + esc(f.statement) + '</p>' : json(f.relation)}<details><summary>Scope and structured data</summary>${json(f)}</details>
+        <div class="source-links">${sourceLinks(f.evidence, evidence)}</div></article>`)}</details>
+    ${owned.length ? `<details><summary>Original assessments · ${owned.length}</summary>
+      ${list(owned, d => `<a href="#assessment-${esc(d.id)}">${esc(d.id)}</a>${json(d)}`)}</details>` : ''}
+    <details><summary>Entity record, notes and institutional positions</summary>${json(e)}</details>
+    ${links(e, 'entity', revision)}
+    </section></div>`;
 }
 
 function evidence(data) {
@@ -214,34 +226,51 @@ function evidence(data) {
     });
 }
 
-function compare(entities, byId) {
+function compare(entities, views, context) {
   const options = list(entities, e => `<option value="${e.id}">${esc(displayName(e))} · ${e.id}</option>`);
-  return heading('Compare scopes', 'Compare two records side by side. Uses, threats and parameter conditions may differ. Counts include projections.') +
+  return heading('Compare scopes', 'Compare assessments under their stated conditions. Curves show specific uses, including assessments recorded on protocols and algorithms.') +
     `<noscript>Enable JavaScript to compare entities.</noscript><form class="pair" action="compare.html">
     <select aria-label="First entity" name="left">${options}</select>
     <select aria-label="Second entity" name="right">${options}</select></form><div class="pair" id="results"></div>` +
-    list(entities, e => `<template id="${e.id}"><div><h2><a href="entities/${e.id}.html">${esc(hybridExchange(e)?.title ?? displayName(e))} →</a></h2>
-      ${identity(e)}<p>${e.facts.length} facts · ${byId.get(e.id)?.length ?? 0} assessments</p>
-      ${assessments(byId.get(e.id) ?? [], '')}</div></template>`);
+    list(entities, e => {
+      const view = views.get(e.id);
+      return `<template id="${e.id}"><div><h2><a href="entities/${e.id}.html">${esc(displayName(e))} →</a></h2>
+        ${overview(view)}
+        <details><summary>Identifiers and record details · ${e.facts.length} facts</summary>${identity(e, view)}</details>
+        ${assessments(view, context, true)}</div></template>`;
+    });
 }
 
-export function* pages(data, digest, coverageStats) {
+export function* pages(data, digest, coverageStats, banking) {
   for (const { id } of [...data.entities, ...data.evidence]) {
     if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid page identifier ' + id);
   }
+  banking ??= buildCatalog(data, digest);
   const external = crosswalks(data);
-  const sources = new Map(data.entities.flatMap(e => e.facts.map(f => [f.id, f.evidence])));
+  const facts = new Map(data.entities.flatMap(e => e.facts.map(fact => [fact.id, { entity: e.id, fact }])));
   const byId = Map.groupBy([...data.decisions, ...data.projections], d => d.scope.entity);
   const entities = data.entities.toSorted((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   const names = new Map(entities.map(e => [e.id, displayName(e)]));
-  yield ['index.html', page('Catalogue', 'index', data, digest, catalogue(entities, byId, external))];
+  const views = riskViews(entities, byId, banking.items);
+  const curves = new Map();
+  for (const view of views.values()) {
+    for (const d of view.rows) {
+      if (!view.cases || d.scope.entity === view.id) continue;
+      if (!curves.has(d.id)) curves.set(d.id, []);
+      curves.get(d.id).push(view.id);
+    }
+  }
+  const context = {
+    names, facts, banking, curves, owners: new Map(data.decisions.map(d => [d.id, d.scope.entity])),
+    evidence: new Map(data.evidence.map(s => [s.id, s])), revision: data.release.data_revision,
+  };
+  yield ['index.html', page('Catalogue', 'index', data, digest, catalogue(entities, views, external))];
   yield ['evidence.html', page('Evidence', 'evidence', data, digest, evidence(data))];
-  yield ['compare.html', page('Compare', 'compare', data, digest, compare(entities, byId))];
+  yield ['compare.html', page('Compare', 'compare', data, digest, compare(entities, views, context))];
   yield ['atlas.html', page('Atlas', 'atlas', data, digest, atlas(entities, byId))];
   yield ['coverage.html', page('Coverage', 'coverage', data, digest, coverage(coverageStats))];
   for (const e of entities) {
     yield [`entities/${e.id}.html`, page(displayName(e), 'index', data, digest,
-      detail(e, byId.get(e.id) ?? [], data.release.data_revision, names,
-        paymentGuide(e.id, id => sources.get(id)), external.get(e.id)), '../', e.id)];
+      detail(e, views.get(e.id), context, paymentGuide(e.id, id => facts.get(id).fact.evidence), external.get(e.id)), '../', e.id)];
   }
 }
