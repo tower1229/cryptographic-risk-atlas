@@ -1,5 +1,12 @@
 import { esc } from './escape.mjs';
 
+export const risk = {
+  'quantum-vulnerable': ['Quantum-vulnerable', 'amber'],
+  weak: ['Classically weak', 'red'],
+  'to-confirm': ['To confirm', 'slate'],
+  'quantum-safe': ['Quantum-safe', 'green2'],
+  none: ['Unassessed', 'unknown'],
+};
 // Short labels for scopes where no single parameter captures the distinction.
 const labels = new Map(Object.entries({
   'pqxdh-hybrid-floor': 'Passive recording with the KEM secret protected',
@@ -32,7 +39,22 @@ const uses = new Map(Object.entries({
   'tls-rsa-export-downgrade': 'TLS RSA_EXPORT downgrade',
 }));
 
-function lengthText({ in: values, unit, ...bounds }) {
+const words = new Map(Object.entries({
+  x509: 'X.509', ipsec: 'IPsec', clienthello: 'ClientHello', serverhello: 'ServerHello', openpgp: 'OpenPGP',
+  tls10: 'TLS 1.0', tls11: 'TLS 1.1', ssl20: 'SSL 2.0', ssl30: 'SSL 3.0',
+}));
+for (const name of 'AEAD AKA API CBC DER DH DNS DUKPT ECH FFDH HPKE IKE KDF KEM KEX LTE MAC PIN PRF RSA SSH TLS'.split(' ')) {
+  words.set(name.toLowerCase(), name);
+}
+
+export function scopeLabel(code) {
+  if (uses.has(code)) return uses.get(code);
+  if (code === 'sk-d-key-recovery-resistance') return 'SK_d key recovery resistance';
+  const label = code.split(/[-_]/).map(w => words.get(w) ?? w).join(' ');
+  return label[0].toUpperCase() + label.slice(1);
+}
+
+export function lengthText({ in: values, unit, ...bounds }) {
   const signs = { ge: '≥', gt: '>', le: '≤', lt: '<', eq: '=' };
   if (values) return `in {${values.join(', ')}} ${unit}`;
   return Object.entries(bounds).map(([op, n]) => `${signs[op]} ${n}`).join(' and ') + ' ' + unit;
@@ -80,7 +102,7 @@ export function assessmentGroups(rows, level, render) {
   return [...Map.groupBy(rows, d => d.scope.property)].map(([property, group]) => {
     if (group.length === 1) return render(group[0]);
     const names = scenarioTitles(group);
-    const heading = property[0].toUpperCase() + property.slice(1).replaceAll('-', ' ');
+    const heading = scopeLabel(property);
     return `<div class="property-group"><h${level} class="property-title">${esc(heading)}<small>${group.length} scenarios</small></h${level}>
       ${group.map((d, i) => render(d, names[i])).join('')}</div>`;
   }).join('');

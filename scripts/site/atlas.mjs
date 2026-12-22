@@ -1,15 +1,8 @@
 import { exchangeDetails } from './exchange.mjs';
 import { displayName, hybridExchange, selections } from './topics.mjs';
-import { assessmentGroups } from './assessments.mjs';
+import { assessmentGroups, risk } from './assessments.mjs';
 import { esc } from './escape.mjs';
 
-const risk = {
-  'quantum-vulnerable': ['Quantum-vulnerable', 'amber'],
-  weak: ['Classically weak', 'red'],
-  'to-confirm': ['To confirm', 'slate'],
-  'quantum-safe': ['Quantum-safe', 'green2'],
-  none: ['Unassessed', 'unknown'],
-};
 const keys = Object.keys(risk);
 const palette = (k) => `var(--${risk[k][1]})`;
 const label = (e) => e.statuses.map((k) => risk[k][0]).join(', ');

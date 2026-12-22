@@ -46,7 +46,7 @@ small, code, pre, .count, .labels { font: .84rem/1.6 ui-monospace, Consolas, mon
 .row i { display: none; font-style: normal; }
 .row strong, summary { color: var(--green); }
 .row:hover:not(.labels), article:target, summary:hover { background: #e5f3ea; }
-article, .decision { border-top: 1px solid var(--rule); padding: 1.5rem 0; scroll-margin-top: 1rem; }
+article { border-top: 1px solid var(--rule); padding: 1.5rem 0; scroll-margin-top: 1rem; }
 article:target { border-top: 3px solid var(--green); padding-inline: 1rem; }
 .actions { flex-wrap: wrap; gap: .4rem 1rem; font-size: .88rem; }
 pre { background: #edf2ef; color: var(--ink); white-space: pre-wrap; padding: 1rem; border-radius: 5px; }
@@ -97,6 +97,7 @@ dt::first-letter { text-transform: uppercase; }
   header .download { padding: .55em .7em; }
 }
 @media (max-width: 350px) {
+  header nav { gap: .3rem; }
   header .brand { font-size: .85rem; gap: .25rem; width: 55%; }
   header .download { font-size: .74rem; }
 }
@@ -104,9 +105,6 @@ dt::first-letter { text-transform: uppercase; }
 .property-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem;
   margin: 1.6rem 0 0; padding: .65rem .8rem; background: #e5f3ea; color: var(--green); }
 .property-title small { font-weight: 400; }
-.property-group .decision { padding: 1rem .8rem; }
-.property-title + .decision { border-top: 0; }
-.property-group .decision h4 { margin: .6rem 0; font-size: 1.05rem; }
 .property-group .scope h5 { margin: 0; font-size: inherit; }
 .spelling { display: block; margin-top: .15rem; }
 .scope-note { font-size: .9rem; color: var(--dim); max-width: none; }
@@ -138,3 +136,76 @@ dt::first-letter { text-transform: uppercase; }
 .field { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; margin-block: .6rem; font-size: .92rem; }
 .field code { color: inherit; padding: .05rem .35rem; background: var(--rule); border-radius: .2rem; }
 .field code, .field small { overflow-wrap: anywhere; min-width: 0; }
+
+/* Entity reports share their status key and scenario layout with Compare. */
+.entity-intro, .use-case { display: grid; gap: 4%; align-items: start; }
+.entity-intro { grid-template-columns: minmax(0, 1fr) 36%; margin: 2rem 0; }
+.entity h1 { margin: .15em 0 .26em; text-wrap: balance; }
+.definition { margin: 0; color: var(--dim); }
+.caption { font: 600 .78rem/1.4 ui-monospace, Consolas, monospace; text-transform: uppercase; letter-spacing: .07em; color: var(--green); }
+.entity h2 { margin: 1.25em 0 .35em; }
+.entity h2 + .scope-note { margin: 0 0 1.3rem; }
+.risk-summary { border: 1px solid var(--rule); border-top: 3px solid var(--ink); background: white; padding: 1rem 1.2rem; }
+.summary-title, .outcome { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem .7rem; }
+.summary-title span:not(.status), .risk-summary p { font-size: .89rem; color: var(--dim); }
+.risk-summary p { margin: .75rem 0 0; }
+.risk-summary strong { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.outcome + .outcome { margin-top: .4rem; }
+.distribution { display: flex; gap: 3px; margin: .8rem 0; }
+.distribution i { height: .38rem; background: currentColor; }
+.entity .status, .pair .status { font-size: .91rem; margin-right: 0; }
+:is(.entity, .pair) .status.to-confirm { color: #244e83; background-color: #e2edfc; }
+.distribution .to-confirm { color: #244e83; }
+:is(.entity, .pair) .status.none { color: #4a5b62; background-color: #e9eeed; }
+.pair .risk-summary { margin: 1rem 0; }
+.case-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin: 1rem 0 2rem; }
+.case-index a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-top: 1px solid var(--rule);
+  margin: 0; padding: .42rem 0; font-size: .9rem; text-decoration: none; }
+.case-index a:hover span:first-child { text-decoration: underline; }
+.case-index .status { flex: none; font-size: .78rem; }
+.use-case { grid-template-columns: minmax(0, 33%) minmax(0, 1fr); padding: 1.6rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.use-case:target { border-color: var(--green); box-shadow: 0 -2px var(--green); }
+.use-case h3, .use-case h4 { margin: .6rem 0 .3rem; font-size: 1.35rem; line-height: 1.3; text-wrap: balance; }
+.case-heading p { color: var(--dim); margin: .35rem 0; font-size: .95rem; }
+.case-heading .threat { margin: 1rem 0; font-size: .9rem; }
+.case-heading .threat b { display: block; color: var(--ink); }
+.case-heading small { margin-left: .65rem; }
+.reason p { margin: .25rem 0 .75rem; }
+.needed { background: #eff4fb; border-left: 3px solid #769ac1; padding: .6rem .9rem; font-size: .94rem; }
+.needed .caption { color: #244e83; }
+.needed p { margin-bottom: .1rem; }
+.scope-terms { font-size: .93rem; margin: .9rem 0; }
+.requirements { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); font-size: .9rem; margin: .4rem 0; }
+.requirements dt, .requirements dd { padding: .32rem .52rem; }
+.exclusion { margin-top: .8rem; }
+.exclusion dt { background: #f4efe8; }
+.source-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; font-size: .88rem; }
+.back { display: inline-block; margin-top: .8rem; font-size: .87rem; }
+.basis { margin: .85rem 0 0; font-size: .91rem; }
+.basis summary, #records > details > summary { padding: .35rem 0; font-weight: 600; }
+.support { padding: .8rem 0 0; border-top: 1px solid var(--rule); }
+#records > details { border-top: 1px solid var(--rule); padding: .35rem 0; margin: 0; }
+#records .actions { margin-top: 1.2rem; }
+.pair .use-case { display: block; }
+.pair .case-heading { margin-bottom: 1rem; }
+@media (max-width: 950px) {
+  .entity-intro { grid-template-columns: minmax(0, 1fr) 41%; }
+  .case-index { grid-template-columns: 1fr; }
+}
+@media (max-width: 740px) {
+  .entity-intro, .use-case { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .entity-intro { margin: 1.4rem 0; }
+  .entity h1 { font-size: clamp(2rem, 8vw, 3rem); }
+  .risk-summary { padding: .85rem; }
+  .case-heading .threat { margin: .6rem 0 0; }
+  .case-heading .threat b { display: inline; margin-right: .25rem; }
+  .case-heading p:last-child { margin-bottom: 0; }
+  .case-index a { padding: .65rem 0; }
+  .case-index .status { max-width: 50%; }
+  .use-case { padding: 1.25rem 0; }
+}
+@media (max-width: 480px) {
+  .requirements, .entity .components dl, .references dl { grid-template-columns: minmax(0, 1fr); }
+  .requirements dd, .entity .components dd, .references dd { border: 0; }
+  .source-links a { max-width: 100%; }
+}

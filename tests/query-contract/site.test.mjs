@@ -10,6 +10,9 @@ import { publicDataset } from '../../scripts/export-public.mjs';
 import { jsonBytes, withTemporaryDirectory } from '../../scripts/cli-files.mjs';
 import { buildSite } from '../../scripts/site/build.mjs';
 import { selections } from '../../scripts/site/topics.mjs';
+import { scopeLabel } from '../../scripts/site/assessments.mjs';
+import { esc } from '../../scripts/site/escape.mjs';
+import { riskViews, sourceLinks } from '../../scripts/site/risk.mjs';
 import { pages } from '../../scripts/site/pages.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -17,6 +20,8 @@ const snapshot = publicDataset(buildDataset(root));
 const bytes = jsonBytes(snapshot);
 const expectedStats = readFileSync(join(root, 'stats.json'), 'utf8');
 const coverageStats = JSON.parse(expectedStats).coverage;
+const banking = JSON.parse(readFileSync(join(root, 'banking-catalog.json')));
+const records = [...snapshot.decisions, ...snapshot.projections];
 
 test('offline catalogue uses approved bytes and resolves every local link, asset and evidence anchor', () => {
   withTemporaryDirectory(join(tmpdir(), 'pqc-site-'), dir => {
@@ -44,7 +49,7 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     assert.match(ssh, /<code class="alias">mlkem768x25519-sha256<\/code>/);
     const overview = ssh.split('<h2>Component roles</h2>')[0];
     assert.equal(overview.match(/>mlkem768x25519-sha256</g).length, 1);
-    assert.match(overview, /<summary>Record ID and lookup fields<\/summary>/);
+    assert.match(ssh.split('<section id="records">')[1], /<summary>Record ID and lookup fields<\/summary>/);
     assert.doesNotMatch(ssh, /Some components are alternatives/);
     assert.match(read('entities/ikev2-ke-20.html'), /<p class="definition">Key exchange method 20 identifies P-384/);
     assert.match(read('entities/ssh-rsa.html'), /<p class="definition">An ssh-rsa public key can also be used with rsa-sha2-256/);
@@ -71,7 +76,7 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     const evidence = read('evidence.html');
     const index = read('index.html');
     const comparison = read('compare.html');
-    const byEntity = Map.groupBy([...snapshot.decisions, ...snapshot.projections], d => d.scope.entity);
+    const byEntity = Map.groupBy(records, d => d.scope.entity);
     for (const s of snapshot.evidence) assert.ok(evidence.includes(`id="${s.id}"`));
     for (const e of snapshot.entities) {
       const path = `entities/${e.id}.html`;
@@ -85,7 +90,9 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
       const properties = [...Map.groupBy(rows, d => d.scope.property).values()];
       const groups = properties.filter(group => group.length > 1);
       for (const [single] of properties.filter(group => group.length === 1)) {
-        for (const view of views.slice(0, 2)) assert.ok(view.includes(`<h3>${single.scope.property}</h3>`), single.id);
+        const app = banking.items[e.id]?.curveApplications?.find(a => a.assessmentId === single.id);
+        const title = app?.title ?? scopeLabel(single.scope.property);
+        for (const view of views.slice(0, 2)) assert.ok(view.includes(`<h3>${esc(title)}</h3>`), single.id);
       }
       for (const view of views) {
         const blocks = view.split('<div class="property-group">').slice(1);
@@ -103,8 +110,8 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
             assert.match(view, /Passive recording with the KEM secret protected<\/h5>.*To confirm/);
             assert.match(view, /Last-resort KEM prekey compromise after recording<\/h5>.*Quantum-vulnerable/);
           } else {
-            assert.match(view, /status to-confirm[^\n]*\n[^\n]*\n +<h4>Passive recording with the KEM secret protected/);
-            assert.match(view, /status quantum-vulnerable[^\n]*\n[^\n]*\n +<h4>Last-resort KEM prekey compromise/);
+            assert.match(view, /status to-confirm[^\n]*\n +<h4>Passive recording with the KEM secret protected/);
+            assert.match(view, /status quantum-vulnerable[^\n]*\n +<h4>Last-resort KEM prekey compromise/);
           }
         }
       }
@@ -115,6 +122,11 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
     }
     const files = ['index.html', 'atlas.html', 'coverage.html', 'compare.html', 'evidence.html', ...snapshot.entities.map(e => `entities/${e.id}.html`)];
     assert.ok(existsSync(join(out, 'share.png')));
+    const anchors = new Map(files.map(file => {
+      const ids = [...read(file).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+      assert.equal(new Set(ids).size, ids.length, file);
+      return [resolve(out, file), new Set(ids)];
+    }));
     for (const file of files) {
       const html = read(file);
       assert.ok(!html.includes('undefined'), file);
@@ -130,10 +142,112 @@ test('offline catalogue uses approved bytes and resolves every local link, asset
         if (/^https?:/.test(url)) continue;
         const [path, fragment] = url.split('#');
         if (path) assert.ok(existsSync(resolve(out, dirname(file), path)), url);
-        if (path.endsWith('evidence.html') && fragment) assert.ok(evidence.includes(`id="${fragment}"`), url);
+        if (fragment && !['atlas.html', 'compare.html'].includes(path.split('/').at(-1))) {
+          const target = path ? resolve(out, dirname(file), path) : resolve(out, file);
+          assert.ok(anchors.get(target)?.has(fragment), file + ' → ' + url);
+        }
       }
     }
   });
+});
+
+test('each entity shows the exact cases, statuses, reasons and sources with no inherited component grades', () => {
+  const site = new Map(pages(snapshot, 'digest', coverageStats));
+  const index = site.get('index.html');
+  const compare = site.get('compare.html');
+  const byId = new Map(records.map(d => [d.id, d]));
+  const byOwner = Map.groupBy(records, d => d.scope.entity);
+  const entity = id => site.get('entities/' + id + '.html');
+  for (const { id } of snapshot.entities) {
+    const html = entity(id);
+    const apps = banking.items[id]?.curveApplications;
+    const rows = apps?.map(app => byId.get(app.assessmentId)) ?? byOwner.get(id) ?? [];
+    const panel = compare.split(`<template id="${id}">`)[1].split('</template>')[0];
+    const rated = rows.filter(r => r.status !== 'to-confirm').length;
+    const summary = html.split('<aside class="risk-summary"')[1].split('</aside>')[0];
+    assert.ok(panel.includes(summary), id);
+    assert.equal(summary.includes('Unassessed'), !rows.length, id);
+    assert.equal(html.includes('<h2>Risk by use</h2>'), !!rows.length, id);
+    assert.equal(html.split('<section class="use-case"').length - 1, rows.length, id);
+    assert.equal(panel.split('<section class="use-case"').length - 1, rows.length, id);
+    if (!rows.length) continue;
+    assert.ok(summary.includes(' · ' + rated + ' rated'), id);
+    if (apps) {
+      const count = rows.length + (rows.length === 1 ? ' use' : ' uses');
+      assert.ok(index.split(`<a class="row" href="entities/${id}.html"`)[1].split('</a>')[0].includes(`<span>${count}</span>`), id);
+      assert.ok(summary.includes(count + ' ·'), id);
+    }
+    for (const [status, group] of Map.groupBy(rows, d => d.status)) {
+      const entry = summary.split(`class="status ${status}"`)[1]?.split('</div>')[0];
+      assert.ok(entry?.includes(`<strong>${group.length}</strong>`), id);
+    }
+    for (const d of rows) {
+      const anchor = 'assessment-' + d.id;
+      const content = html.split(`id="${anchor}"`)[1]?.split('</section>')[0];
+      assert.ok(content, d.id);
+      const visible = content.split('<details')[0];
+      assert.ok(visible.includes(`class="status ${d.status}"`) && visible.includes(esc(d.reason)), d.id);
+      if (rows.length > 1) assert.ok(html.includes(`href="#${anchor}"`), d.id);
+      if (d.scope.threat) assert.ok(visible.includes(esc(d.scope.threat)), d.id);
+      for (const c of d.scope.conditions ?? []) assert.ok(visible.includes(esc(c)), d.id);
+      if (d.scope.except) assert.ok(visible.includes('Excluded when all of these match'), d.id);
+      if (d.question) assert.ok(visible.includes(esc(d.resolution_needed)) && content.includes(esc(d.question)), d.id);
+      if (d.decision) assert.ok(content.includes(`.html#assessment-${d.decision}"`), d.id);
+      const sources = [...visible.matchAll(/evidence\.html#[^"]+" title="[^"]*">([^<]+)<\/a>/g)].map(m => m[1]);
+      assert.equal(new Set(sources).size, new Set(d.citations.map(c => c.source)).size, d.id);
+      for (const { source, fact } of d.citations) {
+        assert.ok(visible.includes('evidence.html#' + source + '"'), d.id);
+        assert.ok(content.includes('.html#' + fact + '"'), d.id);
+      }
+      assert.ok(panel.includes(`entities/${d.scope.entity}.html#${anchor}"`), d.id);
+      const app = apps?.find(a => a.assessmentId === d.id);
+      if (!app) continue;
+      assert.ok(visible.includes(`<h3>${esc(app.title)}</h3>`), d.id);
+      if (app.subject !== id) {
+        assert.ok(visible.includes(`href="${app.subject}.html#${anchor}"`), d.id);
+        assert.ok(entity(app.subject).includes(`href="${id}.html#${anchor}"`), d.id);
+      }
+      for (const [field, value] of Object.entries(app.selected ?? {})) {
+        assert.ok(visible.includes(`<dd>${esc(value)}</dd>`), d.id);
+        for (const other of d.scope.when[field].filter(v => v !== value)) assert.ok(!visible.includes(esc(other)), d.id);
+      }
+    }
+  }
+  const bn = entity('bn254').split('<section id="records">')[0];
+  assert.match(bn, /2 uses · 0 rated/);
+  assert.match(bn, /Groth16 · Proof verification[\s\S]+Soundness · gnark v0\.13\.0/);
+  assert.match(bn, /KZG · Single opening[\s\S]+Binding · gnark-crypto v0\.18\.0/);
+  assert.match(bn, /Related references[\s\S]+gnark-crypto[\s\S]+Go package/);
+  assert.doesNotMatch(bn, /Unassessed|Quantum-safe|Quantum-vulnerable|Classically weak/);
+  const [uses, references] = entity('secp521r1').split('<section class="references">');
+  assert.match(uses, /DHKEM\(P-521, HKDF-SHA512\)/);
+  assert.doesNotMatch(uses, /SPAKE2|Sender authentication|DHKEM\(X25519/);
+  assert.match(references, /SPAKE2\+[\s\S]+P-521 suite group/);
+  assert.match(entity('secp256r1'), /13 uses · 11 rated[\s\S]+Applies to the whole hybrid exchange/);
+  assert.match(entity('curve25519'), /HPKE · Sender authentication/);
+});
+
+test('evidence labels preserve versions and distinguish locations without repeating the document ID', () => {
+  const evidence = new Map(snapshot.evidence.map(s => [s.id, s]));
+  const links = sourceLinks([...evidence.keys()], evidence);
+  assert.ok(links.includes('groth16 package · v0.13.0'));
+  assert.ok(links.includes('draft-ietf-sshm-composite-sigs-00'));
+  assert.ok(links.includes('RFC 7518 · location 1'));
+  assert.ok(links.includes('RFC 7518 · location 2'));
+  assert.doesNotMatch(links, />([^<]+) · \1(?: · location \d+)?<\/a>|>RFC \d+ · Published RFC/);
+});
+
+test('curve navigation rejects missing, duplicate, misdirected and out-of-scope uses', () => {
+  const byId = Map.groupBy(records, d => d.scope.entity);
+  const { id, curveApplications } = banking.items.secp521r1;
+  const tls = curveApplications.find(a => a.subject === id);
+  const ech = curveApplications.find(a => a.selected);
+  const check = apps => riskViews([{ id }], byId, { [id]: { curveApplications: apps } });
+  assert.throws(() => check([ech]), /Missing curve assessment/);
+  assert.throws(() => check([tls, tls]), /Invalid use/);
+  assert.throws(() => check([tls, { ...ech, subject: 'ecies' }]), /Invalid use/);
+  assert.throws(() => check([tls, { ...ech, path: ['hpke', 'secp256r1'] }]), /Invalid use/);
+  assert.throws(() => check([tls, { ...ech, selected: { hpke_kem: 'unknown' } }]), /Invalid selector/);
 });
 
 test('catalogue escapes data and rejects unsafe record paths', () => {

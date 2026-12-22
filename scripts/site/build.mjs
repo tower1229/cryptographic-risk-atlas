@@ -22,7 +22,7 @@ export function buildSite(bytes, output) {
   write('banking-catalog.json', jsonBytes(banking));
   write('stats.json', jsonBytes(stats));
   for (const asset of ['style.css', 'browse.js', 'atlas.css', 'atlas.js', 'mark.svg', 'share.png']) write(asset, readFileSync(new URL(asset, import.meta.url)));
-  for (const [path, html] of pages(snapshot, digest, stats.coverage)) write(path, html);
+  for (const [path, html] of pages(snapshot, digest, stats.coverage, banking)) write(path, html);
 }
 
 if (isMain(import.meta)) {
