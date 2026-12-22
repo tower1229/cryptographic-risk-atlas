@@ -5,8 +5,8 @@ name: ssh-ed25519
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T04:57:17Z
-  reviewer: Codex transport primary-source review
+  reviewed_at: 2026-12-22T02:30:58.331Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent
 specification_status: final
 identifiers:
   - namespace: iana.ssh.pubkey
@@ -33,7 +33,70 @@ facts:
       fields carry 32 and 64 octets respectively, within their SSH encodings.
     evidence:
       - rfc8709-ssh-ed25519
-decisions: []
+  - id: ssh-ed25519-host-signature
+    scope:
+      entity: ssh-ed25519
+      protocol: SSH
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve: edwards25519
+        signature_scheme: ssh-ed25519
+        key_role: host authentication
+        signature_observed: true
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: ssh-ed25519 uses EdDSA on edwards25519 for host authentication. RFC 9958 §4 covers
+      traditional elliptic-curve signatures under its CRQC model.
+    evidence:
+      - rfc8709-ssh-ed25519
+      - rfc8032-edwards-instances
+      - rfc4253-kex-host-negotiation
+      - nist-ir8547-signatures
+      - rfc9958-agreement-and-signatures
+  - id: ssh-ed25519-user-signature
+    scope:
+      entity: ssh-ed25519
+      protocol: SSH
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve: edwards25519
+        signature_scheme: ssh-ed25519
+        key_role: user authentication
+        signature_observed: true
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: ssh-ed25519 uses EdDSA on edwards25519 for user authentication. RFC 9958 §4 covers
+      traditional elliptic-curve signatures under its CRQC model.
+    evidence:
+      - rfc8709-ssh-ed25519
+      - rfc8032-edwards-instances
+      - rfc4252-public-key-auth
+      - nist-ir8547-signatures
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: ssh-ed25519-host-signature-decision
+    scope:
+      from: ssh-ed25519-host-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published signature assessment applies to SSH host authentication using ssh-ed25519 on
+      edwards25519 with the signer’s public key known. Only the server signature on the exchange hash is
+      covered. A certificate authority signature and the exchange secret have separate scopes.
+  - id: ssh-ed25519-user-signature-decision
+    scope:
+      from: ssh-ed25519-user-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published signature assessment applies to SSH user authentication using ssh-ed25519 on
+      edwards25519 with the signer’s public key known. Only the signed public-key authentication request
+      is covered. An unsigned probe provides no signature. A certificate authority signature and the
+      exchange secret have separate scopes.
 notes:
   - scope:
       entity: ssh-ed25519

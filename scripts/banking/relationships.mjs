@@ -121,6 +121,9 @@ export function relationships(entities) {
   add('x448', 'fixed', 'Curve', 'curve448', 'curve448-definition');
   for (const n of ['25519', '448']) add('rfc8032-ed' + n, 'fixed', 'Curve', 'edwards' + n, '@ed-curves');
   add('sm2', 'fixed', 'Signature curve', 'curve-sm2', 'sm2-definition', 'RFC 8998 CertificateVerify');
+  add('sm2', 'option', 'Encryption curve', 'curve-sm2', 'sm2-public-key-encryption', 'OpenSSL 3.5.0 SM2 encryption');
+  add('sm2', 'option', 'Key exchange curve', 'curve-sm2', 'sm2-bc-key-exchange', 'Bouncy Castle SM2KeyExchange r1rv80');
+  add('ecies', 'option', 'SEC 1 encryption curve', 'secp256r1', 'ecies-prime-curve', 'SEC 1 v2 ECIES');
   add('sm2', 'fixed', 'Signature hash', 'sm3', 'sm2-definition', 'RFC 8998 CertificateVerify');
 
   add('tls-1-3', 'option', 'Cipher suite', 'tls-aes-128-gcm-sha256', 'tls-1301-algorithms tls-1301-kex-boundary');
@@ -278,8 +281,11 @@ export function relationships(entities) {
   add('zero-knowledge', 'example', 'Circuit hash', 'poseidon', 'poseidon-definition', 'Prime field circuits');
   add('bls-signatures', 'example', 'Signature curve', 'bls12-381', '@bls-suites', 'CFRG draft 06 · §4.2');
   add('plonk', 'example', 'Polynomial commitment', 'kzg', 'plonk-definition', 'gnark v0.13.0 backend');
-  add('kzg', 'example', 'Curve implementation', 'bn254 bls12-381', 'kzg-polynomial-commitment', 'gnark-crypto v0.18.0');
-  add('groth16', 'example', 'Curve backend', 'bn254 bls12-381', 'groth16-definition', 'gnark v0.13.0');
+  // Keep the general package list on the parent and the specific Verify locator on each edge.
+  for (const curve of ['bn254', 'bls12-381']) {
+    add('kzg', 'example', 'Curve implementation', curve, 'kzg-' + curve + '-verification', 'gnark-crypto v0.18.0');
+    add('groth16', 'example', 'Curve backend', curve, 'groth16-' + curve + '-verification', 'gnark v0.13.0');
+  }
 
   const aws = 'AWS Payment Cryptography';
   add('iso-9564-1', 'reference', 'Offline IC card only', 'iso-pin-block-2', 'iso-pin-block-2-definition',
@@ -323,7 +329,7 @@ export function relationships(entities) {
     if (/^tls-mlkem\d+$/.test(id) || id === 'tls-curvesm2mlkem768') {
       add('tls-1-3', 'option', id.includes('sm2') ? 'Hybrid key exchange group' : 'KEM group', id, fact, context);
     }
-    if (/^ssh-(ecdh-|mlkem\d+-sha)/.test(id)) add('ssh', 'option', 'Key exchange', id, fact, context);
+    if (/^ssh-(ecdh-|curve448-sha512|mlkem\d+-sha)/.test(id)) add('ssh', 'option', 'Key exchange', id, fact, context);
     if (/^ssh-(ecdsa-|ed448|mldsa)/.test(id)) add('ssh', 'option', 'Public key algorithm', id, fact, context);
     if (field('iana.ikev2.ke')) add('ikev2', 'option', 'Key exchange method', id, fact,
       [context, 'Transform type 4 or an additional exchange slot'].filter(Boolean).join(' · '));
@@ -335,7 +341,7 @@ export function relationships(entities) {
     }
     if (/^(?:x25519|x448|ml-kem-\d+)$/.test(id)) add('x509', 'option', 'Subject public key', id, '@pki-fields ' + id + '-algorithm-identifier');
     if (/^x509-sha(384|512)-with-rsa/.test(id)) add('x509', 'option', 'Issuer signature', id, '@pki-fields ' + fact);
-    if (/^jose-(es512|ml-dsa-)/.test(id)) add('jose', 'option', 'JWS alg', id, fact);
+    if (/^jose-(es256k|es512|ml-dsa-)/.test(id)) add('jose', 'option', 'JWS alg', id, fact);
     if (/^jose-(rsa1-5|rsa-oaep$|ecdh-es)/.test(id)) add('jwe', 'option', 'Key management · alg', id, fact);
     if (/^jose-a\d+cbc-/.test(id)) add('jwe', 'option', 'Content encryption · enc', id, fact);
     if (keyTypes.includes(id)) add('jose', 'option', 'JWK key type · kty', id, fact);

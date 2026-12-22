@@ -394,6 +394,7 @@ test('reviewed JOSE rows match the official fixture', () => {
   assert.deepEqual(byCoverage.get('iana-jose-rs384'), ['web-signature-encryption-algorithms RS384']);
   assert.deepEqual(byCoverage.get('iana-jose-rs512'), ['web-signature-encryption-algorithms RS512']);
   assert.deepEqual(byCoverage.get('iana-jose-es384'), ['web-signature-encryption-algorithms ES384']);
+  assert.deepEqual(byCoverage.get('iana-jose-es256k'), ['web-signature-encryption-algorithms ES256K']);
   assertUntouched();
 });
 

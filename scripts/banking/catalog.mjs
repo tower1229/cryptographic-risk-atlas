@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { boringRevision, engineeringIdentifiers, registryIdentifiers, resolveIdentifier } from '../../examples/identifiers/resolve.mjs';
 import { approvedDigest } from '../candidate/approved.mjs';
 import { isMain, jsonBytes, writeNewFile } from '../cli-files.mjs';
@@ -7,6 +8,7 @@ import { assertPublicSnapshot } from '../export-public.mjs';
 import { browseTerms, certificateCombinations, displayName, exchangeSummary, fieldLabel, hybridExchange, keyTypes, selections, tlsSignatures } from '../site/topics.mjs';
 import { scenarioTitles } from '../site/assessments.mjs';
 import { paymentGuide } from './payments.mjs';
+import { curveApplications } from './curve-applications.mjs';
 import { profiles, references, relationships } from './relationships.mjs';
 
 const unique = values => [...new Set(values)];
@@ -210,6 +212,11 @@ export function validateCatalog(catalog) {
   const listed = catalog.dimensions.flatMap(d => d.groups.flatMap(g => g.items));
   for (const id of listed) visit(id);
   if (visited.size !== listed.length || visited.size !== Object.keys(items).length || new Set(listed).size !== listed.length) throw Error('Invalid navigation');
+  const applications = curveApplications(items);
+  for (const item of Object.values(items)) {
+    const expected = item.dimension === 'curves' ? applications.get(item.id) ?? [] : undefined;
+    if (!isDeepStrictEqual(item.curveApplications, expected)) throw Error('Invalid curve applications for ' + item.id);
+  }
 }
 
 export function buildCatalog(snapshot, digest) {
@@ -388,6 +395,10 @@ export function buildCatalog(snapshot, digest) {
       ...(item.entityId ? browseTerms(entities.get(item.entityId)) : []),
       ...item.identifiers.flatMap(i => [i.namespace, i.value]),
       ...item.components.flatMap(c => c.value ? [c.namespace, c.value] : [])]);
+  }
+  const applications = curveApplications(items);
+  for (const item of Object.values(items)) {
+    if (item.dimension === 'curves') item.curveApplications = applications.get(item.id) ?? [];
   }
   for (const d of dimensions) {
     d.count = d.groups.reduce((n, g) => n + g.items.length, 0);

@@ -16,15 +16,25 @@ import { t3bScenarios } from '../tests/query-contract/fixtures/hmac-md5-expectat
 import { t3cScenarios } from '../tests/query-contract/fixtures/ml-dsa-44-expectations.mjs';
 import { t9Scenarios, t9Variants } from '../tests/query-contract/fixtures/parameter-query-expectations.mjs';
 
-export const currentScenarioExpectation = 't9';
+export const currentScenarioExpectation = 'curve-applications';
+
+const parameterQueries = { cyclonedx: candidateCatalog, variants: t9Variants,
+  scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios, ...t9Scenarios } };
+const ecdsaBaseline = catalog.families.find(f => f.number === 7 && f.name === 'ECDSA');
 
 const expectations = {
   t1: {},
   t3a: { cyclonedx: candidateCatalog, scenarios: candidateScenarios },
   t3b: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios } },
   t3c: { cyclonedx: candidateCatalog, scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios } },
-  t9: { cyclonedx: candidateCatalog, variants: t9Variants,
-    scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios, ...t9Scenarios } },
+  t9: parameterQueries,
+  'curve-applications': {
+    ...parameterQueries,
+    cyclonedx: { ...candidateCatalog, 'CDX-7': {
+      reason: 'The existing ES384 identity gained a scoped decision for observed JWS signatures.',
+      fields: { explicit: [...ecdsaBaseline.explicit, 'jose-es384-observed-signature-decision'].sort() },
+    } },
+  },
 };
 
 const dataBaseline = {
@@ -293,7 +303,7 @@ export function checkQueryScenarios(snapshot, { catalogFamilies = catalog.famili
   };
   const query = (value, namespace, view = 'risk', observations) => lookup(snapshot, value, namespace, view, observations);
   const identityReport = checkIdentities(query, identities, compare);
-  const variants = checkVariants(snapshot, maps, query, variantFamilies, compare, expect === 't9');
+  const variants = checkVariants(snapshot, maps, query, variantFamilies, compare, Boolean(candidate.variants));
   const cyclonedx = checkCatalog(snapshot, maps, query, catalogFamilies, compare);
   const scenarioReport = checkScenarios(maps, query, scenarios, compare, candidate.scenarios ?? {});
   if (unchecked.size) throw new Error(`unexercised ${expect} expectations: ${[...unchecked].join(', ')}`);

@@ -2,34 +2,34 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:1b89ea5e9fc2ff1b69e520b769e650d6b8c4a52b42f5f4e473d434c85af03bbb",
+    "dataRevision": "sha256:10246afad67424f9dac6438e9794c33346d874f7232682b3c516021fb89cf873",
     "methodologyRevision": "0.3.2",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
   "database": {
     "entities": {
-      "total": 422,
+      "total": 427,
       "byKind": {
         "scheme": 185,
         "configuration": 52,
-        "registry_mapping": 156,
+        "registry_mapping": 161,
         "composite": 29
       }
     },
-    "evidenceRecords": 544,
-    "facts": 1579,
+    "evidenceRecords": 554,
+    "facts": 1638,
     "directAssessments": {
-      "total": 292,
+      "total": 333,
       "byStatus": {
         "weak": 78,
-        "quantum-vulnerable": 78,
+        "quantum-vulnerable": 115,
         "quantum-safe": 61,
-        "to-confirm": 75
+        "to-confirm": 79
       }
     },
     "projections": 50,
     "criteria": 6,
-    "bindings": 416
+    "bindings": 426
   },
   "coverage": {
     "cyclonedx": {
@@ -1711,7 +1711,7 @@
   },
   "validation": {
     "queryScenarios": {
-      "expectation": "t9",
+      "expectation": "curve-applications",
       "baselineMatches": true,
       "identityLookups": {
         "cases": 56,

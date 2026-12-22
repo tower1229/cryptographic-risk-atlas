@@ -6,14 +6,15 @@ import { lookup } from '../../scripts/query.mjs';
 
 const snapshot = publicDataset(buildDataset());
 
-function checkIdentity(value, namespace, id, evidenceId, observations = {}) {
+function checkIdentity(value, namespace, id, evidenceId, observations = {}, conditional = []) {
   const result = lookup(snapshot, value, namespace, 'full', observations);
   assert.equal(result.status, 'matched', value);
   assert.equal(result.identification, 'matched', value);
   assert.deepEqual(result.entities.map((entity) => entity.id), [id], value);
   const [entity] = result.entities;
-  assert.equal(entity.decision_coverage, 'no-decision', value);
-  assert.deepEqual(entity.decisions, [], value);
+  assert.equal(entity.decision_coverage, conditional.length ? 'conditional' : 'no-decision', value);
+  assert.deepEqual(entity.decisions.map(d => [d.id, d.applicability]),
+    conditional.map(decision => [decision, 'conditional']), value);
   assert.deepEqual(entity.bindings, [], value);
   assert.ok(result.evidence.some((source) => source.id === evidenceId && source.url.startsWith('https://')), value);
   return { result, entity };
@@ -60,14 +61,16 @@ test('SSH signature and key exchange names resolve with independent scopes and s
   for (const [name, id, registry, use, evidenceId] of methods) {
     const namespace = 'iana.ssh.' + registry;
     const observations = { protocol: 'SSH', use };
-    const { entity, result } = checkIdentity(name, namespace, id, evidenceId, observations);
-    checkIdentity(name, undefined, id, evidenceId, observations);
+    const cases = name === 'ssh-ed25519' ? ['ssh-ed25519-host-signature-decision', 'ssh-ed25519-user-signature-decision'] : [];
+    const { entity, result } = checkIdentity(name, namespace, id, evidenceId, observations, cases);
+    checkIdentity(name, undefined, id, evidenceId, observations, cases);
     assert.ok(entity.definitions.some(({ fact, applicability }) => applicability === 'matched' &&
       result.facts.some((entry) => entry.id === fact && entry.evidence.includes(evidenceId))));
     const wrongNamespace = registry === 'kex' ? 'iana.ssh.pubkey' : 'iana.ssh.kex';
     assert.equal(lookup(snapshot, name, wrongNamespace).status, 'unrecognized', name);
   }
-  checkIdentity('curve25519-sha256@libssh.org', undefined, 'ssh-curve25519-sha256', 'rfc8731-ssh-curve25519-sha256');
+  checkIdentity('curve25519-sha256@libssh.org', undefined, 'ssh-curve25519-sha256', 'rfc8731-ssh-curve25519-sha256',
+    {}, ['ssh-curve25519-sha256-selected-ecdh-decision']);
   assert.equal(lookup(snapshot, 'curve25519-sha256@libssh.org', 'iana.ssh.kex').status, 'unrecognized');
   assert.deepEqual(lookup(snapshot, 'ssh-rsa').entities.map(({ id }) => id), ['ssh-rsa']);
 });

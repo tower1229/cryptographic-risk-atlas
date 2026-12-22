@@ -73,10 +73,37 @@ facts:
       - iana-jwk-nist-curves
       - rfc7518-jwk-key-types
       - rfc7517-jwk-key-fields
-decisions: []
+  - id: secp521r1-selected-ecdh
+    scope:
+      entity: secp521r1
+      protocol: TLS 1.3
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: P-521
+        negotiated_key_share: secp521r1
+        handshake_shares_recorded: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: TLS 1.3 standalone secp521r1 on P-521 selects ECDHE. RFC 9958 §4 classifies conventional
+      ECDH shared secrets as vulnerable under its CRQC model.
+    evidence:
+      - rfc9846-groups-and-shares
+      - nist-ir8547-key-establishment
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: secp521r1-selected-ecdh-decision
+    scope:
+      from: secp521r1-selected-ecdh
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published ECDH assessment applies to the shared secret for TLS 1.3 standalone secp521r1 on
+      P-521 with both public shares available. The scope ends at the selected ECDHE secret. A group
+      offer, a hybrid group and the complete TLS key schedule are outside it.
 synonyms:
   - secp521r1
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T05:26:37.136Z
-  reviewer: Codex, primary-source and navigation scope review
+  reviewed_at: 2026-12-22T02:23:48.594Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent

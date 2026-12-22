@@ -37,7 +37,38 @@ facts:
       target: x25519
       reuse: false
       role: Key agreement
-decisions: []
+  - id: ikev2-ke-31-selected-ecdh
+    scope:
+      entity: ikev2-ke-31
+      protocol: IKEv2
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: Curve25519
+        exchange: IKE_SA_INIT
+        key_exchange: "31"
+        method_selected: true
+        handshake_shares_recorded: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: IKE_SA_INIT transform type 4 method 31 on Curve25519 selects ECDH. RFC 9958 §4 classifies
+      conventional ECDH shared secrets as vulnerable under its CRQC model.
+    evidence:
+      - rfc8031-ike-curve-methods
+      - rfc7748-risk-review
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: ikev2-ke-31-selected-ecdh-decision
+    scope:
+      from: ikev2-ke-31-selected-ecdh
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published ECDH assessment applies to the shared secret for IKE_SA_INIT transform type 4
+      method 31 on Curve25519 with both public shares available. This covers only the selected primary
+      contribution. Proposals, additional exchange slots and combined IKE SA keys have separate scopes.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-22T02:30:58.331Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent

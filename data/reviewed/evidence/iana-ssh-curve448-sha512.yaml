@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-ssh-curve448-sha512
+publisher: Internet Assigned Numbers Authority (IANA)
+title: Secure Shell (SSH) Protocol Parameters — Key Exchange Method Names
+url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml#ssh-parameters-16
+document_id: IANA SSH Protocol Parameters
+document_version: Registry (ssh-parameters-16) displayed with Last Updated 2026-09-08
+locator: Key Exchange Method Names (ssh-parameters-16), curve448-sha512, RFC 8731, MAY.
+source_published_at: 2019-09-12
+source_updated_at: 2021-09-14
+accessed_at: 2026-12-22T02:29:17Z
+reviewed_at: 2026-12-22T02:30:58.331Z
+review_status: reviewed
+specification_status: final
+license_note: Original summary and passage locator. Consult the publisher for reuse terms.

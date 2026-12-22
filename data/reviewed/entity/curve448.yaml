@@ -5,8 +5,8 @@ name: Curve448
 kind: configuration
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:42:24.504Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-22T02:30:58.331Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent
 identifiers: []
 facts:
   - id: curve448-definition
@@ -17,4 +17,31 @@ facts:
       name by itself does not identify a negotiated method.
     evidence:
       - rfc7748-x448-dh
-decisions: []
+  - id: curve448-selected-ecdh
+    scope:
+      entity: curve448
+      protocol: TLS 1.3
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: Curve448
+        negotiated_key_share: x448
+        handshake_shares_recorded: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: TLS 1.3 standalone x448 on Curve448 selects ECDHE. RFC 9958 §4 classifies conventional ECDH
+      shared secrets as vulnerable under its CRQC model.
+    evidence:
+      - rfc9846-groups-and-shares
+      - rfc7748-x448-dh
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: curve448-selected-ecdh-decision
+    scope:
+      from: curve448-selected-ecdh
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published ECDH assessment applies to the shared secret for TLS 1.3 standalone x448 on
+      Curve448 with both public shares available. The scope ends at the selected ECDHE secret. A group
+      offer, a hybrid group and the complete TLS key schedule are outside it.

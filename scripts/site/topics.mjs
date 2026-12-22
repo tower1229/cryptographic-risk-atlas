@@ -21,6 +21,8 @@ export const tlsSignatures = [
   'tls-ecdsa-secp384r1-sha384', 'tls-rsa-pss-rsae-sha384', 'tls-rsa-pss-pss-sha384',
   'tls-rsa-pkcs1-sha512', 'tls-ecdsa-secp521r1-sha512', 'tls-rsa-pss-rsae-sha512',
   'tls-rsa-pss-pss-sha512', 'tls-ed25519', 'tls-ed448',
+  'tls-ecdsa-brainpoolp256r1tls13-sha256', 'tls-ecdsa-brainpoolp384r1tls13-sha384',
+  'tls-ecdsa-brainpoolp512r1tls13-sha512',
   'tls-mldsa44', 'tls-mldsa65', 'tls-mldsa87',
   ...slhSets.map(set => 'tls-slhdsa-' + set),
 ];
@@ -55,13 +57,13 @@ selections.get('Signatures & certificates').push(
 );
 selections.get('TLS').push('tls-curvesm2mlkem768', 'tls-mlkem512', 'tls-mlkem768', 'tls-mlkem1024', ...tlsSignatures);
 selections.get('SSH').push(
-  'ssh-ecdh-sha2-nistp256', 'ssh-ecdsa-sha2-nistp256', 'ssh-ecdh-sha2-nistp384',
+  'ssh-curve448-sha512', 'ssh-ecdh-sha2-nistp256', 'ssh-ecdsa-sha2-nistp256', 'ssh-ecdh-sha2-nistp384',
   'ssh-ecdsa-sha2-nistp384', 'ssh-ecdh-sha2-nistp521', 'ssh-ecdsa-sha2-nistp521',
   'ssh-ed448', 'ssh-mlkem512-sha256', 'ssh-mlkem768-sha256',
   'ssh-mlkem1024-sha384', 'ssh-mldsa-44', 'ssh-mldsa-65',
   'ssh-mldsa-87', 'ssh-mldsa44-ed25519', 'ssh-mldsa87-p384',
 );
-selections.get('JOSE').push('jose-es512', 'jose-ml-dsa-44', 'jose-ml-dsa-65', 'jose-ml-dsa-87', ...keyTypes);
+selections.get('JOSE').push('jose-es512', 'jose-es256k', 'jose-ml-dsa-44', 'jose-ml-dsa-65', 'jose-ml-dsa-87', ...keyTypes);
 selections.get('JWE').push(
   'jose-rsa1-5', 'jose-rsa-oaep', 'jose-ecdh-es',
   'jose-ecdh-es-a128kw', 'jose-ecdh-es-a192kw', 'jose-ecdh-es-a256kw',

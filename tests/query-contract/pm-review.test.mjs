@@ -100,7 +100,7 @@ test('VeraCrypt integrity depends on the configuration, with navigation from eac
 });
 
 test('navigation and projections have separate ownership and scope rules', () => {
-  for (const id of ['rsa', 'rsa-2048', 'ecdh', 'dh', 'ml-kem', 'ml-dsa', 'slh-dsa', 'secp256k1', 'secp521r1']) {
+  for (const id of ['rsa', 'rsa-2048', 'ecdh', 'dh', 'ml-kem', 'ml-dsa', 'slh-dsa', 'secp256k1']) {
     const row = query(id);
     assert.equal(row.decision_coverage, 'no-decision');
     assert.ok(links(row).length, id);
@@ -130,7 +130,11 @@ test('optional components cannot recommend mutually exclusive configurations', (
   assert.deepEqual(links(query('aes-256', byScheme)), []);
   assert.deepEqual(links(query('aes-256')), ['aes-veracrypt-xts-volume-integrity-decision']);
   assert.deepEqual(links(query('secp256k1')), ['bitcoin-bip340-public-key-crqc-decision']);
-  assert.deepEqual(links(query('secp521r1')), ['hpke-ech-base-dhkem-confidentiality']);
+  const p521 = query('secp521r1');
+  assert.equal(p521.decision_coverage, 'conditional');
+  assert.deepEqual(p521.decisions.map(d => d.id), ['secp521r1-selected-ecdh-decision']);
+  assert.ok(p521.related_assessments.every(link => facts.get(link.fact).relation && !link.status));
+  assert.deepEqual(links(p521), ['hpke-ech-base-dhkem-confidentiality']);
   for (const when of [{ hpke_kem: 'DHKEM(X25519, HKDF-SHA256)' }, { hpke_mode: 'Auth' }]) {
     assert.deepEqual(links(query('secp521r1', { when })), []);
   }

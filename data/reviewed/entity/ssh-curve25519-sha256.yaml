@@ -5,8 +5,8 @@ name: curve25519-sha256
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T04:57:17Z
-  reviewer: Codex transport primary-source review
+  reviewed_at: 2026-12-22T02:30:58.331Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent
 specification_status: final
 identifiers:
   - namespace: iana.ssh.kex
@@ -49,7 +49,36 @@ facts:
       curve25519-sha256. This is an implementation name outside the IANA list.
     evidence:
       - rfc8731-ssh-curve25519-sha256
-decisions: []
+  - id: ssh-curve25519-sha256-selected-ecdh
+    scope:
+      entity: ssh-curve25519-sha256
+      protocol: SSH
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: Curve25519
+        key_exchange: curve25519-sha256
+        method_selected: true
+        handshake_shares_recorded: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: SSH curve25519-sha256 on Curve25519 selects ECDH. RFC 9958 §4 classifies conventional ECDH
+      shared secrets as vulnerable under its CRQC model.
+    evidence:
+      - rfc8731-ssh-curve25519-sha256
+      - rfc7748-risk-review
+      - rfc4253-kex-host-negotiation
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: ssh-curve25519-sha256-selected-ecdh-decision
+    scope:
+      from: ssh-curve25519-sha256-selected-ecdh
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published ECDH assessment applies to the shared secret for SSH curve25519-sha256 on
+      Curve25519 with both public shares available. The exchange hash, server signature and any hybrid
+      exchange are outside this case.
 notes:
   - scope:
       entity: ssh-curve25519-sha256

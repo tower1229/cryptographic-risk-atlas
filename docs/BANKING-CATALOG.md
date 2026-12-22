@@ -88,6 +88,30 @@ For TLS 1.3, a suite selects record protection and the HKDF hash. A key exchange
 
 The proof-system map uses implementation examples. PLONK in gnark v0.13.0 references KZG. The two KZG packages in gnark-crypto v0.18.0 target different curves. A relationship has no automatic effect on assessment applicability.
 
+## Curve applications
+
+Keep the curve name and its sector neutral. The optional `curveApplications` array on each curve lists reviewed combinations of a curve and an operation. A colored mark refers to one row. Count rows for a use overview and distinct `assessmentId` values for an assessment inventory. For the reviewed totals, sources and exclusions see [curve applications](reviews/banking-curve-applications.md).
+
+- Resolve `items[row.subject].assessments` by the exact `row.assessmentId`. Display its status, scope, reason, questions and citations. The subject retains ownership. Neither the presence of an identifier nor an entry in `usedBy` establishes applicability.
+- Use `category` and `title` for grouping and labels. The item IDs in `path` lead from the application to the curve, sometimes through a function. If present, `role` selects the first component edge. This path is a navigation aid independent of the assessment's own projection path.
+- `selected` names one allowed member of a list in `scope.when`. Show only this member in that curve's detail. Keep the other requirements, exceptions and threat unchanged. Preserve the original assessment for other curves.
+- Older catalogues can omit this array. Use the curve's own scoped detail if available and leave other references neutral. Never infer cases from titles, family membership or the linked item's outcomes.
+
+```js
+function curveCase(items, curve, row) {
+  const d = items[row.subject]?.assessments.find(a => a.id === row.assessmentId)
+  if (!d || d.scope.entity !== row.subject || row.path.at(-1) !== curve.id) return
+  const when = { ...d.scope.when }
+  for (const [key, value] of Object.entries(row.selected ?? {})) {
+    if (!Array.isArray(when[key]) || !when[key].includes(value)) return
+    when[key] = value
+  }
+  return { ...d, scope: { ...d.scope, ...(d.scope.when && { when }) } }
+}
+```
+
+For P-521 the ECH case selects the P-521 DHKEM and keeps the Base mode, KDF and AEAD requirements. SPAKE2+ remains a reference for P-521 because the reviewed case names a P-256 suite. A hybrid exchange row concerns the complete method. Keep a standalone ECDH result separate.
+
 ## Payment details
 
 Render an optional `item.paymentGuide` above the scoped assessments. Use `operation` as the title, `checks` as fields to inspect and `boundary` as a short limit. Link `sourceIds` to the supplied sources. The `factIds` may refer to related records. Older 1.0.0 snapshots and navigation items can omit the guide. Hide the section when absent.

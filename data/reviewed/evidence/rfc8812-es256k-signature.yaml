@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8812-es256k-signature
+publisher: RFC Editor
+title: CBOR Object Signing and Encryption (COSE) and JSON Object Signing and Encryption (JOSE)
+  Registrations for Web Authentication (WebAuthn) Algorithms
+url: https://www.rfc-editor.org/rfc/rfc8812.html
+document_id: RFC 8812
+document_version: RFC 8812
+locator: §3.2, ES256K signature algorithm, JOSE key and curve requirements and the distinction from ES256.
+source_published_at: 2020-08
+accessed_at: 2026-12-22T02:13:00Z
+reviewed_at: 2026-12-22T02:23:48.594Z
+review_status: reviewed
+specification_status: final
+license_note: Original summary and passage locator. Consult the publisher for reuse terms.

@@ -1,0 +1,77 @@
+schema_version: 0.6.0
+record_type: entity
+id: jose-es256k
+name: JWS signature using ECDSA with secp256k1 and SHA-256
+kind: registry_mapping
+review_status: reviewed
+specification_status: final
+identifiers:
+  - namespace: iana.jose.alg
+    value: ES256K
+    facts:
+      - jose-es256k-definition
+facts:
+  - id: jose-es256k-definition
+    scope:
+      entity: jose-es256k
+      protocol: JWS
+      use: digital-signature
+    kind: definition
+    statement: JWS ES256K uses ECDSA on secp256k1 with SHA-256. The separate ES256 algorithm uses P-256.
+    evidence:
+      - rfc8812-es256k-signature
+      - iana-jose-es256k
+  - id: jose-es256k-component-secp256k1
+    scope:
+      entity: jose-es256k
+    evidence:
+      - rfc8812-es256k-signature
+      - iana-jose-es256k
+    relation:
+      kind: component
+      target: secp256k1
+      reuse: false
+      role: Signing curve
+  - id: jose-es256k-component-sha-256
+    scope:
+      entity: jose-es256k
+    evidence:
+      - rfc8812-es256k-signature
+      - iana-jose-es256k
+    relation:
+      kind: component
+      target: sha-256
+      reuse: false
+      role: Signature hash
+  - id: jose-es256k-observed-signature
+    scope:
+      entity: jose-es256k
+      protocol: JWS
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        named_curve: secp256k1
+        signature_scheme: ES256K
+        key_role: JWS signature
+        signature_observed: true
+        signer_public_key_known: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: ES256K uses ECDSA on secp256k1 for a JWS signature. RFC 9958 §4 covers traditional
+      elliptic-curve signatures under its CRQC model.
+    evidence:
+      - rfc8812-es256k-signature
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: jose-es256k-observed-signature-decision
+    scope:
+      from: jose-es256k-observed-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The published signature assessment applies to JWS signature using ES256K on secp256k1 with the
+      signer’s public key known. The JWK curve field alone does not identify a signature. COSE and
+      token authorization are outside this case.
+review:
+  reviewed_at: 2026-12-22T02:23:48.594Z
+  reviewer: Codex, delegated source and scope review with a second pass by the same agent
