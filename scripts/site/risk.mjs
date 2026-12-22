@@ -69,7 +69,11 @@ function conditions({ when, conditions, except }, selected) {
 
 function sourceName(s) {
   const label = s.document_id && s.document_id.length <= 34 ? s.document_id : s.title;
-  return [label, s.document_version?.length <= 48 && s.document_version].filter(Boolean).join(' · ');
+  const version = s.document_version;
+  if (!version || version.length > 48) return label;
+  if (version === label || version.startsWith(label + '-')) return version;
+  if (version === 'Published RFC' && label.startsWith('RFC ')) return label;
+  return label + ' · ' + version;
 }
 
 export function sourceLinks(ids, evidence, prefix = '../') {

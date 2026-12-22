@@ -12,7 +12,7 @@ import { buildSite } from '../../scripts/site/build.mjs';
 import { selections } from '../../scripts/site/topics.mjs';
 import { scopeLabel } from '../../scripts/site/assessments.mjs';
 import { esc } from '../../scripts/site/escape.mjs';
-import { riskViews } from '../../scripts/site/risk.mjs';
+import { riskViews, sourceLinks } from '../../scripts/site/risk.mjs';
 import { pages } from '../../scripts/site/pages.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -225,6 +225,16 @@ test('each entity shows the exact cases, statuses, reasons and sources with no i
   assert.match(references, /SPAKE2\+[\s\S]+P-521 suite group/);
   assert.match(entity('secp256r1'), /13 uses · 11 rated[\s\S]+Applies to the whole hybrid exchange/);
   assert.match(entity('curve25519'), /HPKE · Sender authentication/);
+});
+
+test('evidence labels preserve versions and distinguish locations without repeating the document ID', () => {
+  const evidence = new Map(snapshot.evidence.map(s => [s.id, s]));
+  const links = sourceLinks([...evidence.keys()], evidence);
+  assert.ok(links.includes('groth16 package · v0.13.0'));
+  assert.ok(links.includes('draft-ietf-sshm-composite-sigs-00'));
+  assert.ok(links.includes('RFC 7518 · location 1'));
+  assert.ok(links.includes('RFC 7518 · location 2'));
+  assert.doesNotMatch(links, />([^<]+) · \1(?: · location \d+)?<\/a>|>RFC \d+ · Published RFC/);
 });
 
 test('curve navigation rejects missing, duplicate, misdirected and out-of-scope uses', () => {
