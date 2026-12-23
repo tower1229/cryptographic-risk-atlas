@@ -65,6 +65,12 @@
       "after_sha256": "28692f27664f5a749a43c53d850b2b049930f9a64106b9e3e4f23258c81262f5",
       "receipt": "banking-curve-applications.review.json",
       "receipt_sha256": "966d8fc2a86be97589901d0970ab95f0f67e5f005fca21df9f7422c5842f0c56"
+    },
+    {
+      "before_commit": "eedae02cb244cdb36cb6a12c916b34686c6a51add2cfecc97316ee770640b992",
+      "after_sha256": "9a29d2028c3175555a1df0ac01110085af31c15d326f7a192006a7a3103659eb",
+      "receipt": "banking-protocol-scopes.review.json",
+      "receipt_sha256": "4c389a69a26cfb1c3109c8d980111ad46487c5e93d8759f11aa8ebdb0e5559dc"
     }
   ]
 }

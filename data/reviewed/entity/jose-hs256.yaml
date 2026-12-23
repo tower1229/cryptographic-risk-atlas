@@ -5,8 +5,8 @@ name: HS256
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T04:56:20Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-23T03:23:59.763Z
+  reviewer: Codex, protocol scope review and same-agent second pass
 specification_status: final
 identifiers:
   - namespace: iana.jose.alg
@@ -60,4 +60,47 @@ facts:
       required_secret_key_length:
         ge: 256
         unit: bits
-decisions: []
+  - id: jose-hs256-mac-key
+    scope:
+      entity: jose-hs256
+      protocol: JWS
+      use: message-authentication-code
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+        secret_key_origin: independent uniform secret
+        secret_key_length:
+          eq: 256
+          unit: bits
+        mac_tag_length:
+          eq: 256
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: For HS256 with a uniform 256-bit key and a full tag, SP 800-107 Rev. 1 §5.3.4 gives the
+      lesser of key strength and twice the internal state size. This meets the 128-bit premise for
+      approved HMAC in IR 8547 §4.1.3.
+    evidence:
+      - iana-jose-hs256
+      - rfc7518-jws-hs256
+      - nist-approved-hmac-mac
+      - nist-sp80057-hash-based-strengths
+      - nist-sp800107-hash-mac-strength
+      - nist-ir8547-approved-symmetric-floor
+    values:
+      classical_strength:
+        eq: 256
+        unit: bits
+      nist_security_category:
+        ge: 1
+        unit: category
+decisions:
+  - id: jose-hs256-mac-key-decision
+    scope:
+      from: jose-hs256-mac-key
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST floor applies to direct search for this independent HMAC key. It does not establish
+      tag forgery resistance or cover password-derived secrets.

@@ -43,7 +43,42 @@ facts:
       target: hmac-sha384
       reuse: false
       role: Authentication
-decisions: []
+  - id: jose-a192cbc-hs384-aes-192
+    scope:
+      entity: jose-a192cbc-hs384
+      protocol: JWE
+      use: authenticated-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+        key_role: CBC encryption subkey
+        secret_key_length:
+          eq: 192
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: JWE content encryption with AES-192-CBC and HMAC-SHA-384 uses an AES-192 CBC encryption
+      subkey. IR 8547 Table 6 gives the category of the AES primitive with this key size.
+    evidence:
+      - iana-jwe-cbc-hmac
+      - rfc7518-jwe-cbc-hmac
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 3
+        unit: category
+decisions:
+  - id: jose-a192cbc-hs384-aes-192-decision
+    scope:
+      from: jose-a192cbc-hs384-aes-192
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: Only direct search for the AES-192 CBC encryption subkey is rated, modeling the key as
+      uniform in isolation. Use the encryption half of the content key. This excludes key
+      derivation, authentication tags, nonce handling and overall protocol security.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:58.485Z
+  reviewer: Codex, protocol scope review and same-agent second pass

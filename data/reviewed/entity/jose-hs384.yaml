@@ -19,7 +19,50 @@ facts:
     evidence:
       - rfc7518-hmac-sha2
       - iana-jose-hs384-hs512
-decisions: []
+  - id: jose-hs384-mac-key
+    scope:
+      entity: jose-hs384
+      protocol: JWS
+      use: message-authentication-code
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+        secret_key_origin: independent uniform secret
+        secret_key_length:
+          eq: 384
+          unit: bits
+        mac_tag_length:
+          eq: 384
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: For HS384 with a uniform 384-bit key and a full tag, SP 800-107 Rev. 1 §5.3.4 gives the
+      lesser of key strength and twice the internal state size. This meets the 128-bit premise for
+      approved HMAC in IR 8547 §4.1.3.
+    evidence:
+      - rfc7518-hmac-sha2
+      - iana-jose-hs384-hs512
+      - nist-approved-hmac-mac
+      - nist-sp80057-hash-based-strengths
+      - nist-sp800107-hash-mac-strength
+      - nist-ir8547-approved-symmetric-floor
+    values:
+      classical_strength:
+        eq: 384
+        unit: bits
+      nist_security_category:
+        ge: 1
+        unit: category
+decisions:
+  - id: jose-hs384-mac-key-decision
+    scope:
+      from: jose-hs384-mac-key
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST floor applies to direct search for this independent HMAC key. It does not establish
+      tag forgery resistance or cover password-derived secrets.
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:59.777Z
+  reviewer: Codex, protocol scope review and same-agent second pass

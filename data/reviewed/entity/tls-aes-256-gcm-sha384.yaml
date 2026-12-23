@@ -5,8 +5,8 @@ name: TLS_AES_256_GCM_SHA384
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T05:01:17.835Z
-  reviewer: Codex source and identity review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:58.757Z
+  reviewer: Codex, protocol scope review and same-agent second pass
 specification_status: final
 identifiers:
   - namespace: iana.tls-cipher-suites
@@ -28,4 +28,39 @@ facts:
     statement: IANA assigns 0x13,0x02 to TLS_AES_256_GCM_SHA384 in TLS Cipher Suites.
     evidence:
       - iana-tls-cipher-suites-1302-1305
-decisions: []
+  - id: tls-aes-256-gcm-sha384-aes-256
+    scope:
+      entity: tls-aes-256-gcm-sha384
+      protocol: TLS 1.3
+      use: tls-record-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+        key_role: record encryption key
+        secret_key_length:
+          eq: 256
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: TLS_AES_256_GCM_SHA384 uses an AES-256 record encryption key. IR 8547 Table 6 gives the
+      category of the AES primitive with this key size.
+    evidence:
+      - rfc9846-tls13-suite-parameters
+      - iana-tls-cipher-suites-1302-1305
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 5
+        unit: category
+decisions:
+  - id: tls-aes-256-gcm-sha384-aes-256-decision
+    scope:
+      from: tls-aes-256-gcm-sha384-aes-256
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: Only direct search for the AES-256 record encryption key is rated, modeling the key as
+      uniform in isolation. This excludes key derivation, authentication tags, nonce handling and
+      overall protocol security.

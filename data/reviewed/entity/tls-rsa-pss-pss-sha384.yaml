@@ -56,7 +56,70 @@ facts:
       registry flag is independent of actual use and risk assessments.
     evidence:
       - iana-tls-signature-schemes
-decisions: []
+  - id: tls-rsa-pss-pss-sha384-certificateverify-short
+    scope:
+      entity: tls-rsa-pss-pss-sha384
+      protocol: TLS 1.3
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        key_role: CertificateVerify
+        signature_observed: true
+        observed_modulus_length:
+          lt: 2048
+          unit: bits
+    kind: strength
+    valuation: project-inference
+    statement: SP 800-131A Rev. 2 Table 2 places RSA signature generation with a modulus shorter than
+      2048 bits below 112 bits of classical strength. This applies to the measured signing key for
+      TLS RSA-PSS signature with SHA-384 (PSS key).
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+      - nist-sp800-131ar2-table2-digital-signatures
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+  - id: tls-rsa-pss-pss-sha384-certificateverify
+    scope:
+      entity: tls-rsa-pss-pss-sha384
+      protocol: TLS 1.3
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: CertificateVerify
+        signature_observed: true
+        signer_public_key_known: true
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+    kind: quantum-attack
+    valuation: project-inference
+    statement: TLS RSA-PSS signature with SHA-384 (PSS key) in the CertificateVerify role uses RSA under
+      the stated key conditions. NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - iana-tls-signature-schemes
+      - rfc9846-signature-schemes
+      - nist-ir8547-signatures
+decisions:
+  - id: tls-rsa-pss-pss-sha384-certificateverify-short-decision
+    scope:
+      from: tls-rsa-pss-pss-sha384-certificateverify-short
+    status: weak
+    criteria:
+      - R16-A
+    reason: "{{comparison}} This concerns the actual RSA signing key for the CertificateVerify role. It
+      does not authorize legacy verification."
+  - id: tls-rsa-pss-pss-sha384-certificateverify-decision
+    scope:
+      from: tls-rsa-pss-pss-sha384-certificateverify
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed RSA CertificateVerify with a known verification
+      key. This covers the handshake signature only.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:58.971Z
+  reviewer: Codex, protocol scope review and same-agent second pass

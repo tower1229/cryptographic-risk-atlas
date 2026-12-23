@@ -122,12 +122,16 @@ In TR-34, distinguish the sender signature from recipient transport. Use `scope.
 
 | assessmentState | Meaning |
 |---|---|
-| navigation | A profile, library or interface. Do not show an overall risk colour |
+| navigation | A profile, library, interface or reference entry with no independent rating |
 | unassessed | An entity with no displayed assessment |
 | open | Only to-confirm questions |
 | scoped | At least one outcome within a particular scope. Other questions may remain open |
 
-`outcomes` lists distinct statuses for the item. Show separate results when they differ. Never rank a parent by its children. Preserve the complete `assessments[].scope`, including protocol, use, property, threat, when, conditions and exceptions where present. A projection has a `decision` and `path`. A to-confirm record carries its question and missing evidence. No customer observations have been evaluated.
+Separate the three risk colours from review coverage. Label `navigation` as “Reference only”. On a protocol entity, show the optional `assessmentNote` to explain which specific operation to inspect. A profile without an entity uses its summary and links. Label `open` as “Evidence gap” and `unassessed` as “No review”. Older catalogues can lack these notes. Never interpret a missing record as evidence for any outcome.
+
+`outcomes` lists distinct statuses for the item. Show separate results when they differ. Never rank a parent by its children. Preserve the complete `assessments[].scope`, including protocol, use, property, threat, when, conditions and exceptions where present. A projection has a `decision` and `path`. A to-confirm record carries its question and missing evidence. Keep it visible even if the item also has a rating. No customer observations have been evaluated.
+
+For a protocol, put the property next to the outcome. A green shared-secret assessment cannot establish authenticated session security. Keep the specification status separate. See [the protocol inventory review](reviews/banking-protocol-scopes.md) and [the observation contract](DATA_CONTRACT.md#protocol-observations).
 
 When several assessments have the same use and property, show `item.scenarioLabels?.[assessment.id]` in the collapsed row. This optional field is keyed by the full assessment ID, including projection paths. For older exports, derive a short distinction from the scope. Keep the full scope and citations available on expansion. Use an outline for navigation entries and reserve solid gray for unassessed entities.
 

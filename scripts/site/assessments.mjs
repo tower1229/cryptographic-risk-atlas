@@ -88,6 +88,9 @@ export function scenarioTitles(group) {
       })),
     scopes.map(({ when }) => when?.L && when.N && `L ${lengthText(when.L)} · N ${lengthText(when.N)}`),
     scopes.map(({ when }) => when?.observed_modulus_length && 'Observed modulus length ' + lengthText(when.observed_modulus_length)),
+    scopes.map(({ when }) => when?.secret_key_length && 'Secret key length ' + lengthText(when.secret_key_length)),
+    scopes.map(({ when }) => when?.key_role && when.observed_modulus_length &&
+      when.key_role + ' · RSA modulus ' + lengthText(when.observed_modulus_length)),
     scopes.map(({ when }) => when?.output_length && 'Output length ' + lengthText(when.output_length)),
     scopes.map(s => s.protocol),
     scopes.map(({ use }, i) => special[i] ?? uses.get(use) ?? (use[0].toUpperCase() + use.slice(1).replaceAll('-', ' '))),

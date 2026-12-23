@@ -16,7 +16,7 @@ import { t3bScenarios } from '../tests/query-contract/fixtures/hmac-md5-expectat
 import { t3cScenarios } from '../tests/query-contract/fixtures/ml-dsa-44-expectations.mjs';
 import { t9Scenarios, t9Variants } from '../tests/query-contract/fixtures/parameter-query-expectations.mjs';
 
-export const currentScenarioExpectation = 'curve-applications';
+export const currentScenarioExpectation = 'protocol-scopes';
 
 const parameterQueries = { cyclonedx: candidateCatalog, variants: t9Variants,
   scenarios: { ...candidateScenarios, ...t3bScenarios, ...t3cScenarios, ...t9Scenarios } };
@@ -34,6 +34,30 @@ const expectations = {
       reason: 'The existing ES384 identity gained a scoped decision for observed JWS signatures.',
       fields: { explicit: [...ecdsaBaseline.explicit, 'jose-es384-observed-signature-decision'].sort() },
     } },
+  },
+};
+
+const eddsaBaseline = catalog.families.find(f => f.number === 6 && f.name === 'EdDSA');
+const recordCase = 'tls-aes-128-gcm-sha256-aes-128';
+expectations['protocol-scopes'] = {
+  ...parameterQueries,
+  cyclonedx: {
+    ...expectations['curve-applications'].cyclonedx,
+    'CDX-6': {
+      reason: 'The EdDSA registration now has separate observed Ed25519 and Ed448 JWS cases.',
+      fields: { explicit: [...eddsaBaseline.explicit, 'jose-eddsa-jws-ed25519-decision', 'jose-eddsa-jws-ed448-decision'].sort() },
+    },
+  },
+  scenarios: {
+    ...parameterQueries.scenarios,
+    'TLS-01': {
+      reason: 'The record cipher permits a conditional key-search assessment only.',
+      fields: { coverage: ['conditional'], decisions: [[recordCase + '-decision', 'conditional', 'quantum-safe', [recordCase]]] },
+    },
+    'TLS-02': {
+      reason: 'The record cipher cannot determine the handshake group.',
+      fields: { excluded: [recordCase + '-decision'] },
+    },
   },
 };
 

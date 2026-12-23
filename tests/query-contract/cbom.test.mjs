@@ -87,7 +87,7 @@ test('scope and namespace are explicit for primitives, families and TLS registra
   assert.equal(rows[8].status, 'unrecognized');
   assert.equal(rows[9].status, 'unrecognized');
   assert.equal(rows[18].scope, 'tls-cipher-suite');
-  assert.equal(rows[18].risk, 'no-decision');
+  assert.equal(rows[18].risk, 'conditional');
   assert.equal(rows[19].scope, 'tls-group');
   assert.equal(rows[19].risk, 'conditional');
   const [suite, group] = input.components.slice(-2);

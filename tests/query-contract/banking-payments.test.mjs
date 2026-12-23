@@ -40,6 +40,9 @@ const cases = [
   ['ARQC', 'arqc-emv-common-review', 'request-cryptogram-verification', 'transaction-authenticity', aws,
     { payment_operation: verify, major_key_derivation_mode: 'EMV_OPTION_A', session_key_derivation: 'EmvCommon',
       master_key_type: 'TDES_2KEY' }],
+  ...[1, 3].map(n => ['iso-9797-1-mac-' + n, 'iso-9797-1-mac-' + n + '-open',
+    'message-authentication-code', 'mac-unforgeability', aws, { method_selected: true },
+    'An adversary with quantum computing capabilities.', 'to-confirm']),
   ...[1, 2].map(n => ['ARPC', 'arpc-method-' + n + '-review', 'response-cryptogram-generation',
     'issuer-response-authenticity', aws, { payment_operation: verify, response_method: 'ArpcMethod' + n, request_verified: true }]),
 ];
@@ -51,13 +54,13 @@ function decisions(name, observations) {
 }
 
 test('each payment operation requires the documented context and all observed parameters', () => {
-  assert.equal(cases.length, 16);
-  for (const [name, id, use, property, protocol, when, threat] of cases) {
+  assert.equal(cases.length, 18);
+  for (const [name, id, use, property, protocol, when, threat, expected] of cases) {
     const input = { use, property, protocol, when, ...(threat && { threat }) };
     const rows = decisions(name, input);
     assert.deepEqual(rows.map(r => [r.id, r.applicability]), [[id, 'matched']], name);
-    assert.equal(rows[0].status, threat ? 'quantum-vulnerable' : 'to-confirm', id);
-    if (!threat) assert.ok(rows[0].question && rows[0].resolution_needed && rows[0].reason, id);
+    assert.equal(rows[0].status, expected ?? (threat ? 'quantum-vulnerable' : 'to-confirm'), id);
+    if (rows[0].status === 'to-confirm') assert.ok(rows[0].question && rows[0].resolution_needed && rows[0].reason, id);
     for (const field of ['protocol', 'use', 'property']) {
       assert.deepEqual(decisions(name, { ...input, [field]: 'different' }), [], id + ' ' + field);
     }
@@ -68,7 +71,7 @@ test('each payment operation requires the documented context and all observed pa
       assert.equal(row?.applicability, 'conditional', id + ' ' + parameter);
       assert.ok(row.applicability_details.requirements.some(r => r.parameter === parameter), id + ' ' + parameter);
       const wrong = parameter === 'observed_modulus_length' ? { eq: 2049, unit: 'bits' }
-        : parameter === 'request_verified' ? false : 'other';
+        : typeof when[parameter] === 'boolean' ? !when[parameter] : 'other';
       assert.ok(!decisions(name, { ...input, when: { ...when, [parameter]: wrong } }).some(r => r.id === id), id);
     }
     assert.ok(decisions(name).every(row => row.applicability === 'conditional'), name);

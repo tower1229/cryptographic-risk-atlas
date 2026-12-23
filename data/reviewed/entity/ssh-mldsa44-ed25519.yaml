@@ -66,7 +66,25 @@ facts:
       target: sha-512
       reuse: false
       role: Composite prehash
-decisions: []
+decisions:
+  - id: ssh-mldsa44-ed25519-open
+    scope:
+      entity: ssh-mldsa44-ed25519
+      protocol: SSH
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: host authentication
+        signature_observed: true
+    status: to-confirm
+    basis:
+      - ssh-mldsa44-ed25519-definition
+    question: Does SSH composite signature with ML-DSA-44 and Ed25519 meet the Category 1 floor for a
+      host signature?
+    resolution_needed: A bound covering both checks, message encoding, prehash and SSH host signature context.
+    reason: The draft defines the paired verification procedure. Neither component rating establishes
+      the floor for this SSH construction.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:59.653Z
+  reviewer: Codex, protocol scope review and same-agent second pass

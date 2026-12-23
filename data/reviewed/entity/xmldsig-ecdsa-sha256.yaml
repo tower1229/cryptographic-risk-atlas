@@ -19,7 +19,88 @@ facts:
       with SHA-256. It does not identify the signing key parameters.
     evidence:
       - w3c-xmldsig-11-methods
-decisions: []
+  - id: xmldsig-ecdsa-sha256-xml-p-256
+    scope:
+      entity: xmldsig-ecdsa-sha256
+      protocol: XML Signature 1.1
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: XML signature
+        signature_observed: true
+        signer_public_key_known: true
+        named_curve: P-256
+    kind: quantum-attack
+    valuation: project-inference
+    statement: XMLDSig ECDSA-SHA256 in the XML signature role uses ECDSA on P-256 under the stated key
+      conditions. NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - w3c-xmldsig-11-methods
+      - nist-ir8547-signatures
+  - id: xmldsig-ecdsa-sha256-xml-p-384
+    scope:
+      entity: xmldsig-ecdsa-sha256
+      protocol: XML Signature 1.1
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: XML signature
+        signature_observed: true
+        signer_public_key_known: true
+        named_curve: P-384
+    kind: quantum-attack
+    valuation: project-inference
+    statement: XMLDSig ECDSA-SHA256 in the XML signature role uses ECDSA on P-384 under the stated key
+      conditions. NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - w3c-xmldsig-11-methods
+      - nist-ir8547-signatures
+  - id: xmldsig-ecdsa-sha256-xml-p-521
+    scope:
+      entity: xmldsig-ecdsa-sha256
+      protocol: XML Signature 1.1
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: XML signature
+        signature_observed: true
+        signer_public_key_known: true
+        named_curve: P-521
+    kind: quantum-attack
+    valuation: project-inference
+    statement: XMLDSig ECDSA-SHA256 in the XML signature role uses ECDSA on P-521 under the stated key
+      conditions. NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - w3c-xmldsig-11-methods
+      - nist-ir8547-signatures
+decisions:
+  - id: xmldsig-ecdsa-sha256-xml-p-256-decision
+    scope:
+      from: xmldsig-ecdsa-sha256-xml-p-256
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed ECDSA on P-256 XML signature with a known
+      verification key. A key declaration alone does not establish signature use.
+  - id: xmldsig-ecdsa-sha256-xml-p-384-decision
+    scope:
+      from: xmldsig-ecdsa-sha256-xml-p-384
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed ECDSA on P-384 XML signature with a known
+      verification key. A key declaration alone does not establish signature use.
+  - id: xmldsig-ecdsa-sha256-xml-p-521-decision
+    scope:
+      from: xmldsig-ecdsa-sha256-xml-p-521
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed ECDSA on P-521 XML signature with a known
+      verification key. A key declaration alone does not establish signature use.
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:58.216Z
+  reviewer: Codex, protocol scope review and same-agent second pass

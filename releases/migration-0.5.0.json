@@ -1247,6 +1247,13 @@
     }
   },
   "note_wording": {
+    "tls-aes-128-gcm-sha256": [
+      {
+        "before": "Separate AES-128-GCM and SHA-256 entities are outside the current coverage. The cipher suite definition claim describes the component roles.",
+        "after": "The suite defines the record cipher and the hash. It does not determine the negotiated group.",
+        "reason": "Both primitives now have entries. Preserve the separate requirement to identify the negotiated group."
+      }
+    ],
     "des-single": [
       {
         "before": "Quantum security strength of single DES is not separately classified here because single DES is already classically weak under R16-A (at most 56-bit effective key strength).",

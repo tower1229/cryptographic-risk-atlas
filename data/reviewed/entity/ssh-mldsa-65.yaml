@@ -38,7 +38,89 @@ facts:
       target: ml-dsa-65
       reuse: false
       role: Signature parameter set
-decisions: []
+  - id: ssh-mldsa-65-pure-host
+    scope:
+      entity: ssh-mldsa-65
+      protocol: SSH
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: host authentication
+        signature_scheme: ssh-mldsa-65
+        signature_observed: true
+        signature_interface: pure-direct
+        keygen_rbg_approved_and_compliant: true
+        rbg_strength:
+          ge: 192
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: The ssh-mldsa-65 identifier selects ML-DSA-65 for the signature input. IR 8547 Table 3
+      supports at least Category 3 for the pure signature under the stated key generation
+      requirements.
+    evidence:
+      - iana-ssh-ml-dsa
+      - draft-ssh-mldsa-08
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - nist-ir8547-pq-signatures-table3
+      - fips204-signature-parameter-sets
+    values:
+      nist_security_category:
+        ge: 3
+        unit: category
+  - id: ssh-mldsa-65-pure-user
+    scope:
+      entity: ssh-mldsa-65
+      protocol: SSH
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: user authentication
+        signature_scheme: ssh-mldsa-65
+        signature_observed: true
+        signature_interface: pure-direct
+        keygen_rbg_approved_and_compliant: true
+        rbg_strength:
+          ge: 192
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: The ssh-mldsa-65 identifier selects ML-DSA-65 for the signature input. IR 8547 Table 3
+      supports at least Category 3 for the pure signature under the stated key generation
+      requirements.
+    evidence:
+      - iana-ssh-ml-dsa
+      - draft-ssh-mldsa-08
+      - rfc4253-kex-host-negotiation
+      - rfc4252-public-key-auth
+      - nist-ir8547-pq-signatures-table3
+      - fips204-signature-parameter-sets
+    values:
+      nist_security_category:
+        ge: 3
+        unit: category
+decisions:
+  - id: ssh-mldsa-65-pure-host-decision
+    scope:
+      from: ssh-mldsa-65-pure-host
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST’s assessment covers the pure ML-DSA-65 signature on the host authentication input. This
+      excludes prehash variants, certificate chain validation and the security of the surrounding
+      protocol.
+  - id: ssh-mldsa-65-pure-user-decision
+    scope:
+      from: ssh-mldsa-65-pure-user
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST’s assessment covers the pure ML-DSA-65 signature on the user authentication input. This
+      excludes prehash variants, certificate chain validation and the security of the surrounding
+      protocol.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:59.625Z
+  reviewer: Codex, protocol scope review and same-agent second pass

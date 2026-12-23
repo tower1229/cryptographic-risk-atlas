@@ -38,7 +38,47 @@ facts:
       target: ml-kem-768
       reuse: false
       role: Key encapsulation
-decisions: []
+  - id: tls-mlkem768-kem-secret
+    scope:
+      entity: tls-mlkem768
+      protocol: TLS 1.3
+      use: key-establishment
+      property: shared-secret-confidentiality
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_exchange: "513"
+        method_selected: true
+        kem_operation_compliant: true
+        exchange_completed: true
+        rbg_strength:
+          ge: 192
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: ServerHello group 513 uses the ML-KEM-768 shared secret. NIST IR 8547 Table 5 rates this
+      parameter set at Category 3. FIPS 203 requires approved randomness of at least 192 bits for
+      key generation and encapsulation.
+    evidence:
+      - iana-tls-pure-mlkem
+      - draft-tls-mlkem-10
+      - rfc9846-groups-and-shares
+      - fips203-parameter-sets
+      - fips203-csrc-abstract
+      - nist-ir8547-pq-key-establishment-table5
+    values:
+      nist_security_category:
+        eq: 3
+        unit: category
+decisions:
+  - id: tls-mlkem768-kem-secret-decision
+    scope:
+      from: tls-mlkem768-kem-secret
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The ML-KEM-768 shared secret meets the NIST floor for ServerHello group 513 after a
+      completed exchange with FIPS 203 randomness and input checks. Peer authentication, the key
+      schedule and traffic keys are outside this rating.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:58.865Z
+  reviewer: Codex, protocol scope review and same-agent second pass

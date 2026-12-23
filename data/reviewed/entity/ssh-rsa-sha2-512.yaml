@@ -5,8 +5,8 @@ name: rsa-sha2-512
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T04:57:17Z
-  reviewer: Codex transport primary-source review
+  reviewed_at: 2026-12-23T03:23:59.556Z
+  reviewer: Codex, protocol scope review and same-agent second pass
 specification_status: final
 identifiers:
   - namespace: iana.ssh.pubkey
@@ -35,7 +35,133 @@ facts:
       signature_hash: SHA-512
     evidence:
       - rfc8332-rsa-key-format
-decisions: []
+  - id: ssh-rsa-sha2-512-host-short
+    scope:
+      entity: ssh-rsa-sha2-512
+      protocol: SSH
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        key_role: host authentication
+        signature_observed: true
+        observed_modulus_length:
+          lt: 2048
+          unit: bits
+    kind: strength
+    valuation: project-inference
+    statement: SP 800-131A Rev. 2 Table 2 places RSA signature generation with a modulus shorter than
+      2048 bits below 112 bits of classical strength. This applies to the measured signing key for
+      rsa-sha2-512.
+    evidence:
+      - iana-ssh-parameters-rsa-sha2-ed25519
+      - rfc8332-rsa-key-format
+      - nist-sp800-131ar2-table2-digital-signatures
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+  - id: ssh-rsa-sha2-512-host
+    scope:
+      entity: ssh-rsa-sha2-512
+      protocol: SSH
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: host authentication
+        signature_observed: true
+        signer_public_key_known: true
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+    kind: quantum-attack
+    valuation: project-inference
+    statement: rsa-sha2-512 in the host authentication role uses RSA under the stated key conditions.
+      NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - iana-ssh-parameters-rsa-sha2-ed25519
+      - nist-ir8547-signatures
+      - rfc8332-rsa-key-format
+  - id: ssh-rsa-sha2-512-user-short
+    scope:
+      entity: ssh-rsa-sha2-512
+      protocol: SSH
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        key_role: user authentication
+        signature_observed: true
+        observed_modulus_length:
+          lt: 2048
+          unit: bits
+    kind: strength
+    valuation: project-inference
+    statement: SP 800-131A Rev. 2 Table 2 places RSA signature generation with a modulus shorter than
+      2048 bits below 112 bits of classical strength. This applies to the measured signing key for
+      rsa-sha2-512.
+    evidence:
+      - iana-ssh-parameters-rsa-sha2-ed25519
+      - rfc8332-rsa-key-format
+      - nist-sp800-131ar2-table2-digital-signatures
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+  - id: ssh-rsa-sha2-512-user
+    scope:
+      entity: ssh-rsa-sha2-512
+      protocol: SSH
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: user authentication
+        signature_observed: true
+        signer_public_key_known: true
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+    kind: quantum-attack
+    valuation: project-inference
+    statement: rsa-sha2-512 in the user authentication role uses RSA under the stated key conditions.
+      NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - iana-ssh-parameters-rsa-sha2-ed25519
+      - nist-ir8547-signatures
+      - rfc8332-rsa-key-format
+decisions:
+  - id: ssh-rsa-sha2-512-host-short-decision
+    scope:
+      from: ssh-rsa-sha2-512-host-short
+    status: weak
+    criteria:
+      - R16-A
+    reason: "{{comparison}} This concerns the actual RSA signing key for the host authentication role.
+      It does not authorize legacy verification."
+  - id: ssh-rsa-sha2-512-host-decision
+    scope:
+      from: ssh-rsa-sha2-512-host
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed RSA host authentication with a known verification
+      key. A key declaration alone does not establish signature use.
+  - id: ssh-rsa-sha2-512-user-short-decision
+    scope:
+      from: ssh-rsa-sha2-512-user-short
+    status: weak
+    criteria:
+      - R16-A
+    reason: "{{comparison}} This concerns the actual RSA signing key for the user authentication role.
+      It does not authorize legacy verification."
+  - id: ssh-rsa-sha2-512-user-decision
+    scope:
+      from: ssh-rsa-sha2-512-user
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed RSA user authentication with a known verification
+      key. A key declaration alone does not establish signature use.
 notes:
   - scope:
       entity: ssh-rsa-sha2-512

@@ -21,7 +21,39 @@ facts:
       - iana-jose-jwe-oaep
       - rfc7518-jwe-algorithms
       - rfc7516-header-fields
-decisions: []
+  - id: jose-rsa-oaep-256-transport
+    scope:
+      entity: jose-rsa-oaep-256
+      protocol: JWE
+      use: key-transport
+      property: key-transport-confidentiality
+      threat: CRQC running Shor’s algorithm
+      when:
+        method_selected: true
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+        recipient_public_key_known: true
+        encrypted_key_recorded: true
+    kind: quantum-attack
+    valuation: project-inference
+    statement: JWE RSA-OAEP-256 transports the content encryption key with RSA. NIST IR 8547 §2.1.2
+      covers RSA key transport under its CRQC model.
+    evidence:
+      - iana-jose-jwe-oaep
+      - rfc7518-jwe-algorithms
+      - rfc7516-header-fields
+      - nist-ir8547-key-establishment
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: jose-rsa-oaep-256-transport-decision
+    scope:
+      from: jose-rsa-oaep-256-transport
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST RSA key transport assessment applies to the encrypted key for this recipient.
+      Evaluate the content cipher separately.
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:58.274Z
+  reviewer: Codex, protocol scope review and same-agent second pass

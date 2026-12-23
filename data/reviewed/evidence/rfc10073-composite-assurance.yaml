@@ -1,0 +1,17 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc10073-composite-assurance
+publisher: RFC Editor
+title: Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for
+  Use in X.509 Public Key Infrastructure
+url: https://www.rfc-editor.org/rfc/rfc10073.html#section-9.2.1
+document_id: RFC 10073
+document_version: RFC 10073
+locator: §§9.2.1–9.2.2, existential unforgeability of certificate signatures,
+  prehash assumptions and limits on strong unforgeability.
+source_published_at: 2026-11
+accessed_at: 2026-12-23T03:24:00.111Z
+reviewed_at: 2026-12-23T03:24:00.111Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and locator. Consult the publisher for reuse terms.

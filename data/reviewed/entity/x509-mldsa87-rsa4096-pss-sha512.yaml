@@ -58,9 +58,40 @@ facts:
       target: sha-512
       reuse: false
       role: Composite prehash
-decisions: []
+  - id: x509-mldsa87-rsa4096-pss-sha512-assurance
+    scope:
+      entity: x509-mldsa87-rsa4096-pss-sha512
+      protocol: X.509
+    kind: definition
+    statement: RFC 10073 §9.2.1 gives conditional existential unforgeability for a composite certificate
+      signature when ML-DSA remains secure against quantum adversaries and the prehash remains
+      collision resistant. This is distinct from strong unforgeability.
+    evidence:
+      - rfc10073-composite-assurance
+decisions:
+  - id: x509-mldsa87-rsa4096-pss-sha512-open
+    scope:
+      entity: x509-mldsa87-rsa4096-pss-sha512
+      protocol: X.509
+      use: digital-signature
+      property: certificate-signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: issuer signature
+        signature_observed: true
+    status: to-confirm
+    basis:
+      - x509-mldsa87-rsa4096-pss-sha512-definition
+      - x509-mldsa87-rsa4096-pss-sha512-assurance
+    question: Does the full X.509 composite signature with ML-DSA-87 and RSA-4096 PSS verification
+      procedure meet the Category 1 floor for existential unforgeability?
+    resolution_needed: An authoritative comparison to the floor covering this parameter pair, prehash,
+      key separation and both verification checks.
+    reason: RFC 10073 supports conditional resistance for certificate signatures. Its qualitative
+      guarantee does not quantify this composite at Category 1. A subject key OID alone gives no
+      issuer signature.
 synonyms:
   - id-MLDSA87-RSA4096-PSS-SHA512
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:24:00.090Z
+  reviewer: Codex, protocol scope review and same-agent second pass

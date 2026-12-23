@@ -32,7 +32,46 @@ facts:
       target: ml-dsa-87
       reuse: false
       role: Signature parameter set
-decisions: []
+  - id: jose-ml-dsa-87-pure-jws
+    scope:
+      entity: jose-ml-dsa-87
+      protocol: JWS
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: JWS signature
+        signature_scheme: ML-DSA-87
+        signature_observed: true
+        signature_interface: pure-direct
+        keygen_rbg_approved_and_compliant: true
+        rbg_strength:
+          ge: 256
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: The ML-DSA-87 identifier selects ML-DSA-87 for the signature input. IR 8547 Table 3
+      supports at least Category 5 for the pure signature under the stated key generation
+      requirements.
+    evidence:
+      - iana-jose-mldsa
+      - rfc9964-akp-and-mldsa
+      - nist-ir8547-pq-signatures-table3
+      - fips204-signature-parameter-sets
+    values:
+      nist_security_category:
+        ge: 5
+        unit: category
+decisions:
+  - id: jose-ml-dsa-87-pure-jws-decision
+    scope:
+      from: jose-ml-dsa-87-pure-jws
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST’s assessment covers the pure ML-DSA-87 signature on the JWS signature input. This
+      excludes prehash variants, certificate chain validation and the security of the surrounding
+      protocol.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:59.833Z
+  reviewer: Codex, protocol scope review and same-agent second pass

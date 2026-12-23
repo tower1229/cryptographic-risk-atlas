@@ -21,7 +21,25 @@ facts:
     evidence:
       - aws-mac-algorithms
       - iso-iec-9797-1-2011
-decisions: []
+decisions:
+  - id: iso-9797-1-mac-1-open
+    scope:
+      entity: iso-9797-1-mac-1
+      protocol: AWS Payment Cryptography
+      use: message-authentication-code
+      property: mac-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+    status: to-confirm
+    basis:
+      - iso-9797-1-mac-1-definition
+    question: What forgery resistance is established for ISO 9797-1 MAC algorithm 1 in the selected
+      payment operation?
+    resolution_needed: A published forgery assessment covering the block cipher, keying option, padding,
+      tag length and verification limits.
+    reason: The API names the MAC algorithm. Its definition provides no forgery bound for this payment
+      operation.
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:58.650Z
+  reviewer: Codex, protocol scope review and same-agent second pass

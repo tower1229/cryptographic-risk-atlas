@@ -47,7 +47,7 @@ test('T2-CRITERIA-AES128-01 identifies the same reviewed basis and preserves the
   const path = join(directory, 'synthetic.json');
   const original = JSON.stringify(changed);
   writeFileSync(path, original);
-  const run = spawnSync(process.execPath, ['scripts/diagnose-criteria.mjs', '--snapshot', path], { encoding: 'utf8' });
+  const run = spawnSync(process.execPath, ['scripts/diagnose-criteria.mjs', '--snapshot', path], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stderr, /1 conflict/);
   const report = JSON.parse(run.stdout);

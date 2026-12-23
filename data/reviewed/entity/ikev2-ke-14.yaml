@@ -37,7 +37,38 @@ facts:
       target: ffc-dh-modp-2048
       reuse: false
       role: Finite field group
-decisions: []
+  - id: ikev2-ke-14-agreement
+    scope:
+      entity: ikev2-ke-14
+      protocol: IKEv2
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        method_selected: true
+        handshake_shares_recorded: true
+        exchange: IKE_SA_INIT
+        key_exchange: "14"
+    kind: quantum-attack
+    valuation: project-inference
+    statement: MODP group 14 selects finite-field Diffie-Hellman. IR 8547 §2.1.2 covers the selected
+      agreement under its CRQC assumption.
+    evidence:
+      - iana-ikev2-modp-14
+      - rfc3526-modp-group14
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+      - nist-ir8547-key-establishment
+      - nist-ir8105-ffc-dh-key-exchange
+decisions:
+  - id: ikev2-ke-14-agreement-decision
+    scope:
+      from: ikev2-ke-14-agreement
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The assessment covers the primary MODP contribution only. Additional IKE exchanges and the
+      resulting SA keys require separate evidence.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:58.592Z
+  reviewer: Codex, protocol scope review and same-agent second pass

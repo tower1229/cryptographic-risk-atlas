@@ -11,6 +11,28 @@ import { paymentGuide } from './payments.mjs';
 import { curveApplications } from './curve-applications.mjs';
 import { profiles, references, relationships } from './relationships.mjs';
 
+// These entries identify a format, family or profile without selecting a single operation.
+// Keep their entity and references. This is navigation guidance, never a risk decision.
+const protocolReferences = {
+  'mtls': 'Check each endpoint’s certificate signature and the negotiated key exchange separately.',
+  'dpop': 'Identify the proof signature and key. Token binding and proof replay checks have different requirements.',
+  'fapi-2-0': 'Identify the sender constraint and the client authentication method before assessing the selected mechanisms.',
+  'cms': 'Select the content type and protection algorithms inside the container.',
+  'cms-signed-data': 'Check each SignerInfo. A certificate-only message can have no signers.',
+  'cms-enveloped-data': 'Check each recipient’s key management method and the content encryption algorithm.',
+  'pkcs-12': 'Identify the integrity mode and the protection algorithm of each stored object.',
+  'xml-dsig': 'Read SignatureMethod and DigestMethod separately for the signed object.',
+  'jwe': 'Read alg for key management and enc for content encryption.',
+  'iso-pin-block-2': 'This offline PIN format describes an encoding. Assess the actual card verification method separately.',
+  'iso-9797-1': 'Identify the MAC algorithm number, block cipher, keying option, padding and tag length.',
+  'x509-ec-public-key': 'A subject key type alone specifies neither the operation nor the issuer signature. Read the curve parameters and key usage.',
+  'jwk-ec': 'Read crv, alg and the operation. EC keys may serve different purposes.',
+  'jwk-rsa': 'Identify signing or transport and measure the modulus of the key used.',
+  'jwk-oct': 'Identify the secret key algorithm, actual key strength and operation.',
+  'jwk-okp': 'Use crv and the observed operation to distinguish signing from key agreement.',
+  'jwk-akp': 'Check alg and the actual operation before using a parameter-set assessment.'
+};
+
 const unique = values => [...new Set(values)];
 const group = (title, ids) => ({ title, items: typeof ids === 'string' ? ids.split(' ') : ids });
 const topic = name => selections.get(name);
@@ -214,6 +236,15 @@ export function validateCatalog(catalog) {
   if (visited.size !== listed.length || visited.size !== Object.keys(items).length || new Set(listed).size !== listed.length) throw Error('Invalid navigation');
   const applications = curveApplications(items);
   for (const item of Object.values(items)) {
+    if (item.dimension === 'protocols') {
+      const navigation = !item.entityId || Object.hasOwn(protocolReferences, item.id);
+      const state = navigation ? 'navigation' : item.assessments.some(a => a.status !== 'to-confirm') ? 'scoped' : 'open';
+      if (item.assessmentState !== state || navigation !== !item.assessments.length ||
+          item.assessmentNote !== protocolReferences[item.id] ||
+          item.assessments.some(a => a.status === 'to-confirm' && !(a.question && a.resolution_needed))) {
+        throw Error('Invalid protocol assessment scope ' + item.id);
+      }
+    }
     const expected = item.dimension === 'curves' ? applications.get(item.id) ?? [] : undefined;
     if (!isDeepStrictEqual(item.curveApplications, expected)) throw Error('Invalid curve applications for ' + item.id);
   }
@@ -389,7 +420,10 @@ export function buildCatalog(snapshot, digest) {
     const spellings = item.usedBy.flatMap(parent => items[parent].components
       .filter(c => c.target === item.id && c.value).flatMap(c => [c.namespace, c.value]));
     item.sourceIds = unique(item.sourceIds.length ? item.sourceIds : item.components.flatMap(c => c.sourceIds));
-    item.assessmentState = !item.entityId ? 'navigation' : !item.assessments.length ? 'unassessed'
+    if (item.dimension === 'protocols' && Object.hasOwn(protocolReferences, item.id)) {
+      item.assessmentNote = protocolReferences[item.id];
+    }
+    item.assessmentState = !item.entityId || item.assessmentNote ? 'navigation' : !item.assessments.length ? 'unassessed'
       : item.outcomes.every(status => status === 'to-confirm') ? 'open' : 'scoped';
     item.searchTerms = unique([item.name, item.displayName, ...item.aliases, ...spellings, ...(navigationTerms[item.id] ?? []),
       ...(item.entityId ? browseTerms(entities.get(item.entityId)) : []),

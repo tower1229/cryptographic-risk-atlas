@@ -25,8 +25,8 @@ test('key wrap OIDs and X.509 signatures distinguish wrapping mode and certifica
   }
   for (const [n, bits] of [256, 384, 512].entries()) {
     const id = 'x509-ecdsa-with-sha' + bits;
-    identity('ecdsa-with-SHA' + bits, id);
-    identity('1.2.840.10045.4.3.' + (2 + n), id, 'asn1.oid');
+    identity('ecdsa-with-SHA' + bits, id, undefined, 'conditional');
+    identity('1.2.840.10045.4.3.' + (2 + n), id, 'asn1.oid', 'conditional');
   }
   assert.equal(lookup(snapshot, 'RSA-3072').identification, 'unrecognized');
   assert.equal(lookup(snapshot, '1.2.840.10045.4.3.2', 'iana.tls-supported-groups').identification, 'unrecognized');
@@ -37,8 +37,8 @@ test('the five RFC 9846 suite registrations resolve separately from key exchange
     'TLS_AES_128_CCM_SHA256', 'TLS_AES_128_CCM_8_SHA256'];
   for (const [n, name] of names.entries()) {
     const id = name.toLowerCase().replaceAll('_', '-');
-    identity(name, id);
-    identity('0x13,0x0' + (n + 1), id, 'iana.tls-cipher-suites');
+    identity(name, id, undefined, 'conditional');
+    identity('0x13,0x0' + (n + 1), id, 'iana.tls-cipher-suites', 'conditional');
   }
 });
 

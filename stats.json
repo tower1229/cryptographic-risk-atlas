@@ -2,7 +2,7 @@
   "statsVersion": 1,
   "snapshot": {
     "schemaVersion": "0.6.0",
-    "dataRevision": "sha256:10246afad67424f9dac6438e9794c33346d874f7232682b3c516021fb89cf873",
+    "dataRevision": "sha256:8849c863dcf7593b198b112188608cb6712ea714c2ad8095a4ffcc0306b646f6",
     "methodologyRevision": "0.3.2",
     "criteriaRevision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27"
   },
@@ -16,15 +16,15 @@
         "composite": 29
       }
     },
-    "evidenceRecords": 554,
-    "facts": 1638,
+    "evidenceRecords": 555,
+    "facts": 1764,
     "directAssessments": {
-      "total": 333,
+      "total": 470,
       "byStatus": {
-        "weak": 78,
-        "quantum-vulnerable": 115,
-        "quantum-safe": 61,
-        "to-confirm": 79
+        "weak": 93,
+        "quantum-vulnerable": 156,
+        "quantum-safe": 113,
+        "to-confirm": 108
       }
     },
     "projections": 50,
@@ -1711,7 +1711,7 @@
   },
   "validation": {
     "queryScenarios": {
-      "expectation": "curve-applications",
+      "expectation": "protocol-scopes",
       "baselineMatches": true,
       "identityLookups": {
         "cases": 56,

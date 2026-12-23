@@ -21,7 +21,8 @@ test('public projection is deterministic, reference-complete and allowlisted', (
 test('TLS 1.3 suite describes record protection while handshake choices remain open', () => {
   const answer = lookup(release, '0x13,0x01', 'iana.tls-cipher-suites');
   assert.equal(answer.status, 'matched');
-  assert.deepEqual(answer.entities[0].decisions, []);
+  assert.deepEqual(answer.entities[0].decisions.map(d => [d.scope.property, d.applicability]),
+    [['key-search-resistance', 'conditional']]);
   assert.ok(answer.entities[0].notes.some((note) => /handshake/i.test(note.statement)));
   assert.equal(lookup(release, 'TLS_AES_128_GCM_SHA256', 'iana.jose.alg').status, 'unrecognized');
 });
