@@ -1,0 +1,18 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp800-38e-key-sizes
+publisher: National Institute of Standards and Technology
+title: "Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for
+  Confidentiality on Storage Devices"
+url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38e.pdf
+document_id: NIST SP 800-38E
+document_version: January 2010
+locator: §§3–4, storage confidentiality and conformance. Page 3 distinguishes
+  total XTS key sizes from the AES variant names.
+source_published_at: 2010-01
+accessed_at: 2026-12-23T07:44:32.770Z
+reviewed_at: 2026-12-23T07:44:32.770Z
+review_status: reviewed
+specification_status: final
+license_note: Original factual summary and source locator. Consult the publisher
+  for licensing terms.

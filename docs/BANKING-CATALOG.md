@@ -33,6 +33,14 @@ const rows = selected.components.map(link => ({
 - `sources` is a dictionary. Use item and component `sourceIds` and assessment `citations[].source` for links. `definitionFact`, `factIds`, `basis`, `path` and binding IDs are provenance handles into the pinned full snapshot. They are not links to additional catalogue items. Supplemental references have their own URLs and locators. An unversioned registry includes `versionKind: "review-date"`, its `reviewedAt` timestamp and a human-readable review label in `version`. Do not treat that date as the registry revision.
 - The file includes only permitted records and selected fields. Keep search, counts, deep links and recommendations within the file. Reject unknown IDs. Do not enrich the view from arbitrary records in the general Atlas. Source websites are outside the scope of the filter.
 
+### Links to assessed uses
+
+Algorithms with or without direct assessments can have `relatedAssessments`. Each row links to `items[subject].assessments` by `assessmentId`. Show that record's own subject, property, conditions, and sources. The optional `via` identifies the intermediate algorithm variant. For example, AES-GCM can lead through AES-256-GCM to a TLS record about direct key search. This says nothing about the security of GCM as a whole.
+
+These are navigation links. Never copy the target rating to the current algorithm, count the links as new assessments, or infer a deployment. A missing list means no curated links were supplied. The [link builder](../scripts/banking/related-assessments.mjs) can derive the same links from earlier exports containing the corresponding records.
+
+For AES-KW and AES-KWP, an ASN.1 OID can carry `declared.wrappingKeyBits`. Select the corresponding assessment by `scope.when.secret_key_length`. The identifier alone cannot establish an independent uniform key. The length refers to the wrapping key. For XTS, match the individual AES key size and the variant. For HMAC, keep key origin, length and tag requirements visible. See the [algorithm review](reviews/banking-algorithm-scopes.md).
+
 ## Search and selection
 
 The optional [browser search helper](../scripts/banking/search.mjs) accepts the JSON and a query. Results contain the item and the matching field. An exact match has score 0. A short product query such as Go or JCA opens the library or interface. Implementation labels put the algorithm or method first and keep the library accessible. Present all candidates when an unqualified name such as Ed25519 has more than one meaning.
@@ -127,7 +135,7 @@ In TR-34, distinguish the sender signature from recipient transport. Use `scope.
 | open | Only to-confirm questions |
 | scoped | At least one outcome within a particular scope. Other questions may remain open |
 
-Separate the three risk colours from review coverage. Label `navigation` as “Reference only”. On a protocol entity, show the optional `assessmentNote` to explain which specific operation to inspect. A profile without an entity uses its summary and links. Label `open` as “Evidence gap” and `unassessed` as “No review”. Older catalogues can lack these notes. Never interpret a missing record as evidence for any outcome.
+Separate the three risk colours from review coverage. Use a descriptive family, mode, key-size or technology heading for algorithm navigation. Other navigation entries can use “Reference only”. On a protocol entity, show the optional `assessmentNote` to explain which specific operation to inspect. A profile without an entity uses its summary and links. Label `open` as “Evidence gap”. For `unassessed`, show the related use if available, otherwise explain which configuration needs review. Older catalogues can lack these notes. Never interpret a missing record as evidence for any outcome.
 
 `outcomes` lists distinct statuses for the item. Show separate results when they differ. Never rank a parent by its children. Preserve the complete `assessments[].scope`, including protocol, use, property, threat, when, conditions and exceptions where present. A projection has a `decision` and `path`. A to-confirm record carries its question and missing evidence. Keep it visible even if the item also has a rating. No customer observations have been evaluated.
 

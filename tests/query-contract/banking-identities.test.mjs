@@ -15,13 +15,13 @@ function identity(value, expected, namespace, coverage = 'no-decision') {
 }
 
 test('key wrap OIDs and X.509 signatures distinguish wrapping mode and certificate role', () => {
-  identity('AES-KW', 'aes-kw');
-  identity('AES-KWP', 'aes-kwp');
+  identity('AES-KW', 'aes-kw', undefined, 'conditional');
+  identity('AES-KWP', 'aes-kwp', undefined, 'conditional');
   for (const [n, bits] of [128, 192, 256].entries()) {
     const oid = '2.16.840.1.101.3.4.1.';
-    identity(oid + (5 + n * 20), 'aes-kw', 'asn1.oid');
-    identity(oid + (8 + n * 20), 'aes-kwp', 'asn1.oid');
-    identity('id-aes' + bits + '-wrap-pad', 'aes-kwp');
+    identity(oid + (5 + n * 20), 'aes-kw', 'asn1.oid', 'conditional');
+    identity(oid + (8 + n * 20), 'aes-kwp', 'asn1.oid', 'conditional');
+    identity('id-aes' + bits + '-wrap-pad', 'aes-kwp', undefined, 'conditional');
   }
   for (const [n, bits] of [256, 384, 512].entries()) {
     const id = 'x509-ecdsa-with-sha' + bits;
@@ -66,6 +66,6 @@ test('named curves and AES-GCM parameters are separate identities with no implic
   identity('41', 'curve-sm2', 'iana.tls-supported-groups', 'conditional');
   assert.equal(lookup(snapshot, 'alt_bn128').identification, 'unrecognized');
   identity('AES-GCM', 'aes-gcm');
-  identity('2.16.840.1.101.3.4.1.6', 'aes-128-gcm', 'asn1.oid');
-  identity('2.16.840.1.101.3.4.1.26', 'aes-192-gcm', 'asn1.oid');
+  identity('2.16.840.1.101.3.4.1.6', 'aes-128-gcm', 'asn1.oid', 'conditional');
+  identity('2.16.840.1.101.3.4.1.26', 'aes-192-gcm', 'asn1.oid', 'conditional');
 });

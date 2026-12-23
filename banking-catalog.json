@@ -3,11 +3,11 @@
   "audience": "banking",
   "language": "en",
   "snapshot": {
-    "sha256": "9a29d2028c3175555a1df0ac01110085af31c15d326f7a192006a7a3103659eb",
+    "sha256": "6890a9812ee21704453e5850fa2ee2c759afd1f6613e7a81e3fbba3421f08381",
     "schema": "0.6.0",
     "methodology_revision": "0.3.2",
     "criteria_revision": "sha256:a70614c1a1369938b6356a16317e167e8dbbdefa4937b4fbca629a594bbdfe27",
-    "data_revision": "sha256:8849c863dcf7593b198b112188608cb6712ea714c2ad8095a4ffcc0306b646f6"
+    "data_revision": "sha256:507aedabe4a7ff9835378c7c44ed1ade98c3468db41e76789ff6d176637c0e54"
   },
   "dimensions": [
     {
@@ -618,7 +618,8 @@
       "outcomes": [],
       "summary": "In an X.509 SubjectPublicKeyInfo, rsaEncryption identifies an RSA public key without a scheme restriction imposed by the algorithm identifier. The modulus is encoded separately in RSAPublicKey. The certificate signature algorithm and the keyUsage extension have their own fields.",
       "definitionFact": "rsa-public-key-identifier",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Check the scheme, key size and operation separately.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "RSA",
         "rsaEncryption",
@@ -629,6 +630,24 @@
         "inventory.rsa-modulus",
         "RSA-3072",
         "RSA-4096"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "rsa-signatures",
+          "assessmentId": "rsa-short-sig-r16-a"
+        },
+        {
+          "subject": "rsa-signatures",
+          "assessmentId": "rsa-2048-signature-authenticity"
+        },
+        {
+          "subject": "rsa-signatures",
+          "assessmentId": "rsa-long-signature-authenticity"
+        },
+        {
+          "subject": "rsa-key-establishment",
+          "assessmentId": "rsa-sub2048-key-establishment-strength"
+        }
       ]
     },
     "rsa-1024-signature": {
@@ -1930,6 +1949,7 @@
       "assessments": [],
       "outcomes": [],
       "summary": "Selected BLS signature suites in draft 06. The curve name alone cannot identify a signature scheme.",
+      "assessmentNote": "Identify the signature suite and version before selecting a curve.",
       "assessmentState": "navigation",
       "searchTerms": [
         "BLS signatures",
@@ -1987,10 +2007,17 @@
       "outcomes": [],
       "summary": "NIST describes Diffie-Hellman key agreement in finite-field and elliptic-curve groups. The group and protocol identify the concrete operation.",
       "definitionFact": "dh-family",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Look up the negotiated group and protocol.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "Diffie-Hellman",
         "DH"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "ffc-dh-modp-2048",
+          "assessmentId": "ffc-dh-modp-2048-qv"
+        }
       ]
     },
     "ffc-dh-modp-2048": {
@@ -2091,9 +2118,56 @@
       "outcomes": [],
       "summary": "Elliptic-curve Diffie-Hellman is a key-agreement family. The curve, key contributions and protocol determine the instantiated operation.",
       "definitionFact": "ecdh-family",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Look up the curve and the negotiated key agreement.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "ECDH"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "jose-ecdh-es",
+          "assessmentId": "jose-ecdh-es-agreement-decision"
+        },
+        {
+          "subject": "jose-ecdh-es-a128kw",
+          "assessmentId": "jose-ecdh-es-a128kw-agreement-decision"
+        },
+        {
+          "subject": "jose-ecdh-es-a192kw",
+          "assessmentId": "jose-ecdh-es-a192kw-agreement-decision"
+        },
+        {
+          "subject": "jose-ecdh-es-a256kw",
+          "assessmentId": "jose-ecdh-es-a256kw-agreement-decision"
+        },
+        {
+          "subject": "ssh-ecdh-sha2-nistp256",
+          "assessmentId": "ssh-ecdh-sha2-nistp256-selected-ecdh-decision"
+        },
+        {
+          "subject": "ssh-ecdh-sha2-nistp384",
+          "assessmentId": "ssh-ecdh-sha2-nistp384-selected-ecdh-decision"
+        },
+        {
+          "subject": "ssh-ecdh-sha2-nistp521",
+          "assessmentId": "ssh-ecdh-sha2-nistp521-selected-ecdh-decision"
+        },
+        {
+          "subject": "tls-ecdhe-rsa-with-aes-128-gcm-sha256",
+          "assessmentId": "tls-ecdhe-rsa-with-aes-128-gcm-sha256-agreement-decision"
+        },
+        {
+          "subject": "tls-ecdhe-rsa-with-aes-256-gcm-sha384",
+          "assessmentId": "tls-ecdhe-rsa-with-aes-256-gcm-sha384-agreement-decision"
+        },
+        {
+          "subject": "tls-ecdhe-ecdsa-with-aes-128-gcm-sha256",
+          "assessmentId": "tls-ecdhe-ecdsa-with-aes-128-gcm-sha256-agreement-decision"
+        },
+        {
+          "subject": "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384",
+          "assessmentId": "tls-ecdhe-ecdsa-with-aes-256-gcm-sha384-agreement-decision"
+        }
       ]
     },
     "x25519": {
@@ -2426,9 +2500,20 @@
       "outcomes": [],
       "summary": "A 2048-bit RSA modulus corresponds to an estimated 112-bit classical security strength in NIST Table 2. An observed modulus size leaves padding and key use unresolved.",
       "definitionFact": "rsa-2048-strength",
-      "assessmentState": "unassessed",
+      "assessmentNote": "A modulus length does not identify the padding or key use.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "RSA-2048"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "rsa-2048-signature",
+          "assessmentId": "rsa-2048-signature-authenticity@rsa-2048-config-binding"
+        },
+        {
+          "subject": "rsaes-oaep",
+          "assessmentId": "rsaes-oaep-rsa2048-decision"
+        }
       ]
     },
     "rsa-key-establishment": {
@@ -3002,9 +3087,24 @@
       "assessments": [],
       "outcomes": [],
       "summary": "Block cipher family. The suffix identifies the key length in bits.",
+      "assessmentNote": "Choose the AES key size to see its assessment.",
       "assessmentState": "navigation",
       "searchTerms": [
         "AES"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "aes-128",
+          "assessmentId": "aes-128-key-search-resistance-decision"
+        },
+        {
+          "subject": "aes-192",
+          "assessmentId": "aes-192-key-search-resistance-decision"
+        },
+        {
+          "subject": "aes-256",
+          "assessmentId": "aes-256-key-search-resistance-decision"
+        }
       ]
     },
     "aes-128": {
@@ -3246,13 +3346,68 @@
       "outcomes": [],
       "summary": "RFC 5084 defines distinct CMS identifiers for AES-GCM with 128, 192 and 256 bit keys. The generic mode name does not specify a key size or the encoding of parameters.",
       "definitionFact": "aes-gcm-definition",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Choose a key size and check the protocol that uses it.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "AES-GCM",
         "jca.cipher",
         "AES/GCM/NoPadding",
         "pkcs11.mechanism",
         "CKM_AES_GCM"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "aes-128-gcm",
+          "assessmentId": "aes-128-gcm-128-key-search-decision"
+        },
+        {
+          "subject": "tls-aes-128-gcm-sha256",
+          "assessmentId": "tls-aes-128-gcm-sha256-aes-128-decision",
+          "via": "aes-128-gcm"
+        },
+        {
+          "subject": "jose-a128gcm",
+          "assessmentId": "jose-a128gcm-aes-128-decision",
+          "via": "aes-128-gcm"
+        },
+        {
+          "subject": "esp-aes-gcm-16",
+          "assessmentId": "esp-aes-gcm-16-aes-128-decision",
+          "via": "aes-128-gcm"
+        },
+        {
+          "subject": "aes-192-gcm",
+          "assessmentId": "aes-192-gcm-192-key-search-decision"
+        },
+        {
+          "subject": "jose-a192gcm",
+          "assessmentId": "jose-a192gcm-aes-192-decision",
+          "via": "aes-192-gcm"
+        },
+        {
+          "subject": "esp-aes-gcm-16",
+          "assessmentId": "esp-aes-gcm-16-aes-192-decision",
+          "via": "aes-192-gcm"
+        },
+        {
+          "subject": "aes-256-gcm",
+          "assessmentId": "aes-256-gcm-256-key-search-decision"
+        },
+        {
+          "subject": "tls-aes-256-gcm-sha384",
+          "assessmentId": "tls-aes-256-gcm-sha384-aes-256-decision",
+          "via": "aes-256-gcm"
+        },
+        {
+          "subject": "jose-a256gcm",
+          "assessmentId": "jose-a256gcm-aes-256-decision",
+          "via": "aes-256-gcm"
+        },
+        {
+          "subject": "esp-aes-gcm-16",
+          "assessmentId": "esp-aes-gcm-16-aes-256-decision",
+          "via": "aes-256-gcm"
+        }
       ]
     },
     "aes-128-gcm": {
@@ -3304,11 +3459,49 @@
       "sourceIds": [
         "rfc5084-aes256-gcm-identifier"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "aes-128-gcm-128-key-search-decision",
+          "scope": {
+            "entity": "aes-128-gcm",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "content encryption key",
+              "secret_key_length": {
+                "eq": 128,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-128 content encryption key in isolation. This excludes nonce management, tag verification and overall message protection.",
+          "basis": [
+            "aes-128-gcm-128-key-search"
+          ],
+          "citations": [
+            {
+              "source": "rfc5084-aes256-gcm-identifier",
+              "fact": "aes-128-gcm-128-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-128-gcm-128-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "summary": "RFC 5084 assigns id-aes128-GCM to AES-GCM with a 128-bit key. The identifier does not establish runtime parameter values.",
       "definitionFact": "aes-128-gcm-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "AES-128-GCM",
         "id-aes128-GCM",
@@ -3317,6 +3510,20 @@
         "openssl.evp.cipher",
         "asn1.oid",
         "2.16.840.1.101.3.4.1.6"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "tls-aes-128-gcm-sha256",
+          "assessmentId": "tls-aes-128-gcm-sha256-aes-128-decision"
+        },
+        {
+          "subject": "jose-a128gcm",
+          "assessmentId": "jose-a128gcm-aes-128-decision"
+        },
+        {
+          "subject": "esp-aes-gcm-16",
+          "assessmentId": "esp-aes-gcm-16-aes-128-decision"
+        }
       ]
     },
     "aes-192-gcm": {
@@ -3364,17 +3571,65 @@
       "sourceIds": [
         "rfc5084-aes256-gcm-identifier"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "aes-192-gcm-192-key-search-decision",
+          "scope": {
+            "entity": "aes-192-gcm",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "content encryption key",
+              "secret_key_length": {
+                "eq": 192,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-192 content encryption key in isolation. This excludes nonce management, tag verification and overall message protection.",
+          "basis": [
+            "aes-192-gcm-192-key-search"
+          ],
+          "citations": [
+            {
+              "source": "rfc5084-aes256-gcm-identifier",
+              "fact": "aes-192-gcm-192-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-192-gcm-192-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "summary": "RFC 5084 assigns id-aes192-GCM to AES-GCM with a 192-bit key. The identifier does not establish runtime parameter values.",
       "definitionFact": "aes-192-gcm-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "AES-192-GCM",
         "id-aes192-GCM",
         "openssl.evp.cipher",
         "asn1.oid",
         "2.16.840.1.101.3.4.1.26"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "jose-a192gcm",
+          "assessmentId": "jose-a192gcm-aes-192-decision"
+        },
+        {
+          "subject": "esp-aes-gcm-16",
+          "assessmentId": "esp-aes-gcm-16-aes-192-decision"
+        }
       ]
     },
     "aes-256-gcm": {
@@ -3426,12 +3681,50 @@
       "sourceIds": [
         "rfc5084-aes256-gcm-identifier"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "aes-256-gcm-256-key-search-decision",
+          "scope": {
+            "entity": "aes-256-gcm",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "content encryption key",
+              "secret_key_length": {
+                "eq": 256,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-256 content encryption key in isolation. This excludes nonce management, tag verification and overall message protection.",
+          "basis": [
+            "aes-256-gcm-256-key-search"
+          ],
+          "citations": [
+            {
+              "source": "rfc5084-aes256-gcm-identifier",
+              "fact": "aes-256-gcm-256-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-256-gcm-256-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "specificationStatus": "final",
       "summary": "RFC 5084 assigns id-aes256-GCM to AES-GCM with a 256-bit AES key.",
       "definitionFact": "aes-256-gcm-identifier",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "AES-256-GCM",
         "id-aes256-GCM",
@@ -3440,6 +3733,20 @@
         "openssl.evp.cipher",
         "asn1.oid",
         "2.16.840.1.101.3.4.1.46"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "tls-aes-256-gcm-sha384",
+          "assessmentId": "tls-aes-256-gcm-sha384-aes-256-decision"
+        },
+        {
+          "subject": "jose-a256gcm",
+          "assessmentId": "jose-a256gcm-aes-256-decision"
+        },
+        {
+          "subject": "esp-aes-gcm-16",
+          "assessmentId": "esp-aes-gcm-16-aes-256-decision"
+        }
       ]
     },
     "aes-128-ccm": {
@@ -3474,15 +3781,59 @@
       "sourceIds": [
         "rfc5116-aead-aes-128-ccm"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "aes-128-ccm-128-key-search-decision",
+          "scope": {
+            "entity": "aes-128-ccm",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "content encryption key",
+              "secret_key_length": {
+                "eq": 128,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-128 content encryption key in isolation. This excludes the 128-bit authentication tag, nonce handling and overall message protection.",
+          "basis": [
+            "aes-128-ccm-128-key-search"
+          ],
+          "citations": [
+            {
+              "source": "rfc5116-aead-aes-128-ccm",
+              "fact": "aes-128-ccm-128-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-128-ccm-128-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "specificationStatus": "final",
       "summary": "The RFC 5116 AEAD profile uses AES-CCM with a 128-bit key and a 16-byte authentication tag.",
       "definitionFact": "aes-128-ccm-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "AES-128-CCM",
         "AEAD_AES_128_CCM"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "tls-aes-128-ccm-sha256",
+          "assessmentId": "tls-aes-128-ccm-sha256-aes-128-decision"
+        }
       ]
     },
     "aes-128-ccm-8": {
@@ -3517,15 +3868,59 @@
       "sourceIds": [
         "rfc6655-aead-aes-128-ccm-8"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "aes-128-ccm-8-128-key-search-decision",
+          "scope": {
+            "entity": "aes-128-ccm-8",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "content encryption key",
+              "secret_key_length": {
+                "eq": 128,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-128 content encryption key in isolation. This excludes the 64-bit authentication tag, nonce handling and overall message protection.",
+          "basis": [
+            "aes-128-ccm-8-128-key-search"
+          ],
+          "citations": [
+            {
+              "source": "rfc6655-aead-aes-128-ccm-8",
+              "fact": "aes-128-ccm-8-128-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-128-ccm-8-128-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "specificationStatus": "final",
       "summary": "The RFC 6655 AEAD profile uses AES-CCM with a 128-bit key and an 8-byte authentication tag.",
       "definitionFact": "aes-128-ccm-8-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "AES-128-CCM-8",
         "AEAD_AES_128_CCM_8"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "tls-aes-128-ccm-8-sha256",
+          "assessmentId": "tls-aes-128-ccm-8-sha256-aes-128-decision"
+        }
       ]
     },
     "aes-kw": {
@@ -3549,7 +3944,10 @@
           "facts": [
             "aes-kw-128-identifier"
           ],
-          "fieldLabel": "Object identifier (OID)"
+          "fieldLabel": "Object identifier (OID)",
+          "declared": {
+            "wrappingKeyBits": 128
+          }
         },
         {
           "namespace": "asn1.oid",
@@ -3557,7 +3955,10 @@
           "facts": [
             "aes-kw-192-identifier"
           ],
-          "fieldLabel": "Object identifier (OID)"
+          "fieldLabel": "Object identifier (OID)",
+          "declared": {
+            "wrappingKeyBits": 192
+          }
         },
         {
           "namespace": "asn1.oid",
@@ -3565,7 +3966,10 @@
           "facts": [
             "aes-kw-256-identifier"
           ],
-          "fieldLabel": "Object identifier (OID)"
+          "fieldLabel": "Object identifier (OID)",
+          "declared": {
+            "wrappingKeyBits": 256
+          }
         }
       ],
       "components": [
@@ -3619,12 +4023,137 @@
         "nist-sp800-38f-kw-kwp",
         "rfc3394-wrap-identifiers"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "aes-kw-128-key-search-decision",
+          "scope": {
+            "entity": "aes-kw",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "wrapping key",
+              "secret_key_length": {
+                "eq": 128,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-128 wrapping key in isolation. The wrapped key, integrity check and key derivation are outside this assessment.",
+          "basis": [
+            "aes-kw-128-key-search"
+          ],
+          "citations": [
+            {
+              "source": "nist-sp800-38f-kw-kwp",
+              "fact": "aes-kw-128-key-search"
+            },
+            {
+              "source": "rfc3394-wrap-identifiers",
+              "fact": "aes-kw-128-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-kw-128-key-search"
+            }
+          ]
+        },
+        {
+          "id": "aes-kw-192-key-search-decision",
+          "scope": {
+            "entity": "aes-kw",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "wrapping key",
+              "secret_key_length": {
+                "eq": 192,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-192 wrapping key in isolation. The wrapped key, integrity check and key derivation are outside this assessment.",
+          "basis": [
+            "aes-kw-192-key-search"
+          ],
+          "citations": [
+            {
+              "source": "nist-sp800-38f-kw-kwp",
+              "fact": "aes-kw-192-key-search"
+            },
+            {
+              "source": "rfc3394-wrap-identifiers",
+              "fact": "aes-kw-192-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-kw-192-key-search"
+            }
+          ]
+        },
+        {
+          "id": "aes-kw-256-key-search-decision",
+          "scope": {
+            "entity": "aes-kw",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "wrapping key",
+              "secret_key_length": {
+                "eq": 256,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-256 wrapping key in isolation. The wrapped key, integrity check and key derivation are outside this assessment.",
+          "basis": [
+            "aes-kw-256-key-search"
+          ],
+          "citations": [
+            {
+              "source": "nist-sp800-38f-kw-kwp",
+              "fact": "aes-kw-256-key-search"
+            },
+            {
+              "source": "rfc3394-wrap-identifiers",
+              "fact": "aes-kw-256-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-kw-256-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "specificationStatus": "final",
       "summary": "AES Key Wrap protects cryptographic keys. The size in a wrap identifier describes the wrapping key and leaves the wrapped key length unspecified.",
       "definitionFact": "aes-kw-definition",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "aes-kw-128-key-search-decision": "Secret key length = 128 bits",
+        "aes-kw-192-key-search-decision": "Secret key length = 192 bits",
+        "aes-kw-256-key-search-decision": "Secret key length = 256 bits"
+      },
+      "assessmentState": "scoped",
       "searchTerms": [
         "AES-KW",
         "AES-KW · Key wrap",
@@ -3647,6 +4176,20 @@
         "2.16.840.1.101.3.4.1.5",
         "2.16.840.1.101.3.4.1.25",
         "2.16.840.1.101.3.4.1.45"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "jose-a128kw",
+          "assessmentId": "jose-a128kw-aes-128-decision"
+        },
+        {
+          "subject": "jose-a192kw",
+          "assessmentId": "jose-a192kw-aes-192-decision"
+        },
+        {
+          "subject": "jose-a256kw",
+          "assessmentId": "jose-a256kw-aes-256-decision"
+        }
       ]
     },
     "aes-kwp": {
@@ -3670,7 +4213,10 @@
           "facts": [
             "aes-kwp-128-identifier"
           ],
-          "fieldLabel": "Object identifier (OID)"
+          "fieldLabel": "Object identifier (OID)",
+          "declared": {
+            "wrappingKeyBits": 128
+          }
         },
         {
           "namespace": "asn1.oid",
@@ -3678,7 +4224,10 @@
           "facts": [
             "aes-kwp-192-identifier"
           ],
-          "fieldLabel": "Object identifier (OID)"
+          "fieldLabel": "Object identifier (OID)",
+          "declared": {
+            "wrappingKeyBits": 192
+          }
         },
         {
           "namespace": "asn1.oid",
@@ -3686,7 +4235,10 @@
           "facts": [
             "aes-kwp-256-identifier"
           ],
-          "fieldLabel": "Object identifier (OID)"
+          "fieldLabel": "Object identifier (OID)",
+          "declared": {
+            "wrappingKeyBits": 256
+          }
         }
       ],
       "components": [
@@ -3737,12 +4289,137 @@
         "nist-sp800-38f-kw-kwp",
         "rfc5649-padded-wrap-identifiers"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "aes-kwp-128-key-search-decision",
+          "scope": {
+            "entity": "aes-kwp",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "wrapping key",
+              "secret_key_length": {
+                "eq": 128,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-128 wrapping key in isolation. The wrapped key, integrity check and key derivation are outside this assessment.",
+          "basis": [
+            "aes-kwp-128-key-search"
+          ],
+          "citations": [
+            {
+              "source": "nist-sp800-38f-kw-kwp",
+              "fact": "aes-kwp-128-key-search"
+            },
+            {
+              "source": "rfc5649-padded-wrap-identifiers",
+              "fact": "aes-kwp-128-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-kwp-128-key-search"
+            }
+          ]
+        },
+        {
+          "id": "aes-kwp-192-key-search-decision",
+          "scope": {
+            "entity": "aes-kwp",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "wrapping key",
+              "secret_key_length": {
+                "eq": 192,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-192 wrapping key in isolation. The wrapped key, integrity check and key derivation are outside this assessment.",
+          "basis": [
+            "aes-kwp-192-key-search"
+          ],
+          "citations": [
+            {
+              "source": "nist-sp800-38f-kw-kwp",
+              "fact": "aes-kwp-192-key-search"
+            },
+            {
+              "source": "rfc5649-padded-wrap-identifiers",
+              "fact": "aes-kwp-192-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-kwp-192-key-search"
+            }
+          ]
+        },
+        {
+          "id": "aes-kwp-256-key-search-decision",
+          "scope": {
+            "entity": "aes-kwp",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "key_role": "wrapping key",
+              "secret_key_length": {
+                "eq": 256,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-256 wrapping key in isolation. The wrapped key, integrity check and key derivation are outside this assessment.",
+          "basis": [
+            "aes-kwp-256-key-search"
+          ],
+          "citations": [
+            {
+              "source": "nist-sp800-38f-kw-kwp",
+              "fact": "aes-kwp-256-key-search"
+            },
+            {
+              "source": "rfc5649-padded-wrap-identifiers",
+              "fact": "aes-kwp-256-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-kwp-256-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "specificationStatus": "final",
       "summary": "AES Key Wrap with Padding protects cryptographic keys. The size in a wrap identifier describes the wrapping key and leaves the wrapped key length unspecified.",
       "definitionFact": "aes-kwp-definition",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "aes-kwp-128-key-search-decision": "Secret key length = 128 bits",
+        "aes-kwp-192-key-search-decision": "Secret key length = 192 bits",
+        "aes-kwp-256-key-search-decision": "Secret key length = 256 bits"
+      },
+      "assessmentState": "scoped",
       "searchTerms": [
         "AES-KWP",
         "AES-KWP · Key wrap with padding",
@@ -3816,11 +4493,106 @@
         "nist-sp800-38e-xts",
         "openssl-35-xts"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "aes-xts-128-key-search-decision",
+          "scope": {
+            "entity": "aes-xts",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "variant": "AES-128-XTS",
+              "key_role": "data encryption key",
+              "secret_key_length": {
+                "eq": 128,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-128 data encryption key in isolation. Only one AES key is in scope. The second key, combined XTS key material and storage protection are excluded.",
+          "basis": [
+            "aes-xts-128-key-search"
+          ],
+          "citations": [
+            {
+              "source": "nist-sp800-38e-xts",
+              "fact": "aes-xts-128-key-search"
+            },
+            {
+              "source": "openssl-35-xts",
+              "fact": "aes-xts-128-key-search"
+            },
+            {
+              "source": "nist-sp800-38e-key-sizes",
+              "fact": "aes-xts-128-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-xts-128-key-search"
+            }
+          ]
+        },
+        {
+          "id": "aes-xts-256-key-search-decision",
+          "scope": {
+            "entity": "aes-xts",
+            "use": "symmetric-encryption",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "variant": "AES-256-XTS",
+              "key_role": "data encryption key",
+              "secret_key_length": {
+                "eq": 256,
+                "unit": "bits"
+              },
+              "key_search_model": "uniform key in isolation"
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "NIST IR 8547 Table 6 covers direct search for the uniform AES-256 data encryption key in isolation. Only one AES key is in scope. The second key, combined XTS key material and storage protection are excluded.",
+          "basis": [
+            "aes-xts-256-key-search"
+          ],
+          "citations": [
+            {
+              "source": "nist-sp800-38e-xts",
+              "fact": "aes-xts-256-key-search"
+            },
+            {
+              "source": "openssl-35-xts",
+              "fact": "aes-xts-256-key-search"
+            },
+            {
+              "source": "nist-sp800-38e-key-sizes",
+              "fact": "aes-xts-256-key-search"
+            },
+            {
+              "source": "nist-ir8547-symmetric-strengths",
+              "fact": "aes-xts-256-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "summary": "XTS-AES is a mode for data confidentiality on storage devices. The mode does not authenticate data or its source. OpenSSL exposes AES-128-XTS and AES-256-XTS separately.",
       "definitionFact": "aes-xts-definition",
-      "assessmentState": "unassessed",
+      "scenarioLabels": {
+        "aes-xts-128-key-search-decision": "AES-128-XTS",
+        "aes-xts-256-key-search-decision": "AES-256-XTS"
+      },
+      "assessmentState": "scoped",
       "searchTerms": [
         "AES-XTS",
         "XTS-AES",
@@ -3958,8 +4730,8 @@
       "assessments": [],
       "outcomes": [],
       "specificationStatus": "final",
-      "summary": "RFC 8439 combines the ChaCha20 stream cipher with Poly1305 for authenticated encryption with associated data.",
-      "definitionFact": "chacha20-poly1305-definition",
+      "summary": "RFC 8439 defines AEAD_CHACHA20_POLY1305 with a 256-bit key, a 96-bit nonce unique per key and a 128-bit authentication tag. A protocol must specify how it forms the nonce.",
+      "definitionFact": "chacha20-poly1305-profile-inputs",
       "assessmentState": "unassessed",
       "searchTerms": [
         "ChaCha20-Poly1305",
@@ -3968,6 +4740,12 @@
         "BCRYPT_CHACHA20_POLY1305_ALGORITHM",
         "boringssl.symbol",
         "EVP_aead_chacha20_poly1305"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "tls-chacha20-poly1305-sha256",
+          "assessmentId": "tls-chacha20-poly1305-sha256-open"
+        }
       ]
     },
     "des-single": {
@@ -4807,6 +5585,7 @@
         "jose-rsa-oaep-256",
         "xmldsig-rsa-sha256",
         "xmldsig-ecdsa-sha256",
+        "hmac-sha256",
         "go",
         "bc",
         "cng"
@@ -5601,6 +6380,7 @@
         "pbes2",
         "pbmac1",
         "spake2plus",
+        "hmac-sha256",
         "hmac-sha384",
         "hmac-sha512"
       ],
@@ -5678,7 +6458,32 @@
         "id-hmacWithSHA256"
       ],
       "identifiers": [],
-      "components": [],
+      "components": [
+        {
+          "target": "hmac",
+          "role": "MAC construction",
+          "selection": "fixed",
+          "factIds": [
+            "hmac-sha256-variant"
+          ],
+          "sourceIds": [
+            "rfc4231-hmac-sha256-identifier"
+          ],
+          "origin": "catalogue"
+        },
+        {
+          "target": "sha-256",
+          "role": "Underlying hash",
+          "selection": "fixed",
+          "factIds": [
+            "hmac-sha256-variant"
+          ],
+          "sourceIds": [
+            "rfc4231-hmac-sha256-identifier"
+          ],
+          "origin": "catalogue"
+        }
+      ],
       "usedBy": [
         "jose-a128cbc-hs256",
         "jose-hs256",
@@ -5690,12 +6495,65 @@
       "sourceIds": [
         "rfc4231-hmac-sha256-identifier"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "hmac-sha256-256-key-search-decision",
+          "scope": {
+            "entity": "hmac-sha256",
+            "use": "message-authentication-code",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "secret_key_origin": "independent uniform secret",
+              "secret_key_length": {
+                "eq": 256,
+                "unit": "bits"
+              },
+              "mac_tag_length": {
+                "eq": 256,
+                "unit": "bits"
+              }
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "The NIST symmetric primitive baseline applies only to direct search for the independent 256-bit HMAC key with a full tag. This excludes tag forgery, truncated tags and password-derived keys.",
+          "basis": [
+            "hmac-sha256-256-key-search"
+          ],
+          "citations": [
+            {
+              "source": "rfc4231-hmac-sha256-identifier",
+              "fact": "hmac-sha256-256-key-search"
+            },
+            {
+              "source": "nist-approved-hmac-mac",
+              "fact": "hmac-sha256-256-key-search"
+            },
+            {
+              "source": "nist-sp80057-hash-based-strengths",
+              "fact": "hmac-sha256-256-key-search"
+            },
+            {
+              "source": "nist-sp800107-hash-mac-strength",
+              "fact": "hmac-sha256-256-key-search"
+            },
+            {
+              "source": "nist-ir8547-approved-symmetric-floor",
+              "fact": "hmac-sha256-256-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "specificationStatus": "final",
       "summary": "RFC 4231 defines HMAC-SHA-256 as HMAC with SHA-256 and names it id-hmacWithSHA256 in ASN.1. The secret-key length and whether the tag is truncated depend on the caller or protocol.",
       "definitionFact": "hmac-sha256-variant",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "HMAC-SHA-256",
         "id-hmacWithSHA256",
@@ -5703,6 +6561,16 @@
         "HmacSHA256",
         "pkcs11.mechanism",
         "CKM_SHA256_HMAC"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "hmac",
+          "assessmentId": "hmac-sha256-full-tag-decision"
+        },
+        {
+          "subject": "jose-hs256",
+          "assessmentId": "jose-hs256-mac-key-decision"
+        }
       ]
     },
     "hmac-sha384": {
@@ -5754,11 +6622,64 @@
       "sourceIds": [
         "rfc7518-hmac-sha2"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "hmac-sha384-384-key-search-decision",
+          "scope": {
+            "entity": "hmac-sha384",
+            "use": "message-authentication-code",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "secret_key_origin": "independent uniform secret",
+              "secret_key_length": {
+                "eq": 384,
+                "unit": "bits"
+              },
+              "mac_tag_length": {
+                "eq": 384,
+                "unit": "bits"
+              }
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "The NIST symmetric primitive baseline applies only to direct search for the independent 384-bit HMAC key with a full tag. This excludes tag forgery, truncated tags and password-derived keys.",
+          "basis": [
+            "hmac-sha384-384-key-search"
+          ],
+          "citations": [
+            {
+              "source": "rfc7518-hmac-sha2",
+              "fact": "hmac-sha384-384-key-search"
+            },
+            {
+              "source": "nist-approved-hmac-mac",
+              "fact": "hmac-sha384-384-key-search"
+            },
+            {
+              "source": "nist-sp80057-hash-based-strengths",
+              "fact": "hmac-sha384-384-key-search"
+            },
+            {
+              "source": "nist-sp800107-hash-mac-strength",
+              "fact": "hmac-sha384-384-key-search"
+            },
+            {
+              "source": "nist-ir8547-approved-symmetric-floor",
+              "fact": "hmac-sha384-384-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "summary": "HMAC with SHA-384 is the message authentication construction used by HS384 in JWS. Its name does not establish the key length or how a protocol uses its output.",
       "definitionFact": "hmac-sha384-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "HMAC-SHA-384",
         "HMAC-SHA384",
@@ -5767,6 +6688,12 @@
         "HmacSHA384",
         "pkcs11.mechanism",
         "CKM_SHA384_HMAC"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "jose-hs384",
+          "assessmentId": "jose-hs384-mac-key-decision"
+        }
       ]
     },
     "hmac-sha512": {
@@ -5818,11 +6745,64 @@
       "sourceIds": [
         "rfc7518-hmac-sha2"
       ],
-      "assessments": [],
-      "outcomes": [],
+      "assessments": [
+        {
+          "id": "hmac-sha512-512-key-search-decision",
+          "scope": {
+            "entity": "hmac-sha512",
+            "use": "message-authentication-code",
+            "property": "key-search-resistance",
+            "threat": "An adversary with quantum computing capabilities.",
+            "when": {
+              "secret_key_origin": "independent uniform secret",
+              "secret_key_length": {
+                "eq": 512,
+                "unit": "bits"
+              },
+              "mac_tag_length": {
+                "eq": 512,
+                "unit": "bits"
+              }
+            }
+          },
+          "status": "quantum-safe",
+          "criteria": [
+            "M-QS-001"
+          ],
+          "reason": "The NIST symmetric primitive baseline applies only to direct search for the independent 512-bit HMAC key with a full tag. This excludes tag forgery, truncated tags and password-derived keys.",
+          "basis": [
+            "hmac-sha512-512-key-search"
+          ],
+          "citations": [
+            {
+              "source": "rfc7518-hmac-sha2",
+              "fact": "hmac-sha512-512-key-search"
+            },
+            {
+              "source": "nist-approved-hmac-mac",
+              "fact": "hmac-sha512-512-key-search"
+            },
+            {
+              "source": "nist-sp80057-hash-based-strengths",
+              "fact": "hmac-sha512-512-key-search"
+            },
+            {
+              "source": "nist-sp800107-hash-mac-strength",
+              "fact": "hmac-sha512-512-key-search"
+            },
+            {
+              "source": "nist-ir8547-approved-symmetric-floor",
+              "fact": "hmac-sha512-512-key-search"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "quantum-safe"
+      ],
       "summary": "HMAC with SHA-512 is the message authentication construction used by HS512 in JWS. Its name does not establish the key length or how a protocol uses its output.",
       "definitionFact": "hmac-sha512-definition",
-      "assessmentState": "unassessed",
+      "assessmentState": "scoped",
       "searchTerms": [
         "HMAC-SHA-512",
         "HMAC-SHA512",
@@ -5831,6 +6811,12 @@
         "HmacSHA512",
         "pkcs11.mechanism",
         "CKM_SHA512_HMAC"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "jose-hs512",
+          "assessmentId": "jose-hs512-mac-key-decision"
+        }
       ]
     },
     "cmac": {
@@ -6015,7 +7001,8 @@
       "outcomes": [],
       "summary": "Poseidon is a hash function designed to work with prime field elements in proof systems. The name alone does not identify the field or parameter set.",
       "definitionFact": "poseidon-definition",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Identify the field, parameter set and hash function use.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "Poseidon"
       ]
@@ -7087,11 +8074,17 @@
       ],
       "assessments": [],
       "outcomes": [],
-      "summary": "Argon2id is one variant of Argon2. A password hashing configuration also needs memory cost, passes, parallelism and output length. The variant name does not identify a parameter profile.",
-      "definitionFact": "argon2id-definition",
+      "summary": "RFC 9106’s second recommended Argon2id profile uses 64 MiB, three passes, four lanes, a 128-bit salt and a 256-bit output. A variant name alone does not select this profile.",
+      "definitionFact": "argon2id-profile-inputs",
       "assessmentState": "unassessed",
       "searchTerms": [
         "Argon2id"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "argon2",
+          "assessmentId": "argon2-argon2id-64mib-verifier-review"
+        }
       ]
     },
     "scrypt": {
@@ -7687,12 +8680,13 @@
         "ecies"
       ],
       "sourceIds": [
+        "sec1-v2-x963-kdf",
         "openssl35-x963-kdf-definition"
       ],
       "assessments": [],
       "outcomes": [],
-      "summary": "OpenSSL 3.5 exposes X963KDF for ANSI X9.63. The implementation accepts a digest, a shared secret and shared information for key derivation.",
-      "definitionFact": "ansi-kdf-definition",
+      "summary": "SEC 1 specifies the ANSI X9.63 KDF with a chosen hash, shared secret Z, requested output length in octets and optional SharedInfo. The KDF name alone leaves the key agreement and secret origin unspecified.",
+      "definitionFact": "ansi-x963-kdf-profile-inputs",
       "assessmentState": "unassessed",
       "searchTerms": [
         "ANSI X9.63 KDF",
@@ -8020,6 +9014,7 @@
       "assessments": [],
       "outcomes": [],
       "summary": "Browse proof systems, a commitment scheme and a hash used in proof circuits. Each implementation has its own parameters.",
+      "assessmentNote": "Choose a proof system or component to inspect its specific use.",
       "assessmentState": "navigation",
       "searchTerms": [
         "Zero-knowledge proofs",
@@ -8301,7 +9296,8 @@
       "outcomes": [],
       "summary": "PLONK is a zero-knowledge proof system. The gnark v0.13.0 implementation uses KZG reference strings in its setup interface. Other implementations can make different choices.",
       "definitionFact": "plonk-definition",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Check the implementation, commitment scheme and parameters.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "PLONK",
         "go.package",
@@ -8331,7 +9327,8 @@
       "outcomes": [],
       "summary": "The zero-knowledge STARK family uses a transparent setup. A generic STARK label alone does not demonstrate that zero knowledge is enabled in a given construction.",
       "definitionFact": "zk-stark-definition",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Check the proof system parameters and whether zero knowledge is enabled.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "zk-STARK",
         "zkSTARK",
@@ -8359,7 +9356,8 @@
       "outcomes": [],
       "summary": "Bulletproofs can express a range proof about a committed value without disclosing the value. The range, commitment and implementation need to be identified separately.",
       "definitionFact": "bulletproofs-definition",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Identify the statement, commitment and range used by the implementation.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "Bulletproofs"
       ]
@@ -8423,12 +9421,27 @@
       "specificationStatus": "final",
       "summary": "FIPS 203 specifies three parameter sets for the ML-KEM family.",
       "definitionFact": "ml-kem-parameter-set-domain",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Select a parameter set for key establishment.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "ML-KEM",
         "go.package",
         "crypto/mlkem",
         "FIPS 203"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "ml-kem-512",
+          "assessmentId": "ml-kem-512-qs"
+        },
+        {
+          "subject": "ml-kem-768",
+          "assessmentId": "ml-kem-768-qs"
+        },
+        {
+          "subject": "ml-kem-1024",
+          "assessmentId": "ml-kem-1024-qs"
+        }
       ]
     },
     "ml-kem-512": {
@@ -8785,10 +9798,25 @@
       "outcomes": [],
       "summary": "The standard defines the listed parameter sets for ML-DSA.",
       "definitionFact": "ml-dsa-parameter-domain",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Select a parameter set for signing.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "ML-DSA",
         "FIPS 204"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "ml-dsa-44",
+          "assessmentId": "ml-dsa-44-qs"
+        },
+        {
+          "subject": "ml-dsa-65",
+          "assessmentId": "ml-dsa-65-qs"
+        },
+        {
+          "subject": "ml-dsa-87",
+          "assessmentId": "ml-dsa-87-qs"
+        }
       ]
     },
     "ml-dsa-44": {
@@ -9246,10 +10274,61 @@
       "outcomes": [],
       "summary": "The standard defines the listed parameter sets for SLH-DSA.",
       "definitionFact": "slh-dsa-parameter-domain",
-      "assessmentState": "unassessed",
+      "assessmentNote": "Select a parameter set for signing.",
+      "assessmentState": "navigation",
       "searchTerms": [
         "SLH-DSA",
         "FIPS 205"
+      ],
+      "relatedAssessments": [
+        {
+          "subject": "slh-dsa-sha2-128s",
+          "assessmentId": "slh-dsa-sha2-128s-qs"
+        },
+        {
+          "subject": "slh-dsa-sha2-128f",
+          "assessmentId": "slh-dsa-sha2-128f-qs"
+        },
+        {
+          "subject": "slh-dsa-sha2-192s",
+          "assessmentId": "slh-dsa-sha2-192s-qs"
+        },
+        {
+          "subject": "slh-dsa-sha2-192f",
+          "assessmentId": "slh-dsa-sha2-192f-qs"
+        },
+        {
+          "subject": "slh-dsa-sha2-256s",
+          "assessmentId": "slh-dsa-sha2-256s-qs"
+        },
+        {
+          "subject": "slh-dsa-sha2-256f",
+          "assessmentId": "slh-dsa-sha2-256f-qs"
+        },
+        {
+          "subject": "slh-dsa-shake-128s",
+          "assessmentId": "slh-dsa-shake-128s-qs"
+        },
+        {
+          "subject": "slh-dsa-shake-128f",
+          "assessmentId": "slh-dsa-shake-128f-qs"
+        },
+        {
+          "subject": "slh-dsa-shake-192s",
+          "assessmentId": "slh-dsa-shake-192s-qs"
+        },
+        {
+          "subject": "slh-dsa-shake-192f",
+          "assessmentId": "slh-dsa-shake-192f-qs"
+        },
+        {
+          "subject": "slh-dsa-shake-256s",
+          "assessmentId": "slh-dsa-shake-256s-qs"
+        },
+        {
+          "subject": "slh-dsa-shake-256f",
+          "assessmentId": "slh-dsa-shake-256f-qs"
+        }
       ]
     },
     "slh-dsa-sha2-128s": {
@@ -44282,6 +45361,13 @@
       "version": "3.5",
       "locator": "Algorithm Names, AES-128-XTS and AES-256-XTS. See the XTS section on data units."
     },
+    "nist-sp800-38e-key-sizes": {
+      "publisher": "National Institute of Standards and Technology",
+      "title": "Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38e.pdf",
+      "version": "January 2010",
+      "locator": "§§3–4, storage confidentiality and conformance. Page 3 distinguishes total XTS key sizes from the AES variant names."
+    },
     "rfc8439-chacha20-definition": {
       "publisher": "RFC Editor",
       "title": "ChaCha20 and Poly1305 for IETF Protocols",
@@ -44661,6 +45747,13 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf",
       "version": "SP 800-90A Rev. 1",
       "locator": "§10.1.2 HMAC_DRBG, instantiation, reseeding and generation"
+    },
+    "sec1-v2-x963-kdf": {
+      "publisher": "Certicom Research",
+      "title": "SEC 1: Elliptic Curve Cryptography",
+      "url": "https://www.secg.org/sec1-v2.pdf",
+      "version": "Version 2.0",
+      "locator": "§§3.6 and 3.6.1, hash selection, shared secret Z, requested length in octets and optional SharedInfo."
     },
     "openssl35-x963-kdf-definition": {
       "publisher": "OpenSSL Project",

@@ -5,8 +5,8 @@ name: AES-128-CCM
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T05:01:17.835Z
-  reviewer: Codex source and identity review, second pass by the same agent
+  reviewed_at: 2026-12-23T07:44:32.770Z
+  reviewer: Codex, algorithm source and scope review
 specification_status: final
 identifiers: []
 synonyms:
@@ -19,4 +19,36 @@ facts:
     statement: The RFC 5116 AEAD profile uses AES-CCM with a 128-bit key and a 16-byte authentication tag.
     evidence:
       - rfc5116-aead-aes-128-ccm
-decisions: []
+  - id: aes-128-ccm-128-key-search
+    scope:
+      entity: aes-128-ccm
+      use: symmetric-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: content encryption key
+        secret_key_length:
+          eq: 128
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: AES-128-CCM uses AES-128 for the content encryption key in this configuration. NIST IR 8547
+      Table 6 covers the individual AES key in isolation.
+    evidence:
+      - rfc5116-aead-aes-128-ccm
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 1
+        unit: category
+decisions:
+  - id: aes-128-ccm-128-key-search-decision
+    scope:
+      from: aes-128-ccm-128-key-search
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST IR 8547 Table 6 covers direct search for the uniform AES-128 content encryption key in
+      isolation. This excludes the 128-bit authentication tag, nonce handling and overall message
+      protection.

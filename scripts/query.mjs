@@ -284,6 +284,18 @@ function fixedSpecificationChecks(entity, { evidence }, observations) {
     applicability: 'matched', result: !exact(value) ? 'invalid' : value.eq === expected.eq ? 'consistent' : 'conflict' }];
 }
 
+// A wrap OID or ASN.1 name specifies only the wrapping key size. Preserve caller
+// observations for conflict reporting. A generic mode name implies no size.
+function wrappingKeyFact(entity, identifiers, via, value, facts) {
+  if (!['aes-kw', 'aes-kwp'].includes(entity.id)) return;
+  const ids = identifiers.flatMap(i => i.facts);
+  if (via === 'synonym') {
+    const alias = /^id-aes(128|192|256)-wrap(-pad)?$/i.exec(value);
+    if (alias && Boolean(alias[2]) === (entity.id === 'aes-kwp')) ids.push(entity.id + '-' + alias[1] + '-identifier');
+  }
+  if (ids.length === 1) return facts.get(ids[0]);
+}
+
 const preventsDecision = (check) => ['invalid', 'conflict', 'unverified'].includes(check.result);
 
 // One-hop navigation only. An incoming component link describes the containing
@@ -353,6 +365,19 @@ export function lookup(release, value, namespace, view = 'full', observations = 
     if (view !== 'policy') {
       result.parameter_checks = candidates.length === 1 && identification !== 'restricted' ?
         parameterChecks(entity, maps, observed, inferred, !selection && !selectionFailure ? reportCheck : undefined) : [];
+      const wrap = wrappingKeyFact(entity, matchedIdentifiers, via, value, maps.facts);
+      if (wrap?.values?.secret_key_length) {
+        const parameter = 'secret_key_length', expected = wrap.values[parameter];
+        const supplied = observed.when?.[parameter];
+        if (supplied === undefined) {
+          observed.when = { ...observed.when, [parameter]: expected };
+          result.identification.fixed = { [parameter]: { value: expected, fact: wrap.id } };
+        } else {
+          result.parameter_checks.push({ entity: id, parameter, value: supplied, expected, unit: 'bits',
+            fact: wrap.id, evidence: wrap.evidence, applicability: 'matched',
+            result: isDeepStrictEqual(supplied, expected) ? 'consistent' : 'conflict' });
+        }
+      }
       result.parameter_checks.forEach(({ fact, specialization, facts: candidates = [] }) =>
         select([fact, specialization, ...candidates].filter(Boolean)));
       if (selection) {

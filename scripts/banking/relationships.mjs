@@ -255,6 +255,8 @@ export function relationships(entities) {
   for (const bits of [128, 256]) add('aes-xts', 'option', 'AES component key size', 'aes-' + bits,
     'aes-xts-definition', 'OpenSSL AES-' + bits + '-XTS · per AES key');
   add('argon2id', 'reference', 'Password hashing family', 'argon2', 'argon2id-definition');
+  add('hmac-sha256', 'fixed', 'MAC construction', 'hmac', 'hmac-sha256-variant');
+  add('hmac-sha256', 'fixed', 'Underlying hash', 'sha-256', 'hmac-sha256-variant');
   for (const bits of [384, 512]) {
     const id = 'hmac-sha' + bits;
     add(id, 'fixed', 'MAC construction', 'hmac', id + '-definition');

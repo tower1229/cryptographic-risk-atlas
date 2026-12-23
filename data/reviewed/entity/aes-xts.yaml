@@ -17,7 +17,77 @@ facts:
     evidence:
       - nist-sp800-38e-xts
       - openssl-35-xts
-decisions: []
+  - id: aes-xts-128-key-search
+    scope:
+      entity: aes-xts
+      use: symmetric-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        variant: AES-128-XTS
+        key_role: data encryption key
+        secret_key_length:
+          eq: 128
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: AES-XTS uses AES-128 for the data encryption key in this configuration. NIST IR 8547 Table 6
+      covers the individual AES key in isolation.
+    evidence:
+      - nist-sp800-38e-xts
+      - openssl-35-xts
+      - nist-sp800-38e-key-sizes
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 1
+        unit: category
+  - id: aes-xts-256-key-search
+    scope:
+      entity: aes-xts
+      use: symmetric-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        variant: AES-256-XTS
+        key_role: data encryption key
+        secret_key_length:
+          eq: 256
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: AES-XTS uses AES-256 for the data encryption key in this configuration. NIST IR 8547 Table 6
+      covers the individual AES key in isolation.
+    evidence:
+      - nist-sp800-38e-xts
+      - openssl-35-xts
+      - nist-sp800-38e-key-sizes
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 5
+        unit: category
+decisions:
+  - id: aes-xts-128-key-search-decision
+    scope:
+      from: aes-xts-128-key-search
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST IR 8547 Table 6 covers direct search for the uniform AES-128 data encryption key in
+      isolation. Only one AES key is in scope. The second key, combined XTS key material and storage
+      protection are excluded.
+  - id: aes-xts-256-key-search-decision
+    scope:
+      from: aes-xts-256-key-search
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST IR 8547 Table 6 covers direct search for the uniform AES-256 data encryption key in
+      isolation. Only one AES key is in scope. The second key, combined XTS key material and storage
+      protection are excluded.
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-23T07:44:32.770Z
+  reviewer: Codex, algorithm source and scope review

@@ -5,8 +5,8 @@ name: AES-KWP
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T05:01:17.835Z
-  reviewer: Codex source and identity review, second pass by the same agent
+  reviewed_at: 2026-12-23T07:44:32.770Z
+  reviewer: Codex, algorithm source and scope review
 specification_status: final
 identifiers:
   - namespace: asn1.oid
@@ -37,6 +37,8 @@ facts:
       - nist-sp800-38f-kw-kwp
       - rfc5649-padded-wrap-identifiers
   - id: aes-kwp-128-identifier
+    values:
+      secret_key_length: {eq: 128, unit: bits}
     scope:
       entity: aes-kwp
     statement: id-aes128-wrap-pad (2.16.840.1.101.3.4.1.8) identifies AES Key Wrap with Padding with a 128-bit
@@ -44,6 +46,8 @@ facts:
     evidence:
       - rfc5649-padded-wrap-identifiers
   - id: aes-kwp-192-identifier
+    values:
+      secret_key_length: {eq: 192, unit: bits}
     scope:
       entity: aes-kwp
     statement: id-aes192-wrap-pad (2.16.840.1.101.3.4.1.28) identifies AES Key Wrap with Padding with a 192-bit
@@ -51,10 +55,108 @@ facts:
     evidence:
       - rfc5649-padded-wrap-identifiers
   - id: aes-kwp-256-identifier
+    values:
+      secret_key_length: {eq: 256, unit: bits}
     scope:
       entity: aes-kwp
     statement: id-aes256-wrap-pad (2.16.840.1.101.3.4.1.48) identifies AES Key Wrap with Padding with a 256-bit
       key-encryption key.
     evidence:
       - rfc5649-padded-wrap-identifiers
-decisions: []
+  - id: aes-kwp-128-key-search
+    scope:
+      entity: aes-kwp
+      use: symmetric-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: wrapping key
+        secret_key_length:
+          eq: 128
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: AES-KWP uses AES-128 for the wrapping key in this configuration. NIST IR 8547 Table 6 covers
+      the individual AES key in isolation.
+    evidence:
+      - nist-sp800-38f-kw-kwp
+      - rfc5649-padded-wrap-identifiers
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 1
+        unit: category
+  - id: aes-kwp-192-key-search
+    scope:
+      entity: aes-kwp
+      use: symmetric-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: wrapping key
+        secret_key_length:
+          eq: 192
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: AES-KWP uses AES-192 for the wrapping key in this configuration. NIST IR 8547 Table 6 covers
+      the individual AES key in isolation.
+    evidence:
+      - nist-sp800-38f-kw-kwp
+      - rfc5649-padded-wrap-identifiers
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 3
+        unit: category
+  - id: aes-kwp-256-key-search
+    scope:
+      entity: aes-kwp
+      use: symmetric-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: wrapping key
+        secret_key_length:
+          eq: 256
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: AES-KWP uses AES-256 for the wrapping key in this configuration. NIST IR 8547 Table 6 covers
+      the individual AES key in isolation.
+    evidence:
+      - nist-sp800-38f-kw-kwp
+      - rfc5649-padded-wrap-identifiers
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 5
+        unit: category
+decisions:
+  - id: aes-kwp-128-key-search-decision
+    scope:
+      from: aes-kwp-128-key-search
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST IR 8547 Table 6 covers direct search for the uniform AES-128 wrapping key in isolation. The
+      wrapped key, integrity check and key derivation are outside this assessment.
+  - id: aes-kwp-192-key-search-decision
+    scope:
+      from: aes-kwp-192-key-search
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST IR 8547 Table 6 covers direct search for the uniform AES-192 wrapping key in isolation. The
+      wrapped key, integrity check and key derivation are outside this assessment.
+  - id: aes-kwp-256-key-search-decision
+    scope:
+      from: aes-kwp-256-key-search
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST IR 8547 Table 6 covers direct search for the uniform AES-256 wrapping key in isolation. The
+      wrapped key, integrity check and key derivation are outside this assessment.

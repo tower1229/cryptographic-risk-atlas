@@ -5,8 +5,8 @@ name: ChaCha20-Poly1305
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T05:01:17.835Z
-  reviewer: Codex source and identity review, second pass by the same agent
+  reviewed_at: 2026-12-23T07:44:32.770Z
+  reviewer: Codex, algorithm source and scope review
 specification_status: final
 identifiers: []
 synonyms:
@@ -18,6 +18,14 @@ facts:
     kind: definition
     statement: RFC 8439 combines the ChaCha20 stream cipher with Poly1305 for authenticated encryption with
       associated data.
+    evidence:
+      - rfc8439-aead-chacha20-poly1305
+  - id: chacha20-poly1305-profile-inputs
+    scope:
+      entity: chacha20-poly1305
+    kind: definition
+    statement: RFC 8439 defines AEAD_CHACHA20_POLY1305 with a 256-bit key, a 96-bit nonce unique per key and
+      a 128-bit authentication tag. A protocol must specify how it forms the nonce.
     evidence:
       - rfc8439-aead-chacha20-poly1305
 decisions: []

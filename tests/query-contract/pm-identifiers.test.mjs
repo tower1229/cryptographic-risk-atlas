@@ -139,7 +139,11 @@ test('HS256 fixes the JWS MAC profile without filling in the observed key length
   const hmac = identified(query('HMAC-SHA256', undefined, observations), 'hmac-sha256', 'rfc4231-hmac-sha256-identifier');
   assert.equal(hmac.bindings[0].reuse, false);
   assert.deepEqual(Object.keys(hmac.bindings[0].parameters), ['hash_algorithm']);
-  assert.deepEqual(hmac.decisions, []);
+  assert.equal(hmac.decision_coverage, 'conditional');
+  assert.deepEqual(hmac.decisions.map(d => d.scope.entity), ['hmac-sha256']);
+  for (const parameter of ['secret_key_origin', 'secret_key_length', 'mac_tag_length']) {
+    assert.ok(hmac.decisions[0].applicability_details.requirements.some(r => r.parameter === parameter));
+  }
 });
 
 test('Kyber768 is selected from its submission family without borrowing ML-KEM decisions', () => {

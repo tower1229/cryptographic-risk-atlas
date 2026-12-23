@@ -14,7 +14,15 @@ facts:
       passes, parallelism and output length. The variant name does not identify a parameter profile.
     evidence:
       - rfc9106-argon2-definition
+  - id: argon2id-profile-inputs
+    scope:
+      entity: argon2id
+    kind: definition
+    statement: RFC 9106’s second recommended Argon2id profile uses 64 MiB, three passes, four lanes, a
+      128-bit salt and a 256-bit output. A variant name alone does not select this profile.
+    evidence:
+      - rfc9106-argon2-definition
 decisions: []
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-23T07:44:32.770Z
+  reviewer: Codex, algorithm source and scope review

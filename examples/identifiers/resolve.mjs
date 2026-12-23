@@ -259,7 +259,12 @@ export function resolveIdentifier(snapshot, input) {
   if (factIds) {
     const facts = snapshot.entities.find((e) => e.id === entityId).facts;
     if (!factIds.every(id => facts.some(f => f.id === id))) return { ...result, status: 'unrecognized' };
-    const refs = facts.filter((f) => factIds.includes(f.id)).flatMap((f) => f.evidence);
+    const selected = facts.filter(f => factIds.includes(f.id));
+    if (input.namespace === 'asn1.oid' && ['aes-kw', 'aes-kwp'].includes(entityId) && selected.length === 1) {
+      const length = selected[0].values?.secret_key_length;
+      if (length?.unit === 'bits' && [128, 192, 256].includes(length.eq)) result.declared.wrappingKeyBits = length.eq;
+    }
+    const refs = selected.flatMap(f => f.evidence);
     if (!refs.length) return { ...result, status: 'unrecognized' };
     result.sources.push(...snapshot.evidence.filter((e) => refs.includes(e.id)).map((e) => e.url));
     result.factIds = factIds;

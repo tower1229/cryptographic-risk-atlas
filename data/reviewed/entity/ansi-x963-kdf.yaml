@@ -5,8 +5,8 @@ name: ANSI X9.63 KDF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T05:00:58.387Z
-  reviewer: Codex primary-source and scope review
+  reviewed_at: 2026-12-23T07:44:32.770Z
+  reviewer: Codex, algorithm source and scope review
 identifiers: []
 synonyms: [ANSI X9.63, X963KDF, X9.63 KDF]
 facts:
@@ -34,4 +34,13 @@ facts:
       target: ansi-kdf
       reuse: false
       role: ANSI X9.63 derivation
+  - id: ansi-x963-kdf-profile-inputs
+    scope:
+      entity: ansi-x963-kdf
+    kind: definition
+    statement: SEC 1 specifies the ANSI X9.63 KDF with a chosen hash, shared secret Z, requested output
+      length in octets and optional SharedInfo. The KDF name alone leaves the key agreement and secret
+      origin unspecified.
+    evidence:
+      - sec1-v2-x963-kdf
 decisions: []

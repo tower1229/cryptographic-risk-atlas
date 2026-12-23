@@ -5,8 +5,8 @@ name: HMAC-SHA-256
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-16T04:56:20Z
-  reviewer: Codex primary-source review
+  reviewed_at: 2026-12-23T08:00:27.170Z
+  reviewer: Codex, algorithm source and scope review
 specification_status: final
 identifiers: []
 synonyms:
@@ -31,4 +31,54 @@ facts:
       role: HMAC with the SHA-256 hash function
       fixed:
         hash_algorithm: hmac-sha256-variant
-decisions: []
+  - id: hmac-sha256-digest
+    scope:
+      entity: hmac-sha256
+    kind: definition
+    parameter_domain:
+      parameter: hash_algorithm
+      allowed_values: [SHA-256]
+      exhaustive: true
+    statement: The named HMAC-SHA-256 variant fixes SHA-256 independently of the operation or key size.
+    evidence: [rfc4231-hmac-sha256-identifier]
+  - id: hmac-sha256-256-key-search
+    scope:
+      entity: hmac-sha256
+      use: message-authentication-code
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        secret_key_origin: independent uniform secret
+        secret_key_length:
+          eq: 256
+          unit: bits
+        mac_tag_length:
+          eq: 256
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: This profile fixes an independent uniform 256-bit key and the full 256-bit tag for
+      HMAC-SHA-256. The HMAC key assurance in SP 800-107 Rev. 1 §5.3.4 and SP 800-57 Part 1 Table 3 meets
+      the approved symmetric primitive premise in IR 8547 §4.1.3.
+    evidence:
+      - rfc4231-hmac-sha256-identifier
+      - nist-approved-hmac-mac
+      - nist-sp80057-hash-based-strengths
+      - nist-sp800107-hash-mac-strength
+      - nist-ir8547-approved-symmetric-floor
+    values:
+      classical_strength:
+        eq: 256
+        unit: bits
+      nist_security_category:
+        ge: 1
+        unit: category
+decisions:
+  - id: hmac-sha256-256-key-search-decision
+    scope:
+      from: hmac-sha256-256-key-search
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST symmetric primitive baseline applies only to direct search for the independent 256-bit
+      HMAC key with a full tag. This excludes tag forgery, truncated tags and password-derived keys.

@@ -5,8 +5,8 @@ name: AES-128-GCM
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T02:43:22.047Z
-  reviewer: Codex source and identity review, no risk assessment
+  reviewed_at: 2026-12-23T07:44:32.770Z
+  reviewer: Codex, algorithm source and scope review
 identifiers:
   - namespace: asn1.oid
     value: 2.16.840.1.101.3.4.1.6
@@ -23,4 +23,35 @@ facts:
       runtime parameter values.
     evidence:
       - rfc5084-aes256-gcm-identifier
-decisions: []
+  - id: aes-128-gcm-128-key-search
+    scope:
+      entity: aes-128-gcm
+      use: symmetric-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_role: content encryption key
+        secret_key_length:
+          eq: 128
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: AES-128-GCM uses AES-128 for the content encryption key in this configuration. NIST IR 8547
+      Table 6 covers the individual AES key in isolation.
+    evidence:
+      - rfc5084-aes256-gcm-identifier
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 1
+        unit: category
+decisions:
+  - id: aes-128-gcm-128-key-search-decision
+    scope:
+      from: aes-128-gcm-128-key-search
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: NIST IR 8547 Table 6 covers direct search for the uniform AES-128 content encryption key in
+      isolation. This excludes nonce management, tag verification and overall message protection.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="266" viewBox="0 0 350 266" role="img" aria-labelledby="title desc">
-<title id="title">470 direct assessments</title>
-<desc id="desc">weak 93, quantum-vulnerable 156, quantum-safe 113, to-confirm 108. 50 projections excluded.</desc>
+<title id="title">486 direct assessments</title>
+<desc id="desc">weak 93, quantum-vulnerable 156, quantum-safe 129, to-confirm 108. 50 projections excluded.</desc>
 <style>
 text { font-family: "Segoe UI", Arial, sans-serif; fill: #162f49; font-weight: 600 }
 .panel { fill: #f1f6fb } .track { fill: #d9e4ef } .note { fill: #415c76; font-weight: 400 }
@@ -10,7 +10,7 @@ text { font-family: "Segoe UI", Arial, sans-serif; fill: #162f49; font-weight: 6
 }
 </style>
 <rect class="panel" width="100%" height="100%" rx="12"/>
-<text x="18" y="34" font-size="22">470 direct assessments</text>
+<text x="18" y="34" font-size="22">486 direct assessments</text>
 <g transform="translate(18 65)">
   <text font-size="15">weak</text>
   <text x="314" text-anchor="end" font-size="17">93</text>
@@ -25,9 +25,9 @@ text { font-family: "Segoe UI", Arial, sans-serif; fill: #162f49; font-weight: 6
 </g>
 <g transform="translate(18 151)">
   <text font-size="15">quantum-safe</text>
-  <text x="314" text-anchor="end" font-size="17">113</text>
+  <text x="314" text-anchor="end" font-size="17">129</text>
   <rect class="track" y="9" width="314" height="6" rx="3"/>
-  <rect class="bar" y="9" width="227.45" height="6" rx="3" fill="#07816b"/>
+  <rect class="bar" y="9" width="259.65" height="6" rx="3" fill="#07816b"/>
 </g>
 <g transform="translate(18 194)">
   <text font-size="15">to-confirm</text>

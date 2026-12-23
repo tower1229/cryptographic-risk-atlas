@@ -70,6 +70,10 @@ Schema 0.5.0 introduced scoped facts, decisions, bindings and projections. Schem
 
 The authoring Schemas apply to individual [entities](../schemas/entity.schema.json) and [evidence](../schemas/evidence.schema.json) and share [common definitions](../schemas/common.schema.json). The repository's `assertPublicSnapshot` checks the complete public export, including cross-references, scope, derived views and release digests.
 
+### Symmetric key observations
+
+Use `secret_key_length` in bits for the key being assessed. For KW and KWP, an exact ASN.1 wrap identifier or registered wrap alias selects a single wrapping key length. Its identifier fact supplies the value in `identification.fixed` when the observation is absent. A contradictory observation produces `invalid-parameter`. A generic mode has no such default. For XTS, identify the AES variant and the length of the individual data encryption key, excluding the tweak key. `key_role` distinguishes the content encryption key, data encryption key and wrapping key. `key_search_model` explicitly limits the assessment to a uniform key in isolation. A named HMAC-SHA-2 variant fixes its digest. A conflicting `hash_algorithm` is invalid. HMAC requires separate observations of `secret_key_origin`, `secret_key_length` and `mac_tag_length` in the full-tag profiles.
+
 ## Exports and lookup
 
 From the source checkout, `npm run export:public -- --output public.json` writes the complete reviewed public JSON to a new file. `npm run --silent export:public` writes the same bytes to stdout. The export includes:

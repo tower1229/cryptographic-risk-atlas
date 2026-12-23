@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { buildCatalog, validateCatalog } from '../../scripts/banking/catalog.mjs';
+import { relatedAssessments } from '../../scripts/banking/related-assessments.mjs';
 import { buildDataset } from '../../scripts/export-data.mjs';
 import { publicDataset } from '../../scripts/export-public.mjs';
 import { approvedDigest } from '../../scripts/candidate/approved.mjs';
@@ -15,6 +16,43 @@ const file = readFileSync(new URL('../../banking-catalog.json', import.meta.url)
 const catalog = JSON.parse(file);
 const { items, dimensions } = catalog;
 const targets = id => items[id].components.map(c => c.target);
+
+test('related records are navigable without transferring a verdict or double counting', () => {
+  const linked = Object.values(items).filter(i => i.relatedAssessments);
+  assert.equal(linked.length, 20);
+  assert.equal(linked.flatMap(i => i.relatedAssessments).length, 69);
+  for (const item of linked) {
+    assert.equal(item.dimension, 'algorithms');
+    assert.deepEqual(item.outcomes, [...new Set(item.assessments.map(a => a.status))]);
+    const seen = new Set();
+    for (const { subject, assessmentId, via } of item.relatedAssessments) {
+      const a = items[subject].assessments.find(row => row.id === assessmentId);
+      assert.equal(a.scope.entity, subject);
+      assert.ok(!seen.has(assessmentId));
+      seen.add(assessmentId);
+      if (via) assert.ok(targets(item.id).includes(via));
+      assert.ok(targets(via || item.id).includes(subject) || targets(subject).includes(via || item.id));
+    }
+  }
+});
+
+test('related records respect the property, key size and evidence path', () => {
+  const aes = items['aes-256-gcm'];
+  assert.deepEqual(aes.relatedAssessments.map(r => r.subject),
+    ['tls-aes-256-gcm-sha384', 'jose-a256gcm', 'esp-aes-gcm-16']);
+  assert.ok(aes.relatedAssessments.every(r => r.assessmentId.includes('256')));
+  assert.deepEqual(items['rsa-2048'].relatedAssessments.map(r => r.subject), ['rsa-2048-signature', 'rsaes-oaep']);
+  assert.equal(items['ml-kem'].relatedAssessments.length, 3);
+  assert.equal(items['aes-xts'].relatedAssessments, undefined);
+  const copy = structuredClone(catalog);
+  copy.items['esp-aes-gcm-16'].assessments.forEach(a => { delete a.scope.when.secret_key_length; });
+  assert.equal(relatedAssessments(aes, copy.items).length, 2);
+  copy.items['tls-aes-256-gcm-sha384'].components = [];
+  assert.deepEqual(relatedAssessments(aes, copy.items).map(r => r.subject), ['jose-a256gcm']);
+  const wrong = structuredClone(catalog);
+  wrong.items['rsa-2048'].relatedAssessments[0].assessmentId = 'unrelated';
+  assert.throws(() => validateCatalog(wrong), /Invalid related assessment/);
+});
 
 test('banking export is reproducible, self-contained and covers the four views exactly once', () => {
   assert.equal(digest, approvedDigest);
@@ -153,7 +191,7 @@ test('selected protocols and proof systems preserve roles, options and documente
   assert.deepEqual(items.kzg.sourceIds, ['gnark-kzg-bn254-018', 'gnark-kzg-bls12-381-018']);
   for (const id of ['kzg', 'groth16', 'plonk']) {
     assert.ok(items[id].components.every(e => e.selection === 'example' && e.context.includes('gnark')));
-    assert.equal(items[id].assessmentState, id === 'plonk' ? 'unassessed' : 'open');
+    assert.equal(items[id].assessmentState, id === 'plonk' ? 'navigation' : 'open');
     if (id !== 'plonk') {
       assert.deepEqual(items[id].assessments.map(a => a.scope.when.named_curve).sort(), ['BLS12-381', 'BN254']);
       assert.ok(items[id].assessments.every(a => a.status === 'to-confirm' && a.scope.when.operation === 'Verify'));
