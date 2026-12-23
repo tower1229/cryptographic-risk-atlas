@@ -5,8 +5,8 @@ name: TLS_CHACHA20_POLY1305_SHA256
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T05:01:17.835Z
-  reviewer: Codex source and identity review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:58.770Z
+  reviewer: Codex, protocol scope review and same-agent second pass
 specification_status: final
 identifiers:
   - namespace: iana.tls-cipher-suites
@@ -28,4 +28,21 @@ facts:
     statement: IANA assigns 0x13,0x03 to TLS_CHACHA20_POLY1305_SHA256 in TLS Cipher Suites.
     evidence:
       - iana-tls-cipher-suites-1302-1305
-decisions: []
+decisions:
+  - id: tls-chacha20-poly1305-sha256-open
+    scope:
+      entity: tls-chacha20-poly1305-sha256
+      protocol: TLS 1.3
+      use: tls-record-encryption
+      property: record-confidentiality
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+    status: to-confirm
+    basis:
+      - tls-chacha20-poly1305-sha256-definition
+    question: Does TLS_CHACHA20_POLY1305_SHA256 meet the Category 1 floor for record confidentiality?
+    resolution_needed: A quantum security assessment covering this record cipher, nonce rules and
+      per-key usage limits.
+    reason: The specification identifies the record algorithm and hash. Key length alone cannot
+      establish this confidentiality guarantee.

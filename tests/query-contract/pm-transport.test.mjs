@@ -7,6 +7,7 @@ import { lookup } from '../../scripts/query.mjs';
 const snapshot = publicDataset(buildDataset());
 
 function checkIdentity(value, namespace, id, evidenceId, observations = {}, conditional = []) {
+  if (id.startsWith('tls-ecdhe-')) conditional = [id + '-agreement-decision'];
   const result = lookup(snapshot, value, namespace, 'full', observations);
   assert.equal(result.status, 'matched', value);
   assert.equal(result.identification, 'matched', value);
@@ -43,7 +44,7 @@ test('TLS 1.2 AES-GCM suites resolve by canonical name, exact IANA byte pair and
     assert.ok(result.evidence.some(({ id }) => id === 'rfc8422-tls-ecdhe-authentication'));
     const otherProtocol = lookup(snapshot, name, undefined, 'full', { protocol: 'TLS 1.3' });
     assert.equal(otherProtocol.status, 'matched');
-    assert.equal(otherProtocol.entities[0].decision_coverage, 'no-decision');
+    assert.equal(otherProtocol.entities[0].decision_coverage, 'excluded');
     assert.ok(!otherProtocol.entities[0].definitions.some(({ fact }) => fact === id + '-prf'));
     assert.equal(lookup(snapshot, openssl, 'iana.tls-cipher-suites').status, 'unrecognized');
   }
@@ -61,7 +62,8 @@ test('SSH signature and key exchange names resolve with independent scopes and s
   for (const [name, id, registry, use, evidenceId] of methods) {
     const namespace = 'iana.ssh.' + registry;
     const observations = { protocol: 'SSH', use };
-    const cases = name === 'ssh-ed25519' ? ['ssh-ed25519-host-signature-decision', 'ssh-ed25519-user-signature-decision'] : [];
+    const cases = name === 'ssh-ed25519' ? ['ssh-ed25519-host-signature-decision', 'ssh-ed25519-user-signature-decision']
+      : name.startsWith('rsa-sha2-') ? ['host-short', 'host', 'user-short', 'user'].map(role => id + '-' + role + '-decision') : [];
     const { entity, result } = checkIdentity(name, namespace, id, evidenceId, observations, cases);
     checkIdentity(name, undefined, id, evidenceId, observations, cases);
     assert.ok(entity.definitions.some(({ fact, applicability }) => applicability === 'matched' &&

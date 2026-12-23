@@ -43,9 +43,72 @@ facts:
       target: sha-384
       reuse: false
       role: Signature hash
-decisions: []
+  - id: x509-sha384-with-rsa-encryption-issuer-short
+    scope:
+      entity: x509-sha384-with-rsa-encryption
+      protocol: X.509
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        key_role: issuer signature
+        signature_observed: true
+        observed_modulus_length:
+          lt: 2048
+          unit: bits
+    kind: strength
+    valuation: project-inference
+    statement: SP 800-131A Rev. 2 Table 2 places RSA signature generation with a modulus shorter than
+      2048 bits below 112 bits of classical strength. This applies to the measured signing key for
+      X.509 RSA signature with SHA-384.
+    evidence:
+      - rfc8017-pkcs1-signature-oids
+      - rfc5280-certificate-fields
+      - nist-sp800-131ar2-table2-digital-signatures
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+  - id: x509-sha384-with-rsa-encryption-issuer
+    scope:
+      entity: x509-sha384-with-rsa-encryption
+      protocol: X.509
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: issuer signature
+        signature_observed: true
+        signer_public_key_known: true
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+    kind: quantum-attack
+    valuation: project-inference
+    statement: X.509 RSA signature with SHA-384 in the issuer signature role uses RSA under the stated
+      key conditions. NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - rfc8017-pkcs1-signature-oids
+      - rfc5280-certificate-fields
+      - nist-ir8547-signatures
+decisions:
+  - id: x509-sha384-with-rsa-encryption-issuer-short-decision
+    scope:
+      from: x509-sha384-with-rsa-encryption-issuer-short
+    status: weak
+    criteria:
+      - R16-A
+    reason: "{{comparison}} This concerns the actual RSA signing key for the issuer signature role. It
+      does not authorize legacy verification."
+  - id: x509-sha384-with-rsa-encryption-issuer-decision
+    scope:
+      from: x509-sha384-with-rsa-encryption-issuer
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed RSA issuer signature with a known verification key.
+      Use the issuer’s signing key, separately from the subject public key.
 synonyms:
   - sha384WithRSAEncryption
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:59.722Z
+  reviewer: Codex, protocol scope review and same-agent second pass

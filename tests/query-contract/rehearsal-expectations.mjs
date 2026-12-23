@@ -17,6 +17,16 @@ export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-c
 export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
 
 const alreadyWeak = [
+  ...[256, 512].flatMap((hash) => ['host', 'user'].map((role) => `ssh-rsa-sha2-${hash}-${role}-short-decision`)),
+  ...[256, 384, 512].flatMap((hash) => [
+    `tls-rsa-pkcs1-sha${hash}-issuer-short-decision`,
+    `tls-rsa-pss-pss-sha${hash}-certificateverify-short-decision`,
+  ]),
+  ...[384, 512].flatMap((hash) => [
+    `tls-rsa-pss-rsae-sha${hash}-certificateverify-short-decision`,
+    `x509-sha${hash}-with-rsa-encryption-issuer-short-decision`,
+  ]),
+  'xmldsig-rsa-sha256-xml-short-decision',
   'pbkdf2-pkcs12-short-key-search-bound-decision', 'pbmac1-pkcs12-short-key-search-bound-decision',
   'scrypt-pkcs12-short-key-search-bound-decision',
 

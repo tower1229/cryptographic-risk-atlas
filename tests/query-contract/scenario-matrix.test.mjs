@@ -81,6 +81,7 @@ function assertHistoricalScenarios(directory) {
   for (const { number, name, note, previous, entities, ...old } of archive.families) {
     const id = 'CDX-' + number;
     const row = number === 12 ? candidateCatalog[id].fields
+      : number === 6 ? { explicit: [...old.explicit, 'jose-eddsa-jws-ed25519-decision', 'jose-eddsa-jws-ed448-decision'].sort() }
       : number === 7 ? { explicit: [...old.explicit, 'jose-es384-observed-signature-decision'].sort() }
       : [13, 40, 76].includes(number) ? { explicit: old.explicit } : catalog.families.find(item => item.number === number);
     for (const field of ['explicit', 'pending']) {
@@ -101,14 +102,24 @@ function assertHistoricalScenarios(directory) {
   }
   const policy = scenarios.find(item => item.id === 'RSA-09').baseline.policy;
   const acceleration = { set: 'scenarios', id: 'RSA-09', field: 'policy', expected: policy.slice(0, 4), actual: policy };
-  differences.push(acceleration);
+  const record = 'tls-aes-128-gcm-sha256-aes-128';
+  const recordChanges = [
+    { set: 'scenarios', id: 'TLS-01', field: 'coverage', expected: ['no-decision'], actual: ['conditional'] },
+    { set: 'scenarios', id: 'TLS-01', field: 'decisions', expected: [],
+      actual: [[record + '-decision', 'conditional', 'quantum-safe', [record]]] },
+    { set: 'scenarios', id: 'TLS-02', field: 'excluded', expected: [], actual: [record + '-decision'] },
+  ];
+  differences.push(acceleration, ...recordChanges);
   assert.deepEqual(report.rawDifferences[0].id, 'CDX-12');
+  const rawScenarios = report.rawDifferences.slice(1);
+  rawScenarios.splice(rawScenarios.findIndex(d => d.id === 'MAC-01'), 0, ...recordChanges);
   assert.deepEqual(live, { ...report, baselineMatches: false, differences,
     cyclonedx: { ...report.cyclonedx, counts: { explicit: 63, pending: 20, facts: 5, missing: 10 },
       gaps, historicalChanges },
     scenarios: { ...report.scenarios, groups: { ...report.scenarios.groups,
+      'TLS-MAC': { ...report.scenarios.groups['TLS-MAC'], baselineMatches: 5, targetMatches: 3 },
       RSA: { ...report.scenarios.groups.RSA, baselineMatches: 8, targetMatches: 8 } } },
-    rawDifferences: [...raw, acceleration, ...report.rawDifferences.slice(1)],
+    rawDifferences: [...raw, acceleration, ...rawScenarios],
     version: { ...report.version, methodology_revision: '0.3.2', data_revision: candidate.release.data_revision } });
   assert.deepEqual(report.differences, []);
   const old = run('--snapshot', historical);
@@ -165,9 +176,13 @@ test('Scenario matrix checks current query behavior from both source and a publi
   writeFileSync(path, bytes);
   const run = (...args) => spawnSync(process.execPath, ['scripts/check-query-scenarios.mjs', ...args], { maxBuffer });
   const fromSource = run();
-  const fromFile = run('--expect', 'curve-applications', '--snapshot', path);
+  const fromFile = run('--expect', 'protocol-scopes', '--snapshot', path);
   const prior = checkQueryScenarios(candidate, { expect: 't9' });
-  assert.equal(prior.differences.length, 1);
+  assert.equal(prior.differences.length, 5);
+  const previous = checkQueryScenarios(candidate, { expect: 'curve-applications' });
+  assert.deepEqual(previous.differences.map(d => [d.id, d.field]), [
+    ['CDX-6', 'explicit'], ['TLS-01', 'coverage'], ['TLS-01', 'decisions'], ['TLS-02', 'excluded'],
+  ]);
   const change = detects(prior, 'cyclonedx', 'CDX-7', 'explicit');
   assert.deepEqual(change.actual, [...change.expected, 'jose-es384-observed-signature-decision'].sort());
   assert.equal(fromSource.status, 0, fromSource.stdout.toString());

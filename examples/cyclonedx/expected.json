@@ -149,7 +149,7 @@
     "status": "matched",
     "scope": "tls-cipher-suite",
     "entityId": "tls-aes-128-gcm-sha256",
-    "risk": "no-decision"
+    "risk": "conditional"
   },
   {
     "pointer": "/components/19",

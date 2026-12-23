@@ -5,8 +5,8 @@ name: EdDSA
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-08T05:31:57Z
-  imported_from: c16ee07
+  reviewed_at: 2026-12-23T03:23:59.749Z
+  reviewer: Codex, protocol scope review and same-agent second pass
 specification_status: final
 identifiers:
   - namespace: iana.jose.alg
@@ -89,7 +89,69 @@ facts:
       target: eddsa-signature-fips186
       reuse: false
       role: binding
-decisions: []
+  - id: jose-eddsa-jws-ed25519
+    scope:
+      entity: jose-eddsa
+      protocol: JWS
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: JWS signature
+        signature_observed: true
+        signer_public_key_known: true
+        named_curve: Ed25519
+    kind: quantum-attack
+    valuation: project-inference
+    statement: EdDSA in the JWS signature role uses Ed25519 under the stated key conditions. NIST IR
+      8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - rfc8037-jose-eddsa-key-subtypes
+      - rfc9864-jose-eddsa-parameters
+      - iana-jose-eddsa
+      - rfc9864-jose-eddsa-deprecation
+      - nist-ir8547-signatures
+      - rfc8032-edwards-instances
+  - id: jose-eddsa-jws-ed448
+    scope:
+      entity: jose-eddsa
+      protocol: JWS
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: JWS signature
+        signature_observed: true
+        signer_public_key_known: true
+        named_curve: Ed448
+    kind: quantum-attack
+    valuation: project-inference
+    statement: EdDSA in the JWS signature role uses Ed448 under the stated key conditions. NIST IR 8547
+      §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - rfc8037-jose-eddsa-key-subtypes
+      - rfc9864-jose-eddsa-parameters
+      - iana-jose-eddsa
+      - rfc9864-jose-eddsa-deprecation
+      - nist-ir8547-signatures
+      - rfc8032-edwards-instances
+decisions:
+  - id: jose-eddsa-jws-ed25519-decision
+    scope:
+      from: jose-eddsa-jws-ed25519
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed Ed25519 JWS signature with a known verification
+      key. A key declaration alone does not establish signature use.
+  - id: jose-eddsa-jws-ed448-decision
+    scope:
+      from: jose-eddsa-jws-ed448
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed Ed448 JWS signature with a known verification key.
+      A key declaration alone does not establish signature use.
 notes:
   - scope:
       entity: jose-eddsa

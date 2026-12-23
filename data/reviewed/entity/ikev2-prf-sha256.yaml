@@ -20,7 +20,24 @@ facts:
     evidence:
       - iana-ikev2-prf-selection
       - rfc4868-ike-prf-names
-decisions: []
+decisions:
+  - id: ikev2-prf-sha256-open
+    scope:
+      entity: ikev2-prf-sha256
+      protocol: IKEv2
+      use: key-derivation
+      property: prf-pseudorandomness
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+    status: to-confirm
+    basis:
+      - ikev2-prf-sha256-definition
+    question: Does PRF_HMAC_SHA2_256 meet the Category 1 floor as the IKEv2 PRF?
+    resolution_needed: A PRF assessment for the specified HMAC variant and IKEv2 inputs under the
+      quantum threat model.
+    reason: RFC 4868 identifies the PRF. A bound on searching for a random HMAC key does not quantify
+      pseudorandomness in this key schedule.
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:58.539Z
+  reviewer: Codex, protocol scope review and same-agent second pass

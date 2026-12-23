@@ -43,7 +43,35 @@ facts:
       target: jose-a192kw
       reuse: false
       role: Key wrapping
-decisions: []
+  - id: jose-ecdh-es-a192kw-agreement
+    scope:
+      entity: jose-ecdh-es-a192kw
+      protocol: JWE
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        method_selected: true
+        handshake_shares_recorded: true
+        named_curve: P-256
+    kind: quantum-attack
+    valuation: project-inference
+    statement: JWE key agreement with ECDH and AES-192 key wrap uses ECDH in the specified P-256 case.
+      IR 8547 §2.1.2 covers the selected agreement under its CRQC assumption.
+    evidence:
+      - iana-jwe-ecdh-es
+      - rfc7518-jwe-ecdh-es
+      - nist-ir8547-key-establishment
+      - rfc9958-agreement-and-signatures
+decisions:
+  - id: jose-ecdh-es-a192kw-agreement-decision
+    scope:
+      from: jose-ecdh-es-a192kw-agreement
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The assessment covers the observed P-256 shared secret with both public keys available. It
+      excludes other curves and later key derivation.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:58.382Z
+  reviewer: Codex, protocol scope review and same-agent second pass

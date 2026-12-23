@@ -31,6 +31,15 @@ Keep a qualitative `conditions` entry when the decision still requires that prem
 
 Before moving a condition, verify that identity, scope or another predicate implies it on every affected path. Preserve the meaning of conjunctions, alternatives, exceptions and ordering requirements. Check definitions, direct decisions and projections independently. A value recorded only in `values` does not constrain the lookup of its definition. Review any wider or narrower set of matches, including changes for old callers that still supply prose.
 
+#### Protocol observations
+
+For a scoped risk query, supply only observations established for the same operation. Missing inputs leave a case conditional. Do not fill the following fields from a product support list.
+
+- Set `method_selected` for an actual selection. For TLS group 514, use `key_exchange: "514"` from the server selection, not the ClientHello offer. Confirm completion separately with `exchange_completed`. In SSH, `draft_profile_confirmed` requires the implementation to follow the cited draft. For IKEv2 check the exchange phase.
+- Set `kem_operation_compliant` only when the FIPS 203 operation, input checks and fresh independent randomness requirements are established. For these KEM cases, `rbg_strength` is the lesser verified generator strength across key generation and encapsulation, in bits. The parameter set alone cannot establish it.
+- Identify the actual signature and its `key_role`. Measure `observed_modulus_length` on the signing key, including the issuer key for a certificate signature. Distinguish SSH host and user authentication. `signature_interface: "pure-direct"` means the pure algorithm receives the protocol-defined signing input. Check key generation, randomness and any per-key usage limit separately.
+- `key_search_model: "uniform key in isolation"` selects a model for direct key search. It does not establish deployed entropy, key derivation, nonce handling, tag security or the confidentiality of a session.
+
 #### Composite authorization observations
 
 Under [composite review](../METHODOLOGY.md#11-assessing-a-composite), scope an observation to one operation and the authority state in force for it. The following are case-specific `when` inputs. The caller must establish each observation independently. A missing observation leaves the case conditional. A negative observation can rule out that path without ruling out other paths.

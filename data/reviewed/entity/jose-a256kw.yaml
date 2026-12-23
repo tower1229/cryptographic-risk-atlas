@@ -21,7 +21,43 @@ facts:
       - iana-jose-jwe-kw
       - rfc7518-jwe-algorithms
       - rfc7516-header-fields
-decisions: []
+  - id: jose-a256kw-aes-256
+    scope:
+      entity: jose-a256kw
+      protocol: JWE
+      use: symmetric-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+        key_role: wrapping key
+        secret_key_length:
+          eq: 256
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: A256KW uses an AES-256 wrapping key. IR 8547 Table 6 gives the category of the AES
+      primitive with this key size.
+    evidence:
+      - iana-jose-jwe-kw
+      - rfc7518-jwe-algorithms
+      - rfc7516-header-fields
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 5
+        unit: category
+decisions:
+  - id: jose-a256kw-aes-256-decision
+    scope:
+      from: jose-a256kw-aes-256
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: Only direct search for the AES-256 wrapping key is rated, modeling the key as uniform in
+      isolation. This excludes key derivation, authentication tags, nonce handling and overall
+      protocol security.
 review:
-  reviewed_at: 2026-12-21T06:01:21.958Z
-  reviewer: Codex, delegated source and scope review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:58.261Z
+  reviewer: Codex, protocol scope review and same-agent second pass

@@ -84,7 +84,8 @@ test('registry flags, draft status, and component relationships are distinct fro
   const combinations = Object.values(items).filter(i => i.group === 'X.509 composite signatures');
   assert.equal(combinations.length, 18);
   for (const i of combinations) {
-    assert.equal(i.assessmentState, 'unassessed');
+    assert.equal(i.assessmentState, 'open');
+    assert.equal(i.assessments[0].scope.when.key_role, 'issuer signature');
     assert.equal(i.components.filter(c => c.target.startsWith('ml-dsa-')).length, 1);
     assert.equal(i.components.filter(c => c.role === 'Composite prehash').length, 1);
     assert.ok(i.components.every(c => c.origin === 'snapshot' && c.selection === 'fixed'));
@@ -107,7 +108,7 @@ test('registry flags, draft status, and component relationships are distinct fro
   }
   assert.equal(items['tls-mldsa44'].specificationStatus, 'draft');
   assert.match(items['tls-mldsa44'].registration.statement, /Recommended set to N/);
-  assert.equal(items['tls-mldsa44'].assessmentState, 'unassessed');
+  assert.equal(items['tls-mldsa44'].assessmentState, 'scoped');
   assert.equal(items['jose-rsa1-5'].specificationStatus, 'deprecated');
   assert.equal(items['ssh-mldsa44-ed25519'].exchange, undefined);
   assert.ok(!items['ssh-rsa'].exchange);

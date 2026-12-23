@@ -47,7 +47,48 @@ facts:
       target: sha-256
       reuse: false
       role: Exchange hash
-decisions: []
+  - id: ssh-mlkem768-sha256-kem-secret
+    scope:
+      entity: ssh-mlkem768-sha256
+      protocol: SSH
+      use: key-establishment
+      property: shared-secret-confidentiality
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_exchange: mlkem768-sha256
+        method_selected: true
+        draft_profile_confirmed: true
+        kem_operation_compliant: true
+        exchange_completed: true
+        rbg_strength:
+          ge: 192
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: SSH method mlkem768-sha256 uses the ML-KEM-768 shared secret. NIST IR 8547 Table 5 rates
+      this parameter set at Category 3. FIPS 203 requires approved randomness of at least 192 bits
+      for key generation and encapsulation.
+    evidence:
+      - iana-ssh-mlkem-methods
+      - draft-ssh-mlkem-01
+      - rfc4253-kex-host-negotiation
+      - fips203-parameter-sets
+      - fips203-csrc-abstract
+      - nist-ir8547-pq-key-establishment-table5
+    values:
+      nist_security_category:
+        eq: 3
+        unit: category
+decisions:
+  - id: ssh-mlkem768-sha256-kem-secret-decision
+    scope:
+      from: ssh-mlkem768-sha256-kem-secret
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The ML-KEM-768 shared secret meets the NIST floor for SSH method mlkem768-sha256 after a
+      completed exchange with FIPS 203 randomness and input checks. Confirm the implementation
+      follows the cited draft. Host authentication and derived SSH keys are separate.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:59.584Z
+  reviewer: Codex, protocol scope review and same-agent second pass

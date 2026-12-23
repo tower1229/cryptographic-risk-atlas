@@ -126,6 +126,14 @@ test('single-signer authorization does not cover other authority, key state or c
 
 // Qualitative premises below are explicit reviewer assumptions, not scanner output.
 const cases = [
+  ...['ssh-mldsa44-ed25519', 'ssh-mldsa87-p384'].map(id => [id, pending, {
+    protocol: 'SSH', use: 'digital-signature', property: 'signature-unforgeability',
+    threat: 'An adversary with quantum computing capabilities.', when: { key_role: 'host authentication', signature_observed: true },
+  }]),
+  ['tls-curvesm2mlkem768', pending, {
+    protocol: 'TLS 1.3', use: 'key-agreement', property: 'key-establishment-secrecy',
+    threat: 'An adversary with quantum computing capabilities.', when: { method_selected: true, key_exchange: '4590' },
+  }],
   ['ethereum', vulnerable, eth],
   ['solana', vulnerable, sol],
   ['xrp-ledger', vulnerable, master],
@@ -210,9 +218,9 @@ test('every direct composite decision has a scoped positive example', () => {
   assert.deepEqual(exercised.sort(), expected.sort());
   const unassessed = [...entities.values()].filter(e => composite(e.id) &&
     !data.decisions.some(d => d.scope.entity === e.id));
-  assert.deepEqual(unassessed.map(e => e.id).sort(),
-    ['ssh-mldsa44-ed25519', 'ssh-mldsa87-p384', 'tls-curvesm2mlkem768']);
-  for (const e of unassessed) {
+  assert.deepEqual(unassessed, []);
+  for (const id of ['ssh-mldsa44-ed25519', 'ssh-mldsa87-p384', 'tls-curvesm2mlkem768']) {
+    const e = entities.get(id);
     assert.equal(e.specification_status, 'draft');
     assert.ok(e.facts.filter(f => f.relation?.kind === 'component').length >= 2);
     assert.ok(e.facts.every(f => !f.relation?.reuse));
@@ -235,8 +243,8 @@ for (const [id, status, observed] of cases) {
     for (const key of Object.keys(observed)) {
       const missing = structuredClone(observed);
       delete missing[key];
-      // The named TLS group fixes the protocol via its identifier facts.
-      const fixedProtocol = observed === tls && key === 'protocol';
+      // These method identifiers fix the protocol through their definition facts.
+      const fixedProtocol = (observed === tls || ['tls-curvesm2mlkem768', 'ssh-mldsa44-ed25519', 'ssh-mldsa87-p384'].includes(id)) && key === 'protocol';
       assert.equal(query(id, missing).decision_coverage, fixedProtocol ? 'matched' : 'conditional', key);
     }
     for (const key of Object.keys(observed.when ?? {})) {

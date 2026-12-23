@@ -37,7 +37,49 @@ facts:
       target: ml-kem-512
       reuse: false
       role: Key encapsulation
-decisions: []
+  - id: ikev2-ke-35-kem-secret
+    scope:
+      entity: ikev2-ke-35
+      protocol: IKEv2
+      use: key-establishment
+      property: shared-secret-confidentiality
+      threat: An adversary with quantum computing capabilities.
+      when:
+        key_exchange: "35"
+        method_selected: true
+        exchange: IKE_SA_INIT
+        kem_operation_compliant: true
+        exchange_completed: true
+        rbg_strength:
+          ge: 128
+          unit: bits
+    kind: resistance
+    valuation: project-inference
+    statement: IKE_SA_INIT method 35 uses the ML-KEM-512 shared secret. NIST IR 8547 Table 5 rates this
+      parameter set at Category 1. FIPS 203 requires approved randomness of at least 128 bits for
+      key generation and encapsulation.
+    evidence:
+      - iana-ikev2-mlkem-methods
+      - draft-ikev2-mlkem-09
+      - rfc7296-proposal-and-transform
+      - rfc9370-additional-exchanges
+      - fips203-parameter-sets
+      - fips203-csrc-abstract
+      - nist-ir8547-pq-key-establishment-table5
+    values:
+      nist_security_category:
+        eq: 1
+        unit: category
+decisions:
+  - id: ikev2-ke-35-kem-secret-decision
+    scope:
+      from: ikev2-ke-35-kem-secret
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The ML-KEM-512 shared secret meets the NIST floor for IKE_SA_INIT method 35 after a
+      completed exchange with FIPS 203 randomness and input checks. This covers the primary
+      contribution only. Additional exchanges and IKE SA keys are separate.
 review:
-  reviewed_at: 2026-12-21T07:56:04.244Z
-  reviewer: Codex, identifier and source review with same-agent second pass. No new risk decisions.
+  reviewed_at: 2026-12-23T03:23:58.606Z
+  reviewer: Codex, protocol scope review and same-agent second pass

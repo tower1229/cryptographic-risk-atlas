@@ -5,8 +5,8 @@ name: TLS_AES_128_GCM_SHA256
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-08T04:47:30Z
-  imported_from: c16ee07
+  reviewed_at: 2026-12-23T03:23:58.742Z
+  reviewer: Codex, protocol scope review and same-agent second pass
 specification_status: final
 identifiers:
   - namespace: iana.tls-cipher-suites
@@ -37,12 +37,46 @@ facts:
       cipher suite identifier.
     evidence:
       - rfc9846-cipher-suite
-decisions: []
+  - id: tls-aes-128-gcm-sha256-aes-128
+    scope:
+      entity: tls-aes-128-gcm-sha256
+      protocol: TLS 1.3
+      use: tls-record-encryption
+      property: key-search-resistance
+      threat: An adversary with quantum computing capabilities.
+      when:
+        method_selected: true
+        key_role: record encryption key
+        secret_key_length:
+          eq: 128
+          unit: bits
+        key_search_model: uniform key in isolation
+    kind: resistance
+    valuation: project-inference
+    statement: TLS_AES_128_GCM_SHA256 uses an AES-128 record encryption key. IR 8547 Table 6 gives the
+      category of the AES primitive with this key size.
+    evidence:
+      - rfc9846-cipher-suite
+      - iana-tls-cipher-suites-1301
+      - nist-ir8547-symmetric-strengths
+    values:
+      nist_security_category:
+        eq: 1
+        unit: category
+decisions:
+  - id: tls-aes-128-gcm-sha256-aes-128-decision
+    scope:
+      from: tls-aes-128-gcm-sha256-aes-128
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: Only direct search for the AES-128 record encryption key is rated, modeling the key as
+      uniform in isolation. This excludes key derivation, authentication tags, nonce handling and
+      overall protocol security.
 notes:
   - scope:
       entity: tls-aes-128-gcm-sha256
-    statement: Separate AES-128-GCM and SHA-256 entities are outside the current coverage. The cipher suite
-      definition claim describes the component roles.
+    statement: The suite defines the record cipher and the hash. It does not determine the negotiated group.
   - scope:
       entity: tls-aes-128-gcm-sha256
       use: tls13-handshake

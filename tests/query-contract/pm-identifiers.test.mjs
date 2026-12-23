@@ -132,7 +132,8 @@ test('HS256 fixes the JWS MAC profile without filling in the observed key length
   });
   const min = answer.facts.find(({ id }) => id === 'jose-hs256-minimum-key-length');
   assert.deepEqual(min.values, { required_secret_key_length: { ge: 256, unit: 'bits' } });
-  assert.equal(jws.decision_coverage, 'no-decision');
+  assert.equal(jws.decision_coverage, 'conditional');
+  assert.ok(jws.decisions[0].applicability_details.requirements.some(r => r.parameter === 'secret_key_length'));
   assert.deepEqual(query('HS256', 'iana.jose.alg', { ...observations, protocol: 'JWE' }).entities[0].definitions, []);
 
   const hmac = identified(query('HMAC-SHA256', undefined, observations), 'hmac-sha256', 'rfc4231-hmac-sha256-identifier');

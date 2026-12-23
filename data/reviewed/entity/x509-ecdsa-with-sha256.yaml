@@ -5,8 +5,8 @@ name: ecdsa-with-SHA256
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-21T05:01:17.835Z
-  reviewer: Codex source and identity review, second pass by the same agent
+  reviewed_at: 2026-12-23T03:23:59.680Z
+  reviewer: Codex, protocol scope review and same-agent second pass
 specification_status: final
 identifiers:
   - namespace: asn1.oid
@@ -22,4 +22,88 @@ facts:
       separately.
     evidence:
       - rfc5758-ecdsa-sha2-identifiers
-decisions: []
+  - id: x509-ecdsa-with-sha256-issuer-p-256
+    scope:
+      entity: x509-ecdsa-with-sha256
+      protocol: X.509
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: issuer signature
+        signature_observed: true
+        signer_public_key_known: true
+        named_curve: P-256
+    kind: quantum-attack
+    valuation: project-inference
+    statement: ecdsa-with-SHA256 in the issuer signature role uses ECDSA on P-256 under the stated key
+      conditions. NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - rfc5758-ecdsa-sha2-identifiers
+      - nist-ir8547-signatures
+      - rfc5280-certificate-fields
+  - id: x509-ecdsa-with-sha256-issuer-p-384
+    scope:
+      entity: x509-ecdsa-with-sha256
+      protocol: X.509
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: issuer signature
+        signature_observed: true
+        signer_public_key_known: true
+        named_curve: P-384
+    kind: quantum-attack
+    valuation: project-inference
+    statement: ecdsa-with-SHA256 in the issuer signature role uses ECDSA on P-384 under the stated key
+      conditions. NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - rfc5758-ecdsa-sha2-identifiers
+      - nist-ir8547-signatures
+      - rfc5280-certificate-fields
+  - id: x509-ecdsa-with-sha256-issuer-p-521
+    scope:
+      entity: x509-ecdsa-with-sha256
+      protocol: X.509
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        key_role: issuer signature
+        signature_observed: true
+        signer_public_key_known: true
+        named_curve: P-521
+    kind: quantum-attack
+    valuation: project-inference
+    statement: ecdsa-with-SHA256 in the issuer signature role uses ECDSA on P-521 under the stated key
+      conditions. NIST IR 8547 §2.1.1 covers this signature family in the CRQC model.
+    evidence:
+      - rfc5758-ecdsa-sha2-identifiers
+      - nist-ir8547-signatures
+      - rfc5280-certificate-fields
+decisions:
+  - id: x509-ecdsa-with-sha256-issuer-p-256-decision
+    scope:
+      from: x509-ecdsa-with-sha256-issuer-p-256
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed ECDSA on P-256 issuer signature with a known
+      verification key. Use the issuer’s signing key, separately from the subject public key.
+  - id: x509-ecdsa-with-sha256-issuer-p-384-decision
+    scope:
+      from: x509-ecdsa-with-sha256-issuer-p-384
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed ECDSA on P-384 issuer signature with a known
+      verification key. Use the issuer’s signing key, separately from the subject public key.
+  - id: x509-ecdsa-with-sha256-issuer-p-521-decision
+    scope:
+      from: x509-ecdsa-with-sha256-issuer-p-521
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The NIST finding applies to the observed ECDSA on P-521 issuer signature with a known
+      verification key. Use the issuer’s signing key, separately from the subject public key.
